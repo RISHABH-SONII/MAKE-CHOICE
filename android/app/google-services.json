@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "149050420198",
+    "project_id": "makechoice-c6ddc",
+    "storage_bucket": "makechoice-c6ddc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:149050420198:android:ca24576786126d74cf4427",
+        "android_client_info": {
+          "package_name": "com.example.make_choice"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAOO3v5g_845F0gqcU_pI4bcHTVN5ijC2c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
