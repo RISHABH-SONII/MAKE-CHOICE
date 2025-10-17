@@ -92,7 +92,7 @@ class QuestionScreen extends StatelessWidget {
                               height: 150,
                               width: double.infinity,
                               child: Image.network(
-                                "http://138.197.216.190/${controller.imageA.value}",
+                                "https://api.makechoice.org/${controller.imageA.value}",
                                 fit: BoxFit.fitWidth,
                               ),
                             )),
@@ -135,7 +135,7 @@ class QuestionScreen extends StatelessWidget {
                               height: 150,
                               width: double.infinity,
                               child: Image.network(
-                                "http://138.197.216.190/${controller.imageB.value}",
+                                "https://api.makechoice.org//${controller.imageB.value}",
                                 fit: BoxFit.fitWidth,
                               ),
                             )),
