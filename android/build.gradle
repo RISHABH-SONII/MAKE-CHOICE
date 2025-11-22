@@ -1,6 +1,7 @@
 buildscript {
 //    ext.kotlin_version = "1.8.20"
-    ext.kotlin_version = "2.2.0"
+//    ext.kotlin_version = "2.2.0"
+    ext.kotlin_version = "1.9.0"
 //    ext.kotlin_version = '1.8.0'  // Define the Kotlin version here
 //    ext.kotlin_version = "1.6.0"
     repositories {
@@ -9,7 +10,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.4.2'  // Make sure this is compatible with your Kotlin version
+        classpath 'com.android.tools.build:gradle:8.3.2'  // Make sure this is compatible with your Kotlin version
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"  // Use the defined kotlin_version
     }
 }
@@ -28,6 +29,25 @@ subprojects {
 subprojects {
     project.evaluationDependsOn(':app')
 }
+
+//gradle.projectsEvaluated {
+//    subprojects { project ->
+//        if (project.hasProperty("android")) {
+//            // Fallback namespace if missing
+//            if (!project.android.hasProperty("namespace")) {
+//                project.android.namespace = project.group.toString()
+//            }
+//
+//            // Force SDK alignment
+//            if (project.android.hasProperty("compileSdkVersion")) {
+//                project.android.compileSdkVersion = 35
+//            }
+//            if (project.android.hasProperty("defaultConfig")) {
+//                project.android.defaultConfig.targetSdkVersion = 35
+//            }
+//        }
+//    }
+//}
 
 tasks.register("clean", Delete) {
     delete rootProject.buildDir

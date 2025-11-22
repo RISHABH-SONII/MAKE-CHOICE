@@ -1,0 +1,2 @@
+/Users/developer/Rishabh_projects/MakeChoice/android/app/.cxx/Debug/603w471f/armeabi-v7a/CMakeFiles/edit_cache.dir
+/Users/developer/Rishabh_projects/MakeChoice/android/app/.cxx/Debug/603w471f/armeabi-v7a/CMakeFiles/rebuild_cache.dir

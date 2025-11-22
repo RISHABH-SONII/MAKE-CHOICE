@@ -14,7 +14,6 @@ class LoginController extends GetxController {
   var obscurePassword = true.obs;
   var obscureReEnterPass = true.obs;
   final RxString errorText = ''.obs;
-  //RxBool isLoading = false.obs;
 
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
@@ -23,30 +22,22 @@ class LoginController extends GetxController {
   }
 
   Future<void> validateForm() async {
-    // Check internet connectivity
     final isConnected = await ValidationUtils.checkInternetConnectivity();
     if (!isConnected) return;
-    final isEmailChecked = ValidationUtils.validateEmail(emailController.text, emailError);
-    final ispassCheckValide = ValidationUtils.validatePassword(passwordController.text, passwordError);
+    final isEmailChecked = ValidationUtils.validateEmail(emailController.text.trim(), emailError);
+    final ispassCheckValide = ValidationUtils.validatePassword(passwordController.text.trim(), passwordError);
     errorText.value;
-    print("login...");
-    print(emailController.text);
-    print(passwordController.text);
     if (isEmailChecked && ispassCheckValide) {
-      print("login valid...");
-      // All validations passed, proceed with the sign-in process
-      loginApiCall();
-      //Get.toNamed(Routes.dashboard);
-      // print('Sign-In successful');
+      loginApiCall(emailController.text.trim(),passwordController.text.trim());
     }
   }
 
-  void loginApiCall() async {
+  void loginApiCall(String email, String password) async {
     showLoader.value = true;
     final client = RestApiClient();
     Map<String, dynamic> data = {
-      "email": emailController.text.trim(),
-      "password": passwordController.text.trim(),
+      "email": email,
+      "password": password,
     };
     await client.loginApi(data).then((value) async {
       showLoader.value = false;
@@ -56,25 +47,15 @@ class LoginController extends GetxController {
         await SecureStorage().writeSecureData("userID", value.data.id.toString());
         await SecureStorage().writeSecureData("email", value.data.email.toString());
         await SecureStorage().writeSecureData("userName", value.data.name.toString());
-        print("TOKEN======>>> ${value.data.access_token}");
-        print("TOKEN======>>> ${value.data.id}");
-        print("TOKEN======>>> ${value.data.id.runtimeType}");
-        print("TOKEN======>>> ${value.data.email}");
-        debugPrint("Message ${value.data.message}");
-        // Handle success case
         passwordController.clear();
-        // Get.offAllNamed(Routes.dialogSc);
         Get.offAllNamed(
           Routes.dashboard,
         );
       } else {
         errorText.value = value.data.message ?? 'Login failed';
-        print("55555555 ${errorText.value}");
       }
     }).onError((error, stackTrace) {
       showLoader.value = false;
-      print("In Catch error ${stackTrace}");
-      print("In Catch error ${error}");
     });
   }
 }

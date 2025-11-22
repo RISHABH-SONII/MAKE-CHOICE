@@ -1,0 +1,2 @@
+/Users/developer/Rishabh_projects/MakeChoice/android/app/.cxx/RelWithDebInfo/642u2h1m/x86_64/CMakeFiles/edit_cache.dir
+/Users/developer/Rishabh_projects/MakeChoice/android/app/.cxx/RelWithDebInfo/642u2h1m/x86_64/CMakeFiles/rebuild_cache.dir
