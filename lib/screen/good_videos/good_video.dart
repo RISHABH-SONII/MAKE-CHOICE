@@ -66,6 +66,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:make_choice/common%20widgets/commonAppbar.dart';
+import 'package:make_choice/screen/good_videos/video_play_widgets.dart';
 import 'package:make_choice/utils/appColors.dart';
 import 'package:readmore/readmore.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -79,11 +80,13 @@ class GoodVideoScreen extends StatelessWidget {
     final GoodVideoController controller = Get.put(GoodVideoController());
 
     Future<void> launchURL() async {
-      if (await canLaunch(controller.videoUrl.value)) {
-        await launch(controller.videoUrl.value);
-      } else {
-        throw 'Could not launch ${controller.videoUrl.value}';
-      }
+         Navigator.push(context, MaterialPageRoute(builder: (context) => VideoPlayWidgets(videoUrl: controller.videoUrl.value,),));
+
+      // if (await canLaunch(controller.videoUrl.value)) {
+      //   await launch(controller.videoUrl.value);
+      // } else {
+      //   throw 'Could not launch ${controller.videoUrl.value}';
+      // }
     }
 
     return Scaffold(

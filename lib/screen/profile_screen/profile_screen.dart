@@ -32,14 +32,14 @@ class ProfileScreen extends StatelessWidget {
             onTap: () {
               Get.back();
             },
-            child: Icon(Icons.arrow_back)),
+            child: const Icon(Icons.arrow_back)),
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.only(left: 26.0, right: 26),
+          padding: const EdgeInsets.only(left: 26.0, right: 26),
           child: Column(
             children: [
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               GestureDetector(
@@ -53,15 +53,17 @@ class ProfileScreen extends StatelessWidget {
                         ? CircleAvatar(
                             radius: 50,
                             backgroundColor: Colors.white,
-                            child: ClipOval(
+                            child: controller.avatarNAme!=null? ClipOval(
                               child: RandomAvatar(
                                 // AppConstant.AVATAR_STRING,
-                                controller.avatarNAme,
+                                controller.avatarNAme??'',
                                 height: 100,
                                 width: 100,
                               ),
-                            ),
-                          )
+                            ): const Icon(
+                              Icons.add_a_photo,
+                              size: 50,
+                          ))
                         : CircleAvatar(
                             radius: 50,
                             backgroundColor: Colors.white,
@@ -76,30 +78,30 @@ class ProfileScreen extends StatelessWidget {
                   },
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               CommonTextField(
                 controller: controller.emailController,
                 labelText: 'Email',
-                prefixIcon: Icon(
+                prefixIcon: const Icon(
                   Icons.mail,
                   color: AppColors.PrimaryColor,
                 ),
                 readOnly: controller.emailController.text.isNotEmpty,
-                style: TextStyle(color: AppColors.PrimaryColor), // Text color
+                style: const TextStyle(color: AppColors.PrimaryColor), // Text color
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               CommonTextField(
                 controller: controller.firstnameController,
                 labelText: 'Username',
-                prefixIcon: Icon(
+                prefixIcon: const Icon(
                   Icons.person,
                   color: AppColors.PrimaryColor,
                 ),
-                style: TextStyle(color: AppColors.PrimaryColor), // Text color
+                style: const TextStyle(color: AppColors.PrimaryColor), // Text color
               ),
               Padding(
                 padding: const EdgeInsets.all(18.0),
@@ -236,7 +238,7 @@ class ProfileScreen extends StatelessWidget {
           ),
           child: Container(
             width: MediaQuery.of(context).size.width * 0.8,
-            padding: EdgeInsets.all(20),
+            padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: Colors.orange.shade100,
               borderRadius: BorderRadius.circular(20),
@@ -256,7 +258,7 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text("Name", style: AppFonts.IBMPlexSans.copyWith(fontSize: 16, fontWeight: FontWeight.bold)),
@@ -266,10 +268,10 @@ class ProfileScreen extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: controller.profileUserData?.value.name ?? "",
                     hintStyle: AppFonts.IBMPlexSans.copyWith(fontSize: 14, fontWeight: FontWeight.w600),
-                    border: UnderlineInputBorder(),
+                    border: const UnderlineInputBorder(),
                   ),
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text("Teams", style: AppFonts.IBMPlexSans.copyWith(fontSize: 16, fontWeight: FontWeight.bold)),
@@ -283,7 +285,7 @@ class ProfileScreen extends StatelessWidget {
                     value: controller.choosedTeamId.value.isEmpty ? null : controller.choosedTeamId.value,
                     hint: Text("Select team", style: AppFonts.IBMPlexSans.copyWith(fontSize: 14, fontWeight: FontWeight.w600)),
                     isExpanded: true,
-                    underline: SizedBox.shrink(),
+                    underline: const SizedBox.shrink(),
                     items: controller.teams.map<DropdownMenuItem<String>>((Companies coName) {
                       return DropdownMenuItem<String>(
                         value: coName.id.toString(), // Ensure this is consistent
@@ -328,7 +330,7 @@ class ProfileScreen extends StatelessWidget {
                       },
                     )*/
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 Obx(
                   () => ElevatedButton(
                     onPressed: controller.showLoader.value
@@ -340,7 +342,7 @@ class ProfileScreen extends StatelessWidget {
                       backgroundColor: Colors.blue,
                     ),
                     child: controller.showLoader.value
-                        ? SizedBox(
+                        ? const SizedBox(
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),

@@ -68,7 +68,7 @@ class _LatestPersonalityResultScreenState extends State<LatestPersonalityResultS
                         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
                         child: const Padding(
                           padding: EdgeInsets.all(8.0),
-                          child: Text("Show Graph"),
+                          child: Text("Show Chart"),
                         ),
                       ),
                     ),

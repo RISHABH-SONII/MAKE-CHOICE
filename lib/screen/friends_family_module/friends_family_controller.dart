@@ -22,7 +22,7 @@ class FriendsFamilyController extends GetxController {
   Rx<InviteType> selectedType = InviteType.approved.obs;
   TextEditingController emailController = TextEditingController();
   var isLoading = true.obs;
-
+  RxString useName= "".obs;
   // var incomingInviteDataL = <PendingIncomingResponse>[].obs;
   // List<PendingIncomingResponse>? incomingInviteDataL = [];
   List<PendingIncomingResponse>? pendingResponses;
@@ -37,6 +37,7 @@ class FriendsFamilyController extends GetxController {
   void onInit() {
     // TODO: implement onInit
     super.onInit();
+    getUserName();
     getApprovedData();
     getPendingRequest();
     getSendByMeReqApi();
@@ -82,6 +83,16 @@ class FriendsFamilyController extends GetxController {
   // Function to change the selected type
   void changeSelectedType(InviteType type) {
     selectedType.value = type;
+  }
+
+
+
+
+  getUserName() async {
+    var use=await SecureStorage().readSecureData("userName");
+    print("Get use name${useName}");
+    useName.value =use;
+    update();
   }
 
   // Method to get the correct widget based on the selected invite type

@@ -133,6 +133,7 @@ class _RestApiClient implements RestApiClient {
     String token,
     int userId,
   ) async {
+    print("getUserDetail->>>>>>>>>>>");
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Authorization': token};

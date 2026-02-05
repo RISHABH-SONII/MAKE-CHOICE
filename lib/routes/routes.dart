@@ -40,4 +40,5 @@ class Routes {
   static const prsnltyDescriptionSc = "/prsnltyDescriptionSc";
   static const allQueAnsSc = "/allQueAnsSc";
   static const BestCareerForMeGraphScreen = "/bestCareerForMeGraphScreen";
+  static const aboutMe = "/aboutme";
 }

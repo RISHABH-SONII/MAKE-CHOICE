@@ -22,7 +22,8 @@ class _bestCareerForMeGraphScreenState extends State<BestCareerForMeGraphScreen>
   final BestCareerForMeGraphController controller = Get.put(BestCareerForMeGraphController());
   final CareerController controllername = Get.put(CareerController());
 
-  List labels = ['Entrepreneur', 'Computer support technician', 'Sales agent', 'Paramedic', 'Police officers', 'Detectives', 'Marketer', 'Scientist', 'Business analyst', 'Software developer', 'Company CEO or manager', 'University professor', 'Human resources manager', 'Lawyer', 'Counselor', 'Musician', 'Athletic coach', 'Child care provider', 'Psychologist', 'Actor', 'Artist', 'Fashion designer', 'Social worker', 'Judge', 'Teacher', 'Engineer', 'Mathematician', 'Dentist', 'Doctor'];
+  //List labels = ['Entrepreneur', 'Computer support technician', 'Sales agent', 'Paramedic', 'Police officers', 'Detectives', 'Marketer', 'Scientist', 'Business analyst', 'Software developer', 'Company CEO or manager', 'University professor', 'Human resources manager', 'Lawyer', 'Counselor', 'Musician', 'Athletic coach', 'Child care provider', 'Psychologist', 'Actor', 'Artist', 'Fashion designer', 'Social worker', 'Judge', 'Teacher', 'Engineer', 'Mathematician', 'Dentist', 'Doctor'];
+  List labels = ['Entrepreneur', 'Computer support technician', 'Sales agent', 'Paramedic', 'Police officers', 'Detectives', 'Marketer', 'Scientist', 'Lawyer', 'Business analyst', 'Software developer', 'Company CEO or manager', 'University professor', 'Human resources manager', 'Counselor', 'Musician', 'Athletic coach', 'Child care provider', 'Psychologist', 'Actor', 'Artist', 'Fashion designer', 'Social worker', 'Judge', 'Teacher', 'Engineer', 'Mathematician', 'Dentist', 'Doctor'];
 
   @override
   void initState() {
@@ -53,15 +54,13 @@ class _bestCareerForMeGraphScreenState extends State<BestCareerForMeGraphScreen>
                     )),
               ],
             ),
-            const Center(
-              child: Padding(
-                padding: EdgeInsets.all(5.0),
-                child: FittedBox(
-                    child: Text(
-                  "Different careers are shown as per rank (higher rank is better) ",
-                  style: TextStyle(fontSize: 12),
-                )),
-              ),
+            Padding(
+              padding: EdgeInsets.all(5.0),
+              child: FittedBox(
+                  child: Text(
+                "Different careers are shown as per rank (higher rank is better) ",
+                style: TextStyle(fontSize: 12),
+              )),
             ),
             Expanded(
               child: Container(

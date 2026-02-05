@@ -9,8 +9,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       routes: <String, WidgetBuilder>{
-        '/custom': (BuildContext context) => new YoutubeCustomWidget(),
-        '/non_custom': (BuildContext context) => new YoutubeDefaultWidget(),
+        // '/custom': (BuildContext context) =>  YoutubeCustomWidget(),
+        '/non_custom': (BuildContext context) =>  YoutubeDefaultWidget(),
       },
       home: HomeScreen()
     );
@@ -24,13 +24,13 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(title: Text('Youtube player')),
       body: Center(
         child: Column(children: <Widget>[
-          RaisedButton(
+          ElevatedButton(
             onPressed: () {
               Navigator.of(context).pushNamed('/custom');
             },
             child: Text('Open customize player'),
           ),
-          RaisedButton(
+          ElevatedButton(
             onPressed: () {
               Navigator.of(context).pushNamed('/non_custom');
             },

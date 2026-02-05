@@ -155,15 +155,13 @@ class _RankingChartState extends State<RankingChart> {
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 40),
             ),
           ),
-          const Center(
-            child: Padding(
-              padding: EdgeInsets.all(5.0),
-              child: FittedBox(
-                  child: Text(
-                "Different careers are shown as per rank (higher rank is better) ",
-                style: TextStyle(fontSize: 12),
-              )),
-            ),
+          const Padding(
+            padding: EdgeInsets.all(5.0),
+            child: FittedBox(
+                child: Text(
+              "Different careers are shown as per rank (higher rank is better) ",
+              style: TextStyle(fontSize: 12),
+            )),
           ),
           Expanded(
             child: Container(

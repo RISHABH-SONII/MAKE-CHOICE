@@ -14,7 +14,7 @@ class WhoAmIScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             Padding(
@@ -28,7 +28,7 @@ class WhoAmIScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
               child: GridView.builder(
                 shrinkWrap: true, // This is important to ensure the grid wraps to its contents
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 1, // 2 items per row
                   mainAxisSpacing: 20,
                   crossAxisSpacing: 10,

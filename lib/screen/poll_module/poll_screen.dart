@@ -172,6 +172,10 @@ class PollScreen extends StatelessWidget {
                     var poll = controller.pollResult[index];
                     print("Image Not Show...............");
                     print(poll.image);
+                    var pollImage = poll.image.toString();
+                    String fileName = pollImage.split('/').last;
+
+
                     String formattedDate = controller.formatDate(poll.created_at ?? "");
                     String capitalizedTitle = poll.title?.isNotEmpty ?? false ? poll.title![0].toUpperCase() + poll.title!.substring(1).toLowerCase() : "";
                     return Padding(
@@ -198,7 +202,7 @@ class PollScreen extends StatelessWidget {
                                 bottomRight: Radius.circular(10),
                               ),
                               child: Image.network(
-                                "${poll.image}",
+                                "https://www.makechoice.org/static/poll_images/${fileName}",
                                 width: 100,
                                 height: 100,
                                 fit: BoxFit.cover,

@@ -7,8 +7,13 @@ import 'package:make_choice/utils/appColors.dart';
 import 'package:make_choice/utils/appFonts.dart';
 import 'package:make_choice/utils/strings.dart';
 
+import '../../secure_storage.dart';
+import '../career_module/career_controller.dart';
+
 class FriendsFamilyScreen extends StatelessWidget {
-  const FriendsFamilyScreen({super.key});
+   FriendsFamilyScreen({super.key});
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -32,9 +37,11 @@ class FriendsFamilyScreen extends StatelessWidget {
               child: Column(
                 children: [
                   Center(
-                    child: Text(
-                      "${"User's"} ${Strings.frndsFmly}",
-                      style: AppFonts.IBMPlexSans.copyWith(fontWeight: FontWeight.bold, fontSize: screenWidth * 0.05, color: AppColors.PrimaryColor),
+                    child: Obx(
+                  ()=> Text(
+                        "${controller.useName.value} ${Strings.frndsFmly}",
+                        style: AppFonts.IBMPlexSans.copyWith(fontWeight: FontWeight.bold, fontSize: screenWidth * 0.05, color: AppColors.PrimaryColor),
+                      ),
                     ),
                   ),
                   Padding(

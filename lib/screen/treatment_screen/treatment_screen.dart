@@ -23,7 +23,7 @@ class TreatmentScreen extends StatelessWidget {
             Container(
               width: double.infinity,
               decoration: BoxDecoration(color: AppColors.PrimaryColor, borderRadius: BorderRadius.circular(5)),
-              padding: EdgeInsets.all(10),
+              padding: const EdgeInsets.all(10),
               child: Center(
                   child: Text(
                 controller.IssueName, // issue name will be come from the selcted issue id
@@ -102,7 +102,7 @@ class TreatmentScreen extends StatelessWidget {
             Obx(
               () {
                 return controller.genericDetails == null || controller.genericDetails.isEmpty
-                    ? Center(
+                    ? const Center(
                         child: CupertinoActivityIndicator(
                           color: AppColors.PrimaryColor ,
                         ),
@@ -160,7 +160,7 @@ class TreatmentScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 TextButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.PrimaryColor , minimumSize: Size(80, 40)),
+                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.PrimaryColor , minimumSize: const Size(80, 40)),
                   onPressed: () {
                     Get.toNamed(Routes.postQuestion);
                   },
@@ -170,7 +170,7 @@ class TreatmentScreen extends StatelessWidget {
                   ),
                 ),
                 TextButton(
-                  style: ElevatedButton.styleFrom(minimumSize: Size(80, 40), side: BorderSide(color: AppColors.PrimaryColor )),
+                  style: ElevatedButton.styleFrom(minimumSize: const Size(80, 40), side: const BorderSide(color: AppColors.PrimaryColor )),
                   onPressed: () {
                     Get.dialog(TreatmentDialog());
 
@@ -197,10 +197,10 @@ class TreatmentDialog extends StatelessWidget {
     final TreatmentController controller = Get.find<TreatmentController>();
 
     return AlertDialog(
-      title: Text('Treatments'),
+      title: const Text('Treatments'),
       content: Obx(() {
         if (controller.isLoading.value) {
-          return Center(child: CupertinoActivityIndicator(
+          return const Center(child: CupertinoActivityIndicator(
             radius: 24,
               color: AppColors.PrimaryColor,
           ));
@@ -222,7 +222,7 @@ class TreatmentDialog extends StatelessWidget {
               //   SizedBox(height: 20),
               // ],
               if (controller.genericDetails.isNotEmpty) ...[
-                Text('Generic Treatments', style: TextStyle(fontWeight: FontWeight.bold)),
+                const Text('Generic Treatments', style: TextStyle(fontWeight: FontWeight.bold)),
                 GetBuilder<TreatmentController>(
                   builder: (_) {
                     return Column(
@@ -247,13 +247,13 @@ class TreatmentDialog extends StatelessWidget {
             print('Selected IDs: ${controller.selectedTreatmentIds}');
             Get.back();
           },
-          child: Text("I haven't solved my issue yet",style: TextStyle(color: AppColors.PrimaryColor ),),
+          child: const Text("I haven't solved my issue yet",style: TextStyle(color: AppColors.PrimaryColor ),),
         ),
         TextButton(
           onPressed: () {
             controller.submitTreatment();
           },
-          child: Text('Submit',style: TextStyle(color:AppColors.PrimaryColor ),),
+          child: const Text('Submit',style: TextStyle(color:AppColors.PrimaryColor ),),
         ),
       ],
     );
@@ -289,7 +289,7 @@ class TreatmentTile extends StatelessWidget {
               padding: const EdgeInsets.all(12.0),
               child: Text(
                 detail,
-                style: TextStyle(fontSize: 16,color: Colors.white),
+                style: const TextStyle(fontSize: 16,color: Colors.white),
               ),
             ),
           );

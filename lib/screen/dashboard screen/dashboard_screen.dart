@@ -72,7 +72,7 @@ class DashboardScreen extends StatelessWidget {
               print(token);
               _scaffoldKey.currentState?.openDrawer();
             },
-            child: CircleAvatar(
+            child: const CircleAvatar(
               radius: 15,
               backgroundImage: AssetImage('assets/images/main_logo.jpg'),
             ),
@@ -92,7 +92,7 @@ class DashboardScreen extends StatelessWidget {
           builder: (controller) {
             return Column(
               children: [
-                SizedBox(height: 70),
+                const SizedBox(height: 70),
                 controller.isLoggedIn.value
                     ? (controller.avatarPath == null || controller.avatarPath.isEmpty
                         ? CircleAvatar(
@@ -107,6 +107,7 @@ class DashboardScreen extends StatelessWidget {
                               if (isLogin == "true" && loginToken != null && loginToken.isNotEmpty) {
                                 Get.toNamed(Routes.profile, arguments: {"userDetail": controller.userDetail?.value, "userMail": controller.userMail.value});
                               } else {
+                                if(Get.context!=null)
                                 MyUtils.showLoginRequiredDialog(Get.context!);
                               }
                             },
@@ -127,7 +128,7 @@ class DashboardScreen extends StatelessWidget {
                         backgroundColor: AppColors.PrimaryColor.withOpacity(0.4),
                         child: Image.asset("assets/images/main_logo.jpg"), // Show default logo if not logged in
                       ),
-                SizedBox(height: 15),
+                const SizedBox(height: 15),
                 GestureDetector(
                     onTap: () async {
                       var loginToken = await SecureStorage().readSecureData("token");
@@ -142,15 +143,19 @@ class DashboardScreen extends StatelessWidget {
                       "Go To Profile",
                       style: AppFonts.IBMPlexSans.copyWith(),
                     )),
-                SizedBox(height: 15),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                const SizedBox(height: 15),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
                   child: Divider(color: AppColors.PrimaryColor),
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
+                Padding(
+                  padding: const EdgeInsets.only(top: 10,bottom: 10),
+                  child: buildAboutMe(),
+                ),
                 buildYourConcerns(),
                 _buildLogoutButton(),
-                Spacer(),
+                const Spacer(),
                 GestureDetector(
                   onTap: () {
                     controller.launchPaymentUrl();
@@ -178,11 +183,11 @@ class DashboardScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                Text(
+                const Text(
                   "Version 1.0.0",
                   style: TextStyle(fontSize: 14, color: AppColors.PrimaryColor),
                 ),
-                SizedBox(height: 50),
+                const SizedBox(height: 50),
               ],
             );
           },
@@ -218,6 +223,33 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
+  Widget buildAboutMe() {
+    return controller.isLoggedIn.value
+        ? GestureDetector(
+            onTap: () {
+              Get.toNamed(Routes.aboutMe);
+            },
+            child: Padding(
+              padding: const EdgeInsets.only(left: 20),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.account_box_outlined,
+                    color: AppColors.PrimaryColor,
+                  ),
+                  const SizedBox(
+                    width: 12,
+                  ),
+                  Text(
+                    "About Me",
+                    style: AppFonts.IBMPlexSans.copyWith(color: AppColors.PrimaryColor, fontSize: 17, fontWeight: FontWeight.w800),
+                  ),
+                ],
+              ),
+            ),
+          )
+        : Container();
+  }
   Widget buildYourConcerns() {
     return controller.isLoggedIn.value
         ? GestureDetector(
@@ -228,11 +260,11 @@ class DashboardScreen extends StatelessWidget {
               padding: const EdgeInsets.only(left: 20),
               child: Row(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.account_box_outlined,
                     color: AppColors.PrimaryColor,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: 12,
                   ),
                   Text(
@@ -277,8 +309,8 @@ class DashboardScreen extends StatelessWidget {
                     },
                     child: Container(
                       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8, horizontal: 24),
                         child: Text("Yes", style: TextStyle(color: AppColors.PrimaryColor, fontSize: 14)),
                       ),
                     ),
@@ -294,8 +326,8 @@ class DashboardScreen extends StatelessWidget {
                     },
                     child: Container(
                       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8, horizontal: 24),
                         child: Text("No", style: TextStyle(color: AppColors.PrimaryColor, fontSize: 14)),
                       ),
                     ),
@@ -318,7 +350,7 @@ class DashboardScreen extends StatelessWidget {
             _buildImageButton(Routes.whoAmIScreen, "assets/images/whoAmI.png", Strings.whoAmI, Colors.blue.shade300),
             _buildImageButton(Routes.meWothers, "assets/images/me_with_others.png", Strings.meWothers, Colors.red),
             _buildImageButton(Routes.makingChoice, "assets/images/MakingChoices.png", Strings.makingChoice, AppColors.Secondary),
-            SizedBox(
+            const SizedBox(
               height: 30,
             )
           ],
@@ -343,7 +375,7 @@ class DashboardScreen extends StatelessWidget {
             child: Stack(
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.only(
+                  borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(12), // Curved top left
                       topRight: Radius.circular(12), // Curved top right
                       bottomLeft: Radius.circular(12),
@@ -360,8 +392,8 @@ class DashboardScreen extends StatelessWidget {
                   left: 0,
                   right: 0,
                   child: Container(
-                    padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-                    decoration: BoxDecoration(
+                    padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                    decoration: const BoxDecoration(
                       color: Colors.black,
                       borderRadius: BorderRadius.only(
                         bottomLeft: Radius.circular(12), // Curved bottom left
@@ -371,7 +403,7 @@ class DashboardScreen extends StatelessWidget {
                     child: Text(
                       label,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white, // White text color
                         fontWeight: FontWeight.w800,
                         fontSize: 18, // Adjust the font size if necessary

@@ -79,6 +79,9 @@ import 'package:make_choice/screen/who_am_i/who_am_i_binding.dart';
 import 'package:make_choice/screen/wht_r_your_symptoms/symptoms_sel_binding.dart';
 import 'package:make_choice/screen/wht_r_your_symptoms/symptoms_selection_screen.dart';
 
+import '../about me/about_me.dart';
+import '../about me/about_me_binding.dart';
+
 class AppPages {
   static const initialRoute = Routes.splashScreen;
   static final routes = [
@@ -98,7 +101,7 @@ class AppPages {
     GetPage(name: Routes.meWothers, page: () => MeWithOtherScreen(), binding: MeWithOtherBinding()),
     GetPage(name: Routes.events, page: () => const EventsScreen(), binding: EventsBinding()),
     GetPage(name: Routes.compatibility, page: () => CompatibilityScreen(), binding: CompatibilityBinding()),
-    GetPage(name: Routes.frndsFmily, page: () => const FriendsFamilyScreen(), binding: FriendsFamilyBinding()),
+    GetPage(name: Routes.frndsFmily, page: () =>  FriendsFamilyScreen(), binding: FriendsFamilyBinding()),
     GetPage(name: Routes.makingChoice, page: () => MakingChoiceScreen(), binding: MakingChoiceBinding()),
     GetPage(name: Routes.poll, page: () => PollScreen(), binding: PollBinding()),
     GetPage(name: Routes.createPoll, page: () => CreatePollScreen(), binding: CreatePollBinding()),
@@ -121,6 +124,7 @@ class AppPages {
     GetPage(name: Routes.calnderSc, page: () => CalendarScreen(), binding: GoogleCalenderBinding()),
     GetPage(name: Routes.prsnltyDescriptionSc, page: () => PerDescriptionScreen(), binding: PerDescriptionBinding()),
     GetPage(name: Routes.allQueAnsSc, page: () => PostAllQuesAns(), binding: PostAllqueAnsBinding()),
+    GetPage(name: Routes.aboutMe, page: () => Aboutme(), binding: AboutMeBinding()),
     // GetPage(name: Routes.BestCareerForMeGraphScreen, page: () => BestCareerForMeGraphScreen(), binding: null),
   ];
 }

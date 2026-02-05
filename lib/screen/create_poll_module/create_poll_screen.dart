@@ -34,7 +34,7 @@ class CreatePollScreen extends StatelessWidget {
                       ),
                       textAlign: TextAlign.start,
                     )
-                  : SizedBox.shrink(),
+                  : const SizedBox.shrink(),
 
               Text(
                 Strings.whtKndOfchsUwnt,
@@ -103,10 +103,10 @@ class CreatePollScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 20),
                 child: GetBuilder<CreatePollController>(
                   builder: (controller) {
-                    return GridView.builder(
-                      physics: NeverScrollableScrollPhysics(),
+                    return controller.isLoading.value? const Center(child: CircularProgressIndicator(),) : GridView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 3,
                         crossAxisSpacing: 10,
                         mainAxisSpacing: 10,
@@ -145,7 +145,7 @@ class CreatePollScreen extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                controller?.pollResult[index].name ?? "",
+                                controller.pollResult[index].name ?? "",
                                 style: AppFonts.IBMPlexSans.copyWith(fontSize: 12,color: AppColors.PrimaryColor),
 
                               ),
@@ -166,7 +166,7 @@ class CreatePollScreen extends StatelessWidget {
                 ),
                 textAlign: TextAlign.center,
               ),
-              SizedBox(height: 5,),
+              const SizedBox(height: 5,),
               CommonTextField(
                 controller: controller.titleController,
                hintText: "Enter your title" ,
@@ -248,7 +248,7 @@ class CreatePollScreen extends StatelessWidget {
                                     fit: BoxFit.contain,
                                   )
                                 : IconButton(
-                                    icon: Icon(Icons.camera_alt_outlined, size: 120,
+                                    icon: const Icon(Icons.camera_alt_outlined, size: 120,
                                     color: AppColors.PrimaryColor,),
                                     onPressed: () {
                                       controller.pickImage(); // Open image picker on tap
@@ -258,7 +258,7 @@ class CreatePollScreen extends StatelessWidget {
                         );
                       }),
                     ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               CommonConfirmButton(
@@ -272,7 +272,7 @@ class CreatePollScreen extends StatelessWidget {
                 },
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: AppColors.PrimaryColor),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 50,
               ),
             ],

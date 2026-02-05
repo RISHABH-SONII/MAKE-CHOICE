@@ -7,7 +7,8 @@ import '../secure_storage.dart';
 import '../utils/validations.dart';
 
 class BestCareerForMeGraphController extends GetxController {
-  List labels = ['Entrepreneur', 'Computer support technician', 'Sales agent', 'Paramedic', 'Police officers', 'Detectives', 'Marketer', 'Scientist', 'Business analyst', 'Software developer', 'Company CEO or manager', 'University professor', 'Human resources manager', 'Lawyer', 'Counselor', 'Musician', 'Athletic coach', 'Child care provider', 'Psychologist', 'Actor', 'Artist', 'Fashion designer', 'Social worker', 'Judge', 'Teacher', 'Engineer', 'Mathematician', 'Dentist', 'Doctor'];
+ // List labels = ['Entrepreneur', 'Computer support technician', 'Sales agent', 'Paramedic', 'Police officers', 'Detectives', 'Marketer', 'Scientist', 'Business analyst', 'Software developer', 'Company CEO or manager', 'University professor', 'Human resources manager', 'Lawyer', 'Counselor', 'Musician', 'Athletic coach', 'Child care provider', 'Psychologist', 'Actor', 'Artist', 'Fashion designer', 'Social worker', 'Judge', 'Teacher', 'Engineer', 'Mathematician', 'Dentist', 'Doctor'];
+  List labels = ['Entrepreneur', 'Computer support technician', 'Sales agent', 'Paramedic', 'Police officers', 'Detectives', 'Marketer', 'Scientist', 'Lawyer', 'Business analyst', 'Software developer', 'Company CEO or manager', 'University professor', 'Human resources manager', 'Counselor', 'Musician', 'Athletic coach', 'Child care provider', 'Psychologist', 'Actor', 'Artist', 'Fashion designer', 'Social worker', 'Judge', 'Teacher', 'Engineer', 'Mathematician', 'Dentist', 'Doctor'];
   RxBool isloading = true.obs;
   // List<Widget> rankLit = [];
   RxList<Widget> rankLit = <Widget>[].obs;
@@ -180,6 +181,8 @@ class BestCareerForMeGraphController extends GetxController {
       2: Colors.black87,
       3: Colors.green,
       4: Colors.deepOrange,
+      5: Colors.indigoAccent.shade400,
+      6: Colors.deepPurpleAccent,
     };
 
     // Initialize rank model

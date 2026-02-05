@@ -5,6 +5,7 @@ import 'package:make_choice/secure_storage.dart';
 import 'package:make_choice/utils/validations.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+
 class CalenderController extends GetxController {
   late final WebViewController webViewController;
   var isLoading = true.obs;
@@ -21,7 +22,6 @@ class CalenderController extends GetxController {
       ));
     getAllEvents();
   }
-
   void getAllEvents() async {
     isLoading.value = true;
     final isConnected = await ValidationUtils.checkInternetConnectivity();
@@ -54,4 +54,9 @@ class CalenderController extends GetxController {
       isLoading.value = false;
     });
   }
+
+
+
+
+
 }

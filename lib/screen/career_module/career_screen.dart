@@ -29,6 +29,7 @@ class CareerScreen extends StatelessWidget {
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Obx(() => Text(
                         "${Strings.bstCarerFr} ${controller.name.value}",
@@ -37,13 +38,19 @@ class CareerScreen extends StatelessWidget {
                       )),
                 ],
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 18),
-                child: Text(
-                  Strings.dfrntCarerRshwnRnk,
-                  style: AppFonts.IBMPlexSans.copyWith(fontSize: 14),
-                  textAlign: TextAlign.center,
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: Text(
+                      Strings.dfrntCarerRshwnRnk,
+                      style: AppFonts.IBMPlexSans.copyWith(fontSize: 13),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
               ),
               // RankingChart(),
               Center(
@@ -76,7 +83,7 @@ class CareerScreen extends StatelessWidget {
                         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
                         child: const Padding(
                           padding: EdgeInsets.all(8.0),
-                          child: Text("Show Graph"),
+                          child: Text("Show Chart"),
                         ),
                       ),
                     ),

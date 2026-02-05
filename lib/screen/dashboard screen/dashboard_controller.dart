@@ -19,7 +19,10 @@ class DashboardController extends GetxController {
   var userMail = ''.obs;
   var testDate = ''.obs;
   var avatarPath = '';
+  var avatarName = '';
   var imagePAth = '';
+  var gender = '';
+  var teamName = '';
   var takeTest;
   //GetUserDetailResponse? userDetail;
   Rx<GetUserDetailResponse>? userDetail = GetUserDetailResponse().obs;
@@ -97,6 +100,10 @@ class DashboardController extends GetxController {
         testDate.value = value.data.last_test_date ?? "";
         takeTest = value.data.test_taken;
         avatarPath = value.data.image_name ?? "";
+        gender = "male";
+         teamName = value.data.company_name ?? "";
+        avatarName='-';
+
         if (takeTest == false) {
           Get.offAllNamed(Routes.dialogSc);
         }

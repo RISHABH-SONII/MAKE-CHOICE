@@ -146,35 +146,53 @@ class CreatePollController extends GetxController {
 
   // poll option list get api
   void getCreatePollOptionList() async {
+    print("Category....1 ");
     isLoading.value = true;
     final isConnected = await ValidationUtils.checkInternetConnectivity();
+    print("Category....2 ");
     if (!isConnected) {
+      print("Category....3 ");
       isLoading.value = false;
       return;
     }
-
+    print("Category....4 ");
     var token = await SecureStorage().readSecureData("token");
+    print("Category....5 ");
     log(" == $token");
     var client = RestApiClient();
+    print("Category....6 ");
     await client.getPollCreateList("Bearer $token").then((value) {
       log("${value}");
-
+      print("Category....7 ");
       if (value.response.statusCode == 200) {
+        print("Category....8 ");
         // bCareer.value = value.careers;
         if (value.data.categories != null && value.data.categories!.length == imageList.length) {
           for (int i = 0; i < imageList.length; i++) {
-            pollResult.value.add(Categories(image: imageList[i], id: value.data.categories?[i].id, name: value.data.categories?[i].name));
+            pollResult.value.add(
+              Categories(
+                image: imageList[i],
+                id: value.data.categories?[i].id,
+                name: value.data.categories?[i].name,
+              ),
+            );
+
+            // pollResult.value.add(Categories(image: imageList[i], id: value.data.categories?[i].id, name: value.data.categories?[i].name));
           }
         }
+        print("Category....9 ");
         update();
         log("create poll list-----${value.data.categories?[0].name ?? []}");
       } else {
+
+        print("Category....10 ");
         print("else get career");
         update();
       }
       isLoading.value = false;
       update();
     }).onError((error, stackTrace) {
+      getCreatePollOptionList();
       print("Error: $error");
       isLoading.value = false;
     });

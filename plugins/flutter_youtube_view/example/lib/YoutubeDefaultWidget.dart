@@ -10,7 +10,7 @@ class _MyAppState extends State<YoutubeDefaultWidget>
     implements YouTubePlayerListener {
   double _currentVideoSecond = 0.0;
   String _playerState = "";
-  FlutterYoutubeViewController _controller;
+  FlutterYoutubeViewController? _controller;
 
   @override
   void onCurrentSecond(double second) {
@@ -46,7 +46,7 @@ class _MyAppState extends State<YoutubeDefaultWidget>
   }
 
   void _loadOrCueVideo() {
-    _controller.loadOrCueVideo('gcj2RUWQZ60', _currentVideoSecond);
+    _controller?.loadOrCueVideo('gcj2RUWQZ60', _currentVideoSecond);
   }
 
   @override
@@ -74,10 +74,10 @@ class _MyAppState extends State<YoutubeDefaultWidget>
                   'Current state: $_playerState',
                   style: TextStyle(color: Colors.blue),
                 ),
-                RaisedButton(
-                  onPressed: _loadOrCueVideo,
-                  child: Text('Click reload video'),
-                ),
+                // RaisedButton(
+                //   onPressed: _loadOrCueVideo,
+                //   child: Text('Click reload video'),
+                // ),
               ],
             ))
           ],

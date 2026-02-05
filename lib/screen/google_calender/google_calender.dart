@@ -71,9 +71,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:make_choice/common%20widgets/commonAppbar.dart';
 import 'package:make_choice/screen/google_calender/calender_controller.dart';
+import 'package:make_choice/screen/google_calender/personalize_video.dart';
 import 'package:make_choice/utils/appColors.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
 
 class CalendarScreen extends StatelessWidget {
   final CalenderController controller = Get.put(CalenderController());
@@ -86,36 +88,36 @@ class CalendarScreen extends StatelessWidget {
         child: Column(
           children: [
             Container(height: 600, child: WebViewWidget(controller: controller.webViewController)),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
 
             // Title
-            Text(
+            const Text(
               "All organizations below have been verified",
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold,color: AppColors.PrimaryColor),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Obx(
               () {
                 return controller.isLoading.value
-                    ? Center(child: CupertinoActivityIndicator(
+                    ? const Center(child: CupertinoActivityIndicator(
                   radius: 24,
                     color: AppColors.PrimaryColor,
                 ))
                     : Container(
-                        margin: EdgeInsets.symmetric(horizontal: 16),
-                        padding: EdgeInsets.all(10),
+                        margin: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(color: AppColors.PrimaryColor),
                         ),
                         child: ListView.builder(
-                          physics: NeverScrollableScrollPhysics(), // Prevents internal scrolling
+                          physics: const NeverScrollableScrollPhysics(), // Prevents internal scrolling
                           shrinkWrap: true, // Makes ListView adapt to its children
                           itemCount: controller.eventsData.length,
                           itemBuilder: (context, index) {
                             return Container(
-                              padding: EdgeInsets.symmetric(vertical: 8),
-                              decoration: BoxDecoration(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              decoration: const BoxDecoration(
                                 border: Border(bottom: BorderSide(color: AppColors.PrimaryColor)),
                               ),
                               child: Row(
@@ -146,7 +148,7 @@ class CalendarScreen extends StatelessWidget {
                                           print("Invalid URL");
                                         }
                                       },
-                                      child: Text(
+                                      child: const Text(
                                         // controller.data[index]["website"]!,
                                         "contact", style: TextStyle(color: AppColors.PrimaryColor),
                                       ),
@@ -160,7 +162,11 @@ class CalendarScreen extends StatelessWidget {
                       );
               },
             ),
-            SizedBox(height: 60),
+            const SizedBox(height: 20),
+            const Center(child: Text("Personalized Learning",style: TextStyle(fontSize: 20),)),
+            const SizedBox(height: 20),
+            const PersonalizeVideo(),
+            const SizedBox(height: 100),
           ],
         ),
       ),
