@@ -70,14 +70,17 @@ class _MyAppState extends State<YoutubeCustomWidget>
     _controller?.setVolume(volumePercent);
   }
 
-  void _changeScaleMode(YoutubeScaleMode mode) {
+  void _changeScaleMode(YoutubeScaleMode? mode) {
+    if (mode == null) return;
     setState(() {
-        _mode = mode;
-        _controller?.changeScaleMode(mode);
+      _mode = mode;
+      _controller?.changeScaleMode(mode);
     });
   }
 
-  void _changeVolumeMode(bool isMuted) {
+
+  void _changeVolumeMode(bool? isMuted) {
+    if (isMuted == null) return;
     setState(() {
       _isMuted = isMuted;
       if (isMuted) {
@@ -88,7 +91,8 @@ class _MyAppState extends State<YoutubeCustomWidget>
     });
   }
 
-  void _changePlaybackRate(PlaybackRate playbackRate) {
+  void _changePlaybackRate(PlaybackRate? playbackRate) {
+    if (playbackRate == null) return;
     setState(() {
       _playbackRate = playbackRate;
       _controller?.setPlaybackRate(rate: playbackRate);

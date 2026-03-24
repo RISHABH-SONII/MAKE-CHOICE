@@ -2028,7 +2028,7 @@ class _RestApiClient implements RestApiClient {
     final _data = <String, dynamic>{};
     _data.addAll(bodyData);
     final _options = _setStreamType<HttpResponse<dynamic>>(Options(
-      method: 'GET',
+      method: 'POST',
       headers: _headers,
       extra: _extra,
     )
@@ -2078,4 +2078,72 @@ class _RestApiClient implements RestApiClient {
 
     return Uri.parse(dioBaseUrl).resolveUri(url).toString();
   }
+
+  @override
+  Future<RegisterResponse> resendActivationEmail(Map<String, dynamic> bodyData) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(bodyData);
+    final _options = _setStreamType<RegisterResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+      _dio.options,
+      Apis.resendActivationEmail,
+      queryParameters: queryParameters,
+      data: _data,
+    )
+        .copyWith(
+        baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late RegisterResponse _value;
+    try {
+      _value = RegisterResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  Future<String> deleteRequest(
+      String token,
+      int member_1_id,
+      int member_2_id,
+      int userId,
+  ) async {
+    final Dio dio = Dio(
+      BaseOptions(
+          baseUrl: "https://api.makechoice.org/api/",
+        sendTimeout: Duration(seconds: 30),
+        receiveTimeout: Duration(seconds: 30),
+      )
+    );
+
+    try{
+      final response = await dio.get(
+          Apis.resendActivationEmail +'/${member_1_id}/${member_2_id}/${userId}',
+      );
+
+      if(response.statusCode == 200){
+        return 'Connection Removed Successfully';
+      } else {
+        return 'Something internal error occured at calling api';
+      }
+    } on DioException catch (e) {
+      return throw Exception(e.message);
+    } catch (e) {
+      return throw Exception(e.toString());
+    }
+  }
+
+
+
 }

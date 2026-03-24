@@ -18,10 +18,14 @@ class CompatibilityTable extends StatelessWidget {
         children: [
           _buildTableHeader(),
           _buildTableRow("0 < 25", Colors.red.shade900, "Very low compatibility"),
+          _buildTableRow("25 < 50", Colors.red.shade300, "Low compatibility (but improving)"),
+          _buildTableRow("50 < 75", Colors.pink.shade100, "Average / Good compatibility"),
+          _buildTableRow("75 < 100", Colors.lightGreen, "Excellent compatibility"),
+          /*_buildTableRow("0 < 25", Colors.red.shade900, "Very low compatibility"),
           _buildTableRow("25 < 50", Colors.red.shade300, "Low compatibility (but improving)"), //const Color(0xFFFFCCCC)
           _buildTableRow("50< 75", Colors.green.shade100, "Average / Good compatibility"),
           // _buildTableRow("50 < 75", Colors.green.shade300, " compatibility"),
-          _buildTableRow("75 < 100", Colors.green.shade800, "Excellent compatibility"),
+          _buildTableRow("75 < 100", Colors.green.shade800, "Excellent compatibility"),*/
         ],
       ),
     );

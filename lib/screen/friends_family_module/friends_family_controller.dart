@@ -13,7 +13,9 @@ import 'package:make_choice/utils/myUtils.dart';
 import 'package:make_choice/utils/validations.dart';
 
 import '../../friends_family_graph/friends_family_graph_screen.dart';
+import '../../networking/apis.dart';
 import '../../networking/response/approve_requst_response/approve_request_response.dart';
+import '../../networking/response/friends_family_graph_responce/friends_family_graph_responce.dart';
 
 enum InviteType { approved, incomingInvite, sentByMe }
 
@@ -30,6 +32,8 @@ class FriendsFamilyController extends GetxController {
   List<SendByMeResponse>? sendByMeResponses;
   //PendingIncomingResponse? incomingInviteDataL;
 
+  List<Compatibility> allCompatibilities = [];
+
   var toList = <String>[].obs;
   //RxList<PendingIncomingResponse> incomingInviteData = <PendingIncomingResponse>[].obs;
 
@@ -41,6 +45,7 @@ class FriendsFamilyController extends GetxController {
     getApprovedData();
     getPendingRequest();
     getSendByMeReqApi();
+    getFamilyCompatibilityData();
     //showReminderDialog(Get.context!);
   }
 
@@ -84,8 +89,6 @@ class FriendsFamilyController extends GetxController {
   void changeSelectedType(InviteType type) {
     selectedType.value = type;
   }
-
-
 
 
   getUserName() async {
@@ -155,6 +158,7 @@ class FriendsFamilyController extends GetxController {
       ];
     } else {
       return [
+        const DataColumn(label: Text("Send By")),
         const DataColumn(label: Text("Send To")),
         const DataColumn(label: Text("Approved On")),
         const DataColumn(label: Text("Action")),
@@ -225,24 +229,55 @@ class FriendsFamilyController extends GetxController {
       try {
         DateTime parsedDate = DateTime.parse(item.sendOn.toString());
         formattedDate = DateFormat('dd-MM-yyyy').format(parsedDate);
+        print('display NAME : ${item.sendTo.toString()}');
       } catch (e) {
         formattedDate = item.sendOn.toString(); // fallback if parse fails
       }
     }
     return [
-      DataCell(Text(item.sendBy.toString())),
+      DataCell(Text(item.sendBy?.toString() ?? '')),
+      DataCell(Text(item.sendTo.toString())),
       DataCell(Text(formattedDate)),
       DataCell(
         Row(
           children: [
             TextButton(
               onPressed: () {
+
+                SecureStorage().readSecureData("userID").then((myId) {
+                  final int myIdInt = int.parse(myId);
+
+                  // other person's member_id
+                  final int otherMemberId = item.member_1_id == myIdInt
+                      ? item.member_2_id
+                      : item.member_1_id;
+
+                  final String personName = item.member_1_id == myIdInt
+                      ? item.sendTo ?? ''   // I am member_1, other person is sendTo
+                      : item.sendBy ?? '';  // I am member_2, other person is sendBy
+
+                  // filter compatibilities for this person only
+                  final filtered = allCompatibilities
+                      .where((c) => c.memberId == otherMemberId)
+                      .toList();
+
+
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => FriendsFamilyGraphScreen(
+                        personName: personName,
+                        compatibilities: filtered,
+                      ),
+                    ),
+                  );
+                });
                 // MyUtils.showToast(message: "No Data Available");
-                Navigator.push(
+                /*Navigator.push(
                     context,
                     MaterialPageRoute(
                       builder: (context) => FriendsFamilyGraphScreen(),
-                    ));
+                    ));*/
               },
               child: const Text(
                 "VIEW",
@@ -251,7 +286,7 @@ class FriendsFamilyController extends GetxController {
             ),
             TextButton(
               onPressed: () {
-                showDeleteConfirmDialog(Get.context!, item["id"]);
+                showDeleteConfirmDialog(Get.context!, item);
               },
               child: const Text(
                 "DELETE",
@@ -287,6 +322,7 @@ class FriendsFamilyController extends GetxController {
     var userID = await SecureStorage().readSecureData("userID");
     var client = RestApiClient();
     Map<String, String> data = {"id": invite.id.toString(), "action": "APPROVE"};
+    print("Invite Approve request : ${data}");
     inviteAproveActionApi(data);
     // pendingResponses!.removeAt(index); // Remove from pendingResponses after approval
     // update(); // Trigger UI update
@@ -299,14 +335,31 @@ class FriendsFamilyController extends GetxController {
   }
 
   // Delete item
-  void deleteItem(int id) {
-    var data = getCurrentData();
-    data.removeWhere((item) => item["id"] == id);
+  void deleteItem(dynamic itemm) async {
+
+    final int member_1_id = itemm.member_1_id;
+    final int member_2_id = itemm.member_2_id;
+
+    dynamic response = await deleteRequest(member_1_id, member_2_id);
+
+    if(response.toString() == "Connection Removed Successfully") {
+      Get.showSnackbar(GetSnackBar(
+        backgroundColor: Colors.green,
+        title: 'Success',
+        message: 'Connection Removed Succesfully',
+        duration: Duration(seconds: 2),
+      ));
+    }
+
+/*    Map<String, String> data = {"id": id.toString(), "action": "REJECT"};
+    inviteAproveActionApi(data);*/
+
+    approveRequest?.removeWhere((item) => item.id == itemm.id);
     update();
   }
 
   // Show delete confirmation dialog
-  void showDeleteConfirmDialog(BuildContext context, int id) {
+  void showDeleteConfirmDialog(BuildContext context, dynamic item) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -322,7 +375,7 @@ class FriendsFamilyController extends GetxController {
             ),
             TextButton(
               onPressed: () {
-                deleteItem(id);
+                deleteItem(item);
                 Navigator.of(context).pop();
               },
               child: const Text("OK"),
@@ -500,6 +553,7 @@ class FriendsFamilyController extends GetxController {
       print("data ======>>> $data");
       print("userID ======>>> $userID");
       print("data ======>>> ${int.parse(userID!).runtimeType}");
+      print('token : ${loginToken}');
 
       await client.aproveInvitesActionApi("Bearer $loginToken", data).then((value) async {
         isLoading.value = false;
@@ -553,6 +607,63 @@ class FriendsFamilyController extends GetxController {
       Future.delayed(const Duration(seconds: 3), () {
         Navigator.of(context, rootNavigator: true).pop();
       });
+    });
+  }
+
+  /// delete connection request
+  Future<String> deleteRequest(
+      int member_1_id,
+      int member_2_id,
+      ) async {
+    String? token = await SecureStorage().readSecureData("token");
+    var userId = await SecureStorage().readSecureData("userID");
+    print('user Id : $userId');
+    print("token inside delete api : $token");
+
+    final Dio dio = Dio(
+        BaseOptions(
+          //baseUrl: "https://api.makechoice.org/api/",
+          sendTimeout: Duration(seconds: 30),
+          receiveTimeout: Duration(seconds: 30),
+          headers: {
+            'Authorization' : 'Bearer ${token}'
+          }
+        )
+    );
+
+    try{
+      print('REQUEST DELETE : https://api.makechoice.org/api/home/deleteRequest/${member_1_id}/${member_2_id}/${userId}');
+      final response = await dio.get(
+        'https://api.makechoice.org/api/home/deleteRequest/${member_1_id}/${member_2_id}/${userId}',
+      );
+
+      print("member_1_id : $member_1_id");
+      print("member_2_id : $member_2_id");
+      print("userId : $userId");
+      print("inside delete reuest : $response");
+
+      if(response.statusCode == 200){
+        return 'Connection Removed Successfully';
+      } else {
+        return 'Something internal error occured at calling api';
+      }
+    } on DioException catch (e) {
+      return throw Exception(e.message);
+    } catch (e) {
+      return throw Exception(e.toString());
+    }
+  }
+
+  void getFamilyCompatibilityData() async {
+    var token = await SecureStorage().readSecureData("token");
+    var userID = await SecureStorage().readSecureData("userID");
+    var client = RestApiClient();
+    await client.getfriendsFamilyGraphScreenGraph("Bearer $token", int.parse(userID)).then((value) {
+      if (value.response.statusCode == 200) {
+        final response = FriendsFamilyGraphResponce.fromJson(value.response.data as Map<String, dynamic>);
+        allCompatibilities = response.compatibilities ?? [];
+        update();
+      }
     });
   }
 

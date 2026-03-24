@@ -1,4 +1,6 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:make_choice/routes/routes.dart';
 import 'package:make_choice/secure_storage.dart';
@@ -56,6 +58,26 @@ class LoginController extends GetxController {
       }
     }).onError((error, stackTrace) {
       showLoader.value = false;
+      if (error is DioException) {
+        if (error.response?.statusCode == 403) {
+          print('Status 403');
+          Get.showSnackbar(GetSnackBar(
+            backgroundColor: Colors.red.withOpacity(0.8),
+            duration: Duration(seconds: 3),
+            title: 'Login Error',
+            message: error.response?.data["message"] ?? "Forbidden",
+          ));
+        } else {
+          Get.showSnackbar(GetSnackBar(
+            backgroundColor: Colors.red,
+            duration: Duration(seconds: 3),
+            title: 'Error',
+            message: 'Something went wrong',
+          ));
+        }
+      } else {
+        print("Unknown error: $error");
+      }
     });
   }
 }
