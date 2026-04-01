@@ -9,6 +9,7 @@ class Strings {
   static String signup = 'Sign Up';
   static String dontAcc = "Don't have account ? Sign Up";
   static String alrdyAcc = 'Already have an account ? Log In';
+  static String resendVerificationEmail = 'Email not Sent? Resend Here!';
   static String forgt = 'Forget Password';
   static String takeTestTxt = "Please take the quiz test first to proceed better.";
   static String quizTestReq = "Quiz Test Required";

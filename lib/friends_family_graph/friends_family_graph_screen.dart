@@ -6,10 +6,20 @@ import 'package:get/get.dart';
 import 'package:make_choice/friends_family_graph/widget/widget_graph.dart';
 
 import '../common widgets/commonAppbar.dart';
+import '../networking/response/friends_family_graph_responce/friends_family_graph_responce.dart';
 import 'friends_family_graph_controller.dart';
+import 'package:fl_chart/fl_chart.dart';
 
 class FriendsFamilyGraphScreen extends StatefulWidget {
-  FriendsFamilyGraphScreen({super.key});
+
+  final String personName;
+  final List<Compatibility> compatibilities;
+
+  FriendsFamilyGraphScreen({
+    required this.personName,
+    required this.compatibilities,
+    super.key,
+  });
 
   @override
   State<FriendsFamilyGraphScreen> createState() => _FriendsFamilyGraphScreenState();
@@ -17,6 +27,8 @@ class FriendsFamilyGraphScreen extends StatefulWidget {
 
 class _FriendsFamilyGraphScreenState extends State<FriendsFamilyGraphScreen> {
   final FriendsFamilyGraphController controller = Get.put(FriendsFamilyGraphController());
+
+  int _touchedIndex = -1;
 
   final List<String> months = const [
     'Aug-21',
@@ -60,7 +72,8 @@ class _FriendsFamilyGraphScreenState extends State<FriendsFamilyGraphScreen> {
 
   @override
   void initState() {
-    controller.getFriendsFamilyGraphDataApi();
+    //controller.getFriendsFamilyGraphDataApi();
+    controller.loadData(widget.compatibilities);
     super.initState();
   }
 
@@ -75,6 +88,8 @@ class _FriendsFamilyGraphScreenState extends State<FriendsFamilyGraphScreen> {
         scrollDirection: Axis.vertical,
         child: Column(
           children: [
+
+            const SizedBox(height: 10,),
             const Center(
                 child: FittedBox(
               child: Padding(
@@ -115,7 +130,15 @@ class _FriendsFamilyGraphScreenState extends State<FriendsFamilyGraphScreen> {
                 // height: MediaQuery.of(context).size.height / 2.5,
                 child: Column(
                   children: [
-                    Container(
+
+                    const SizedBox(height: 5,),
+
+                    Obx(() => controller.isloading.value
+                        ? _buildPieChart(context)
+                        : const CupertinoActivityIndicator(),
+                    ),
+
+                    /*Container(
                       decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.bottomCenter, end: Alignment.bottomLeft, colors: [Colors.red, Colors.green]), borderRadius: BorderRadius.circular(20)),
                       child: Padding(
                           padding: const EdgeInsets.all(2),
@@ -245,6 +268,9 @@ class _FriendsFamilyGraphScreenState extends State<FriendsFamilyGraphScreen> {
                               ),
                             ),
                           )),
+                    ),*/
+                    const SizedBox(
+                      height: 10,
                     ),
                     const CompatibilityTable(),
                     const SizedBox(
@@ -259,4 +285,362 @@ class _FriendsFamilyGraphScreenState extends State<FriendsFamilyGraphScreen> {
       ),
     );
   }
+
+  Color _getScoreColor(int score) {
+    if (score >= 75) return Colors.lightGreen;
+    if (score >= 50) return Colors.pink.shade100;
+    if (score >= 25) return Colors.red.shade300;
+    return Colors.red.shade900;
+  }
+
+  Widget _buildPieChart(BuildContext context) {
+    final data = controller.pieChartData;
+    final total = data.fold<int>(
+      0, (sum, e) => sum + (e['compatibility_score'] as int),
+    );
+
+    if (controller.compatibility.isEmpty) {
+      return Container(
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.bottomCenter,
+            end: Alignment.bottomLeft,
+            colors: [Colors.red, Colors.green],
+          ),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(2),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: Colors.white,
+            ),
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                const Text(
+                  "Compatibility Overview",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  height: 260,
+                  child: PieChart(
+                    PieChartData(
+                      sectionsSpace: 0,
+                      centerSpaceRadius: 45,
+                      sections: [
+                        PieChartSectionData(
+                          value: 1,
+                          color: Colors.grey.shade300,
+                          title: '0%',
+                          radius: 100,
+                          titleStyle: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'No compatibility\nwith user ${widget.personName}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.grey, fontSize: 14),
+                ),
+                const SizedBox(height: 12),
+                const Divider(),
+                const Text(
+                  "≥75 Excellent  •  ≥50 Good  •  ≥25 Average  •  <25 Poor",
+                  style: TextStyle(fontSize: 10, color: Colors.grey),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.bottomCenter,
+          end: Alignment.bottomLeft,
+          colors: [Colors.red, Colors.green],
+        ),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(2),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: Colors.white,
+          ),
+          padding: const EdgeInsets.all(16),
+          child: StatefulBuilder(
+            builder: (context, setLocalState) {
+              return Column(
+                children: [
+                  // Title
+                  const Text(
+                    "Compatibility Overview",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    "${data.length} connection${data.length > 1 ? 's' : ''}",
+                    style: const TextStyle(fontSize: 12, color: Colors.grey),
+                  ),
+                  const SizedBox(height: 20),
+
+                  // Pie Chart
+                  SizedBox(
+                    height: 260,
+                    child: PieChart(
+                      PieChartData(
+                        pieTouchData: PieTouchData(
+                          touchCallback: (event, response) {
+                            setLocalState(() {
+                              _touchedIndex = response
+                                  ?.touchedSection
+                                  ?.touchedSectionIndex ??
+                                  -1;
+                            });
+                          },
+                        ),
+                        sectionsSpace: 3,
+                        centerSpaceRadius: 45,
+                        sections: List.generate(data.length, (i) {
+                          final isTouched = i == _touchedIndex;
+                          final score = data[i]['compatibility_score'] as int;
+                          final percent = total > 0
+                              ? (score / total * 100)
+                              : 0.0;
+                          final color = _getScoreColor(score);
+
+                          return PieChartSectionData(
+                            color: color,
+                            value: score.toDouble(),
+                            title: isTouched
+                                ? '${data[i]['name']}\n$score%'
+                                : '$score%',
+                            radius: isTouched ? 130 : 100,
+                            titleStyle: TextStyle(
+                              fontSize: isTouched ? 11 : 11,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          );
+                        }),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 30),
+
+                  // Legend — name + score
+                  Wrap(
+                    spacing: 16,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.center,
+                    children: List.generate(data.length, (i) {
+                      final score = data[i]['compatibility_score'] as int;
+                      final color = _getScoreColor(score);
+                      final name = data[i]['name'] as String;
+
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 12,
+                            height: 12,
+                            decoration: BoxDecoration(
+                              color: color,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Text(
+                            '$name: $score',
+                            //'$name: $score (${(score / total * 100).toStringAsFixed(1)}%)',
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ],
+                      );
+                    }),
+                  ),
+
+                  const SizedBox(height: 12),
+                  const Divider(),
+
+                  // Score reference
+                  const Text(
+                    "≥75 Excellent  •  ≥50 Good  •  ≥25 Average  •  <25 Poor",
+                    style: TextStyle(fontSize: 10, color: Colors.grey),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  /*static const Map<String, Color> _categoryColors = {
+    'Excellent': Colors.lightGreen,
+    'Good': Color(0xFFFF80AB),
+    'Average': Color(0xFFE57373),
+    'Poor': Color(0xFFB71C1C),
+  };
+
+  Widget _buildPieChart(BuildContext context) {
+    final distribution = controller.scoreDistribution;
+    final entries = distribution.entries
+        .where((e) => e.value > 0)
+        .toList();
+
+    final total = entries.fold<int>(0, (sum, e) => sum + e.value);
+
+    final personName = controller.compatibility.isNotEmpty
+        ? controller.compatibility.first.name ?? 'your connection'
+        : 'your connection';
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.bottomCenter,
+          end: Alignment.bottomLeft,
+          colors: [Colors.red, Colors.green],
+        ),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(2),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: Colors.white,
+          ),
+          padding: const EdgeInsets.all(16),
+          child: StatefulBuilder(
+            builder: (context, setLocalState) {
+              return Column(
+                children: [
+                  // Title
+                  Text(
+                    "Compatibility with $personName",
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    "Based on $total month${total > 1 ? 's' : ''} of data",
+                    style: const TextStyle(fontSize: 12, color: Colors.grey),
+                  ),
+                  const SizedBox(height: 20),
+
+                  // Pie Chart
+                  SizedBox(
+                    height: 260,
+                    child: PieChart(
+                      PieChartData(
+                        pieTouchData: PieTouchData(
+                          touchCallback: (event, response) {
+                            setLocalState(() {
+                              _touchedIndex = response
+                                  ?.touchedSection
+                                  ?.touchedSectionIndex ??
+                                  -1;
+                            });
+                          },
+                        ),
+                        sectionsSpace: 3,
+                        centerSpaceRadius: 45,
+                        sections: List.generate(entries.length, (i) {
+                          final isTouched = i == _touchedIndex;
+                          final percent = total > 0
+                              ? (entries[i].value / total * 100)
+                              : 0.0;
+                          final color =
+                              _categoryColors[entries[i].key] ?? Colors.grey;
+
+                          return PieChartSectionData(
+                            color: color,
+                            value: entries[i].value.toDouble(),
+                            title: '${percent.toStringAsFixed(1)}%',
+                            radius: isTouched ? 120 : 100,
+                            titleStyle: TextStyle(
+                              fontSize: isTouched ? 14 : 11,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          );
+                        }),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // Legend
+                  Wrap(
+                    spacing: 16,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.center,
+                    children: entries.map((e) {
+                      final color = _categoryColors[e.key] ?? Colors.grey;
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 12,
+                            height: 12,
+                            decoration: BoxDecoration(
+                              color: color,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '${e.key}: ${e.value} month${e.value > 1 ? 's' : ''}',
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ],
+                      );
+                    }).toList(),
+                  ),
+
+                  const SizedBox(height: 12),
+                  const Divider(),
+
+                  // Score reference
+                  const Text(
+                    "≥75 Excellent  •  ≥50 Good  •  ≥25 Average  •  <25 Poor",
+                    style: TextStyle(fontSize: 10, color: Colors.grey),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }*/
 }

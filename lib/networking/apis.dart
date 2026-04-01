@@ -23,4 +23,7 @@ class Apis {
   static const String bestCareere = "best_careere";
   static const String compatibilityResult = "compatibility_result";
   static const String invitesAction = "invites/action";
+
+  static const String resendActivationEmail = 'auth/resend-activation-link';
+  static const String deleteRequest = 'home/deleteRequest';
 }

@@ -1,3 +1,4 @@
+import 'dart:ffi';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -69,7 +70,29 @@ abstract class RestApiClient {
     dio.options = BaseOptions(headers: {}, receiveTimeout: const Duration(seconds: 60), connectTimeout: const Duration(seconds: 60));
     // dio.options.headers['accept'] = 'application/json';
 
-    dio.interceptors.add(PrettyDioLogger(requestBody: true, requestHeader: true, responseBody: true, responseHeader: true));
+    dio.interceptors.add(
+        PrettyDioLogger(
+            requestBody: true,
+            requestHeader: true,
+            responseBody: true,
+            responseHeader: true)
+    );
+    dio.interceptors.add(InterceptorsWrapper(
+      onResponse: (response, handler) {
+        final contentType = response.headers.value('content-type') ?? '';
+        if (contentType.contains('text/html')) {
+          return handler.reject(
+            DioException(
+              requestOptions: response.requestOptions,
+              response: response,
+              type: DioExceptionType.badResponse,
+              error: 'Server returned HTML instead of JSON (status: ${response.statusCode})',
+            ),
+          );
+        }
+        handler.next(response);
+      },
+    ));
     dio.interceptors.addAll({
       AppInterceptors(dio),
     });
@@ -84,6 +107,9 @@ abstract class RestApiClient {
 
   @POST(Apis.signUp)
   Future<RegisterResponse> signUpApi(@Body() Map<String, dynamic> bodyData);
+  
+  @POST(Apis.resendActivationEmail)
+  Future<RegisterResponse> resendActivationEmail(@Body() Map<String, dynamic> bodyData);
 
   @GET('${Apis.getUser}/{userId}')
   Future<HttpResponse<GetUserDetailResponse>> getUserDetail(@Header("Authorization") String token, @Path("userId") int userId);
@@ -334,7 +360,8 @@ abstract class RestApiClient {
 
   @GET('${Apis.compatibilityResult}/{userId}')
   Future<HttpResponse<LatestPersonalityResultGraphResponse>> getLatestPersonalityResultGraphDataApi(@Header("Authorization") String token, @Path("userId") int userId);
-  @GET(Apis.invitesAction)
+
+  @POST(Apis.invitesAction)
   Future<HttpResponse> aproveInvitesActionApi(
     @Header("Authorization") String token,
     @Body() Map<String, String> bodyData,

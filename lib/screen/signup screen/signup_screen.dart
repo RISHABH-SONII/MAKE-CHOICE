@@ -99,8 +99,37 @@ class SignUpScreen extends StatelessWidget {
                                       color: Colors.black54,
                                     ),
                                   ),
-                                )),
+                                )
+                            ),
+
+                            SizedBox(height: 20,),
+
+
+                            Obx(() {
+                              return controller.resendActivationLink.value ?
+                               Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  InkWell(
+                                    onTap: () async {
+                                      await controller.resendVerificationEmail(controller.emailController.text);
+                                    },
+                                    child: Text(
+                                      Strings.resendVerificationEmail,
+                                      style: AppFonts.IBMPlexSans.copyWith(
+                                        fontSize: 14,
+                                        color: controller.resendClicked.value ? Colors.blue.shade700 : AppColors.PrimaryColor,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                              : SizedBox();
+                            }),
+
                             SizedBox(height: 35),
+
                             ElevatedButton(
                               onPressed: () async {
                                 //controller.validateForm();

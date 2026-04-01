@@ -13,6 +13,9 @@ class SignUpController extends GetxController {
   var nameError = ''.obs;
   var obscurePassword = true.obs;
 
+  var resendActivationLink = false.obs;
+  var resendClicked = false.obs;
+
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
@@ -60,6 +63,7 @@ class SignUpController extends GetxController {
       if (value.status == "success") {
         await SecureStorage().writeSecureData("email", emailController.text);
         MyUtils.showCongratulationDialog(context);
+        resendActivationLink.value = true;
       } else {
         print("Login ELse +++++ ====>>> ${value.message}");
         MyUtils.showToast(message: "${value.message}");
@@ -72,4 +76,29 @@ class SignUpController extends GetxController {
       print("In Catch error ${error}");
     });
   }
+
+  Future<void> resendVerificationEmail(String email) async {
+      final client = RestApiClient();
+      await client.resendActivationEmail({
+        'email' : email,
+      }).then((value) async {
+        resendClicked.value = true;
+        if (value.message == "Activation link sent successfully") {
+          //await SecureStorage().writeSecureData("email", emailController.text);
+          Get.showSnackbar(GetSnackBar(
+            title: 'Success',
+            message: "Activation Link Send Succesfully on your Email",
+            backgroundColor: Colors.green.withOpacity(0.7),
+            duration: const Duration(seconds: 2),
+          ));
+        } else {
+          print("Login ELse +++++ ====>>> ${value.message}");
+          MyUtils.showToast(message: "${value.message}");
+        }
+      }).onError((error, stackTrace) {
+        print("In Catch error ${stackTrace}");
+        print("In Catch error ${error}");
+      });
+  }
+
 }

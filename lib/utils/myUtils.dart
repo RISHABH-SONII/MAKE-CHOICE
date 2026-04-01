@@ -84,7 +84,8 @@ class MyUtils {
                 InkWell(
                   onTap: () {
                     Get.close(1);
-                    Get.back();
+                    //Get.back();
+                    
                   },
                   child: Container(
                     decoration: BoxDecoration(

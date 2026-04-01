@@ -1,121 +1,86 @@
-import 'package:fl_chart/fl_chart.dart';
+
+
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../networking/response/latest_personality_result_graph_responce/latest_personality_result_graph_responce.dart';
-import '../networking/rest_api_client.dart';
-import '../secure_storage.dart';
-import '../utils/validations.dart';
+import 'package:make_choice/screen/latest_personality_result/latest_personalities_controller.dart';
 
 class LatestPersonalityResultGraphController extends GetxController {
-  RxList<CompatibilityScore> compatibilityScore = <CompatibilityScore>[].obs;
-  LatestPersonalityResultGraphResponse? latestPersonalityResultGraphResponce;
-  RxList month = [].obs;
-  RxBool isloadin = false.obs;
-  RxList<FlSpot> scoredata = <FlSpot>[].obs;
-  RxList<String> dates = <String>[].obs;
-  List<String> personalities = [
+  RxBool isLoading = true.obs;
+  RxList<double> sliceValues = <double>[0, 0, 0, 0, 0, 0, 0].obs;
+
+  final List<String> personalities = [
     'ARCHITECT',
     'DEBATER',
     'PROTAGONIST',
+    'CAMPAIGNER',
     'DEFENDER',
     'ADVENTURER',
     'ENTREPRENEUR',
   ];
 
+  final List<Color> personalityColors = [
+    Color(0xFF856D96),  // ARCHITECT   - purple
+    Colors.green,       // DEBATER     - green
+    Color(0xFF4DB6AC),  // PROTAGONIST - teal
+    Colors.lightBlue,   // CAMPAIGNER  - light blue
+    Color(0xFF936D08),  // DEFENDER    - brown
+    Colors.deepPurple,  // ADVENTURER  - deep purple
+    Color(0xFFB5A642),  // ENTREPRENEUR- olive/gold
+  ];
+
+  // maps personality_name from API → our 7 roles
+  final Map<String, String> nameToPersonality = {
+    'ARCHITECT':    'ARCHITECT',
+    'LOGICIAN':     'ARCHITECT',
+    'DEBATER':      'DEBATER',
+    'COMMANDER':    'DEBATER',
+    'PROTAGONIST':  'PROTAGONIST',
+    'ADVOCATE':     'PROTAGONIST',
+    'MEDIATOR':     'PROTAGONIST',
+    'CAMPAIGNER':   'CAMPAIGNER',
+    'DEFENDER':     'DEFENDER',
+    'LOGISTICIAN':  'DEFENDER',
+    'EXECUTIVE':    'DEFENDER',
+    'CONSUL':       'DEFENDER',
+    'ADVENTURER':   'ADVENTURER',
+    'VIRTUOSO':     'ADVENTURER',
+    'ENTREPRENEUR': 'ENTREPRENEUR',
+    'ENTERTAINER':  'ENTREPRENEUR',
+  };
+
   @override
   Future<void> onInit() async {
     super.onInit();
-    print("on init call.............");
-    // getLatestPersonalityResultGraphDataApi();
-    // update();
+    //buildPieFromResultList();
   }
 
-  getLatestPersonalityResultGraphDataApi() async {
-    double counter = 0;
-    isloadin.value = false;
-    update();
-    print("Start....");
-    final isConnected = await ValidationUtils.checkInternetConnectivity();
-    if (!isConnected) return;
-    var token = await SecureStorage().readSecureData("token");
-    var userID = await SecureStorage().readSecureData("userID");
-    if (token == null || token.isEmpty) {
-      print("Login token is empty.");
-      return;
-    }
-    print("Token: $token");
-    print("Token: $userID");
-    var client = RestApiClient();
-    await client.getLatestPersonalityResultGraphDataApi("Bearer $token", int.parse(userID)).then((value) async {
-      if (value.response.statusCode == 200) {
-        print("//////////////// result data for graph ///////////////////");
-        print(value.response.data);
-        bool? ischeck = value.data.compatibilityScores?.isEmpty;
-        print(ischeck);
-        latestPersonalityResultGraphResponce = LatestPersonalityResultGraphResponse.fromJson(value.response.data as Map<String, dynamic>);
-        compatibilityScore.value.clear();
-        month.value.clear();
+  void buildPieFromResultList() {
+    isLoading.value = true;
 
-        latestPersonalityResultGraphResponce?.compatibilityScores?.forEach((action) {
-          print(action);
-          compatibilityScore.value.add(action);
-          dates.value.clear();
-          scoredata.value.clear();
-          dates.value.add(action.monthYear.toString());
+    try {
+      // get already-loaded result list from the parent controller
+      final resultController = Get.find<LatestPersonalityResultController>();
+      final results = resultController.resultList;
 
-          scoredata.value.add(
-            FlSpot(counter, mapValueToRank(action.score ?? 0)),
-          );
-          counter = counter + 1;
-          var data = action.monthYear;
-
-          var inde = action.monthYear.toString().indexOf("-");
-          print(inde);
-          var indexFind = data?.substring(inde + 1); // start after the '-'
-          month.add(indexFind);
-          print("month ");
-          print(dates);
-        });
-        // if (dates.length == 1) {
-        //   dates.add("");
-        //   print(dates);
-        //   print("lengh dates");
-        // }
-        // bestCareerGraphResponce = value.data;
-        update();
+      if (results.isEmpty) {
+        sliceValues.value = [1, 1, 1, 1, 1, 1, 1]; // equal default
       } else {
-        print("else get career");
+        sliceValues.value = [0, 0, 0, 0, 0, 0, 0];
+        for (var result in results) {
+          final name = result.personality_name?.toUpperCase() ?? '';
+          final role = nameToPersonality[name] ?? name;
+          int index = personalities.indexOf(role);
+          if (index != -1) {
+            sliceValues[index] += 1; // count occurrences
+          }
+        }
       }
-    });
-    isloadin.value = true;
-    update();
-    //     .onError((error, stackTrace) {
-    //   print("Error: $error");
-    // });
-  }
+    } catch (e) {
+      print("Error building pie: $e");
+      sliceValues.value = [1, 1, 1, 1, 1, 1, 1];
+    }
 
-  double mapValueToRank(int value) {
-    if (value <= 20) return 0;
-    if (value <= 40) return 1;
-    if (value <= 60) return 2;
-    if (value <= 80) return 3;
-    if (value <= 90) return 4;
-    return 5;
+    isLoading.value = false;
   }
 }
-
-// final responseJson = {
-//   "compatibility_scores": [
-//     {"Date": "1", "value": "90"},
-//     {"Date": "3", "value": "50"},
-//     {"Date": "4", "value": "30"},
-//     {"Date": "8", "value": "10"},
-//     {"Date": "20", "value": "90"},
-//     {"Date": "21", "value": "50"},
-//     {"Date": "22", "value": "30"},
-//     {"Date": "25", "value": "10"},
-//   ],
-//   "date_test_taken": "2022-07-24T06:21:00.156708",
-//   "mood": "plea",
-//   "personality": "CAMPAIGNER"
-// };

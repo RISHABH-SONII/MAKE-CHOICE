@@ -1,3 +1,5 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../networking/response/friends_family_graph_responce/friends_family_graph_responce.dart';
@@ -17,6 +19,12 @@ class FriendsFamilyGraphController extends GetxController {
     super.onInit();
     print("on init call.............");
     getFriendsFamilyGraphDataApi();
+    update();
+  }
+
+  void loadData(List<Compatibility> data) {
+    compatibility.value = data;
+    isloading.value = true;
     update();
   }
 
@@ -42,6 +50,23 @@ class FriendsFamilyGraphController extends GetxController {
     // {"months": "Aug-21", "value": "10"},
     print("Token: $token");
     print("Token: $userID");
+
+    try {
+
+    } on DioException catch (e) {
+      print('Dio exception, returning html instead of json');
+      Get.showSnackbar(GetSnackBar(
+        backgroundColor: Colors.red,
+        title: 'Error',
+        message: e.toString(),
+      ));
+    } catch (e) {
+      Get.showSnackbar(GetSnackBar(
+        backgroundColor: Colors.red,
+        title: 'Error',
+        message: e.toString(),
+      ));
+    }
     var client = RestApiClient();
     await client.getfriendsFamilyGraphScreenGraph("Bearer $token", int.parse(userID)).then((value) async {
       if (value.response.statusCode == 200) {
@@ -72,4 +97,62 @@ class FriendsFamilyGraphController extends GetxController {
     //   print("Error: $error");
     // });
   }
+
+  static const List<Map<String, dynamic>> _defaultCompatibilities = [
+    {"name": "Family Member", "compatibility_score": 92},
+    {"name": "Friend One", "compatibility_score": 78},
+    {"name": "Friend Two", "compatibility_score": 65},
+  ];
+
+  List<Map<String, dynamic>> get pieChartData {
+    if (compatibility.isEmpty) {
+      return _defaultCompatibilities;
+    }
+
+    return compatibility.map((item) => {
+      "name": item.name ?? "Unknown",
+      "compatibility_score": item.compatibilityScore ?? 0,
+    }).toList();
+  }
+
+  Map<String, int> get scoreDistribution {
+    // Default values so pie chart always has something to show
+    int excellent = 0, good = 0, average = 0, poor = 0;
+
+    if (compatibility.isEmpty) {
+      // Return dummy data if API gives nothing
+      return {
+        'Excellent': 1,
+        'Good': 1,
+        'Average': 1,
+        'Poor': 1,
+      };
+    }
+
+    for (var item in compatibility) {
+      final score = item.compatibilityScore ?? 0; // null → treated as 0
+      if (score >= 75)      excellent++;
+      else if (score >= 50) good++;
+      else if (score >= 25) average++;
+      else                  poor++;
+    }
+
+    // If all scores happened to be 0, still show something
+    if (excellent == 0 && good == 0 && average == 0 && poor == 0) {
+      return {
+        'Excellent': 1,
+        'Good': 1,
+        'Average': 1,
+        'Poor': 1,
+      };
+    }
+
+    return {
+      'Excellent': excellent,
+      'Good': good,
+      'Average': average,
+      'Poor': poor,
+    };
+  }
+
 }
