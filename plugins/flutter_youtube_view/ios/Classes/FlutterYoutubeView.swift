@@ -132,7 +132,7 @@ class FlutterYoutubeView: NSObject, FlutterPlatformView {
                 VideoEmbedParameter.videoID(videoId),
                 VideoEmbedParameter.loopVideo(false),
                 VideoEmbedParameter.showRelatedVideo(false),
-                VideoEmbedParameter.showInfo(true),
+//                 VideoEmbedParameter.showInfo(true),
                 VideoEmbedParameter.autoplay(autoPlay),
                 VideoEmbedParameter.registerStartTimeAt(Int(startSeconds))
             ]
@@ -142,14 +142,14 @@ class FlutterYoutubeView: NSObject, FlutterPlatformView {
                 VideoEmbedParameter.videoID(videoId),
                 VideoEmbedParameter.loopVideo(false),
                 VideoEmbedParameter.showRelatedVideo(false),
-                VideoEmbedParameter.showInfo(false),
+//                 VideoEmbedParameter.showInfo(false),
                 VideoEmbedParameter.showControls(VideoControlAppearance.hidden),
                 VideoEmbedParameter.autoplay(autoPlay),
                 VideoEmbedParameter.registerStartTimeAt(Int(startSeconds))
             ]
         }
-        self.player = YTSwiftyPlayer(playerVars: playerVars)
-        
+        self.player = YTSwiftyPlayer(frame: frame, playerVars: playerVars)
+
         if (!showUI) {
             // disable user iteraction if not showing UI
             self.player.scrollView.subviews.forEach { $0.isUserInteractionEnabled = false }
@@ -166,7 +166,7 @@ class FlutterYoutubeView: NSObject, FlutterPlatformView {
             self.player.fillToSuperview()
         }
         self.player.delegate = self
-        self.player.loadPlayer()
+        self.player.loadDefaultPlayer()
     }
     
     private func changeScaleMode(scaleMode: Int) {

@@ -21,7 +21,6 @@ migrate_working_dir/
 # is commented out by default.
 #.vscode/
 
-
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_id
@@ -48,7 +47,8 @@ app.*.map.json
 android/app/.cxx/
 android/key.properties
 
-# FVM Version Cache
-.fvm/*
 !.fvm/fvm_config.json
 assets/client_secret.json
+
+# FVM Version Cache
+.fvm/
