@@ -2080,7 +2080,8 @@ class _RestApiClient implements RestApiClient {
   }
 
   @override
-  Future<RegisterResponse> resendActivationEmail(Map<String, dynamic> bodyData) async {
+  Future<RegisterResponse> resendActivationEmail(
+      Map<String, dynamic> bodyData) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -2092,13 +2093,13 @@ class _RestApiClient implements RestApiClient {
       extra: _extra,
     )
         .compose(
-      _dio.options,
-      Apis.resendActivationEmail,
-      queryParameters: queryParameters,
-      data: _data,
-    )
+          _dio.options,
+          Apis.resendActivationEmail,
+          queryParameters: queryParameters,
+          data: _data,
+        )
         .copyWith(
-        baseUrl: _combineBaseUrls(
+            baseUrl: _combineBaseUrls(
           _dio.options.baseUrl,
           baseUrl,
         )));
@@ -2114,25 +2115,23 @@ class _RestApiClient implements RestApiClient {
   }
 
   Future<String> deleteRequest(
-      String token,
-      int member_1_id,
-      int member_2_id,
-      int userId,
+    String token,
+    int member_1_id,
+    int member_2_id,
+    int userId,
   ) async {
-    final Dio dio = Dio(
-      BaseOptions(
-          baseUrl: "https://api.makechoice.org/api/",
-        sendTimeout: Duration(seconds: 30),
-        receiveTimeout: Duration(seconds: 30),
-      )
-    );
+    final Dio dio = Dio(BaseOptions(
+      baseUrl: "https://api.makechoice.org/api/",
+      sendTimeout: Duration(seconds: 30),
+      receiveTimeout: Duration(seconds: 30),
+    ));
 
-    try{
+    try {
       final response = await dio.get(
-          Apis.resendActivationEmail +'/${member_1_id}/${member_2_id}/${userId}',
+        Apis.resendActivationEmail + '/${member_1_id}/${member_2_id}/${userId}',
       );
 
-      if(response.statusCode == 200){
+      if (response.statusCode == 200) {
         return 'Connection Removed Successfully';
       } else {
         return 'Something internal error occured at calling api';
@@ -2143,7 +2142,4 @@ class _RestApiClient implements RestApiClient {
       return throw Exception(e.toString());
     }
   }
-
-
-
 }

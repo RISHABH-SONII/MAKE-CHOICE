@@ -24,7 +24,7 @@ class FriendsFamilyController extends GetxController {
   Rx<InviteType> selectedType = InviteType.approved.obs;
   TextEditingController emailController = TextEditingController();
   var isLoading = true.obs;
-  RxString useName= "".obs;
+  RxString useName = "".obs;
   // var incomingInviteDataL = <PendingIncomingResponse>[].obs;
   // List<PendingIncomingResponse>? incomingInviteDataL = [];
   List<PendingIncomingResponse>? pendingResponses;
@@ -90,11 +90,10 @@ class FriendsFamilyController extends GetxController {
     selectedType.value = type;
   }
 
-
   getUserName() async {
-    var use=await SecureStorage().readSecureData("userName");
+    var use = await SecureStorage().readSecureData("userName");
     print("Get use name${useName}");
-    useName.value =use;
+    useName.value = use;
     update();
   }
 
@@ -183,7 +182,8 @@ class FriendsFamilyController extends GetxController {
                     ? const CupertinoActivityIndicator()
                     : const Text(
                         "APPROVE",
-                        style: TextStyle(color: AppColors.PrimaryColor, fontSize: 12),
+                        style: TextStyle(
+                            color: AppColors.PrimaryColor, fontSize: 12),
                       )),
             TextButton(
               onPressed: () {
@@ -243,7 +243,6 @@ class FriendsFamilyController extends GetxController {
           children: [
             TextButton(
               onPressed: () {
-
                 SecureStorage().readSecureData("userID").then((myId) {
                   final int myIdInt = int.parse(myId);
 
@@ -253,14 +252,15 @@ class FriendsFamilyController extends GetxController {
                       : item.member_1_id;
 
                   final String personName = item.member_1_id == myIdInt
-                      ? item.sendTo ?? ''   // I am member_1, other person is sendTo
-                      : item.sendBy ?? '';  // I am member_2, other person is sendBy
+                      ? item.sendTo ??
+                          '' // I am member_1, other person is sendTo
+                      : item.sendBy ??
+                          ''; // I am member_2, other person is sendBy
 
                   // filter compatibilities for this person only
                   final filtered = allCompatibilities
                       .where((c) => c.memberId == otherMemberId)
                       .toList();
-
 
                   Navigator.push(
                     context,
@@ -310,18 +310,23 @@ class FriendsFamilyController extends GetxController {
   Future<void> approveInvite(
     int index,
   ) async {
-    var invite = pendingResponses![index]; // Use `pendingResponses` to get the data
+    var invite =
+        pendingResponses![index]; // Use `pendingResponses` to get the data
     approvedData.add({
       //"id": invite.id.toString(),
       "sendBy": invite.sendByName ?? "",
-      "sendTo": invite.sendByEmail ?? "", // Assuming the "sendTo" is the invite's email
+      "sendTo": invite.sendByEmail ??
+          "", // Assuming the "sendTo" is the invite's email
       "approvedOn": DateTime.now().toString().split(' ')[0],
     });
     print("AproveInvite call...");
     var token = await SecureStorage().readSecureData("token");
     var userID = await SecureStorage().readSecureData("userID");
     var client = RestApiClient();
-    Map<String, String> data = {"id": invite.id.toString(), "action": "APPROVE"};
+    Map<String, String> data = {
+      "id": invite.id.toString(),
+      "action": "APPROVE"
+    };
     print("Invite Approve request : ${data}");
     inviteAproveActionApi(data);
     // pendingResponses!.removeAt(index); // Remove from pendingResponses after approval
@@ -336,13 +341,12 @@ class FriendsFamilyController extends GetxController {
 
   // Delete item
   void deleteItem(dynamic itemm) async {
-
     final int member_1_id = itemm.member_1_id;
     final int member_2_id = itemm.member_2_id;
 
     dynamic response = await deleteRequest(member_1_id, member_2_id);
 
-    if(response.toString() == "Connection Removed Successfully") {
+    if (response.toString() == "Connection Removed Successfully") {
       Get.showSnackbar(GetSnackBar(
         backgroundColor: Colors.green,
         title: 'Success',
@@ -365,7 +369,8 @@ class FriendsFamilyController extends GetxController {
       builder: (BuildContext context) {
         return AlertDialog(
           title: const Text("Are you sure to delete?"),
-          content: const Text("Once deleted, the user will be removed from the list."),
+          content: const Text(
+              "Once deleted, the user will be removed from the list."),
           actions: [
             TextButton(
               onPressed: () {
@@ -516,7 +521,9 @@ class FriendsFamilyController extends GetxController {
       print("userID ======>>> $userID");
       print("data ======>>> ${int.parse(userID!).runtimeType}");
 
-      await client.sendMailInvite(int.parse(userID!), "Bearer $loginToken", data).then((value) async {
+      await client
+          .sendMailInvite(int.parse(userID!), "Bearer $loginToken", data)
+          .then((value) async {
         isLoading.value = false;
         if (value.response.statusCode == 200) {
           print("Message==== ${value.data.message}");
@@ -555,7 +562,9 @@ class FriendsFamilyController extends GetxController {
       print("data ======>>> ${int.parse(userID!).runtimeType}");
       print('token : ${loginToken}');
 
-      await client.aproveInvitesActionApi("Bearer $loginToken", data).then((value) async {
+      await client
+          .aproveInvitesActionApi("Bearer $loginToken", data)
+          .then((value) async {
         isLoading.value = false;
         print("Api Responce data");
         print(value);
@@ -612,27 +621,23 @@ class FriendsFamilyController extends GetxController {
 
   /// delete connection request
   Future<String> deleteRequest(
-      int member_1_id,
-      int member_2_id,
-      ) async {
+    int member_1_id,
+    int member_2_id,
+  ) async {
     String? token = await SecureStorage().readSecureData("token");
     var userId = await SecureStorage().readSecureData("userID");
     print('user Id : $userId');
     print("token inside delete api : $token");
 
-    final Dio dio = Dio(
-        BaseOptions(
-          //baseUrl: "https://api.makechoice.org/api/",
-          sendTimeout: Duration(seconds: 30),
-          receiveTimeout: Duration(seconds: 30),
-          headers: {
-            'Authorization' : 'Bearer ${token}'
-          }
-        )
-    );
+    final Dio dio = Dio(BaseOptions(
+        //baseUrl: "https://api.makechoice.org/api/",
+        sendTimeout: Duration(seconds: 30),
+        receiveTimeout: Duration(seconds: 30),
+        headers: {'Authorization': 'Bearer ${token}'}));
 
-    try{
-      print('REQUEST DELETE : https://api.makechoice.org/api/home/deleteRequest/${member_1_id}/${member_2_id}/${userId}');
+    try {
+      print(
+          'REQUEST DELETE : https://api.makechoice.org/api/home/deleteRequest/${member_1_id}/${member_2_id}/${userId}');
       final response = await dio.get(
         'https://api.makechoice.org/api/home/deleteRequest/${member_1_id}/${member_2_id}/${userId}',
       );
@@ -642,7 +647,7 @@ class FriendsFamilyController extends GetxController {
       print("userId : $userId");
       print("inside delete reuest : $response");
 
-      if(response.statusCode == 200){
+      if (response.statusCode == 200) {
         return 'Connection Removed Successfully';
       } else {
         return 'Something internal error occured at calling api';
@@ -658,9 +663,12 @@ class FriendsFamilyController extends GetxController {
     var token = await SecureStorage().readSecureData("token");
     var userID = await SecureStorage().readSecureData("userID");
     var client = RestApiClient();
-    await client.getfriendsFamilyGraphScreenGraph("Bearer $token", int.parse(userID)).then((value) {
+    await client
+        .getfriendsFamilyGraphScreenGraph("Bearer $token", int.parse(userID))
+        .then((value) {
       if (value.response.statusCode == 200) {
-        final response = FriendsFamilyGraphResponce.fromJson(value.response.data as Map<String, dynamic>);
+        final response = FriendsFamilyGraphResponce.fromJson(
+            value.response.data as Map<String, dynamic>);
         allCompatibilities = response.compatibilities ?? [];
         update();
       }

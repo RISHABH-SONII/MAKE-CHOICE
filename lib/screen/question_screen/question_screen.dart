@@ -21,20 +21,23 @@ class QuestionScreen extends StatelessWidget {
           return ResultScreen();
           // Show completion screen when `showCompletionScreen` is true
         }
-        if (controller.currentQuestionIndex.value >= controller.questions.length) {
+        if (controller.currentQuestionIndex.value >=
+            controller.questions.length) {
           print("currentIndex=====>${controller.currentQuestionIndex.value}");
           print("Questions length====>${controller.questions.length}");
           return ResultScreen();
           // Optionally handle the completion screen here as well
         }
         print("buildQuestion screen");
-        return buildQuestionScreen(controller.questions[controller.currentQuestionIndex.value]);
+        return buildQuestionScreen(
+            controller.questions[controller.currentQuestionIndex.value]);
       }),
     );
   }
 
   Widget buildQuestionScreen(Question question) {
-    double progress = (controller.currentQuestionIndex.value + 1) / controller.questions.length;
+    double progress = (controller.currentQuestionIndex.value + 1) /
+        controller.questions.length;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -60,7 +63,11 @@ class QuestionScreen extends StatelessWidget {
         // Question text
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Center(child: Text(question.text + " ?", textAlign: TextAlign.center, style: AppFonts.IBMPlexSans.copyWith(fontSize: 28, fontWeight: FontWeight.w800))),
+          child: Center(
+              child: Text(question.text + " ?",
+                  textAlign: TextAlign.center,
+                  style: AppFonts.IBMPlexSans.copyWith(
+                      fontSize: 28, fontWeight: FontWeight.w800))),
         ),
         SizedBox(height: 40),
 
@@ -104,7 +111,10 @@ class QuestionScreen extends StatelessWidget {
                           controller.answerA.value,
                           maxLines: 3,
                           textAlign: TextAlign.center,
-                          style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+                          style: AppFonts.IBMPlexSans.copyWith(
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold),
                         ),
                       ),
                     ],
@@ -146,7 +156,10 @@ class QuestionScreen extends StatelessWidget {
                           controller.answerB.value,
                           maxLines: 2,
                           textAlign: TextAlign.center,
-                          style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+                          style: AppFonts.IBMPlexSans.copyWith(
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold),
                         ),
                       ),
                     ],
@@ -182,8 +195,10 @@ class QuestionScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: LinearProgressIndicator(
-              value: controller.progress.value, // Progress value from the controller
-              backgroundColor: Colors.grey.shade300, // Background color of progress bar
+              value: controller
+                  .progress.value, // Progress value from the controller
+              backgroundColor:
+                  Colors.grey.shade300, // Background color of progress bar
               color: Colors.blue, // Color for the progress bar
               minHeight: 20, // Adjust height to match screenshot style
             ),

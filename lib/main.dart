@@ -59,7 +59,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   String? avtarImg = await SecureStorage().readSecureData("avatarImage");
   //AppConstant.AVATAR_STRING = avtarImg.toString();
-  print("!!!!!!!!!!$avtarImg");
+  debugPrint("!!!!!!!!!!$avtarImg");
   // Ensure splash logic is handled in the splash screen controller
   runApp(MyApp());
 }
@@ -74,7 +74,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+    SystemChrome.setPreferredOrientations(
+        [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge, overlays: []);
     Get.put(DonationController());
 

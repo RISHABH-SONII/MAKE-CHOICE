@@ -67,16 +67,17 @@ abstract class RestApiClient {
       contentType: "application/json",
     ));
 
-    dio.options = BaseOptions(headers: {}, receiveTimeout: const Duration(seconds: 60), connectTimeout: const Duration(seconds: 60));
+    dio.options = BaseOptions(
+        headers: {},
+        receiveTimeout: const Duration(seconds: 60),
+        connectTimeout: const Duration(seconds: 60));
     // dio.options.headers['accept'] = 'application/json';
 
-    dio.interceptors.add(
-        PrettyDioLogger(
-            requestBody: true,
-            requestHeader: true,
-            responseBody: true,
-            responseHeader: true)
-    );
+    dio.interceptors.add(PrettyDioLogger(
+        requestBody: true,
+        requestHeader: true,
+        responseBody: true,
+        responseHeader: true));
     dio.interceptors.add(InterceptorsWrapper(
       onResponse: (response, handler) {
         final contentType = response.headers.value('content-type') ?? '';
@@ -86,7 +87,8 @@ abstract class RestApiClient {
               requestOptions: response.requestOptions,
               response: response,
               type: DioExceptionType.badResponse,
-              error: 'Server returned HTML instead of JSON (status: ${response.statusCode})',
+              error:
+                  'Server returned HTML instead of JSON (status: ${response.statusCode})',
             ),
           );
         }
@@ -100,25 +102,35 @@ abstract class RestApiClient {
   }
 
   @POST(Apis.logIn)
-  Future<HttpResponse<LoginResponse>> loginApi(@Body() Map<String, dynamic> bodyData);
+  Future<HttpResponse<LoginResponse>> loginApi(
+      @Body() Map<String, dynamic> bodyData);
 
   @POST(Apis.frgtPswrd)
-  Future<ForgotPasswordResponse> frgtPswrdApi(@Body() Map<String, dynamic> bodyData);
+  Future<ForgotPasswordResponse> frgtPswrdApi(
+      @Body() Map<String, dynamic> bodyData);
 
   @POST(Apis.signUp)
   Future<RegisterResponse> signUpApi(@Body() Map<String, dynamic> bodyData);
-  
+
   @POST(Apis.resendActivationEmail)
-  Future<RegisterResponse> resendActivationEmail(@Body() Map<String, dynamic> bodyData);
+  Future<RegisterResponse> resendActivationEmail(
+      @Body() Map<String, dynamic> bodyData);
 
   @GET('${Apis.getUser}/{userId}')
-  Future<HttpResponse<GetUserDetailResponse>> getUserDetail(@Header("Authorization") String token, @Path("userId") int userId);
+  Future<HttpResponse<GetUserDetailResponse>> getUserDetail(
+      @Header("Authorization") String token, @Path("userId") int userId);
 
   @POST("${Apis.editUser}/{userId}/edit")
-  Future<HttpResponse<UpdateProfileResponse>> editUser(@Body() Map<String, dynamic> bodyData, @Path("userId") int userId, @Header("Authorization") String token);
+  Future<HttpResponse<UpdateProfileResponse>> editUser(
+      @Body() Map<String, dynamic> bodyData,
+      @Path("userId") int userId,
+      @Header("Authorization") String token);
 
   @POST('${Apis.chngePass}/{userId}')
-  Future<HttpResponse<ChngePassResponse>> chngePass(@Body() Map<String, dynamic> bodyData, @Header("Authorization") String token, @Path("userId") int userId);
+  Future<HttpResponse<ChngePassResponse>> chngePass(
+      @Body() Map<String, dynamic> bodyData,
+      @Header("Authorization") String token,
+      @Path("userId") int userId);
 
   @POST(Apis.takeTst)
   Future<dynamic> takeTestApi(@Body() Map<String, dynamic> bodyData);
@@ -130,7 +142,8 @@ abstract class RestApiClient {
   );
 
   @GET('${Apis.testRslt}/{id}')
-  Future<TestResultResponse> getTestResult(@Header("Authorization") String token, @Path("id") int id);
+  Future<TestResultResponse> getTestResult(
+      @Header("Authorization") String token, @Path("id") int id);
 
   @GET(Apis.poll)
   Future<GetPollResponse> getPoll(
@@ -153,11 +166,13 @@ abstract class RestApiClient {
 
   @POST('poll/upload')
   @MultiPart()
-  Future<HttpResponse<AddImageResponse>> addImageApi(@Part(name: "image") File image, @Header("Authorization") String token);
+  Future<HttpResponse<AddImageResponse>> addImageApi(
+      @Part(name: "image") File image, @Header("Authorization") String token);
 
   //get poll by id
   @GET("poll/{Id}")
-  Future<HttpResponse<DisplayPollResponse>> getDisplayPollApi(@Path("Id") String id, @Header("Authorization") String token);
+  Future<HttpResponse<DisplayPollResponse>> getDisplayPollApi(
+      @Path("Id") String id, @Header("Authorization") String token);
 
   //edit poll by id
   @POST("poll/edit/{Id}")
@@ -169,7 +184,8 @@ abstract class RestApiClient {
 
   // getEditpoll
   @GET("poll/{Id}")
-  Future<HttpResponse<GetEditPollResponse>> getEditPollApi(@Path("Id") int id, @Header("Authorization") String token);
+  Future<HttpResponse<GetEditPollResponse>> getEditPollApi(
+      @Path("Id") int id, @Header("Authorization") String token);
 
   //best career list
   @GET(Apis.bestCareer)
@@ -178,10 +194,13 @@ abstract class RestApiClient {
   );
 
   @GET("test/result/list")
-  Future<HttpResponse<PersnalityListResponse>> getPrsnltyList(@Header("Authorization") String token);
+  Future<HttpResponse<PersnalityListResponse>> getPrsnltyList(
+      @Header("Authorization") String token);
 
   @GET("personality/category/{persnality}")
-  Future<HttpResponse<PersnalityDescriptionResponse>> getprsnaltyDescription(@Path("persnality") String persnality, @Header("Authorization") String token);
+  Future<HttpResponse<PersnalityDescriptionResponse>> getprsnaltyDescription(
+      @Path("persnality") String persnality,
+      @Header("Authorization") String token);
 
   @GET(Apis.goodLink)
   Future<HttpResponse<GoodLinkResponse>> getGoodLinkApi();
@@ -189,7 +208,8 @@ abstract class RestApiClient {
   // event api
 
   @GET("home/events")
-  Future<HttpResponse<EventsResponse>> getEventList(@Header("Authorization") String token);
+  Future<HttpResponse<EventsResponse>> getEventList(
+      @Header("Authorization") String token);
 
   // friends and family flow api
   @GET("home/interUserCompatibility/{userId}")
@@ -205,7 +225,8 @@ abstract class RestApiClient {
   );
 
   @GET("${Apis.sendByMeReq}/{userId}")
-  Future<HttpResponse<List<SendByMeResponse>>> getSendbyMe(@Header("Authorization") String token, @Path("userId") int userId);
+  Future<HttpResponse<List<SendByMeResponse>>> getSendbyMe(
+      @Header("Authorization") String token, @Path("userId") int userId);
 
   @POST("home/interUserCompatibility/{userId}")
   Future<HttpResponse<SendMailInviteResponse>> sendMailInvite(
@@ -311,11 +332,13 @@ abstract class RestApiClient {
 
   //likediske in choice rx
   @POST("forum/reaction")
-  Future<LikeDislikeResponse> reactionApi(@Body() Map<String, dynamic> bodyData, @Header("Authorization") String token);
+  Future<LikeDislikeResponse> reactionApi(@Body() Map<String, dynamic> bodyData,
+      @Header("Authorization") String token);
 
   //team list
   @GET("admin/users/{userId}/editTeam")
-  Future<HttpResponse<TeamListResponse>> getTeamList(@Path("userId") int userId, @Header("Authorization") String token);
+  Future<HttpResponse<TeamListResponse>> getTeamList(
+      @Path("userId") int userId, @Header("Authorization") String token);
 
   // send request to join team
   @POST("admin/users/{userId}/editTeam")
@@ -327,39 +350,51 @@ abstract class RestApiClient {
 
   //get leave team api
   @GET("admin/users/{userId}/leaveTeam")
-  Future<HttpResponse<GetLeaveTeamResponse>> getLeaveTeam(@Path("userId") int userId, @Header("Authorization") String token);
+  Future<HttpResponse<GetLeaveTeamResponse>> getLeaveTeam(
+      @Path("userId") int userId, @Header("Authorization") String token);
 
   /////////////////////////////////////////////////////////
   /////// admin flow apis ///////////
 
   //get all userlist from this api who added in the team
   @GET("corporate/admin/users")
-  Future<HttpResponse<AllUserListResponse>> getAllUserList(@Header("Authorization") String token);
+  Future<HttpResponse<AllUserListResponse>> getAllUserList(
+      @Header("Authorization") String token);
 
   @GET("corporate/admin/pendingUsers")
-  Future<HttpResponse<PendingReqResponse>> pendingUserRequest(@Header("Authorization") String token);
+  Future<HttpResponse<PendingReqResponse>> pendingUserRequest(
+      @Header("Authorization") String token);
 
   @POST("corporate/admin/requestAction/{userId}/{flag}")
-  Future<dynamic> acceptEmployeeRequest(@Path("userId") int userId, @Path("flag") int flag, @Header("Authorization") String token);
+  Future<dynamic> acceptEmployeeRequest(@Path("userId") int userId,
+      @Path("flag") int flag, @Header("Authorization") String token);
 
   @GET("admin/users/{userId}/leaveTeam")
-  Future<HttpResponse<RemoveUserResponse>> removeTeam(@Path("userId") int userId, @Header("Authorization") String token);
+  Future<HttpResponse<RemoveUserResponse>> removeTeam(
+      @Path("userId") int userId, @Header("Authorization") String token);
 
   //toggle email update response
   @GET("corporate/admin/receiveMails/{userId}/{flag}")
-  Future<UpdateToggle> updateEmailToggle(@Path("userId") int userId, @Path("flag") int flag, @Header("Authorization") String token);
+  Future<UpdateToggle> updateEmailToggle(@Path("userId") int userId,
+      @Path("flag") int flag, @Header("Authorization") String token);
 
   @GET("corporate/admin/compatibility/{userId}")
-  Future<HttpResponse<CompatibilityResponse>> getCompatibilityById(@Path("userId") int userId, @Header("Authorization") String token);
+  Future<HttpResponse<CompatibilityResponse>> getCompatibilityById(
+      @Path("userId") int userId, @Header("Authorization") String token);
 
   @GET('${Apis.bestCareere}/{userId}')
-  Future<HttpResponse<BestCareerGraphResponce>> getBestCareerGraph(@Header("Authorization") String token, @Path("userId") int userId);
+  Future<HttpResponse<BestCareerGraphResponce>> getBestCareerGraph(
+      @Header("Authorization") String token, @Path("userId") int userId);
 
   @GET('${Apis.compatibilityFamilyFriends}/{userId}')
-  Future<HttpResponse<FriendsFamilyGraphResponce>> getfriendsFamilyGraphScreenGraph(@Header("Authorization") String token, @Path("userId") int userId);
+  Future<HttpResponse<FriendsFamilyGraphResponce>>
+      getfriendsFamilyGraphScreenGraph(
+          @Header("Authorization") String token, @Path("userId") int userId);
 
   @GET('${Apis.compatibilityResult}/{userId}')
-  Future<HttpResponse<LatestPersonalityResultGraphResponse>> getLatestPersonalityResultGraphDataApi(@Header("Authorization") String token, @Path("userId") int userId);
+  Future<HttpResponse<LatestPersonalityResultGraphResponse>>
+      getLatestPersonalityResultGraphDataApi(
+          @Header("Authorization") String token, @Path("userId") int userId);
 
   @POST(Apis.invitesAction)
   Future<HttpResponse> aproveInvitesActionApi(
