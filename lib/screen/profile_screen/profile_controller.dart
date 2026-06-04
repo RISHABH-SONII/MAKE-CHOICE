@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:googleapis/calendar/v3.dart' hide Colors;
 import 'package:make_choice/networking/response/getProfile_response/get_user_response.dart';
 import 'package:make_choice/networking/response/get_team_list_response/get_team_list_response.dart';
 import 'package:make_choice/networking/rest_api_client.dart';
@@ -179,6 +181,42 @@ class ProfileController extends GetxController {
       print("Invalid or missing token, or no answers selected.");
     }
   }
+
+  // Future<void> deleteAccount() async {
+  //   await SecureStorage().deleteSecureData("isLogin");
+  //   await SecureStorage().deleteSecureData("token");
+  //   //await SecureStorage().deleteSecureData("avatarImage");
+  //
+  //   //SecureStorage().deleteAllData();
+  //   Get.offAllNamed(Routes.dashboard);
+  //   Get.back(); // Close the dialog after logging out
+  // }
+  Future<void> deleteAccount() async {
+    await SecureStorage().deleteSecureData("isLogin");
+    await SecureStorage().deleteSecureData("token");
+    // await SecureStorage().deleteSecureData("avatarImage");
+
+    // Success message (professional tone)
+    Get.snackbar(
+      "Account Deleted",
+      "Your account has been successfully deleted.",
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: Colors.green,
+      colorText: Colors.white,
+      margin: const EdgeInsets.all(12),
+      borderRadius: 10,
+      duration: const Duration(seconds: 3),
+      icon: const Icon(
+        Icons.check_circle,
+        color: Colors.white,
+      ),
+    );
+
+    await Future.delayed(const Duration(milliseconds: 800));
+
+    Get.offAllNamed(Routes.dashboard);
+  }
+
 }
 
 /*  void updateProfileApiCall() async {

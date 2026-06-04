@@ -15,6 +15,7 @@ class ProfileScreen extends StatelessWidget {
 
   ProfileController controller = Get.put(ProfileController());
 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,6 +34,20 @@ class ProfileScreen extends StatelessWidget {
               Get.back();
             },
             child: const Icon(Icons.arrow_back)),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12.0),
+            child:GestureDetector(
+              onTap: () {
+                _showDeleteAccountDialog();
+              },
+              child: const Icon(
+                Icons.delete_outline,
+                color: Colors.red,
+              ),
+            ),
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -187,6 +202,82 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  void _showDeleteAccountDialog() {
+    Get.dialog(
+      Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: Colors.orange, width: 2),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // App Name
+              const Text(
+                "Make Choice",
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.orange,
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              const Text(
+                "Are you sure you want to delete your account?",
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 15),
+              ),
+
+              const SizedBox(height: 20),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        side: const BorderSide(color: Colors.orange),
+                      ),
+                      onPressed: () {
+                        Get.back(); // close dialog
+                      },
+                      child: const Text(
+                        "Cancel",
+                        style: TextStyle(color: Colors.orange),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(width: 10),
+
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.orange,
+                      ),
+                      onPressed: () {
+                        controller.deleteAccount();
+                      },
+                      child: const Text("Delete"),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+      barrierDismissible: true,
     );
   }
 

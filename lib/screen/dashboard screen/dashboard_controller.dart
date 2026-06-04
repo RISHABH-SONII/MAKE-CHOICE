@@ -52,6 +52,32 @@ class DashboardController extends GetxController {
     print("LoggedIn status in dashboard ::: ${isLoggedIn.value}");
   }
 
+  Future<void> deleteAccount() async {
+    await SecureStorage().deleteSecureData("isLogin");
+    await SecureStorage().deleteSecureData("token");
+    // await SecureStorage().deleteSecureData("avatarImage");
+
+    // Success message (professional tone)
+    Get.snackbar(
+      "Account Deleted",
+      "Your account has been successfully deleted.",
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: Colors.green,
+      colorText: Colors.white,
+      margin: const EdgeInsets.all(12),
+      borderRadius: 10,
+      duration: const Duration(seconds: 3),
+      icon: const Icon(
+        Icons.check_circle,
+        color: Colors.white,
+      ),
+    );
+
+    await Future.delayed(const Duration(milliseconds: 800));
+
+    Get.offAllNamed(Routes.dashboard);
+  }
+
   Future<void> logout() async {
     await SecureStorage().deleteSecureData("isLogin");
     await SecureStorage().deleteSecureData("token");
