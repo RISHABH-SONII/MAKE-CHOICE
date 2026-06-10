@@ -69,7 +69,9 @@ class MakingChoiceScreen extends StatelessWidget {
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:make_choice/common%20widgets/commonAppbar.dart';
 import 'package:make_choice/screen/making_choice/making_choice_controller.dart';
+import 'package:make_choice/utils/appColors.dart';
 import 'package:make_choice/utils/appFonts.dart';
 
 class MakingChoiceScreen extends StatelessWidget {
@@ -79,13 +81,13 @@ class MakingChoiceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: CommonAppBar(
+        toolbarHeight: 60,
+      ),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(
-              height: 20,
-            ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 25),
               child: Image.asset(

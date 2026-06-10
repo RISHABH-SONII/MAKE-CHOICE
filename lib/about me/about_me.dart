@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:make_choice/common%20widgets/commonAppbar.dart';
 
 import 'about_me_controller.dart';
 
@@ -14,8 +15,8 @@ class Aboutme extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor:  Colors.white,
+      appBar: CommonAppBar(
+        toolbarHeight: 60,
       ),
       backgroundColor: Colors.white,
       body: SafeArea(

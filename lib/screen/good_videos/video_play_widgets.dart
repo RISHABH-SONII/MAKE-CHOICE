@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+import 'package:make_choice/common%20widgets/commonAppbar.dart';
 
 class VideoPlayWidgets extends StatefulWidget {
   final String videoUrl;
@@ -41,10 +42,45 @@ class _VideoPlayWidgetsState extends State<VideoPlayWidgets> {
     return YoutubePlayerBuilder(
       player: YoutubePlayer(
         controller: _youtubePlayerController,
+        showVideoProgressIndicator: true,
+        topActions: [
+          const SizedBox(width: 8.0),
+          ValueListenableBuilder<YoutubePlayerValue>(
+            valueListenable: _youtubePlayerController,
+            builder: (context, value, child) {
+              return value.isFullScreen
+                  ? IconButton(
+                      icon: const Icon(
+                        Icons.arrow_back,
+                        color: Colors.white,
+                        size: 25.0,
+                      ),
+                      onPressed: () {
+                        _youtubePlayerController.toggleFullScreenMode();
+                      },
+                    )
+                  : const SizedBox.shrink();
+            },
+          ),
+          const SizedBox(width: 8.0),
+          Expanded(
+            child: Text(
+              _youtubePlayerController.metadata.title,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16.0,
+              ),
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
+            ),
+          ),
+        ],
       ),
       builder: (context, player) {
         return Scaffold(
-          appBar: AppBar(title: const Text("Video")),
+          appBar: CommonAppBar(
+            toolbarHeight: 60,
+          ),
           body: Column(
             children: [
               // The player widget

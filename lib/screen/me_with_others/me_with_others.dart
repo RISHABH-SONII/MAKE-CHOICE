@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:make_choice/common%20widgets/commonAppbar.dart';
 import 'package:make_choice/screen/me_with_others/me_with_others_controller.dart';
+import 'package:make_choice/utils/appColors.dart';
 import 'package:make_choice/utils/appFonts.dart';
 
 class MeWithOtherScreen extends StatelessWidget {
@@ -10,13 +12,13 @@ class MeWithOtherScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: CommonAppBar(
+        toolbarHeight: 60,
+      ),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(
-              height: 20,
-            ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 25),
               child: Image.asset(

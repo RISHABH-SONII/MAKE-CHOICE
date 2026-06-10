@@ -28,21 +28,15 @@ class SignUpScreen extends StatelessWidget {
             Positioned(
               top: 20,
               left: 20,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: AppColors.PrimaryColor, // Green color with opacity
-                  shape: BoxShape.circle, // Circular shape
+              child: IconButton(
+                icon: const Icon(
+                  Icons.arrow_back_ios_new,
+                  color: Colors.black, // Normal dark back button
+                  size: 30, // Icon size
                 ),
-                child: IconButton(
-                  icon: Icon(
-                    Icons.arrow_back,
-                    color: Colors.white, // Back icon color
-                    size: 30, // Icon size
-                  ),
-                  onPressed: () {
-                    Get.back(); // Navigate back to the previous screen
-                  },
-                ),
+                onPressed: () {
+                  Get.back(); // Navigate back to the previous screen
+                },
               ),
             ),
             // Content

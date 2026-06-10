@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:make_choice/common%20widgets/commonAppbar.dart';
 import 'package:make_choice/screen/who_am_i/who_am_i_controller.dart';
+import 'package:make_choice/utils/appColors.dart';
 import 'package:make_choice/utils/appFonts.dart';
 
 class WhoAmIScreen extends StatelessWidget {
@@ -10,13 +12,13 @@ class WhoAmIScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: CommonAppBar(
+        toolbarHeight: 60,
+      ),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(
-              height: 20,
-            ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 25),
               child: Image.asset(

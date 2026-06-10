@@ -27,30 +27,21 @@ class CareerScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Obx(() => Text(
-                        "${Strings.bstCarerFr} ${controller.name.value}",
-                        maxLines: 2,
-                        style: AppFonts.IBMPlexSans.copyWith(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.PrimaryColor),
-                      )),
-                ],
+              Center(
+                child: Obx(() => Text(
+                      "${Strings.bstCarerFr} ${controller.name.value}",
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppFonts.IBMPlexSans.copyWith(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.PrimaryColor),
+                    )),
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 20),
-                    child: Text(
-                      Strings.dfrntCarerRshwnRnk,
-                      style: AppFonts.IBMPlexSans.copyWith(fontSize: 13),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Text(
+                  Strings.dfrntCarerRshwnRnk,
+                  style: AppFonts.IBMPlexSans.copyWith(fontSize: 13),
+                  textAlign: TextAlign.start,
+                ),
               ),
               // RankingChart(),
               Center(
@@ -142,9 +133,11 @@ class CareerScreen extends StatelessWidget {
                                       ),
                                       const SizedBox(width: 10),
                                       // Career text
-                                      Text(
-                                        controller.Bcareers[index],
-                                        style: AppFonts.IBMPlexSans.copyWith(fontSize: 16),
+                                      Expanded(
+                                        child: Text(
+                                          controller.Bcareers[index],
+                                          style: AppFonts.IBMPlexSans.copyWith(fontSize: 16),
+                                        ),
                                       ),
                                     ],
                                   ),

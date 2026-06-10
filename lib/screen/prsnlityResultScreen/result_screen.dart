@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:make_choice/common%20widgets/commonAppbar.dart';
 import 'package:make_choice/common%20widgets/common_dialog.dart';
 import 'package:make_choice/routes/routes.dart';
 import 'package:make_choice/screen/prsnlityResultScreen/result_controller.dart';
@@ -16,14 +17,17 @@ class ResultScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var personalityName = SecureStorage().readSecureData("personalityName");
-    return SafeArea(
-      child: Scaffold(
-        body: Container(
+    return Scaffold(
+      appBar: CommonAppBar(
+        toolbarHeight: 60,
+      ),
+      body: SafeArea(
+        child: Container(
           color: Colors.blue.withOpacity(0.1),
           child: Column(
             children: [
               SizedBox(
-                height: 50,
+                height: 20,
               ),
               Text(
                 Strings.yurrslt,

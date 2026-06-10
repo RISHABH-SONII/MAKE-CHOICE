@@ -14,7 +14,8 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false, // Prevent the image from sliding when the keyboard appears
+      resizeToAvoidBottomInset:
+          false, // Prevent the image from sliding when the keyboard appears
       body: SafeArea(
         child: Stack(
           children: [
@@ -25,8 +26,22 @@ class LoginScreen extends StatelessWidget {
                 fit: BoxFit.fill,
               ),
             ),
+            Positioned(
+              top: 20,
+              left: 20,
+              child: IconButton(
+                icon: const Icon(
+                  Icons.arrow_back_ios_new,
+                  color: Colors.black, // Normal dark back button
+                  size: 30, // Icon size
+                ),
+                onPressed: () {
+                  Get.back(); // Navigate back to the previous screen
+                },
+              ),
+            ),
             // Content
-            Container(
+            SizedBox(
               width: double.infinity,
               height: double.infinity,
               child: Padding(
@@ -56,7 +71,9 @@ class LoginScreen extends StatelessWidget {
                                   controller: controller.emailController,
                                   labelText: Strings.email,
                                   prefixIcon: Icon(Icons.mail),
-                                  errorText: controller.emailError.value.isEmpty ? null : controller.emailError.value,
+                                  errorText: controller.emailError.value.isEmpty
+                                      ? null
+                                      : controller.emailError.value,
                                 )),
                             SizedBox(
                               height: 16,
@@ -69,16 +86,22 @@ class LoginScreen extends StatelessWidget {
                                   suffixIcon: IconButton(
                                     onPressed: controller.toggleObscurePassword,
                                     icon: Icon(
-                                      controller.obscurePassword.value ? Icons.visibility_off : Icons.visibility,
+                                      controller.obscurePassword.value
+                                          ? Icons.visibility_off
+                                          : Icons.visibility,
                                     ),
                                   ),
-                                  errorText: controller.passwordError.value.isEmpty ? null : controller.passwordError.value,
+                                  errorText:
+                                      controller.passwordError.value.isEmpty
+                                          ? null
+                                          : controller.passwordError.value,
                                 )),
                             Obx(
                               () => Visibility(
                                 visible: controller.errorText.value.isNotEmpty,
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 12),
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 12),
                                   child: Align(
                                     alignment: Alignment.topLeft,
                                     child: Text(
@@ -139,7 +162,8 @@ class LoginScreen extends StatelessWidget {
                                       )
                                     : Text(
                                         Strings.login,
-                                        style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 20),
+                                        style: AppFonts.IBMPlexSans.copyWith(
+                                            color: Colors.white, fontSize: 20),
                                       ),
                               ),
                             ),
