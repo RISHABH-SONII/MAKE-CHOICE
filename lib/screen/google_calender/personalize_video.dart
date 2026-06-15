@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class PersonalizeVideo extends StatefulWidget {
@@ -12,6 +13,7 @@ class PersonalizeVideo extends StatefulWidget {
 class _PersonalizeVideoState extends State<PersonalizeVideo> {
   late YoutubePlayerController _youtubePlayerController;
   bool isPlaying = false; // Track playback state
+  bool _hasError = false;
 
   @override
   void initState() {
@@ -28,36 +30,84 @@ class _PersonalizeVideoState extends State<PersonalizeVideo> {
           autoPlay: false,
           mute: false,
         ),
-      );
+      )..addListener(_playerListener);
     }
-
   }
+
+  void _playerListener() {
+    if (_youtubePlayerController.value.hasError) {
+      debugPrint("YoutubePlayer Error: ${_youtubePlayerController.value.errorCode}");
+      if (mounted && !_hasError) {
+        setState(() {
+          _hasError = true;
+        });
+      }
+    }
+  }
+
   @override
   void dispose() {
+    _youtubePlayerController.removeListener(_playerListener);
     _youtubePlayerController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return  YoutubePlayerBuilder(
+    return YoutubePlayerBuilder(
       player: YoutubePlayer(
         controller: _youtubePlayerController,
       ),
       builder: (context, player) {
-        return  Container(
-            width: MediaQuery.of(context).size.width / 1.2,
-            height: 230,
-            color: Colors.black,
-            child:
-            YoutubePlayer(
-              controller: _youtubePlayerController,
-              liveUIColor: Colors.amber,
-            )
+        return Container(
+          width: MediaQuery.of(context).size.width / 1.2,
+          height: 230,
+          color: Colors.black,
+          child: _hasError
+              ? Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      Icons.error_outline,
+                      color: Colors.redAccent,
+                      size: 42,
+                    ),
+                    const SizedBox(height: 10),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Text(
+                        "Video playback restricted in embedded player.",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white, fontSize: 13),
+                      ),
+                    ),
+                    const SizedBox(height: 15),
+                    ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                      ),
+                      onPressed: () async {
+                        final Uri url = Uri.parse("https://www.youtube.com/watch?v=0KLFCdx2rIY");
+                        if (await canLaunchUrl(url)) {
+                          await launchUrl(url, mode: LaunchMode.externalApplication);
+                        }
+                      },
+                      icon: const Icon(Icons.open_in_new),
+                      label: const Text("Watch on YouTube"),
+                    ),
+                  ],
+                )
+              : YoutubePlayer(
+                  controller: _youtubePlayerController,
+                  liveUIColor: Colors.amber,
+                ),
         );
       },
     );
-
   }
 }
 

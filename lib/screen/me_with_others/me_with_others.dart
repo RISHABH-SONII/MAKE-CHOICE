@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:make_choice/common%20widgets/commonAppbar.dart';
 import 'package:make_choice/screen/me_with_others/me_with_others_controller.dart';
-import 'package:make_choice/utils/appColors.dart';
 import 'package:make_choice/utils/appFonts.dart';
 
 class MeWithOtherScreen extends StatelessWidget {
@@ -32,30 +31,34 @@ class MeWithOtherScreen extends StatelessWidget {
                   () {
                     return ListView.builder(
                       shrinkWrap: true, // Allows the ListView to wrap its content
-                      physics: NeverScrollableScrollPhysics(), // Prevents inner scrolling inside the ListView
-                      itemCount: controller.routeNames.length, // Make sure this matches the length of your lists
+                      physics:
+                          const NeverScrollableScrollPhysics(), // Prevents inner scrolling inside the ListView
+                      itemCount: controller.routeNames
+                          .length, // Make sure this matches the length of your lists
                       itemBuilder: (context, index) {
                         return GestureDetector(
                           onTap: () {
                             controller.navigateToScreen(index);
                           },
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 20),
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 10.0, horizontal: 20),
                             child: Container(
-                              height: 100,
+                              // height: 100,
                               decoration: BoxDecoration(
-                                color: controller.colors[index], // Assign color from the list
+                                color: controller
+                                    .colors[index], // Assign color from the list
                                 borderRadius: BorderRadius.circular(50),
                               ),
-                              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 40, vertical: 20),
                               child: Center(
                                 child: Text(
                                   controller.gridText[index],
                                   style: AppFonts.IBMPlexSans.copyWith(
-                                    color: Colors.white,
-                                    fontSize: 18,
-                                    overflow: TextOverflow.ellipsis
-                                  ),
+                                      color: Colors.white,
+                                      fontSize: 16,
+                                      overflow: TextOverflow.ellipsis),
                                 ),
                               ),
                             ),

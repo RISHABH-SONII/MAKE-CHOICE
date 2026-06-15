@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import 'package:make_choice/common%20widgets/commonAppbar.dart';
 
@@ -12,6 +13,7 @@ class VideoPlayWidgets extends StatefulWidget {
 
 class _VideoPlayWidgetsState extends State<VideoPlayWidgets> {
   late YoutubePlayerController _youtubePlayerController;
+  bool _hasError = false;
 
   @override
   void initState() {
@@ -28,11 +30,23 @@ class _VideoPlayWidgetsState extends State<VideoPlayWidgets> {
         controlsVisibleAtStart: true,
         enableCaption: true,
       ),
-    );
+    )..addListener(_playerListener);
+  }
+
+  void _playerListener() {
+    if (_youtubePlayerController.value.hasError) {
+      debugPrint("YoutubePlayer Error: ${_youtubePlayerController.value.errorCode}");
+      if (mounted && !_hasError) {
+        setState(() {
+          _hasError = true;
+        });
+      }
+    }
   }
 
   @override
   void dispose() {
+    _youtubePlayerController.removeListener(_playerListener);
     _youtubePlayerController.dispose();
     super.dispose();
   }
@@ -83,11 +97,53 @@ class _VideoPlayWidgetsState extends State<VideoPlayWidgets> {
           ),
           body: Column(
             children: [
-              // The player widget
-              player,
+              // The player widget or fallback UI
+              _hasError
+                  ? Container(
+                      width: double.infinity,
+                      height: 230,
+                      color: Colors.black,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(
+                            Icons.error_outline,
+                            color: Colors.redAccent,
+                            size: 42,
+                          ),
+                          const SizedBox(height: 10),
+                          const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.0),
+                            child: Text(
+                              "Video playback restricted in embedded player.",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: Colors.white, fontSize: 13),
+                            ),
+                          ),
+                          const SizedBox(height: 15),
+                          ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.red,
+                              foregroundColor: Colors.white,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                            ),
+                            onPressed: () async {
+                              final Uri url = Uri.parse(widget.videoUrl);
+                              if (await canLaunchUrl(url)) {
+                                await launchUrl(url, mode: LaunchMode.externalApplication);
+                              }
+                            },
+                            icon: const Icon(Icons.open_in_new),
+                            label: const Text("Watch on YouTube"),
+                          ),
+                        ],
+                      ),
+                    )
+                  : player,
 
               const SizedBox(height: 20),
-
             ],
           ),
         );

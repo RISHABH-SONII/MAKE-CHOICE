@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:make_choice/common%20widgets/commonAppbar.dart';
 import 'package:make_choice/screen/who_am_i/who_am_i_controller.dart';
-import 'package:make_choice/utils/appColors.dart';
 import 'package:make_choice/utils/appFonts.dart';
 
 class WhoAmIScreen extends StatelessWidget {
@@ -29,7 +28,8 @@ class WhoAmIScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
               child: GridView.builder(
-                shrinkWrap: true, // This is important to ensure the grid wraps to its contents
+                shrinkWrap:
+                    true, // This is important to ensure the grid wraps to its contents
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 1, // 2 items per row
                   mainAxisSpacing: 20,
@@ -52,7 +52,8 @@ class WhoAmIScreen extends StatelessWidget {
                         child: Center(
                           child: Text(
                             controller.gridTexts[index],
-                            style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 18),
+                            style: AppFonts.IBMPlexSans.copyWith(
+                                color: Colors.white, fontSize: 16),
                           ),
                         ),
                       ),

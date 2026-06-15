@@ -71,8 +71,19 @@ class DonationController extends GetxController {
 
   void _startTimer() {
     print("Timer Start");
-    _timer = Timer.periodic(Duration(seconds: 2), (timer) {
-      if (!_hasDonated && DateTime.now().difference(_lastShown) >= Duration(minutes: 1)) {
+    _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
+      if (_hasDonated) {
+        _timer?.cancel();
+        return;
+      }
+
+      // If we are on login/signup, reset the last shown time so we don't spam or show immediately upon leaving.
+      if (Get.currentRoute == Routes.login || Get.currentRoute == Routes.signup) {
+        _lastShown = DateTime.now();
+        return;
+      }
+
+      if (DateTime.now().difference(_lastShown) >= const Duration(minutes: 1)) {
         _showDonationDialog();
       }
     });
@@ -80,101 +91,18 @@ class DonationController extends GetxController {
 
   Future<void> launchPaymentUrl() async {
     final Uri url = Uri.parse('https://www.paypal.com/us/fundraiser/charity/1236165');
-    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-      debugPrint('Could not launch qq $url');
-    } else {
-      debugPrint('Could not launch $url');
-      throw Exception('Could not launch $url');
+    try {
+      if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+        debugPrint('Could not launch $url');
+      }
+    } catch (e) {
+      debugPrint('Exception while launching payment URL: $e');
     }
   }
 
-  void _showDonationDialog() {
-    if (Get.currentRoute != Routes.login && Get.currentRoute != Routes.signup) {
-      _lastShown = DateTime.now();
-
-      Get.dialog(
-        GestureDetector(
-          onTap: () {
-            Get.back();
-          },
-          child: Container(
-            color: Colors.transparent,
-            child: GestureDetector(
-              onTap: () {},
-              child: AlertDialog(
-                contentPadding: EdgeInsets.all(10),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                content: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        GestureDetector(
-                            onTap: () {
-                              Get.back();
-                            },
-                            child: Icon(Icons.cancel)),
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10, bottom: 20),
-                      child: Text(
-                        "Donate to help student",
-                        style: AppFonts.IBMPlexSans.copyWith(fontSize: 20, color: Colors.teal),
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        Get.back();
-                      },
-                      child: Image.asset(
-                        "assets/images/donation.png",
-                        height: 100,
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        _hasDonated = true;
-                        launchPaymentUrl();
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: Container(
-                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), color: Colors.amber),
-                          child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 35),
-                              child: Text(
-                                "Donate",
-                                style: AppFonts.IBMPlexSans.copyWith(fontSize: 14, color: Colors.white),
-                              )),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-        barrierDismissible: false,
-      );
-
-      Future.delayed(const Duration(seconds: 10), () {
-        if (Get.isDialogOpen == true) {
-          Get.back();
-        }
-      });
-    }
-    print("OutSide if ");
-  }
-
-/*
   void _showDonationDialog() {
     _lastShown = DateTime.now();
+    bool dialogDismissed = false;
 
     Get.dialog(
       GestureDetector(
@@ -186,7 +114,7 @@ class DonationController extends GetxController {
           child: GestureDetector(
             onTap: () {},
             child: AlertDialog(
-              contentPadding: EdgeInsets.all(10),
+              contentPadding: const EdgeInsets.all(10),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(15),
               ),
@@ -197,13 +125,14 @@ class DonationController extends GetxController {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       GestureDetector(
-                          onTap: () {
-                            Get.back();
-                          },
-                          child: Icon(Icons.cancel)),
+                        onTap: () {
+                          Get.back();
+                        },
+                        child: const Icon(Icons.cancel),
+                      ),
                     ],
                   ),
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
                   Padding(
                     padding: const EdgeInsets.only(top: 10, bottom: 20),
                     child: Text(
@@ -223,18 +152,23 @@ class DonationController extends GetxController {
                   GestureDetector(
                     onTap: () {
                       _hasDonated = true;
+                      Get.back(); // Dismiss the dialog immediately on click
                       launchPaymentUrl();
                     },
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       child: Container(
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), color: Colors.amber),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
+                          color: Colors.amber,
+                        ),
                         child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 35),
-                            child: Text(
-                              "Donate",
-                              style: AppFonts.IBMPlexSans.copyWith(fontSize: 14, color: Colors.white),
-                            )),
+                          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 35),
+                          child: Text(
+                            "Donate",
+                            style: AppFonts.IBMPlexSans.copyWith(fontSize: 14, color: Colors.white),
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -245,15 +179,18 @@ class DonationController extends GetxController {
         ),
       ),
       barrierDismissible: false,
-    );
+    ).then((_) {
+      dialogDismissed = true;
+    });
 
     Future.delayed(const Duration(seconds: 10), () {
-      if (Get.isDialogOpen == true) {
+      if (!dialogDismissed && Get.isDialogOpen == true) {
         Get.back();
       }
     });
+
+    print("OutSide if ");
   }
-*/
 
   @override
   void onClose() {

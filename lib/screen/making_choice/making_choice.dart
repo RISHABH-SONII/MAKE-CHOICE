@@ -71,7 +71,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:make_choice/common%20widgets/commonAppbar.dart';
 import 'package:make_choice/screen/making_choice/making_choice_controller.dart';
-import 'package:make_choice/utils/appColors.dart';
 import 'package:make_choice/utils/appFonts.dart';
 
 class MakingChoiceScreen extends StatelessWidget {
@@ -99,8 +98,10 @@ class MakingChoiceScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
               child: ListView.builder(
                 shrinkWrap: true, // Allows the ListView to wrap its content
-                physics: NeverScrollableScrollPhysics(), // Prevents inner scrolling inside the ListView
-                itemCount: controller.routeNames.length, // Make sure this matches the length of your lists
+                physics:
+                    NeverScrollableScrollPhysics(), // Prevents inner scrolling inside the ListView
+                itemCount: controller
+                    .routeNames.length, // Make sure this matches the length of your lists
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onTap: () {
@@ -114,13 +115,13 @@ class MakingChoiceScreen extends StatelessWidget {
                           color: controller.colors[index], // Assign color from the list
                           borderRadius: BorderRadius.circular(50),
                         ),
-                        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
-                        child:Center(
+                        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 18),
+                        child: Center(
                           child: Text(
                             controller.gridTexts[index],
                             style: AppFonts.IBMPlexSans.copyWith(
                               color: Colors.white,
-                              fontSize: 20,
+                              fontSize: 16,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
