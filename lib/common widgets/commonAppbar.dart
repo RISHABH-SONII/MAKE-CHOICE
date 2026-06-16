@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:make_choice/routes/routes.dart';
 
 class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   final double toolbarHeight;
@@ -22,23 +24,43 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
         fit: BoxFit.fill,
         width: 180,
       ),
-      /* actions: [
+      actions: [
         Padding(
-          padding: const EdgeInsets.only(right: 18.0),
-          child: GestureDetector(
+          padding: const EdgeInsets.only(right: 22),
+          child: InkWell(
             onTap: () {
-              Get.toNamed(Routes.profile); // Navigate to the profile screen when tapped
+              Get.toNamed(Routes.dashboard);
             },
-            child: CircleAvatar(
-              radius: 16,
-              child: Image.asset("assets/images/main_logo.jpg"),
-              // backgroundImage: profileController.profileImageUrl.isNotEmpty
-              //     ? NetworkImage(profileController.profileImageUrl.value)
-              //     : AssetImage('assets/images/default_profile.png') as ImageProvider,
+            child: Transform.translate(
+              offset: Offset(0, 2),
+              child: Opacity(
+                opacity: 0.7,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.home_outlined,
+                      size: 25,
+                      color: Colors.deepOrange,
+                    ),
+                    Transform.translate(
+                      offset: Offset(0, -4),
+                      child: Text(
+                        'Home',
+                        style: TextStyle(
+                          color: Colors.deepOrange,
+                          fontSize: 12,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
             ),
           ),
-        ),
-      ],*/
+        )
+      ],
     );
   }
 
