@@ -1,0 +1,21 @@
+{% extends 'base-layout.html' %} {% block title %}Issues{% endblock %} {% block
+content %}
+<section class="untree_co-section">
+	<h2 class="text-center">What do you feel when you are uncomfortable?</h2>
+	<p>Select all symptoms that you feel</p>
+	<div class="container">
+		<div class="row">
+			{% for i in range(sym|length) %} {% for j in range(sym[i]|length) %}
+			<ul class="list-nav ul{{ i }}-{{ j }} sym" id="{{ iss[i] }}">
+				{% for k in range(sym[i][j]|length) %}
+				<li>
+					<i class="far fa-square"></i><i class="icon-check2"></i>
+					<b>{{ sym[i][j][k] }}</b>
+				</li>
+				{% endfor %}
+			</ul>
+			{% endfor %} {% endfor %}
+		</div>
+	</div>
+</section>
+{% endblock %}

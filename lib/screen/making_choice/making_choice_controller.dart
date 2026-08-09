@@ -5,6 +5,8 @@ import 'package:make_choice/secure_storage.dart';
 import 'package:make_choice/utils/myUtils.dart';
 
 class MakingChoiceController extends GetxController {
+  var isModernUI = true.obs;
+
   final List<Color> colors = [
     Colors.blue.shade300,
     Colors.red.shade500,

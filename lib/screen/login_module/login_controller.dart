@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:make_choice/routes/routes.dart';
 import 'package:make_choice/secure_storage.dart';
+import 'package:make_choice/utils/myUtils.dart';
 import 'package:make_choice/utils/validations.dart';
 
 import '../../networking/rest_api_client.dart';
@@ -41,11 +42,13 @@ class LoginController extends GetxController {
       "email": email,
       "password": password,
     };
-    await client.loginApi(data).then((value) async {
+    try {
+      final value = await client.loginApi(data);
       showLoader.value = false;
-      if (value.response.statusCode == 200) {
+      final token = value.data.access_token;
+      if (value.response.statusCode == 200 && token != null && token.isNotEmpty) {
         await SecureStorage().writeSecureData("isLogin", "true");
-        await SecureStorage().writeSecureData("token", value.data.access_token.toString());
+        await SecureStorage().writeSecureData("token", token);
         await SecureStorage().writeSecureData("userID", value.data.id.toString());
         await SecureStorage().writeSecureData("email", value.data.email.toString());
         await SecureStorage().writeSecureData("userName", value.data.name.toString());
@@ -56,28 +59,20 @@ class LoginController extends GetxController {
       } else {
         errorText.value = value.data.message ?? 'Login failed';
       }
-    }).onError((error, stackTrace) {
+    } catch (error, stackTrace) {
       showLoader.value = false;
       if (error is DioException) {
-        if (error.response?.statusCode == 403) {
-          print('Status 403');
-          Get.showSnackbar(GetSnackBar(
-            backgroundColor: Colors.red.withOpacity(0.8),
-            duration: Duration(seconds: 3),
-            title: 'Login Error',
-            message: error.response?.data["message"] ?? "Forbidden",
-          ));
-        } else {
-          Get.showSnackbar(GetSnackBar(
-            backgroundColor: Colors.red,
-            duration: Duration(seconds: 3),
-            title: 'Error',
-            message: 'Something went wrong',
-          ));
+        final res = error.response;
+        String? message;
+        if (res != null && res.data is Map) {
+          message = res.data["message"];
         }
+        message ??= error.message ?? "Something went wrong";
+
+        MyUtils.showToast(message: message);
       } else {
         print("Unknown error: $error");
       }
-    });
+    }
   }
 }

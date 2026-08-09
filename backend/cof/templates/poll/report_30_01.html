@@ -1,0 +1,554 @@
+{% extends 'poll/layout.html' %} {% block title %}{{poll.title}} - Report{%
+endblock %}
+{% block style %}
+{{super()}}
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+<style>
+	.reaction.active i {
+		background-color: var(--primary);
+		color: var(--white);
+	}
+</style>
+{% endblock %}
+{% block main %}
+{% set like_counter = poll.member_reactions|selectattr('reaction.name', 'equalto', "like")|list|length %}
+{% set dislike_counter = poll.member_reactions|selectattr('reaction.name', 'equalto', "dislike")|list|length %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<!-- Poll title -->
+			<div class="container mb-4">
+				{% if not poll.is_live and poll.author.role.name != 'admin' %}
+                                  
+                               
+				<h3 class="text-danger"><b>This poll is not live yet</b></h3>
+				{% if like_counter < 10 %}
+				<p>
+					Share this link to your friends to make it live.
+					<b>({{10 - like_counter}} more votes to go live)</b>
+
+				</p>
+				{% else %}
+				<p>Waiting for the poll's author to go live... Share the link below to encourage the author.</p>
+				{% endif %}
+                                         <input id="linkcopy" type="text" value="{{url_for('poll.display_poll', poll_underscore_title=poll.underscore_title,
+						_external=True)}}" ></input>
+
+                                        <button id="btncopy" class="btn btn-primary">Copy</button>
+				
+				{% endif %}
+				<center>
+
+                                         {% if poll.title|length < 10 %}
+                                          
+                                          <p style=" font-size: 4rem;
+                                             font-family: 'Righteous', cursive;
+                                             text-transform: capitalize;
+                                             color: #226dd8;" >{{poll.title}}</p><br>
+       
+                                         {% else %}
+                                          <p style=" font-size: 2rem;
+                                             font-family: 'Righteous', cursive;
+                                             text-transform: capitalize;
+                                             color: #226dd8;" >{{poll.title}}</p><br>
+                                         {% endif %}
+
+                                              
+				<img 
+					src="{{url_for('static', filename='poll_images/' + poll.image)}}"
+					alt="{{poll.title}}"
+					class="img-fluid big"
+                                        style="border-radius: 90%;box-shadow: 4px 2px 30px #616467; width: 60%"
+				/>    </center>
+				{% if not poll.is_live and poll.author.role.name != 'admin' %}
+				<div class="reactions my-4 text-left">
+					<strong class="mr-2">Like the poll?</strong>
+					<button
+						class="text-black border-0 bg-transparent p-0 reaction {{'active' if poll.member_reactions|selectattr('member_id', 'equalto', current_user.id)|selectattr('reaction.name', 'equalto', 'like')|list|length > 0}}"
+						data-reaction="like"
+					>
+						<i class="border rounded fas fa-thumbs-up p-2 hover-primary"></i>
+					</button>
+					<b>
+						{{like_counter}}</b>
+					
+					<button
+						class="text-black border-0 bg-transparent p-0 reaction {{'active' if poll.member_reactions|selectattr('member_id', 'equalto', current_user.id)|selectattr('reaction.name', 'equalto', 'dislike')|list|length > 0}}"
+						data-reaction="dislike"
+					>
+						<i class="border rounded fas fa-thumbs-down p-2 hover-primary"></i>
+					</button>
+					<b> {{dislike_counter}}  </b>
+					
+				</div>
+				{% endif %}
+				<br><br><p style="white-space: pre-line" class="text-justify" id="description">{{poll.description}}</p>
+                                
+			</div>
+				
+			<br>
+			
+                        
+			<!-- Chart -->
+            {% if vote is none %}
+			<h2 style="text-align: center;"> No report to display, this poll was not voted for.</h2> 
+			{% else %}            
+			<div class="container" >
+                                
+                                 
+                                <div style="border-radius: 30px;">
+                           
+                             <center>  <p class="text-white font-weight-bold mb-4" style="font-size: 2rem;background: #f1ad5c;border-radius: 30px;">People's opinion</p></center></div>
+
+				<div class="
+ mb-4" id="pie"></div><br><br>
+
+                                <div style="border-radius: 30px;">
+                           
+                             <center>  <p class="text-white font-weight-bold mb-4" style="font-size: 2rem;background: #f1ad5c;border-radius: 30px;">How various personalities think about it?</p></center></div>
+
+
+				<div class="chart-container mb-4" id="personality-chart"></div><br><br>
+                                 <h3 style=" color:white;background: #ee896c; padding-left: 10px; padding-right: 10px; padding-top: 10px;  padding-bottom: 10px;border-radius:20px">{{ans}}</h3>
+
+				<div class="chart-container mb-4" id="timeline"></div><br><br>
+
+                                <div style="border-radius: 30px;">
+                           
+                             <center>  <p class="text-white font-weight-bold mb-4" style="font-size: 2rem;background: #f1ad5c;border-radius: 30px;"> Global Opinion </p></center></div>
+
+				<div class="chart-container mb-4" id="country-chart"></div><br>
+
+                                
+			</div>
+			{% endif %}
+			
+			
+		</div>
+		<div style="background-color: #e2d7d7;padding: 10px;border-radius: 100px;min-width: fit-content;">
+			<span style="color: black;">Share the poll: </span><a href="{{url_for('poll.display_poll', poll_underscore_title=poll.underscore_title,_external=True)}}">{{url_for('poll.display_poll', poll_underscore_title=poll.underscore_title,_external=True)}}</a>
+		</div>
+	</div>
+</section>
+{% include 'include/share-buttons.html' %} {% endblock %} {% block script %}
+{{super()}}
+
+<script>
+
+let meta = document.querySelector('meta[property="og:image"]');
+let metad = document.querySelector('meta[property="og:description"]');
+console.log(meta.getAttribute("content"));
+meta.setAttribute("content","https://www.makechoice.org/{{url_for('static', filename='poll_images/' + poll.image)}}"); 
+metad.setAttribute("content", "{{poll.title}}");
+</script>
+<script>
+const convertLinks = ( input ) => {
+
+  let text = input;
+  const linksFound = text.match( /(?:www|https?)[^\s]+/g );
+  const aLink = [];
+
+  if ( linksFound != null ) {
+
+    for ( let i=0; i<linksFound.length; i++ ) {
+      let replace = linksFound[i];
+      if ( !( linksFound[i].match( /(http(s?)):\/\// ) ) ) { replace = 'http://' + linksFound[i] }
+      let linkText = replace.split( '/' )[2];
+      if ( linkText.substring( 0, 3 ) == 'www' ) { linkText = linkText.replace( 'www.', '' ) }
+      if ( linkText.match( /vimeo/ ) ) {
+        let vimeoID = replace.split( '/' ).slice(-1)[0];
+        aLink.push( '<div class="video-wrapper"><iframe src="https://player.vimeo.com/video/' + vimeoID + '" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>' )
+      }
+      else {
+        aLink.push( '<a href="' + replace + '" target="_blank">' + linkText + '</a>' );
+      }
+      text = text.split( linksFound[i] ).map(item => { return aLink[i].includes('iframe') ? item.trim() : item } ).join( aLink[i] );
+    }
+    return text;
+
+  }
+  else {
+    return input;
+  }
+}
+
+ const x = document.getElementById('description');
+x.innerHTML = convertLinks(x.innerHTML);
+
+
+</script>
+
+
+
+{% if not poll.is_live %}
+<script>
+
+        let linkcop = document.getElementById('linkcopy')
+        let butcop = document.getElementById('btncopy')
+        butcop.onclick = function(){
+         linkcop.select();
+         document.execCommand('Copy');
+        };
+
+
+	let reactionButtons = document.querySelectorAll("button.reaction");
+	reactionButtons.forEach((reactionButton) => {
+		reactionButton.addEventListener("click", (e) => {
+			let reaction = reactionButton.getAttribute("data-reaction");
+			$.ajax({
+				url: `{{url_for("poll.reaction")}}`,
+				method: "POST",
+				contentType: "application/json",
+				dataType: "json",
+				data: JSON.stringify({
+					reaction: reaction,
+					poll: `{{poll.id}}`,
+				}),
+				success: (result) => {
+					if (result) {
+						window.location.reload()
+					}
+				},
+			});
+		});
+	});
+</script>
+{% endif %}
+
+
+
+
+
+<!-- High Charts -->
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/modules/export-data.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+
+<script>
+
+
+      	let choices = {{poll.votes|map(attribute='choice')|list|safe}}
+	let personalities = {{poll.votes|map(attribute='personality.name')|list|safe}}
+	let countries = {{poll.votes|map(attribute='member.country')|list|safe}}
+     
+        
+	let choicesContent = { a: `{{poll.choice_a}}`, b: `{{poll.choice_b}}` };
+	// Get the unique list of personalities
+	let uniquePersonalities = [...new Set(personalities)];
+	// Get the unique list of countries
+	let uniqueCountries = [...new Set(countries)];
+	// Set the array of object which name is the choice name and the data is an array of number it appears order by unique personalities
+	let personalitiesPoints = [];
+	// Set the array of object which name is the choice name and the data is an array of number it appears order by unique counties
+	let countriesPoints = [];
+        let total = new Array(uniquePersonalities.length);
+        let country_total = new Array(uniqueCountries.length);
+
+        for (let i = 0; i < uniquePersonalities.length; i++) total[i] = 0;
+        for (let i = 0; i < uniqueCountries.length; i++) country_total[i] = 0;
+
+
+		choices.forEach((choice, index) => {
+			
+				dataPersonalityIndex = uniquePersonalities.indexOf(personalities[index]);
+			        dataCountryIndex = uniqueCountries.indexOf(countries[index]);
+                                country_total[dataCountryIndex] += 1; 
+                                total[dataPersonalityIndex] += 1;
+								
+		});
+
+
+
+
+
+	for (const [key, value] of Object.entries(choicesContent)) {
+		name = value;
+		dataPersonality = new Array(uniquePersonalities.length);
+		dataCountry = new Array(uniqueCountries.length);
+		for (let i = 0; i < uniquePersonalities.length; i++) dataPersonality[i] = 0;
+		for (let i = 0; i < uniqueCountries.length; i++) dataCountry[i] = 0;
+               
+		choices.forEach((choice, index) => {
+			if (choice == key) {
+				dataPersonalityIndex = uniquePersonalities.indexOf(personalities[index]);
+				dataCountryIndex = uniqueCountries.indexOf(countries[index]);
+                              
+				dataPersonality[dataPersonalityIndex] += parseFloat(((1 * 100) / total[dataPersonalityIndex]).toFixed(2));
+                                
+				dataCountry[dataCountryIndex] += parseFloat(((1 * 100) / country_total[dataCountryIndex]).toFixed(2));
+
+			}
+		});
+		personalitiesPoints.push({
+			name: name,
+			data: dataPersonality,
+		});
+		countriesPoints.push({
+			name: name,
+			data: dataCountry,
+		});
+	}
+
+
+
+ 
+	let pie = [];
+	choices.forEach((choice) => {
+		pie[`${choice}`] = pie[`${choice}`] ? pie[`${choice}`] + 1 : 1;
+	});
+
+	let pie_points = [];
+	for (const [key, value] of Object.entries(pie)) {
+		pie_points.push({
+			y: parseFloat(((value * 100) / choices.length).toFixed(2)),
+			name: choicesContent[key],
+		});
+	}
+	document.addEventListener("DOMContentLoaded", function () {
+		const pieChart = Highcharts.chart("pie", {
+			chart: {
+				plotBackgroundColor: null,
+				plotBorderWidth: null,
+				plotShadow: false,
+				type: "pie",
+			},
+			title: {
+				text: "Poll Result",
+			},
+			tooltip: {
+				valueSuffix: "% choices",
+
+			},
+			accessibility: {
+				point: {
+					valueSuffix:"%",
+				},
+			},
+			credits: {
+				enabled: false,
+			},
+
+			plotOptions: {
+				pie: {
+					allowPointSelect: true,
+					cursor: "pointer",
+					dataLabels: {
+						enabled: true,
+						format: "<b>{point.name}</b>: {point.percentage:.1f}%",
+					},
+				},
+			},
+			series: [
+				{
+					name: "Percent",
+					colorByPoint: true,
+					data: pie_points,
+				},
+			],
+		});
+              const personalitiesChart = Highcharts.chart("personality-chart", {
+			chart: {
+				type: "bar",
+			},
+			title: {
+				text: "Choices by personality",
+			},
+			xAxis: {
+				categories: uniquePersonalities,
+				title: {
+					text: null,
+				},
+			},
+			yAxis: {
+				allowDecimals: true,
+				min: 0,
+				title: {
+					text: "Number (choices)",
+					align: "high",
+				},
+				labels: {
+					overflow: "justify",
+				},
+			},
+			tooltip: {
+				valueSuffix:"%",
+			},
+			plotOptions: {
+				bar: {
+					allowPointSelect: true,
+					cursor: "pointer",
+					dataLabels: {
+						enabled: true,
+					        format: "{point.y:.1f}%"
+					},
+				},
+			},
+			legend: {
+				borderWidth: 1,
+				backgroundColor:
+					Highcharts.defaultOptions.legend.backgroundColor || "#FFFFFF",
+				shadow: true,
+			},
+			credits: {
+				enabled: false,
+			},
+			series: personalitiesPoints,
+		});
+		const countriesChart = Highcharts.chart("country-chart", {
+			chart: {
+				type: "bar",
+			},
+			title: {
+				text: "Choices by country",
+			},
+			xAxis: {
+				categories: uniqueCountries,
+				title: {
+					text: null,
+				},
+			},
+			yAxis: {
+				allowDecimals: false,
+				min: 0,
+				title: {
+					text: "Number (choices)",
+					align: "high",
+				},
+				labels: {
+					overflow: "justify",
+				},
+			},
+			tooltip: {
+				valueSuffix: " %",
+			},
+			plotOptions: {
+				bar: {
+					allowPointSelect: true,
+					cursor: "pointer",
+					dataLabels: {
+						enabled: true,
+						format: "{point.y:.1f}%"
+					},
+				},
+			},
+			legend: {
+				borderWidth: 1,
+				backgroundColor:
+					Highcharts.defaultOptions.legend.backgroundColor || "#FFFFFF",
+				shadow: true,
+			},
+			credits: {
+				enabled: false,
+			},
+			series: countriesPoints,
+		});
+	});
+</script>
+        
+
+
+
+
+
+
+{% if vote is not none %}
+<script>
+
+
+	let points = []
+	let pi = []
+	let pi_points = []
+	let type = {{personalities|map(attribute='name')|list|safe}}
+	var colors = ["#A588BA","#A588BA","#A588BA","#A588BA","#99C26F","#99C26F","#99C26F","#99C26F","#6FCACB","#6FCACB","#6FCACB","#6FCACB","darkgoldenrod","darkgoldenrod","darkgoldenrod","darkgoldenrod"];
+	console.log("{{customer.test_results}}");
+	{% for result in customer.test_results %}
+	points.push({
+		name: '{{result.date_test_taken.strftime("%d-%b-%y")}}',
+		y: type.indexOf('{{result.personality.name}}'),
+		color: colors[type.indexOf('{{result.personality.name}}')]
+	})
+	pi['{{result.personality.name}}'] = pi['{{result.personality.name}}'] ? pi['{{result.personality.name}}'] + 1 : 1;
+	{% endfor %}
+	for (const [key, value] of Object.entries(pi)) {
+		pi_points.push({
+			y: parseFloat((value * 100 / (points.length)).toFixed(2)),
+			name: key
+		})
+	}
+	document.addEventListener("DOMContentLoaded", function () {
+		const timelineChart = Highcharts.chart("timeline", {
+			chart: {
+				type: "spline",
+			},
+			title: {
+				text: "Personality Timeline",
+			},
+			legend: {
+				enabled: false,
+			},
+			xAxis: {
+				labels: {
+					formatter: function () {
+						if (points && points[this.value] && points[this.value].name) {
+							return points[this.value].name;
+						}
+						return '';
+					},
+				},
+				categories: points.map((p, index) => index)
+			},
+			yAxis: {
+				title: {
+					text: "Personality",
+				},
+				labels: {
+					formatter: function () {
+						// Use categories if available, otherwise return the value
+						if (this.axis && this.axis.categories && this.axis.categories[this.value] !== undefined) {
+							var category = this.axis.categories[this.value];
+							// Handle both string categories and object categories
+							return (typeof category === 'object' && category !== null && category.name) ? category.name : (category || this.value);
+						}
+						return this.value;
+					},
+				},
+				categories: {{personalities|map(attribute='name')|list|safe}},
+			},
+			tooltip: {
+				pointFormat: "<b>{point.category}</b><br/>",
+				shared: true,
+				formatter: function () {
+					if (points && points[this.x] && points[this.x]["name"] && type && type[this.y]) {
+						return points[this.x]["name"] + "<br><b>" + type[this.y] + "</b>";
+					}
+					return '';
+				},
+			},
+			plotOptions: {
+				series: {
+					borderWidth: 5,
+				},
+			},
+			credits: {
+				enabled: false,
+			},
+
+			series: [
+				{
+					name: "personality",
+					data: points,
+				},
+			],
+		});
+	});
+
+</script>
+{% endif %}
+
+</script>
+
+
+
+{% endblock %}

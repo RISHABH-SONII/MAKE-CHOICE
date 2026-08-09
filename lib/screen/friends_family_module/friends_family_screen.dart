@@ -1,201 +1,235 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:make_choice/common%20widgets/commonAppbar.dart';
-import 'package:make_choice/common%20widgets/common_cnfrm_button.dart';
 import 'package:make_choice/screen/friends_family_module/friends_family_controller.dart';
 import 'package:make_choice/utils/appColors.dart';
-import 'package:make_choice/utils/appFonts.dart';
 import 'package:make_choice/utils/strings.dart';
 
-import '../../secure_storage.dart';
-import '../career_module/career_controller.dart';
-
 class FriendsFamilyScreen extends StatelessWidget {
-   FriendsFamilyScreen({super.key});
-
-
+  const FriendsFamilyScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final FriendsFamilyController controller = Get.put(FriendsFamilyController());
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       showInfoDialog(context);
     });
 
     return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FA),
       appBar: CommonAppBar(
         toolbarHeight: 60,
       ),
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context_controller, constraints) {
-            double screenWidth = constraints.maxWidth;
-            double paddingValue = screenWidth * 0.03;
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // Header Title
+              Obx(
+                () => Text(
+                  "${controller.useName.value} ${Strings.frndsFmly}",
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.nunito(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.PrimaryColor,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
 
-            return Padding(
-              padding: EdgeInsets.symmetric(horizontal: paddingValue, vertical: 30),
-              child: Column(
-                children: [
-                  Center(
-                    child: Obx(
-                  ()=> Text(
-                        "${controller.useName.value} ${Strings.frndsFmly}",
-                        style: AppFonts.IBMPlexSans.copyWith(fontWeight: FontWeight.bold, fontSize: screenWidth * 0.05, color: AppColors.PrimaryColor),
+              // Segmented Tab Chips Box
+              Obx(
+                () => Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Colors.grey.shade200),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.03),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
                       ),
-                    ),
+                    ],
                   ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: screenWidth * 0.05),
-                    child: Obx(
-                      () => Container(
+                  child: Row(
+                    children: [
+                      _buildTabChip(
+                        title: Strings.aprvd,
+                        isSelected: controller.selectedType == InviteType.approved,
+                        onTap: () => controller.changeSelectedType(InviteType.approved),
+                      ),
+                      _buildTabChip(
+                        title: Strings.incmgInvt,
+                        isSelected: controller.selectedType == InviteType.incomingInvite,
+                        onTap: () => controller.changeSelectedType(InviteType.incomingInvite),
+                      ),
+                      _buildTabChip(
+                        title: Strings.sntbym,
+                        isSelected: controller.selectedType == InviteType.sentByMe,
+                        onTap: () => controller.changeSelectedType(InviteType.sentByMe),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Send Invite Card (Shown for Approved & SentByMe)
+              Obx(
+                () => controller.selectedType == InviteType.approved || controller.selectedType == InviteType.sentByMe
+                    ? Container(
+                        padding: const EdgeInsets.all(18),
+                        margin: const EdgeInsets.only(bottom: 20),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          color: AppColors.PrimaryColor,
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.04),
+                              blurRadius: 10,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
+                          border: Border.all(color: Colors.grey.shade200),
                         ),
-                        child: Padding(
-                          padding: EdgeInsets.all(screenWidth * 0.03),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              CommonConfirmButton(
-                                text: Strings.aprvd,
-                                onTap: () {
-                                  controller.changeSelectedType(InviteType.approved);
-                                },
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: Colors.white),
-                                  color: controller.selectedType == InviteType.approved ? Colors.green : AppColors.PrimaryColor,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Send Compatibility Invite",
+                              style: GoogleFonts.nunito(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                                color: const Color(0xFF2D3748),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            TextField(
+                              controller: controller.emailController,
+                              style: GoogleFonts.nunito(fontSize: 14, color: const Color(0xFF2D3748)),
+                              decoration: InputDecoration(
+                                prefixIcon: const Icon(Icons.email_outlined, color: AppColors.PrimaryColor, size: 20),
+                                hintText: "Enter email address",
+                                hintStyle: GoogleFonts.nunito(color: Colors.grey.shade400, fontSize: 14),
+                                filled: true,
+                                fillColor: const Color(0xFFF8FAFC),
+                                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide(color: Colors.grey.shade200),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: const BorderSide(color: AppColors.PrimaryColor, width: 1.5),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide(color: Colors.grey.shade200),
                                 ),
                               ),
-                              CommonConfirmButton(
-                                text: Strings.incmgInvt,
-                                onTap: () {
-                                  controller.changeSelectedType(InviteType.incomingInvite);
-                                },
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: Colors.white),
-                                  color: controller.selectedType == InviteType.incomingInvite ? Colors.green : AppColors.PrimaryColor,
-                                ),
-                              ),
-                              CommonConfirmButton(
-                                text: Strings.sntbym,
-                                onTap: () {
-                                  controller.changeSelectedType(InviteType.sentByMe);
-                                },
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: Colors.white),
-                                  color: controller.selectedType == InviteType.sentByMe ? Colors.green : AppColors.PrimaryColor,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Obx(
-                    () => controller.selectedType == InviteType.approved || controller.selectedType == InviteType.sentByMe
-                        ? Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              TextField(
-                                controller: controller.emailController,
-                                decoration: InputDecoration(
-                                  labelStyle: const TextStyle(color: AppColors.PrimaryColor), // Label text color
-                                  hintText: "Email address", // Set hint text if required
-                                  hintStyle: const TextStyle(color: Colors.grey), // Hint text color
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                    borderSide: const BorderSide(color: AppColors.PrimaryColor), // Border color
-                                  ),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                    borderSide: const BorderSide(color: AppColors.PrimaryColor), // Focused border color
-                                  ),
-                                  enabledBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                    borderSide: const BorderSide(color: AppColors.PrimaryColor), // Enabled border color
-                                  ),
-                                ),
-                                cursorColor: AppColors.PrimaryColor, // Cursor color
-                              ),
-                              SizedBox(height: screenWidth * 0.05),
-                              InkWell(
-                                onTap: () {
-                                  controller.inviteSendApi();
-                                },
-                                child: Container(
-                                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: AppColors.PrimaryColor),
-                                  child: const Padding(
-                                    padding: EdgeInsets.all(12.0),
-                                    child: Text(
-                                      "Send Invite",
-                                      style: TextStyle(color: Colors.white),
+                              cursorColor: AppColors.PrimaryColor,
+                            ),
+                            const SizedBox(height: 14),
+                            Obx(
+                              () => SizedBox(
+                                width: double.infinity,
+                                height: 46,
+                                child: ElevatedButton(
+                                  onPressed: controller.isSendingInvite.value
+                                      ? null
+                                      : () {
+                                          controller.inviteSendApi();
+                                        },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: AppColors.PrimaryColor,
+                                    disabledBackgroundColor: AppColors.PrimaryColor.withOpacity(0.6),
+                                    elevation: 2,
+                                    shadowColor: AppColors.PrimaryColor.withOpacity(0.3),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
                                     ),
                                   ),
+                                  child: controller.isSendingInvite.value
+                                      ? const SizedBox(
+                                          width: 20,
+                                          height: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2.5,
+                                            color: Colors.white,
+                                          ),
+                                        )
+                                      : Row(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: [
+                                            const Icon(Icons.send_rounded, color: Colors.white, size: 18),
+                                            const SizedBox(width: 8),
+                                            Text(
+                                              "Send Invite",
+                                              style: GoogleFonts.nunito(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w800,
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
                                 ),
                               ),
-                            ],
-                          )
-                        : const SizedBox(),
-                  ),
-                  SizedBox(height: screenWidth * 0.05),
-                  /* Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.only(top: screenWidth * 0.05),
-                      child: SingleChildScrollView(
-                        child: Obx(() {
-                          return controller.getSelectedTypeText();
-                        }),
-                      ),
-                    ),
-                  ),*/
-                  GetBuilder<FriendsFamilyController>(builder: (
-                    context_controller,
-                  ) {
-                    return Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.only(top: screenWidth * 0.05),
-                        child: SingleChildScrollView(
-                          child: Obx(() {
-                            return controller.getSelectedTypeText(context);
-                          }),
+                            ),
+                          ],
                         ),
-                      ),
-                    );
-                  }),
-                  // Center(
-                  //   child: InkWell(
-                  //     onTap: () {
-                  //       print("on click");
-                  //       Navigator.push(
-                  //           context,
-                  //           MaterialPageRoute(
-                  //             builder: (context) => FriendsFamilyGraphScreen(),
-                  //           ));
-                  //     },
-                  //     child: Container(
-                  //       decoration: BoxDecoration(gradient: const LinearGradient(colors: [Colors.red, Colors.green]), borderRadius: BorderRadius.circular(20)),
-                  //       child: Padding(
-                  //         padding: const EdgeInsets.all(2.0),
-                  //         child: Container(
-                  //           alignment: Alignment.center,
-                  //           width: 100,
-                  //           height: 30,
-                  //           decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
-                  //           child: const Text("Show"),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
-                ],
+                      )
+                    : const SizedBox.shrink(),
               ),
-            );
-          },
+
+              // List Content Area
+              GetBuilder<FriendsFamilyController>(
+                builder: (context_controller) {
+                  return Obx(() {
+                    return controller.getSelectedTypeText(context);
+                  });
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTabChip({
+    required String title,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+          decoration: BoxDecoration(
+            color: isSelected ? AppColors.PrimaryColor : Colors.transparent,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Text(
+            title,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.nunito(
+              fontSize: 12,
+              fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+              color: isSelected ? Colors.white : const Color(0xFF718096),
+            ),
+          ),
         ),
       ),
     );
@@ -206,47 +240,85 @@ class FriendsFamilyScreen extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text(
-            "Info",
-            style: TextStyle(color: AppColors.PrimaryColor),
-          ),
-          content: Text(
-            "In this section you can check compatibility with your friends and family by sending requests and accepting requests from them.",
-            style: AppFonts.Nunnito.copyWith(fontSize: 14, color: AppColors.PrimaryColor),
-          ),
+        return Dialog(
           shape: RoundedRectangleBorder(
-            side: const BorderSide(
-              color: AppColors.PrimaryColor, // Set the border color here
-              width: 2.0, // Set the border width here
-            ),
-            borderRadius: BorderRadius.circular(12), // Optional: rounded corners
+            borderRadius: BorderRadius.circular(24),
           ),
-          actions: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+          elevation: 8,
+          backgroundColor: Colors.white,
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                InkWell(
-                  onTap: () {
-                    Get.back();
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      color: AppColors.PrimaryColor,
+                // Info Icon Header
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppColors.PrimaryColor.withOpacity(0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.info_outline_rounded,
+                    color: AppColors.PrimaryColor,
+                    size: 32,
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                // Dialog Title
+                Text(
+                  "Friends & Family",
+                  style: GoogleFonts.nunito(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF2D3748),
+                  ),
+                ),
+                const SizedBox(height: 10),
+
+                // Dialog Description Text
+                Text(
+                  "In this section you can check compatibility with your friends and family by sending requests and accepting requests from them.",
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.nunito(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF4A5568),
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 22),
+
+                // Action Button
+                SizedBox(
+                  width: double.infinity,
+                  height: 44,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Get.back();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.PrimaryColor,
+                      elevation: 2,
+                      shadowColor: AppColors.PrimaryColor.withOpacity(0.3),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(22),
+                      ),
                     ),
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 30, vertical: 8),
-                      child: Text(
-                        "OK",
-                        style: TextStyle(color: Colors.white),
+                    child: Text(
+                      "Got It",
+                      style: GoogleFonts.nunito(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
                       ),
                     ),
                   ),
                 ),
               ],
             ),
-          ],
+          ),
         );
       },
     );

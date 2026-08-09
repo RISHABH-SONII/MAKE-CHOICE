@@ -1,0 +1,157 @@
+{% extends 'corporate-admin/layout.html' %} {% block title %}Tests taken by {{user_name}}{% endblock %} {% block main_title %}Tests taken by {{user_name}}{% endblock %} {% block main %}
+<style>
+    .btn{
+        color: #3E00FF;
+        background-color: #B5FFD9 ;
+    
+    }
+    </style>
+    
+
+<div class="table-responsive">
+    <table class="table">
+        <thead class="thead-dark">
+            <tr>
+                <th>#</th>
+                <th>Date Quiz Taken</th>
+                <!-- <th>User Email</th> -->
+                <!-- <th>User </th> -->
+                <!-- <th>Mood</th> -->
+                <!-- <th>Personality Code</th> -->
+                <th>Personality</th>
+                <!-- <th>Category</th> -->
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users_list %}
+            <tr>
+                <td>{{loop.index}}</td>
+                <td>
+                    <!-- <a href="{{url_for('test.result', result_id=user['test_id'])}}" class="btn btn-primary p-2 h3 ">{{user['date'].strftime("%m-%d-%Y")}}</a> -->
+                    {{user['date'].strftime("%m-%d-%Y")}}
+                </td>
+                <!-- <td><a
+					href="{{url_for('corporate.compatibility', user_id=user['member_id'])}}"
+					>{{user['email']}}</a
+				></td>
+				 -->
+                <!-- <td>
+					<a
+						href="{{url_for('corporate.compatibility', user_id=user['member_id'])}}" class="btn btn-primary p-2 h3 px-3">
+						{{user.member_id}}
+					</a>
+                </td> -->
+                <!-- <td>{{user['mood']}}</td> -->
+                <!-- <td>{{user['personality_code']}}</td> -->
+                <td><a class="btn p-2 h3 px-3 " href="{{url_for('personality.display_personality',category_name=user['personality_cat_name'].lower(), personality_name=user['personality_name'].lower())}}">
+					{{user['personality_name']|capitalize}}
+				</a></td>
+                <!-- <td>{{user['personality_cat_name']}}</td> -->
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %} {% block script %} {{super()}} {% if tests|length > 0 %}
+<!-- High Charts -->
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/modules/export-data.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+
+<script>
+    // let categories = [];
+    // {% for category in categories %}
+    // categories.push({
+    // 	id: {{category.id}},
+    // 	name: `{{category.name}}`,
+    // });
+    // {% endfor %}
+    // // We need the month and the total number of tests of each category
+    // let tests = [];
+    // {% for test in tests %}
+    // tests.push({
+    // 	categoryId: {{test.personality.category_id}},
+    // 	time: `{{test.date_test_taken.strftime("%m-%Y")}}`,
+    // });
+    // {% endfor %}
+    // // We need the category index and the number of tests of each category
+    // let personalitiesPoints = [];
+    // let timeline = [... new Set(tests.map(test => test.time))]
+    // categories.forEach((category, index) => {
+    // 	personalitiesPoints.push({
+    // 		name: category.name,
+    // 		data: timeline.map(t => 0)
+    // 	})
+    // })
+    // tests.forEach((test) => {
+    // 	categoryIndex = categories.findIndex(
+    // 		(category) => category.id == test.categoryId
+    // 	);
+    // 	personalitiesPoints[categoryIndex].data[timeline.indexOf(test.time)] += 1
+    // });
+    // $(document).ready(function () {
+    // 	Highcharts.chart("personality-chart", {
+    // 		chart: {
+    // 			type: "column",
+    // 		},
+    // 		title: {
+    // 			text: "Company Personality Insight",
+    // 		},
+    // 		xAxis: {
+    // 			title: {
+    // 				text: "Time"
+    // 			},
+    // 			labels: {
+    // 				formatter: function() {
+    // 					return "<b>" + timeline[this.value] + "</b>"
+    // 				}
+    // 			},
+    // 			categories: timeline.map((t, index) => index)
+    // 		},
+    // 		yAxis: {
+    // 			allowDecimals: false,
+    // 			min: 0,
+    // 			title: {
+    // 				text: "Number",
+    // 			},
+    // 			labels: {
+    // 				formatter: function() {
+    // 					return "<b>" + this.value + "</b>"
+    // 				}
+    // 			}
+    // 		},
+    // 		tooltip: {
+    // 			formatter: function () {
+    // 				if (this.y > 1) {
+    // 				return (
+    // 					"<b>" +
+    // 					timeline[this.x]+
+    // 					"</b><br/><span class='text-uppercase'>" +
+    // 					this.series.name +
+    // 					"</span><br/>" +
+    // 					"Total: " + this.y + " employees"
+    // 				);}
+    // 				else {
+    // 					return (
+    // 					"<b>" +
+    // 					timeline[this.x]+
+    // 					"</b><br/><span class='text-uppercase'>" +
+    // 					this.series.name +
+    // 					"</span><br/>" +
+    // 					"Total: " + this.y + " employee");
+    // 				}
+    // 			},
+    // 		},
+
+    // 		plotOptions: {
+    // 			column: {
+    // 				stacking: "normal",
+    // 			},
+    // 		},
+    // 		series: personalitiesPoints,
+    // 	});
+    // });
+</script>
+{% endif %} {% endblock %}

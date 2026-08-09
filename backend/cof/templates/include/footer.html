@@ -1,0 +1,196 @@
+<style>
+    .site-footer.mc-footer {
+        background: linear-gradient(180deg, #f6f9ff 0%, #eef4ff 100%);
+        border-top: 1px solid #dbe7ff;
+        color: #5a6786;
+        padding: 56px 0 26px;
+    }
+
+    .mc-footer .widget {
+        margin-bottom: 28px;
+    }
+
+    .mc-footer .widget h3 {
+        font-size: 1rem;
+        margin-bottom: 14px;
+        color: #1e2f54;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+    }
+
+    .mc-footer .widget p,
+    .mc-footer .widget address,
+    .mc-footer .widget .links li a {
+        color: #5a6786;
+        line-height: 1.62;
+    }
+
+    .mc-footer .widget .links {
+        width: auto;
+        max-width: 230px;
+    }
+
+    .mc-footer .widget .links li {
+        margin-bottom: 8px;
+    }
+
+    .mc-footer a {
+        color: #2e63de;
+        text-decoration: none;
+        transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .mc-footer a:hover {
+        color: #1f4fbf;
+        text-decoration: underline;
+    }
+
+    .mc-footer .brand-logo {
+        object-fit: cover;
+        object-position: center;
+        height: 50px;
+        width: 200px;
+        margin-bottom: 10px;
+    }
+
+    .mc-footer .brand-copy {
+        max-width: 360px;
+        font-size: 0.93rem;
+        margin-bottom: 0.7rem;
+    }
+
+    .mc-footer .nonprofit-badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #1e2f54;
+        background: #fff;
+        border: 1px solid #c5d8f5;
+        border-radius: 999px;
+        padding: 0.35rem 0.75rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .mc-footer .social li a {
+        width: 34px;
+        height: 34px;
+        background: #3d6fe8;
+        box-shadow: 0 3px 10px rgba(48, 92, 200, 0.24);
+    }
+
+    .mc-footer .social li a:hover {
+        background: #2858cb;
+        transform: translateY(-1px);
+    }
+
+    .mc-footer .copyright {
+        border-top: 1px solid #dbe7ff;
+        margin-top: 20px;
+        padding-top: 18px;
+        font-size: 0.88rem;
+        color: #6b7895;
+    }
+
+    @media (max-width: 991.98px) {
+        .site-footer.mc-footer {
+            padding-top: 40px;
+        }
+    }
+</style>
+<footer class="site-footer mc-footer">
+    <div class="footer-dots"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="widget">
+                    <img class="big brand-logo" src="{{url_for('static', filename='images/main_logo.png')}}" alt="Changing Our Futures logo" />
+                    <span class="nonprofit-badge">501(c)(3) · EIN 47-1878490</span>
+                    <p class="brand-copy">
+                        <strong>Changing Our Futures</strong> (MakeChoice.org) is a tax-exempt nonprofit helping communities through mentorship, education, and food security since 2014.
+                    </p>
+                    <p class="brand-copy mb-0">
+                        Contributions are tax-deductible to the extent permitted by law.
+                        <a href="https://www.guidestar.org/profile/47-1878490" target="_blank" rel="noopener noreferrer">View our GuideStar profile</a>.
+                    </p>
+                </div>
+
+                <div class="widget">
+                    <ul class="list-unstyled social">
+                        <li>
+                            <a href="https://twitter.com/makechoiceorg" target="_blank" rel="noopener noreferrer" aria-label="MakeChoice on X"><span class="icon-twitter"></span></a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/_make_choice_" title="Instagram" target="_blank" rel="noopener noreferrer" aria-label="MakeChoice on Instagram">
+                                <svg style="width: 14px; height: 14px; fill: currentColor; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/ChangingOurFutures" target="_blank" rel="noopener noreferrer" aria-label="MakeChoice on Facebook"><span class="icon-facebook"></span></a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/company/makechoice" target="_blank" rel="noopener noreferrer" aria-label="MakeChoice on LinkedIn"><span class="icon-linkedin"></span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-2 ml-auto">
+                <div class="widget">
+                    <h3>Programs</h3>
+                    <ul class="list-unstyled float-left links">
+                        <li><a href="{{ url_for('home.index') }}#programs">Community programs</a></li>
+                        <li><a href="{{ url_for('home.board') }}">Board of advisors</a></li>
+                        <li><a href="{{ url_for('home.donors') }}">Donor hall of fame</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-2 ml-auto">
+                <div class="widget">
+                    <h3>Support us</h3>
+                    <ul class="list-unstyled float-left links">
+                        <li><a href="{{ url_for('home.donate') }}">Donate</a></li>
+                        <li><a href="https://www.guidestar.org/profile/47-1878490" target="_blank" rel="noopener noreferrer">GuideStar</a></li>
+                        <li><a href="{{ url_for('home.contact') }}">Contact &amp; volunteer</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-2">
+                <div class="widget">
+                    <h3>Resources</h3>
+                    <ul class="list-unstyled float-left links">
+                        <li><a href="{{ url_for('personality.index') }}">Personality types</a></li>
+                        <li><a href="{{ url_for('home.otherGoodWeb') }}" target="_blank">Recommended websites</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-2">
+                <div class="widget">
+                    <h3>Contact</h3>
+                    <ul class="list-unstyled links mb-4">
+                        <li><span class="mt-1 icon-location_on mr-2"></span>32108 Alvarado Blvd #331, Union City, CA 94587</li>
+                        <li style=" width: 200px;"><span class="mt-1 icon-call mr-2"></span><a href="tel:+19256218636">(925) 621-8636</a></li>
+                        <li style=" width: 200px;">
+                            <span class="mt-1 icon-envelope mr-2"></span><a href="mailto:admin@makechoice.org">admin@makechoice.org</a>
+                        </li>
+                        <li><span class="mt-1 icon-description mr-2"></span><a href="{{ url_for('home.terms_of_service') }}">Terms of Service</a></li>
+                        <li><span class="mt-1 icon-privacy_tip mr-2"></span><a href="{{ url_for('home.privacy_policy') }}">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row copyright">
+            <div class="col-12 text-center">
+                <p>
+                    &copy;
+                    <script>document.write(new Date().getFullYear());</script>
+                    Changing Our Futures (MakeChoice.org). 501(c)(3) nonprofit. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>

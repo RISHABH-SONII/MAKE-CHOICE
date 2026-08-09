@@ -1,0 +1,120 @@
+@font-face {
+  font-family: 'icomoon';
+  src:  url('fonts/icomoon.eot?8h3unp');
+  src:  url('fonts/icomoon.eot?8h3unp#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?8h3unp') format('truetype'),
+    url('fonts/icomoon.woff?8h3unp') format('woff'),
+    url('fonts/icomoon.svg?8h3unp#icomoon') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'icomoon' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-comment:before {
+  content: "\f0e5";
+}
+.icon-twitter:before {
+  content: "\f099";
+}
+.icon-facebook:before {
+  content: "\f09a";
+}
+.icon-facebook-f:before {
+  content: "\f09a";
+}
+.icon-linkedin:before {
+  content: "\f0e1";
+}
+.icon-instagram:before {
+  content: "\f16d";
+}
+.icon-question:before {
+  content: "\f128";
+}
+.icon-user:before {
+  content: "\f007";
+}
+.icon-film:before {
+  content: "\f008";
+}
+.icon-map-marker:before {
+  content: "\f041";
+}
+.icon-leaf:before {
+  content: "\f06c";
+}
+.icon-globe:before {
+  content: "\f0ac";
+}
+.icon-money:before {
+  content: "\f0d6";
+}
+.icon-envelope:before {
+  content: "\f0e0";
+}
+.icon-shield:before {
+  content: "\f132";
+}
+.icon-graduation-cap:before {
+  content: "\f19d";
+}
+.icon-mortar-board:before {
+  content: "\f19d";
+}
+.icon-paw:before {
+  content: "\f1b0";
+}
+.icon-heartbeat:before {
+  content: "\f21e";
+}
+.icon-venus:before {
+  content: "\f221";
+}
+.icon-balance-scale:before {
+  content: "\f24e";
+}
+.icon-play_circle_outline:before {
+  content: "\e900";
+}
+.icon-call:before {
+  content: "\e905";
+}
+.icon-location_on:before {
+  content: "\e906";
+}
+.icon-airplanemode_on:before {
+  content: "\e901";
+}
+.icon-keyboard_arrow_down:before {
+  content: "\e907";
+}
+.icon-restaurant:before {
+  content: "\e902";
+}
+.icon-check:before {
+  content: "\e908";
+}
+.icon-people_outline:before {
+  content: "\e903";
+}
+.icon-family_restroom:before {
+  content: "\e904";
+}
+.icon-hammer2:before {
+  content: "\e9a8";
+}

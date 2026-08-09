@@ -20,10 +20,7 @@ class AboutMeController extends GetxController {
     try {
       isLoading(true);
 
-      // SIMULATING NETWORK DELAY
-
-       dashboardController.getUserDetailApi();
-      await Future.delayed(const Duration(seconds: 2));
+      await dashboardController.getUserDetailApi();
       // MOCK API RESPONSE (Replace this block with actual http.get call)
       // final response = await http.get(Uri.parse('YOUR_API_URL'));
       // if (response.statusCode == 200) { ... }

@@ -1,155 +1,209 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:make_choice/common%20widgets/commonAppbar.dart';
 import 'package:make_choice/routes/routes.dart';
 import 'package:make_choice/screen/choice_screen/choice_controller.dart';
 import 'package:make_choice/utils/appColors.dart';
-import 'package:make_choice/utils/appFonts.dart';
 import 'package:make_choice/utils/strings.dart';
 
 class ChoiceScreen extends StatelessWidget {
   ChoiceScreen({Key? key}) : super(key: key);
   final controller = Get.put(ChoiceController());
   final ScrollController _scrollController = ScrollController();
+  bool _listenerAttached = false;
 
   @override
   Widget build(BuildContext context) {
-    _scrollController.addListener(() {
-      if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
-        if (controller.pageCount.value > 0 && !controller.isLoadingAtBottom.value) {
-          controller.getAllDataApi();
+    if (!_listenerAttached) {
+      _listenerAttached = true;
+      _scrollController.addListener(() {
+        if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
+          if (controller.pageCount.value > 0 && !controller.isLoadingAtBottom.value) {
+            controller.getAllDataApi();
+          }
         }
-      }
-    });
+      });
+    }
 
     return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FA),
       appBar: CommonAppBar(
         toolbarHeight: 60,
       ),
-      body: Obx(() {
-        return SingleChildScrollView(
-          controller: _scrollController, // Attach the scroll controller
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                Strings.choiceRx,
-                style: AppFonts.IBMPlexSans.copyWith(
-                  fontSize: 35,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.PrimaryColor,
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                child: Container(
-                  height: 180,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: AppColors.PrimaryColor,
-                    borderRadius: BorderRadius.circular(15),
+      body: RefreshIndicator(
+        color: AppColors.PrimaryColor,
+        onRefresh: () async {
+          await controller.refreshData();
+        },
+        child: Obx(() {
+          return SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            controller: _scrollController,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 12),
+                Center(
+                  child: Text(
+                    Strings.choiceRx,
+                    style: GoogleFonts.nunito(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.PrimaryColor,
+                    ),
                   ),
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Column(
-                          children: [
-                            Text(
-                              Strings.allYurAnsQues,
-                              maxLines: 2,
-                              style: AppFonts.IBMPlexSans.copyWith(
-                                color: Colors.white,
-                                fontSize: 30,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            Text(
-                              Strings.ans,
-                              maxLines: 2,
-                              style: AppFonts.IBMPlexSans.copyWith(
-                                color: Colors.white,
-                                fontSize: 30,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
+                ),
+                const SizedBox(height: 12),
+
+                // Hero Banner Card
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          AppColors.PrimaryColor,
+                          AppColors.PrimaryColor.withOpacity(0.85),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
                       ),
-                      GestureDetector(
-                        onTap: () {
-                          Get.toNamed(Routes.postQuestion);
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(5),
-                            ),
-                            width: double.infinity,
-                            height: 50,
-                            child: Center(child: Text(Strings.askQues, style: TextStyle(color: AppColors.PrimaryColor))),
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.PrimaryColor.withOpacity(0.25),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          "All Your Questions Answered",
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.nunito(
+                            color: Colors.white,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800,
+                            height: 1.2,
                           ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 16),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: ElevatedButton.icon(
+                            onPressed: () {
+                              Get.toNamed(Routes.postQuestion);
+                            },
+                            icon: const Icon(Icons.add_circle_outline_rounded, color: AppColors.PrimaryColor, size: 20),
+                            label: Text(
+                              Strings.askQues,
+                              style: GoogleFonts.nunito(
+                                color: AppColors.PrimaryColor,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              elevation: 2,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(24),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
+                const SizedBox(height: 16),
 
-              // Choices as buttons using Wrap and GestureDetector
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Wrap(
-                  spacing: 8.0,
-                  runSpacing: 10.0,
-                  alignment: WrapAlignment.center,
-                  children: List.generate(controller.choices.length, (index) {
-                    return Obx(() => GestureDetector(
-                          onTap: () {
-                            controller.updateIndex(index); // Update selected index
-                          },
-                          child: MouseRegion(
-                            onEnter: (event) => controller.updateIndex(index),
-                            onExit: (event) => controller.updateIndex(controller.selectedIndex.value),
-                            child: Container(
-                              margin: EdgeInsets.symmetric(horizontal: 5),
-                              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                // Horizontal Filter Tabs
+                SizedBox(
+                  height: 42,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    itemCount: controller.choices.length,
+                    itemBuilder: (context, index) {
+                      return Obx(() {
+                        final isSelected = controller.selectedIndex.value == index;
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 10),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(20),
+                            onTap: () {
+                              controller.updateIndex(index);
+                            },
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
                               decoration: BoxDecoration(
-                                color: controller.selectedIndex.value == index ? AppColors.PrimaryColor : Colors.white,
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: Colors.grey.shade300),
+                                color: isSelected ? AppColors.PrimaryColor : Colors.white,
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(
+                                  color: isSelected ? AppColors.PrimaryColor : Colors.grey.shade300,
+                                  width: 1.5,
+                                ),
+                                boxShadow: isSelected
+                                    ? [
+                                        BoxShadow(
+                                          color: AppColors.PrimaryColor.withOpacity(0.3),
+                                          blurRadius: 6,
+                                          offset: const Offset(0, 2),
+                                        ),
+                                      ]
+                                    : [],
                               ),
                               child: Text(
                                 controller.choices[index],
-                                style: TextStyle(
-                                  color: controller.selectedIndex.value == index ? Colors.white : AppColors.PrimaryColor,
-                                  fontWeight: FontWeight.bold,
+                                style: GoogleFonts.nunito(
+                                  color: isSelected ? Colors.white : const Color(0xFF4A5568),
+                                  fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                                  fontSize: 14,
                                 ),
                               ),
                             ),
                           ),
-                        ));
-                  }),
+                        );
+                      });
+                    },
+                  ),
                 ),
-              ),
+                const SizedBox(height: 14),
 
-              _buildContentForSelectedIndex(controller.selectedIndex.value),
+                // Selected Content
+                _buildContentForSelectedIndex(controller.selectedIndex.value),
 
-              if (controller.isLoadingAtBottom.value) _buildLoadingIndicator(),
+                if (controller.isLoadingAtBottom.value) _buildLoadingIndicator(),
 
-              // Display "No data found" if no data is available and not loading
-              if (!controller.showLoader.value && controller.dataPostList.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Text('No data found', style: TextStyle(fontSize: 18, color: Colors.grey)),
-                ),
-            ],
-          ),
-        );
-      }),
+                if (!controller.showLoader.value && controller.dataPostList.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Column(
+                      children: [
+                        Icon(Icons.forum_outlined, size: 48, color: Colors.grey.shade400),
+                        const SizedBox(height: 8),
+                        Text(
+                          'No data found',
+                          style: GoogleFonts.nunito(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.grey.shade600),
+                        ),
+                      ],
+                    ),
+                  ),
+                const SizedBox(height: 16),
+              ],
+            ),
+          );
+        }),
+      ),
     );
   }
 
@@ -167,524 +221,352 @@ class ChoiceScreen extends StatelessWidget {
         return unAnswerWidget();
       default:
         return Container(
-          padding: EdgeInsets.all(20),
-          child: Text("Default Section"),
+          padding: const EdgeInsets.all(20),
+          child: const Text("Default Section"),
         );
     }
   }
 
   Widget _buildLoadingIndicator() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20),
+    return const Padding(
+      padding: EdgeInsets.symmetric(vertical: 20),
       child: CupertinoActivityIndicator(
         color: AppColors.PrimaryColor,
+        radius: 16,
       ),
     );
   }
 
   Widget forMeWidget() {
     return controller.showLoader.value
-        ? const CupertinoActivityIndicator(
-            color: AppColors.PrimaryColor,
-            radius: 24,
+        ? const Padding(
+            padding: EdgeInsets.all(32),
+            child: Center(
+              child: CupertinoActivityIndicator(
+                color: AppColors.PrimaryColor,
+                radius: 20,
+              ),
+            ),
           )
         : controller.dataPostList.isEmpty
-            ? Center(child: Text("No data found"))
+            ? const SizedBox.shrink()
             : ListView.builder(
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                padding: EdgeInsets.symmetric(horizontal: 20),
+                physics: const NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: controller.dataPostList.length,
                 itemBuilder: (context, index) {
                   if (index < controller.dataPostList.length) {
-                    // Safe index check
                     final answer = controller.dataPostList[index];
-                    return forMeAnswerCard(
+                    return buildQuestionCard(
                       question: answer.content ?? "",
                       answerCount: answer.answers_count ?? 0,
-                      topAnswer: "top Answer",
-                      thumbsUp: 2,
+                      topAnswer: answer.answers?.isNotEmpty == true ? answer.answers![0].content : null,
+                      thumbsUp: 0,
+                      quesID: answer.id,
                     );
-                  } else {
-                    return SizedBox.shrink(); // Avoid invalid index range
                   }
+                  return const SizedBox.shrink();
                 },
               );
   }
 
   Widget allWidget() {
     return controller.showLoader.value
-        ? const CupertinoActivityIndicator(
-            color: AppColors.PrimaryColor,
-            radius: 24,
+        ? const Padding(
+            padding: EdgeInsets.all(32),
+            child: Center(
+              child: CupertinoActivityIndicator(
+                color: AppColors.PrimaryColor,
+                radius: 20,
+              ),
+            ),
           )
         : controller.dataPostList.isEmpty
-            ? Center(child: Text("No data found"))
+            ? const SizedBox.shrink()
             : ListView.builder(
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                padding: EdgeInsets.symmetric(horizontal: 20),
+                physics: const NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: controller.dataPostList.length,
                 itemBuilder: (context, index) {
                   if (index < controller.dataPostList.length) {
                     final data = controller.dataPostList[index];
-                    return data.answers!.isEmpty
-                        ? allAnswerCard(
-                            question: data.content ?? "",
-                            answerCount: data.answers_count ?? 0,
-                            thumbsUp: 1,
-                          )
-                        : allAnswerCard(
-                            question: data.content ?? "",
-                            answerCount: data.answers_count ?? 0,
-                            topAnswer: data.answers![0].content.toString(),
-                            quesID: data.id,
-                            thumbsUp: 1,
-                          );
-                  } else {
-                    return SizedBox.shrink(); // Avoid invalid index range
+                    return buildQuestionCard(
+                      question: data.content ?? "",
+                      answerCount: data.answers_count ?? 0,
+                      topAnswer: data.answers?.isNotEmpty == true ? data.answers![0].content : null,
+                      thumbsUp: 1,
+                      quesID: data.id,
+                    );
                   }
+                  return const SizedBox.shrink();
                 },
               );
   }
 
   Widget newestWidget() {
     return controller.showLoader.value
-        ? const CupertinoActivityIndicator(
-            color: AppColors.PrimaryColor,
-            radius: 24,
+        ? const Padding(
+            padding: EdgeInsets.all(32),
+            child: Center(
+              child: CupertinoActivityIndicator(
+                color: AppColors.PrimaryColor,
+                radius: 20,
+              ),
+            ),
           )
         : controller.dataPostList.isEmpty
-            ? Center(child: Text("No data found"))
+            ? const SizedBox.shrink()
             : ListView.builder(
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                padding: EdgeInsets.symmetric(horizontal: 20),
+                physics: const NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: controller.dataPostList.length,
                 itemBuilder: (context, index) {
                   if (index < controller.dataPostList.length) {
-                    // Safe index check
                     final data = controller.dataPostList[index];
-                    return newestAnswerCard(
+                    return buildQuestionCard(
                       question: data.content ?? "",
                       answerCount: data.answers_count ?? 0,
-                      topAnswer: data.content ?? "",
+                      topAnswer: data.answers?.isNotEmpty == true ? data.answers![0].content : null,
                       thumbsUp: 0,
                       quesID: data.id,
                     );
-                  } else {
-                    return SizedBox.shrink(); // Avoid invalid index range
                   }
+                  return const SizedBox.shrink();
                 },
               );
   }
 
   Widget popularWidget() {
     return controller.showLoader.value
-        ? const CupertinoActivityIndicator(
-            color: AppColors.PrimaryColor,
-            radius: 24,
+        ? const Padding(
+            padding: EdgeInsets.all(32),
+            child: Center(
+              child: CupertinoActivityIndicator(
+                color: AppColors.PrimaryColor,
+                radius: 20,
+              ),
+            ),
           )
         : controller.dataPostList.isEmpty
-            ? Center(child: Text("No data found"))
+            ? const SizedBox.shrink()
             : ListView.builder(
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                padding: EdgeInsets.symmetric(horizontal: 20),
+                physics: const NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: controller.dataPostList.length,
                 itemBuilder: (context, index) {
                   if (index < controller.dataPostList.length) {
-                    // Safe index check
                     final data = controller.dataPostList[index];
-                    return popularAnswerCard(question: data.content ?? "", answerCount: data.answers_count ?? 0, topAnswer: data.answers![0].content.toString(), thumbsUp: 1, quesID: data.id);
-                  } else {
-                    return SizedBox.shrink(); // Avoid invalid index range
+                    return buildQuestionCard(
+                      question: data.content ?? "",
+                      answerCount: data.answers_count ?? 0,
+                      topAnswer: data.answers?.isNotEmpty == true ? data.answers![0].content : null,
+                      thumbsUp: 1,
+                      quesID: data.id,
+                    );
                   }
+                  return const SizedBox.shrink();
                 },
               );
   }
 
   Widget unAnswerWidget() {
     return controller.showLoader.value
-        ? const CupertinoActivityIndicator(
-            color: AppColors.PrimaryColor,
-            radius: 24,
+        ? const Padding(
+            padding: EdgeInsets.all(32),
+            child: Center(
+              child: CupertinoActivityIndicator(
+                color: AppColors.PrimaryColor,
+                radius: 20,
+              ),
+            ),
           )
         : controller.dataPostList.isEmpty
-            ? Center(child: Text("No data found"))
+            ? const SizedBox.shrink()
             : ListView.builder(
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                padding: EdgeInsets.symmetric(horizontal: 20),
+                physics: const NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: controller.dataPostList.length,
                 itemBuilder: (context, index) {
                   if (index < controller.dataPostList.length) {
-                    // Safe index check
-                    final Unanswer = controller.dataPostList[index];
-                    return unAnsweredCard(question: Unanswer.content ?? "", answerCount: Unanswer.answers_count ?? 0, topAnswer: "", thumbsUp: 0, quesID: Unanswer.id);
-                  } else {
-                    return SizedBox.shrink(); // Avoid invalid index range
+                    final data = controller.dataPostList[index];
+                    return buildQuestionCard(
+                      question: data.content ?? "",
+                      answerCount: data.answers_count ?? 0,
+                      topAnswer: null,
+                      thumbsUp: 0,
+                      quesID: data.id,
+                    );
                   }
+                  return const SizedBox.shrink();
                 },
               );
   }
 }
 
-/*
-class ChoiceScreen extends StatelessWidget {
-  ChoiceScreen({Key? key}) : super(key: key);
-  final controller = Get.put(ChoiceController());
+// Reusable Universal Question Card Component
+Widget buildQuestionCard({
+  required String question,
+  required int answerCount,
+  String? topAnswer,
+  int? quesID,
+  int thumbsUp = 0,
+}) {
+  final formattedQuestion = question.trim().isEmpty
+      ? "Question"
+      : question.trim()[0].toUpperCase() + question.trim().substring(1);
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CommonAppBar(
-        toolbarHeight: 60,
+  return GestureDetector(
+    onTap: () {
+      Get.toNamed(Routes.answerQues, arguments: {"scName": "choicerx", "quesID": quesID, "question": question});
+    },
+    child: Card(
+      elevation: 2,
+      shadowColor: Colors.black.withOpacity(0.06),
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
       ),
-      body: SingleChildScrollView(
+      color: Colors.white,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              Strings.choiceRx,
-              style: AppFonts.IBMPlexSans.copyWith(fontSize: 35, fontWeight: FontWeight.bold,color: AppColors.PrimaryColor),
+            // Question Content Header
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                    formattedQuestion,
+                    style: GoogleFonts.nunito(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF2D3748),
+                      height: 1.35,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+
+                // Answer Count Pill Badge
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: AppColors.PrimaryColor.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.chat_bubble_outline_rounded,
+                        size: 14,
+                        color: AppColors.PrimaryColor,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        "$answerCount",
+                        style: GoogleFonts.nunito(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.PrimaryColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              child: Container(
-                height: 180,
+
+            // Top Answer Box (If available)
+            if (topAnswer != null && topAnswer.trim().isNotEmpty) ...[
+              const SizedBox(height: 14),
+              Container(
                 width: double.infinity,
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.PrimaryColor,
-                  borderRadius: BorderRadius.circular(15),
+                  color: const Color(0xFFF7FAFC),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.grey.shade200),
                 ),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Column(
-                        children: [
-                          Text(
-                            Strings.allYurAnsQues,
-                            maxLines: 2,
-                            style: AppFonts.IBMPlexSans.copyWith(
-                              color: Colors.white,
-                              fontSize: 30,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Text(
-                            Strings.ans,
-                            maxLines: 2,
-                            style: AppFonts.IBMPlexSans.copyWith(
-                              color: Colors.white,
-                              fontSize: 30,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        Get.toNamed(Routes.postQuestion);
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                          width: double.infinity,
-                          height: 50,
-                          child: Center(child: Text(Strings.askQues,style: TextStyle(color: AppColors.PrimaryColor),)),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.star_rounded,
+                          color: Colors.amber,
+                          size: 16,
                         ),
+                        const SizedBox(width: 4),
+                        Text(
+                          "Top Answer",
+                          style: GoogleFonts.nunito(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF718096),
+                          ),
+                        ),
+                        const Spacer(),
+                        if (thumbsUp > 0)
+                          Row(
+                            children: [
+                              Icon(Icons.thumb_up_alt_rounded, size: 14, color: Colors.blue.shade600),
+                              const SizedBox(width: 4),
+                              Text(
+                                "$thumbsUp",
+                                style: GoogleFonts.nunito(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.blue.shade600,
+                                ),
+                              ),
+                            ],
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      topAnswer,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.nunito(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF4A5568),
+                        height: 1.3,
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
-
-            // Choices as buttons using Wrap and GestureDetector
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              child: Wrap(
-                spacing: 8.0,
-                runSpacing: 10.0,
-                alignment: WrapAlignment.center,
-                children: List.generate(controller.choices.length, (index) {
-                  return Obx(() => GestureDetector(
-                        onTap: () {
-                          controller.updateIndex(index); // Update selected index
-                          print("Selected index: ${controller.selectedIndex.value}"); // Debugging
-                        },
-                        child: MouseRegion(
-                          onEnter: (event) => controller.updateIndex(index),
-                          onExit: (event) => controller.updateIndex(controller.selectedIndex.value),
-                          child: Container(
-                            margin: EdgeInsets.symmetric(horizontal: 5),
-                            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                            decoration: BoxDecoration(
-                              color: controller.selectedIndex.value == index ?AppColors.PrimaryColor : Colors.white,
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: Colors.grey.shade300),
-                            ),
-                            child: Text(
-                              controller.choices[index],
-                              style: TextStyle(
-                                color: controller.selectedIndex.value == index ? Colors.white : AppColors.PrimaryColor,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ));
-                }),
-              ),
-            ),
-
-            // Display content for the selected index only
-            Obx(() {
-              print("Selected index in ListView: ${controller.selectedIndex.value}"); // Debugging
-              return _buildContentForSelectedIndex(controller.selectedIndex.value);
-            }),
+            ],
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildContentForSelectedIndex(int selectedIndex) {
-    switch (selectedIndex) {
-      case 0:
-        return forMeWidget();
-      case 1:
-        return allWidget();
-      case 2:
-        return newestWidget();
-      case 3:
-        return popularWidget();
-      case 4:
-        return unAnswerWidget();
-      default:
-        return Container(
-          padding: EdgeInsets.all(20),
-          child: Text("Default Section"),
-        );
-    }
-  }
-
-  Widget forMeWidget() {
-    return controller.showLoader.value
-        ? const  CupertinoActivityIndicator(
-      color: AppColors.PrimaryColor,
-      radius: 24,
-    )
-        : ListView.builder(
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            itemCount: controller.dataPostList.length, // Use the length of your model list
-            itemBuilder: (context, index) {
-              final answer = controller.dataPostList[index];
-              return forMeAnswerCard(
-                question: answer.content ?? "",
-                answerCount: answer.answers_count ?? 0,
-                topAnswer: "top Answer",
-                thumbsUp: 2,
-              );
-            },
-          );
-  }
-
-  Widget allWidget() {
-    // Example UI for index 1
-    return controller.showLoader.value
-        ? const CupertinoActivityIndicator(
-      color: AppColors.PrimaryColor,
-      radius: 24,
-    )
-        : ListView.builder(
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            itemCount: controller.dataPostList.length, // Use the length of your model list
-            itemBuilder: (context, index) {
-              final data = controller.dataPostList[index];
-              //final answer = controller.answerList[index];
-              return data.answers!.isEmpty
-                  ? allAnswerCard(
-                      question: data.content ?? "",
-                      answerCount: data.answers_count ?? 0,
-                      thumbsUp: 1,
-                    )
-                  : allAnswerCard(
-                      question: data.content ?? "",
-                      answerCount: data.answers_count ?? 0,
-                      topAnswer: data.answers![0].content.toString(),
-                      quesID: data.id,
-                      thumbsUp: 1,
-                    );
-            },
-          );
-  }
-
-  Widget newestWidget() {
-    // Example UI for index 2
-    return controller.showLoader.value
-        ? const CupertinoActivityIndicator(
-      color: AppColors.PrimaryColor,
-      radius: 24,
-    )
-        : ListView.builder(
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            itemCount: controller.dataPostList.length, // Use the length of your model list
-            itemBuilder: (context, index) {
-              final data = controller.dataPostList[index];
-              final answer = controller.answerList[0];
-              print("ids ::: ${data.id}");
-              return newestAnswerCard(question: data.content ?? "", answerCount: data.answers_count ?? 0, topAnswer: data.content ?? "", thumbsUp: 0, id: data.id);
-            },
-          );
-  }
-
-  Widget popularWidget() {
-    // Example UI for index 3
-    return controller.showLoader.value
-        ? const CupertinoActivityIndicator(
-      color: AppColors.PrimaryColor,
-      radius: 24,
-    )
-        : ListView.builder(
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            itemCount: controller.dataPostList.length, // Use the length of your model list
-            itemBuilder: (context, index) {
-              final data = controller.dataPostList[index];
-              //final answer = controller.answerList[0];
-              return popularAnswerCard(
-                question: data.content ?? "",
-                answerCount: data.answers_count ?? 0,
-                topAnswer: data.answers![0].content.toString(),
-                thumbsUp: 1,
-              );
-            },
-          );
-  }
-
-  Widget unAnswerWidget() {
-    // Example UI for index 4
-    return controller.showLoader.value
-        ? const CupertinoActivityIndicator(
-      color: AppColors.PrimaryColor,
-      radius: 24,
-    )
-        : ListView.builder(
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            itemCount: controller.dataPostList.length,
-            itemBuilder: (context, index) {
-              final Unanswer = controller.dataPostList[index];
-              return unAnsweredCard(
-                question: Unanswer.content ?? "",
-                answerCount: Unanswer.answers_count ?? 0,
-                topAnswer: "",
-                thumbsUp: 0,
-              );
-            },
-          );
-  }
+    ),
+  );
 }
-*/
 
+// Backward-compatible widget functions
 Widget forMeAnswerCard({
   required String question,
   required int answerCount,
   required String topAnswer,
   required int thumbsUp,
 }) {
-  return Card(
-    margin: EdgeInsets.only(bottom: 10),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
-      child: Column(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: AppColors.PrimaryColor,
-            ),
-            width: double.infinity,
-            padding: const EdgeInsets.all(8.0),
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Column(
-                children: [
-                  Text(
-                    question, // Display the dynamic question
-                    style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 16),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.chat_bubble_outline,
-                        size: 20,
-                        color: Colors.white,
-                      ),
-                      SizedBox(width: 5),
-                      Text(
-                        "${answerCount} Answers", // Display dynamic answer count
-                        style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 16),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-          SizedBox(height: 20),
-          Container(
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(15),
-              color: Colors.grey.shade300,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 10.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Column(
-                    children: [
-                      Icon(
-                        Icons.star,
-                        color: Colors.amber,
-                      ),
-                      SizedBox(width: 5),
-                      Text(Strings.topAns),
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.thumb_up_alt),
-                      Text("${thumbsUp}"),
-                    ],
-                  )
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    ),
+  return buildQuestionCard(
+    question: question,
+    answerCount: answerCount,
+    topAnswer: topAnswer,
+    thumbsUp: thumbsUp,
   );
 }
 
@@ -695,103 +577,12 @@ Widget allAnswerCard({
   int? quesID,
   required int thumbsUp,
 }) {
-  return Card(
-    margin: EdgeInsets.only(bottom: 10),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
-      child: Column(
-        children: [
-          GestureDetector(
-            onTap: () {
-              Get.toNamed(Routes.answerQues, arguments: {"scName": "choicerx", "quesID": quesID});
-            },
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: AppColors.PrimaryColor,
-              ),
-              width: double.infinity,
-              padding: const EdgeInsets.all(8.0),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  children: [
-                    Text(
-                      question.toUpperCase(), // Display the dynamic question
-                      style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 14),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.chat_bubble_outline,
-                          size: 20,
-                          color: Colors.white,
-                        ),
-                        SizedBox(width: 5),
-                        Text(
-                          "${answerCount}", // Display dynamic answer count
-                          style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 16),
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            Get.toNamed(Routes.answerQues, arguments: {"scName": "choicerx", "quesID": quesID});
-                          },
-                          child: Text(
-                            " ANSWERS", // Display dynamic answer count
-                            style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          SizedBox(height: 20),
-          Container(
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(15),
-              color: Colors.grey.shade300,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 10.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Column(
-                    children: [
-                      Icon(
-                        Icons.star,
-                        color: Colors.amber,
-                      ),
-                      SizedBox(width: 5),
-                      Text(Strings.topAns),
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 10),
-                    child: Text(
-                      topAnswer ?? "", // Display the dynamic top answer
-                      style: AppFonts.IBMPlexSans.copyWith(fontSize: 14),
-                    ),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.thumb_up_alt),
-                      Text("${thumbsUp}"),
-                    ],
-                  )
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    ),
+  return buildQuestionCard(
+    question: question,
+    answerCount: answerCount,
+    topAnswer: topAnswer,
+    thumbsUp: thumbsUp,
+    quesID: quesID,
   );
 }
 
@@ -802,63 +593,12 @@ Widget newestAnswerCard({
   required int thumbsUp,
   int? quesID,
 }) {
-  return GestureDetector(
-    onTap: () {
-      Get.toNamed(Routes.answerQues, arguments: {"question": question, "screenNm": "choicerx", "quesID": quesID});
-    },
-    child: Card(
-      margin: EdgeInsets.only(bottom: 10),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
-        child: Column(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: AppColors.PrimaryColor,
-              ),
-              width: double.infinity,
-              padding: const EdgeInsets.all(8.0),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  children: [
-                    Text(
-                      question.toUpperCase(), // Display the dynamic question
-                      style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 14),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.chat_bubble_outline,
-                          size: 20,
-                          color: Colors.white,
-                        ),
-                        SizedBox(width: 5),
-                        GestureDetector(
-                          onTap: () {
-                            Get.toNamed(Routes.answerQues, arguments: {"scName": "choicerx", "quesID": quesID});
-                          },
-                          child: Text(
-                            " ANSWERS", // Display dynamic answer count
-                            style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800),
-                          ),
-                        ),
-                        // Text(
-                        //   "${answerCount} Answers", // Display dynamic answer count
-                        //   style: TextStyle(color: Colors.white, fontSize: 16),
-                        // ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
+  return buildQuestionCard(
+    question: question,
+    answerCount: answerCount,
+    topAnswer: topAnswer,
+    thumbsUp: thumbsUp,
+    quesID: quesID,
   );
 }
 
@@ -869,103 +609,12 @@ Widget popularAnswerCard({
   required int thumbsUp,
   int? quesID,
 }) {
-  return Card(
-    margin: EdgeInsets.only(bottom: 10),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
-      child: Column(
-        children: [
-          GestureDetector(
-            onTap: () {
-              Get.toNamed(Routes.answerQues, arguments: {"scName": "choicerx", "quesID": quesID});
-            },
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: AppColors.PrimaryColor,
-              ),
-              width: double.infinity,
-              padding: const EdgeInsets.all(8.0),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  children: [
-                    Text(
-                      question.toUpperCase(), // Display the dynamic question
-                      style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 14),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.chat_bubble_outline,
-                          size: 20,
-                          color: Colors.white,
-                        ),
-                        SizedBox(width: 5),
-                        GestureDetector(
-                          onTap: () {
-                            Get.toNamed(Routes.answerQues, arguments: {"scName": "choicerx", "quesID": quesID});
-                          },
-                          child: Text(
-                            " ANSWERS", // Display dynamic answer count
-                            style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800),
-                          ),
-                        ),
-                        // Text(
-                        //   "${answerCount} Answers", // Display dynamic answer count
-                        //   style: TextStyle(color: Colors.white, fontSize: 16),
-                        // ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          SizedBox(height: 20),
-          Container(
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(15),
-              color: Colors.grey.shade300,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 10.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Column(
-                    children: [
-                      Icon(
-                        Icons.star,
-                        color: Colors.amber,
-                      ),
-                      SizedBox(width: 5),
-                      Text(Strings.topAns),
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 10),
-                    child: Text(
-                      topAnswer, // Display the dynamic top answer
-                      style: AppFonts.IBMPlexSans.copyWith(fontSize: 14),
-                    ),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.thumb_up_alt),
-                      Text("${thumbsUp}"),
-                    ],
-                  )
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    ),
+  return buildQuestionCard(
+    question: question,
+    answerCount: answerCount,
+    topAnswer: topAnswer,
+    thumbsUp: thumbsUp,
+    quesID: quesID,
   );
 }
 
@@ -976,65 +625,11 @@ Widget unAnsweredCard({
   required int thumbsUp,
   int? quesID,
 }) {
-  return Card(
-    margin: EdgeInsets.only(bottom: 10),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
-      child: Column(
-        children: [
-          GestureDetector(
-            onTap: () {
-              Get.toNamed(Routes.answerQues, arguments: {"scName": "choicerx", "quesID": quesID});
-            },
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                color: AppColors.PrimaryColor,
-              ),
-              width: double.infinity,
-              padding: const EdgeInsets.all(8.0),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(
-                        question.toUpperCase(), // Display the dynamic question
-                        style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 14),
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.chat_bubble_outline,
-                          size: 20,
-                          color: Colors.white,
-                        ),
-                        SizedBox(width: 5),
-                        GestureDetector(
-                          onTap: () {
-                            Get.toNamed(Routes.answerQues, arguments: {"scName": "choicerx", "quesID": quesID});
-                          },
-                          child: Text(
-                            " ANSWERS", // Display dynamic answer count
-                            style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800),
-                          ),
-                        ),
-                        // Text(
-                        //   "${answerCount} Answers", // Display dynamic answer count
-                        //   style: TextStyle(color: Colors.white, fontSize: 16),
-                        // ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    ),
+  return buildQuestionCard(
+    question: question,
+    answerCount: answerCount,
+    topAnswer: null,
+    thumbsUp: thumbsUp,
+    quesID: quesID,
   );
 }

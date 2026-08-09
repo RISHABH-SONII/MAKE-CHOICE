@@ -1,0 +1,710 @@
+{% extends 'layout/base-layout.html' %}
+{% block title %}Personality Test{% endblock %}
+{% block content %}
+<section class="untree_co-section">
+
+		<div class="container">
+			<div class="row">
+				<div class="col-12 col-md-8 offset-md-2 text-center">
+									<form id="test" method="post" action="/test/take">
+									<div id="fh5co-project">
+
+										{% if result == 'intro' %}
+											<h2 class="text-center mb-4">Welcome to the quiz!</h2>
+											<div class="row">
+													<div class="emotion-set col-md-6 text-center" id="-1">
+															<p class="text-black">How are you feeling today?</p>
+															<picture>
+																<img class="emotions-img img-fluid rounded-circle" src="{{ url_for('static', filename ='images/user.jpeg')}}" alt="emotion" id="mood" style="max-width: 200px;max-height: 200px;">
+															</picture>
+															<div class="text-center">
+																<button type="button" class="btn btn-primary text-white" data-toggle="modal" data-target="#mood_dialog">Choose your mood</button>
+															</div>
+													</div>
+												<div class="col-md-6 d-flex flex-column justify-content-center align-items-center">
+													<input type="hidden" name="emotion" value="nothing" id="emotion" />
+													<label for="submit" id="error" class="text-success font-weight-bold">Take time to think before answering <br> You can take test only once in 30 days</label>
+													<a href="#" class="btn btn-primary menu_redirect no_test" href="profile" style="display:none;"> Show My Results </a>
+													<button type="submit" class="btn btn-primary" id="start_test">Start Test &gt;</button>
+												</div></div>
+
+											{% elif result == 'bsym' %}
+												<div class="bsym-1 bsym_block">
+													<h2>What's concerning you today?</h2>
+													<input type="hidden" name="type" id="type" value="{{ type }}">
+													<input type="hidden" name="option" id="option">
+
+													<select class="btn-primary btn-lg btn-learn" name="issue" id="issue">
+														<option value="" selected>&nbsp;</option>
+														{% for i in range(issues|length) %}
+																<option value="{{ issues[i][0] }}" class="{{ issues[i][2] }}">{{ issues[i][1] }}</option>
+														{% endfor %}
+														<input type="hidden" class="no_issue" name="no_issue" value="0">
+													</select>
+													<p>
+														<input type="button" value="EVERYTHING IS GOOD" class="btn btn-primary issue-pic" onclick="change_bsym()">
+														<input type="button" value="NEXT" class="issue-pic act btn btn-primary" onclick="select_symptom(0)">
+													</p>
+												</div>
+												<div class="bsym-2 bsym_block">
+														<h2  style="margin:20px 0 30px 0;">What do you feel when you are uncomfortable ?<br><br> <span>Select the most appropriate symptom</span> </h2>
+															<div id="myCarousel" class="carousel slide" data-ride="carousel" style="margin-top: 100px;">
+																<div class="carousel-inner">
+																	{% for i in range(0,data|length) %}
+																		{% if i == 0 %}
+																		<div id="{{ data[i][0] }}" class="item active">{{ data[i][1] }}</div>
+																		{% else %}
+																		<div id="{{ data[i][0] }}" class="item">{{ data[i][1] }}</div>
+																		{% endif %}
+																	{% endfor %}
+																</div>
+															</div>
+															<p>
+																<input type="button" value="BACK" class="btn btn-primary" onclick="change_back_bsym()">
+																<input type="button" value="YES" class="btn btn-primary" onclick="select_symptom(1)">
+															</p>
+													</div>
+
+												{% elif result == 'sym' %}
+													<h2>What do you feel when you are uncomfortable?</h2>
+													<p>Select all symptoms that you feel</p>
+													<div class="container-fluid proj-bottom">
+														<div class="row">
+															<div class="col-md-12 col-md-offset-2 col-xs-offset-1 col-sm-12 fh5co-project animate-box" data-animate-effect="fadeIn">
+																<div class="mt text-left">
+																	{% for i in range(sym|length) %}
+																			{% for j in range(sym[i]|length) %}
+																			<ul class="list-nav ul{{ i }}-{{ j }} sym" style="margin:0;display:none;" id="{{ iss[i] }}">
+																				{% for k in range(sym[i][j]|length) %}
+																				<li><i class="far fa-square" style="padding-top:5px;"></i><i class="icon-check2" style="padding-top:5px;display:none;"></i> <b>{{ sym[i][j][k] }}</b></li>
+																				{% endfor %}
+																			</ul>
+																			{% endfor %}
+																	{% endfor %}
+																</div>
+															</div>
+														</div>
+													</div>
+													<p>
+														<input type="hidden" name="type" id="type" value="{{ type }}">
+														<input type="hidden" name="bsym" id="bsym" value="{{ bsym }}">
+														<input type="hidden" name="mode" id="mode" value="old">
+														<input type="hidden" name="option" id="option" value="{{ iss[0] }}">
+														<input type="hidden" name="option_index" id="option_index" value="{{ 0 }}">
+														<input type="hidden" name="option_set_index" id="option_set_index" value="{{ 0 }}">
+														<input type="button" value="Previous" class="btn btn-primary" onclick="prev_symptom()">
+														<input type="button" value="Next" class="btn btn-primary" onclick="next_symptom()">
+													</p>
+
+										{% elif result == 'treat' %}
+												<p>The issue is diagnosed with <strong><u>{{ rate }}%</u></strong> efficiency</p>
+														{% if (treatment|length) != 0 %}
+															<h2>Try out some steps to help yourself</h2>
+															<div id="myCarousel" class="carousel slide treatment" data-ride="carousel">
+																<div class="carousel-inner">
+																	{% for i in range(0,treatment|length) %}
+																		{% if i == 1 %}
+																			<div id="{{ treatment[i][0] }}" class="item active">{{ treatment[0][1] }}</div>
+																		{% else %}
+																			<div id="{{ treatment[i][0] }}" class="item">{{ treatment[i][1] }}</div>
+																		{% endif %}
+																	{% endfor %}
+																</div>
+															</div>
+															<div class="treatment-body" style="min-height:250px">
+																{% for i in range(0,treatment|length) %}
+																	{% if i == 1 %}
+																		<div id="{{ treatment[i][0] }}"> <p> {{ treatment[i][2] }}</p>
+																	{% else %}
+																		<div id="{{ treatment[i][0] }}" style="display:none;"> <p> {{ treatment[i][2] }}</p>
+																	{% endif %}
+																	<p style="margin-top: 30px;">
+																		<i class="fa fa-thumbs-down fa-2x" onclick="dislike_treatment()"></i>
+																		<i class="fa fa-thumbs-up fa-2x" onclick="like_treatment()"></i>
+																	</p>
+																</div>
+																{% endfor %}
+
+															</div>
+														{% else %}
+															<h2  style="margin:20px 0 30px 0;">Try out some steps to help yourself</h2>
+															<div class="treatment-body no-treatment">
+																No Treatment Available
+															</div>
+														{% endif %}
+
+														<p class="new_treatments text-left">
+
+														</p>
+															<span class="add_treat_span" >
+																<i class="add_treat_toggle fa fa-plus"></i>
+																<u class="add_treat_toggle">Add Treatment</u>
+															</span>
+															<span class="add_treat_span" style="display:none;">
+																<i class="add_treat_toggle fa fa-times"></i>
+																<input type="text" name="new_treat" id="new_treat" value="">
+															</span>
+
+														<p>
+															<input type="hidden" name="type" id="type" value="{{ type }}">
+															<input type="hidden" name="rate" id="ratee" value="{{ rate }}">
+															<input type="hidden" name="bsym" id="bsym" value="{{ bsym }}">
+															<input type="hidden" name="issue" id="issue" value="{{ issue }}">
+															<input type="hidden" name="newtreat" id="newtreat" value="">
+															<input type="hidden" name="like_option" id="like_option" value="">
+															<input type="hidden" name="dislike_option" id="dislike_option" value="">
+															<button class="btn btn-primary btn-lg btn-learn">ADD TREATMENT</button>
+															<button class="btn btn-primary btn-lg btn-learn" onclick="document.getElementById('test').submit();">VIEW RESULT</button>
+														</p>
+
+
+										{% elif result == 'finish' %}
+													<h2>Thank you taking this test</h2>
+														 <div class="container-fluid proj-bottom">
+															 <div class="row">
+
+																 <div class="col-md-4 col-sm-4 fh5co-project animate-box {{ category }}" data-animate-effect="fadeIn">
+																	 	{% set path = 'img_personalities/' + (answer.lower()) + '.svg' %}
+																		 <img src="{{ url_for('static', filename = path )}}" class="img-responsive">
+																		 <div>  {{ name }}  </div>
+																		 <div>  {{ category }}  </div>
+																		 <div>
+																		 		know more about <a class="menu_redirect" id="link_personality_types/{{ category|lower }}/{{ name|lower }}" style="text-decoration: underline !important;"> {{ name }} </a>
+																		 </div>
+																 </div>
+																 <div class="col-md-8 col-sm-8 fh5co-project animate-box" data-animate-effect="fadeIn">
+																	 <div class="mt text-left">
+																		 <table>
+																			<tr>  <th> Personality Name </th>  <td> {{ name }} </td>  </tr>
+																			<tr>  <th> Personality Category </th>  <td> {{ category }} </td>  </tr>
+																			{% if issue is defined %}
+																			<tr>  <th> Issues </th>  <td> {{ issue }} (<b>{{ rate }}</b>% probability) </td>  </tr>
+																			<tr>
+																				<th> Common symptoms </th>
+																				<td>
+																					<ul>
+																						{% autoescape off %}
+																						{{ symptoms }}
+																						{% endautoescape %}
+																					</ul>
+
+																					<p class="new_symptoms">
+
+																					</p>
+																					<span>
+																						<span class="add_sym_span" >
+																							<i class="add_sym_toggle fa fa-plus"></i>
+																							<u class="add_sym_toggle "> Add symptoms </u>
+																						</span>
+																						<span class="add_sym_span" style="display:none;">
+																							<i class="add_sym_toggle fa fa-times"></i>
+																							<input type="text" name="new_sym" id="new_sym" value="" style="background: transparent; border: none; border-bottom: 2px solid blanchedalmond;">
+																						</span>
+
+																					</span>
+																				</td>
+																			</tr>
+																			{% endif %}
+																		 </table>
+
+																	 </div>
+																 </div>
+
+														 </div>
+													 </div>
+
+														<p>
+															<input type="hidden" name="testimony" id="testimony" value="">
+															<input type="hidden" name="type" id="type" value="{{ answer }}">
+															<input type="hidden" name="issue" id="issue" value="{{ issue_id }}">
+															<input type="hidden" name="password" id="password" value="">
+															<input type="hidden" name="newsym" id="newsym" value="">
+															<input type="button" class="btn btn-primary"  id="testimony_submit" value="FINISH" data-toggle="modal" data-target="#dialog_testimonial">
+														</p>
+										{% endif %}
+
+
+								</form>
+
+
+						{% if result != 'intro' %}
+							<div class="row bs-wizard " id="progress-bar" style="border-bottom:0;width:100%;margin-top:25px;">
+
+								<div class="col-xs-3 bs-wizard-step">
+									<div class="text-center bs-wizard-stepnum"><h4>Step 1</h4></div>
+									<div class="progress"><div class="progress-bar"></div></div>
+									<a class="bs-wizard-dot"></a>
+									<div class="bs-wizard-info text-center"><p>Start</p></div>
+								</div>
+
+								<div class="col-xs-3 bs-wizard-step">
+									<div class="text-center bs-wizard-stepnum"><h4>Step 2</h4></div>
+									<div class="progress"><div class="progress-bar"></div></div>
+									<a class="bs-wizard-dot"></a>
+									<div class="bs-wizard-info text-center"><p>Know yourself</p></div>
+								</div>
+
+								<div class="col-xs-3 bs-wizard-step">
+									<div class="text-center bs-wizard-stepnum"><h4>Step 3</h4></div>
+									<div class="progress"><div class="progress-bar"></div></div>
+									<a class="bs-wizard-dot"></a>
+									<div class="bs-wizard-info text-center"><p>Improve</p></div>
+								</div>
+
+								<div class="col-xs-3 bs-wizard-step">
+									<div class="text-center bs-wizard-stepnum"><h4>Step 4</h4></div>
+									<div class="progress"><div class="progress-bar"></div></div>
+									<a class="bs-wizard-dot"></a>
+									<div class="bs-wizard-info text-center"><p>Live happy life</p></div>
+								</div>
+							</div>
+							{% endif %}
+
+					
+
+
+				</div>
+			</div>
+
+
+		</div>
+
+<div class="modal fade" id="dialog_symptom" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<form class="modal-dialog modal-dialog-centered modal-notify modal-warning" role="document" method="post" autocomplete="off">
+		<div class="modal-content">
+
+			<div class="modal-header text-center"  style="height:60px;background: #FA9215;">
+				<div class="col-md-10">
+					<h4 class="modal-title white-text w-100 font-weight-bold py-2" style="font-weight:bold;">Add Symptoms</h4>
+				</div>
+				<div class="col-md-2">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close" style="font-size: -webkit-xxx-large;margin-top: -10px;">
+						<span aria-hidden="true" class="white-text">&times;</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="modal-body">
+				<div class="md-form">
+					<i class="fas fa-user prefix grey-text"></i>
+					<label data-error="wrong" data-success="right" for="form2" >Add Symptoms</label>
+						<select class="search-box col-md-10 col-xs-10" name="symptoms" id="symptoms" multiple>
+								{% autoescape off %}
+								{{ sym_all }}
+								{% endautoescape %}
+					</select>
+				</div>
+			</div>
+
+			<div class="modal-footer">
+				<input type="button" class="btn btn-warning" value="Diagnose Symptoms" onclick="add_symptoms();" style="margin:0;"/>
+			</div>
+		</div>
+
+	</form>
+</div>
+</section>
+
+<!-- Mood Modal -->
+<div
+	class="modal fade"
+	id="mood_dialog"
+	tabindex="-1"
+	role="dialog"
+	aria-labelledby="MoodLabel"
+	aria-hidden="true"
+>
+	<div
+		class="modal-dialog modal-dialog-centered modal-notify modal-warning"
+		role="document"
+	>
+		<div class="modal-content">
+			<div class="modal-header text-center">
+				<div class="col-10">
+					<h4 class="modal-title w-100 font-weight-bold py-2">
+						How are you feeling today ?
+					</h4>
+				</div>
+				<div class="col-2">
+					<button
+						type="button"
+						class="close"
+						data-dismiss="modal"
+						aria-label="Close"
+					>
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="modal-body avatar-body">
+				<div class="row" id="mood_container">
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}
+{% block script %}
+	<script>
+			$(document).ready(function(){
+					$("#start_test").prop("disabled", true);
+					var emotions = ['angry','happy','lovely','naughty','pleasant','sad','shocked'];
+					let moodDialogBody = $('#mood_container');
+					emotions.forEach((emotion, index) => {
+						console.log(emotion)
+						moodDialogBody.append(`<img src='static/img_emotions/emotion-${emotion}.jpg' onClick="chooseImage('${emotion}')" data-dismiss='modal' data-label='${emotion}' aria-label='Close' class='col-md-2 col-4' id='mood-${index}' />`)
+					});
+					$('.face-control').click(function(){
+						var val = parseInt($('.emotion-set').attr('id'));
+						var next = (val + 1)%6;
+						if($(this).hasClass('left'))
+							var next = (val + 5)%6;
+
+						$('.emotion-set').attr('id',next);
+						$('.emotion-set').find('.emotions-name').html(emotions[next]);
+						var path = 'static/img_emotions/emotion-'+emotions[next]+'.jpg';
+						$('.emotion-set').find('.emotions-img').attr("src",path);
+						$('#emotion').val(emotions[next]);
+						$('#start_test').css("display","inline");
+					});
+
+					url = window.location.origin + '/test/{{ next }}';
+					$('form').attr("action", url);
+
+					$('.carousel'). carousel({ interval: false, });
+					$('select#issue').select2();
+					var dis = 'ul'+$('#option_index').val()+'-'+$('#option_set_index').val();
+					$('ul.'+dis).css("display","block");
+
+					$('.add_sym_toggle').click(function(){
+						$('.add_sym_toggle').parents('span.add_sym_span').toggle();
+					});
+
+					$('.add_treat_toggle').click(function(){
+						$('.add_treat_toggle').parents('span.add_treat_span').toggle();
+					});
+
+					$('.search-box').select2({
+						tags: true,
+						width: '100%',
+						placeholder: "add tags" ,
+						tokenSeparators: ['\n','\t'],
+						insertTag: function (data, tag) {
+							// Insert the tag at the end of the results
+							data.push(tag);
+						}
+					});
+
+						{% if result == 'intro' %}
+							if(get_status() == 2){
+								url = window.location.origin + '/test/bsym';
+								$('form').attr("action", url);
+								my_alert('Since you have taken test recently, you can take test on or after {{ session["next_test"] }}');
+								$('#error').html('Since you have taken test recently, you can take test on of after {{ session["next_test"] }}');
+								$('#start_test').val('Find What concerns you today');
+								$('#start_test').css("display","inline");
+
+								$('.no_test').show();
+							}
+						{% endif %}
+
+
+
+				var val;
+				{% if result is number %}
+					val = 1;
+				{% elif result == 'bsym' or result == 'sym' %}
+					val = 2;
+				{% elif result == 'treat' %}
+					val = 3;
+				{% else %}
+					val = 4;
+				{% endif %}
+
+
+
+				for (var i = 1; i <= 4; i++)
+				{
+					if(i < parseInt(val))
+						$('#progress-bar').find('.bs-wizard-step:nth-child('+i+')').addClass('complete');
+					else if (i > parseInt(val))
+						$('#progress-bar').find('.bs-wizard-step:nth-child('+i+')').addClass('disabled');
+					else
+						$('#progress-bar').find('.bs-wizard-step:nth-child('+i+')').addClass('active');
+				}
+				$('li > i').click(function(){
+					$(this).toggle();
+					$(this).siblings('i').toggle();
+				});
+
+				$("#myCarousel.treatment").on('slid.bs.carousel', function () {
+					var latest = $('.carousel-inner').find('div.active:eq(0)').attr('id');
+					var current = $('.treatment-body div:visible').attr('id');
+					console.log(current);
+					console.log(latest);
+
+					$('.treatment-body div:visible').hide();
+					$('.treatment-body div#'+latest).show();
+
+				});
+
+				$('#new_sym').keypress(function (e) {
+				 if(e.which == 13 && $.trim($('#new_sym').val()).localeCompare('')!=0)
+				  {
+				    var html = '<i class="fa fa-trash" style="padding-right:10px;"></i><span contenteditable="true">'+$('#new_sym').val()+'<br></span>';
+						console.log(html);
+						$('.new_symptoms').append(html);
+						$('#new_sym').val("");
+						$('.add_sym_span').toggle();
+
+						e.preventDefault();
+				  }
+				});
+
+
+				$('.new_symptoms').on("click","i.fa-trash",function(){
+					if(confirm("Do you want to delete this symptom ?"))
+					{
+						$(this).next().remove();
+						$(this).remove();
+						$('.add_sym_span').toggle();
+					}
+				});
+
+				$('.issue-pic.act').hide();
+				$('select#issue').change(function(){
+					$('.issue-pic').toggle();
+				});
+
+				function load_treatment(){
+					var newtreat = "";
+					$('.new_treatments').find('> span').each(function(){
+						newtreat += ($(this).html().slice(0,-4)+"|||");
+					});
+					newtreat = newtreat.slice(0,-3);
+					console.log(newtreat);
+					$('#newtreat').val(newtreat);
+				}
+
+				$('#new_treat').keypress(function (e) {
+				 if(e.which == 13 && $.trim($('#new_treat').val()).localeCompare('')!=0)
+				  {
+				    var html = '<i class="fa fa-trash" style="padding-right:10px;"></i><span contenteditable="true">'+$('#new_treat').val()+'<br></span>';
+						console.log(html);
+						$('.new_treatments').append(html);
+						$('#new_treat').val("");
+						$('.add_treat_span').toggle();
+
+						load_treatment();
+						e.preventDefault();
+				  }
+				});
+
+
+				$('.new_treatments').on("click","i.fa-trash",function(){
+					if(confirm("Do you want to delete this treatment ?"))
+					{
+						$(this).next().remove();
+						$(this).remove();
+						$('.add_treat_span').toggle();
+					}
+					load_treatment();
+				});
+
+				});
+
+
+			{% if message is defined %}
+				load_screen('{{ message }}');
+				window.location.href = window.location.origin + '/forum/category=you';
+			{% endif %}
+			{% if result is not number and result == 'intro' and data is defined %}
+				{% if session['email'] is defined %}
+					$('input[name="name"]').val('{{ data[1] }}');
+					$('input[name="email"]').val('{{ data[0] }}');
+					$('input[name="age"]').val('{{ data[4] }}');
+					$('select[name="gender"]').val('{{ data[3] }}');
+				{% endif %}
+			{% endif %}
+
+
+			var route = ['0-0'];
+			var like_array = [];
+			var dislike_array = [];
+
+			function like_treatment(){
+					var id = $('.carousel-inner').find('div.active:eq(0)').attr('id');
+					if (dislike_array.includes(id))
+					{
+						$('.treatment-body > div:visible').find('i.fa-thumbs-down').css("color","#FFF");
+						dislike_array.splice(dislike_array.indexOf(id),1);
+					}
+					if (!like_array.includes(id))
+					{
+						$('.treatment-body > div:visible').find('i.fa-thumbs-up').css("color","#EA9215");
+						like_array.push(id);
+					}
+					$('#like_option').val(like_array.join(','));
+					$('#dislike_option').val(dislike_array.join(','));
+					console.log(like_array);
+					console.log(dislike_array);
+			}
+
+			function dislike_treatment(){
+					var id = $('.carousel-inner').find('div.active:eq(0)').attr('id');
+					if (like_array.includes(id))
+					{
+						$('.treatment-body > div:visible').find('i.fa-thumbs-up').css("color","#FFF");
+						like_array.splice(like_array.indexOf(id),1);
+					}
+					if (!dislike_array.includes(id))
+					{
+						$('.treatment-body > div:visible').find('i.fa-thumbs-down').css("color","#EA9215");
+						dislike_array.push(id);
+					}
+					$('#like_option').val(like_array.join(','));
+					$('#dislike_option').val(dislike_array.join(','));
+					console.log(like_array);
+					console.log(dislike_array);
+			}
+
+			function prev_symptom(){
+				if (route.length > 1) {
+					var prev = route[route.length-2];
+					console.log(route);
+					console.log(prev);
+					route.pop();
+					console.log(route);
+					$('#option_index').val(prev[0]);
+					$('#option_set_index').val(prev[2]);
+					$('#option').val($('ul.ul'+prev).attr("id"));
+					$('ul').css("display","none");
+					$('ul.ul'+prev).css("display","block");
+				}
+			}
+
+			function next_symptom(){
+
+					var option_index = $('#option_index').val()
+					var option_set_index = $('#option_set_index').val();
+					var c = 0;
+					var q = 0;
+
+					$('ul.sym:visible').each(function(){
+						$(this).find('li').each(function(){
+							q ++;
+						});
+						$(this).find('li > i.icon-check2:visible').each(function(){
+							c ++;
+						});
+					});
+					console.log(c+'/'+q);
+
+
+					if ( (c/q) >= 0.5 )
+					{
+						$('#option_set_index').val(parseInt($('#option_set_index').val())+1);
+						var dis = 'ul'+$('#option_index').val()+'-'+$('#option_set_index').val();
+						console.log(dis);
+						if ($('ul.'+dis).length == 0)
+							$('form#test').submit();
+						else
+						{
+							$('ul').css("display","none");
+							$('ul.'+dis).css("display","block");
+							route.push(dis.substring(2));
+						}
+
+					}
+					else
+					{
+						$('#option_index').val(parseInt($('#option_index').val())+1);
+						$('#option_set_index').val('0');
+						var dis = 'ul'+$('#option_index').val()+'-0';
+
+						console.log(dis);
+						if ($('ul.'+dis).length == 0)
+								$('#dialog_symptom').modal('show');
+						else
+						{
+							$('#option').val($('ul.'+dis).attr("id"));
+							$('ul').css("display","none");
+							$('ul.'+dis).css("display","block");
+							route.push(dis.substring(2));
+						}
+					}
+					console.log(route);
+
+			}
+
+
+			function add_symptoms(){
+				var sym = $('#symptoms').val();
+				if (sym==null || sym.length < 2)
+				{
+					my_alert('Enter atleast 2 tags');
+					return;
+				}
+				sym = sym.join(", ");
+				console.log(sym);
+				$('#option').val(sym);
+				$('#mode').val('new');
+				$('form#test').submit();
+
+			}
+
+			function change_bsym(){
+				$('form#test .no_issue').val('1');
+				$('form#test').submit();
+			}
+			function change_back_bsym(){
+				$('.bsym_block').toggle();
+				$('#issue').val("");
+				$('#issue').val("issue");
+			}
+
+			function select_symptom(val){
+				if ( val == 0 )
+				{
+					if ($('#issue option:selected').val().localeCompare("issue")!=0)
+							$('#option').val($('#issue option:selected').attr('class'));
+					else
+							return;
+				}
+				else
+						$('#option').val($('.carousel-inner').find('div.active:eq(0)').attr('id'));
+					//alert($('#option').val());
+				$('form#test').submit();
+			}
+
+			function finish_save(){
+				load_screen("Finishing the test and saving results...");
+
+				var newsym = "";
+				$('.new_symptoms').find('> span').each(function(){
+					newsym += ($(this).html().slice(0,-4)+",");
+				});
+				newsym = newsym.slice(0,-1);
+				console.log(newsym);
+				$('#newsym').val(newsym);
+				$('form#test').submit();
+			}
+	</script>
+
+
+<script>
+	function chooseImage(selectedEmotion) {
+		let mood = document.querySelector("#emotion");
+		console.log(selectedEmotion)
+		mood.value = selectedEmotion;
+		let moodThumbnail = document.querySelector("#mood");
+		let newImgSource = 'static/img_emotions/emotion-' + selectedEmotion +'.jpg'
+		moodThumbnail.setAttribute('src', newImgSource);
+		document.querySelector("#start_test").attributes.removeNamedItem
+		("disabled");
+	}
+</script>
+
+{% endblock %}

@@ -1,0 +1,429 @@
+{% extends 'ist/layout.html' %} {% block title %}Choose Issue{% endblock %} {%
+block main %}
+<style>
+	.add-issue-page {
+		padding-top: 3.25rem;
+		padding-bottom: 1.25rem;
+	}
+	.issue-hero-title {
+		font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+		font-weight: 700;
+		color: #1f2f53;
+	}
+	.issue-hero-subtitle {
+		color: #5d6f92;
+		font-size: 0.95rem;
+	}
+	.issue-selection-card {
+		background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+		border: 1px solid #dbe6f8;
+		border-radius: 14px;
+		padding: 1rem;
+		box-shadow: 0 12px 28px rgba(33, 60, 120, 0.09);
+	}
+	.issue-field-label {
+		font-size: 0.86rem;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		font-weight: 700;
+		color: #5a6c93;
+		margin-bottom: 0.5rem;
+	}
+	.issue-search-wrap {
+		position: relative;
+		margin-bottom: 0.6rem;
+	}
+	.issue-search-wrap i {
+		position: absolute;
+		left: 0.75rem;
+		top: 50%;
+		transform: translateY(-50%);
+		color: #7c8cb0;
+		font-size: 0.85rem;
+	}
+	.issue-search-input {
+		width: 100%;
+		background: #fff;
+		border: 1px solid #ccd9f0;
+		border-radius: 9px;
+		padding: 0.58rem 0.8rem 0.58rem 2rem;
+		color: #24314f;
+	}
+	.issue-search-input:focus {
+		outline: 2px solid #8aafff;
+		outline-offset: 1px;
+	}
+	.issue-select {
+		border: 1px solid #ccd9f0;
+		border-radius: 9px;
+		color: #1f2f53;
+		min-height: 44px;
+	}
+	.issue-cards {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.55rem;
+		max-height: 380px;
+		overflow: auto;
+		padding-right: 0.2rem;
+	}
+	.issue-card-option {
+		width: 100%;
+		text-align: left;
+		background: #fff;
+		border: 1px solid #dbe6f8;
+		border-radius: 10px;
+		padding: 0.68rem 0.78rem;
+		color: #24314f;
+		font-weight: 500;
+		transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+	}
+	.issue-card-option:hover {
+		background: #f7faff;
+		border-color: #b9ccf4;
+		box-shadow: 0 2px 10px rgba(42, 77, 150, 0.08);
+	}
+	.issue-card-option.active {
+		background: #eef4ff;
+		border-color: #6f97ef;
+		box-shadow: 0 4px 14px rgba(56, 90, 170, 0.14);
+	}
+	.issue-card-empty {
+		display: none;
+		font-size: 0.9rem;
+		color: #5d6f92;
+		padding: 0.7rem;
+		border: 1px dashed #cbdaf7;
+		border-radius: 10px;
+		background: #f8fbff;
+	}
+	.issue-actions {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 0.6rem;
+		flex-wrap: wrap;
+	}
+	.issue-add-btn {
+		min-width: 130px;
+		border-radius: 9px;
+		font-weight: 600;
+	}
+	.issue-warning {
+		display: inline-block;
+		margin-top: 0.5rem;
+		font-size: 0.89rem;
+	}
+	.issue-alt-actions {
+		background: #f6f9ff;
+		border: 1px solid #dbe6f8;
+		border-radius: 12px;
+		padding: 0.9rem 1rem;
+		margin-top: 1rem;
+	}
+	.issue-alt-actions-title {
+		font-weight: 600;
+		color: #1f2f53;
+		margin-bottom: 0.55rem;
+	}
+	@media (max-width: 991.98px) {
+		.add-issue-page {
+			padding-top: 4.5rem;
+		}
+	}
+	@media (max-width: 767.98px) {
+		.add-issue-page {
+			padding-top: 5rem;
+		}
+		.issue-actions {
+			width: 100%;
+		}
+		.issue-add-btn {
+			width: 100%;
+		}
+	}
+</style>
+<section class="untree_co-hero add-issue-page">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 text-center mb-4">
+				{% if request.args.get('cat') == 'me' %}
+				<h1 class="issue-hero-title" id="simlar_issues">Here are some concerns people similar to you are facing</h1>
+				<p class="issue-hero-subtitle mb-0">Pick one to start treatment, or explore additional paths below.</p>
+				{% elif request.args.get('cat') == 'all' %}
+				<h1 class="issue-hero-title" id="diagnosis_complete">Your diagnosis is complete. Do you have any other concerns?</h1>
+				<p class="issue-hero-subtitle mb-0">Choose another concern if you would like to continue.</p>
+				{% elif request.args.get('cat') == 'me2' %}
+				<h1 class="issue-hero-title">Choose your concern</h1>
+				<p class="issue-hero-subtitle mb-0">Start by selecting the concern that best matches what you are experiencing.</p>
+				{% elif request.args.get('cat') == 'all2' %}
+				<h1 class="issue-hero-title">Choose your concern</h1>
+				<p class="issue-hero-subtitle mb-0">Browse common concerns and select the one you want help with.</p>
+				{% endif %}
+				<h1 class="d-none issue-hero-title" id="choose_concern">Please choose your concern</h1>
+			</div>
+			<div class="col-md-8 offset-md-2 mb-4">
+				{% if issues == None %}
+				<div class="text-center">
+					<p>You have to take the test before using this feature.</p>
+					<a href="{{url_for('test.index')}}" class="btn btn-primary">Take the test</a>
+				</div>
+				{% else %}
+					{% if request.args.get('cat') == 'me' or request.args.get('cat') == 'all' %}
+					<form action="{{url_for('ist.add_issue')}}" method="post">
+						<div class="form-group">
+							<select name="issue" class="form-control d-none" id="issue" onchange="issue_clicked()">
+								<option value="" disabled selected hidden style="color: gray;">Please click here to select your concern</option>
+								{% for issue in issues %}
+								<option id="issue_option" onclick="issue_clicked()" value="{{issue.id}}">{{issue.name}}</option>
+								{% endfor %}
+							</select>
+							{% with messages = get_flashed_messages() %} {% if messages %} {% for message in messages %}
+							<small><i class="text-danger">{{message}}</i></small>
+							{% endfor %} {% endif %} {% endwith %}
+						</div>
+						<div
+							class="form-group d-flex flex-column flex-lg-row justify-content-lg-between justify-content-center">
+							<button type="submit" class="w-25 h-25 btn btn-primary d-none" id="Add">Add</button>
+							<p>
+								<a href="{{url_for('ist.guess_issue')}}"
+									class="btn btn-warning d-none padding-left: 0px; padding-right: 0px;"
+									id="diagnose_issue">Diagnose issues based on symptoms</a>
+							</p>
+						</div>
+					</form>
+					{% elif request.args.get('cat') == 'me2' or request.args.get('cat') == 'all2' %}
+					<form action="{{url_for('ist.add_issue')}}" method="post">
+						<div class="form-group issue-selection-card">
+							<div class="issue-field-label">Find and select a concern</div>
+							<div class="issue-search-wrap">
+								<i class="fas fa-search" aria-hidden="true"></i>
+								<input id="issue_search" type="text" class="issue-search-input" placeholder="Type to filter concerns">
+							</div>
+							<input type="hidden" name="issue" id="issue_value">
+							<div id="issue_cards" class="issue-cards" aria-label="Concern options">
+								{% for issue in issues %}
+								<button
+									type="button"
+									class="issue-card-option"
+									data-issue-id="{{issue.id}}"
+									data-issue-name="{{issue.name|lower}}"
+									onclick="select_issue_card(this)"
+								>{{issue.name}}</button>
+								{% endfor %}
+							</div>
+							<div id="issue_card_empty" class="issue-card-empty">
+								No concerns match your search. Try a different keyword.
+							</div>
+							{% with messages = get_flashed_messages() %} {% if messages %} {% for message in messages %}
+							<small><i class="text-danger">{{message}}</i></small>
+							{% endfor %} {% endif %} {% endwith %}
+							<small><i id="warning" class="text-danger d-none issue-warning">You already added <mark id="name_of_issue" style="background-color: white; color: red;"></mark> earlier. Please choose another concern.</i></small>
+							<p class="d-none"></p>
+							<div class="issue-actions mt-2">
+								<button type="submit" class="btn btn-primary d-none issue-add-btn" id="Add">Add concern</button>
+							</div>
+						</div>
+					</form>
+					{% endif %}
+					{% if not request.args.get('cat') == 'me2' and not request.args.get('cat') == 'all2' %}
+					<div class="d-flex flex-column flex-lg-row justify-content-lg-between justify-content-center ml-3">
+
+						<p onclick="yesplease()" class="w-50 btn btn-primary" id="yes_please"
+							style="padding-left: 3px; padding-right: 3px;">Yes, please show me more</p>
+						<p>
+							<a href="{{url_for('ist.display_issue_treatment', issue_id=issue_id)}}" class="btn btn-warning"
+								id="no_other_issues">No other issues</a>
+						</p>
+
+					</div>
+					{% endif %}
+				<div class="justify-content-lg-between">
+					{% if request.args.get('cat') == 'me' %}
+					<br>
+					<br>
+					<p id="generic_issues_heading" class="d-none" style="background-color: white; color: black; justify-content: left; font-size: 20px;">
+						Would you like to view some generic concerns?
+					</p>
+					<p>
+						<a href="{{url_for('ist.add_issue', cat='all')}}" class="btn btn-outline-primary btn-sm d-none ml-3"
+							id="generic_issues">Yes, I would</a>
+					</p>
+					{% elif request.args.get('cat') == 'all' %}
+					<br>
+					<br>
+					<p class="d-none" id="issues_similar_heading" style="background-color: white; color: black; justify-content: left; font-size: 20px;">
+						Would you like to view concerns people similar to you have?
+					</p>
+					
+					<div class="row">
+						<p>
+							<a href="{{url_for('ist.add_issue', cat='me')}}" class="btn btn-outline-primary btn-sm d-none ml-3"
+								id="issues_similar">Yes, I would</a>
+						</p>
+					</div>
+					{% elif request.args.get('cat') == 'me2' %}
+					<div class="issue-alt-actions">
+						<p class="issue-alt-actions-title mb-2">Would you like to view some generic concerns?</p>
+						<p class="mb-2">
+							<a href="{{url_for('ist.add_issue', cat='all2')}}" class="btn btn-outline-primary btn-sm"
+								id="generic_issues">Yes, I would</a>
+						</p>
+						<p class="issue-alt-actions-title mb-2">Would you like us to diagnose your issue?</p>
+						<p class="mb-0">
+							<a href="{{url_for('ist.guess_issue')}}"
+								class="btn btn-outline-primary btn-sm"
+								id="diagnose_issue">Yes, I would</a>
+						</p>
+					</div>
+					{% elif request.args.get('cat') == 'all2' %}
+					<div class="issue-alt-actions">
+						<p class="issue-alt-actions-title mb-2">Would you like to view concerns people similar to you have?</p>
+						<p class="mb-2">
+							<a href="{{url_for('ist.add_issue', cat='me2')}}" class="btn btn-outline-primary btn-sm"
+								id="issues_similar">Yes, I would</a>
+						</p>
+						<p class="issue-alt-actions-title mb-2">Would you like us to diagnose your issue?</p>
+						<p class="mb-0">
+							<a href="{{url_for('ist.guess_issue')}}"
+								class="btn btn-outline-primary btn-sm"
+								id="diagnose_issue">Yes, I would</a>
+						</p>
+					</div>
+					{% endif %}
+				</div>
+
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</section>
+<script>
+	function yesplease() {
+		let yespleaseManeuver = document.querySelector("#yes_please");
+		var cat = "{{ cat }}";
+		if (cat == "me"){
+			let simlar_issues = document.querySelector("#simlar_issues");
+			let choose_concern = document.querySelector("#choose_concern");
+			let issue = document.querySelector("#issue");
+			let add = document.querySelector("#Add");
+			let no_other_issues = document.querySelector("#no_other_issues");
+			let diagnose_issue = document.querySelector("#diagnose_issue");
+			let generic_issues_heading = document.querySelector("#generic_issues_heading");
+			let generic_issues = document.querySelector("#generic_issues");
+
+			yespleaseManeuver.classList.add("d-none");
+			simlar_issues.classList.add("d-none");
+			choose_concern.classList.remove("d-none");
+			issue.classList.remove("d-none");
+			add.classList.remove("d-none");
+			no_other_issues.classList.add("d-none");
+			diagnose_issue.classList.remove("d-none");
+			generic_issues_heading.classList.remove("d-none");
+			generic_issues.classList.remove("d-none");
+		}
+		if (cat == "all"){
+			let diagnosis_complete = document.querySelector("#diagnosis_complete");
+			let choose_concern = document.querySelector("#choose_concern");
+			let issue = document.querySelector("#issue");
+			let add = document.querySelector("#Add");
+			let no_other_issues = document.querySelector("#no_other_issues");
+			let diagnose_issue = document.querySelector("#diagnose_issue");
+			let issues_similar_heading = document.querySelector("#issues_similar_heading");
+			let issues_similar = document.querySelector("#issues_similar");
+
+			yespleaseManeuver.classList.add("d-none");
+			diagnosis_complete.classList.add("d-none");
+			choose_concern.classList.remove("d-none");
+			issue.classList.remove("d-none");
+			add.classList.remove("d-none");
+			no_other_issues.classList.add("d-none");
+			diagnose_issue.classList.remove("d-none");
+			issues_similar_heading.classList.remove("d-none");
+			issues_similar.classList.remove("d-none");
+		}
+		if (cat == "me2"){
+
+		}
+	}
+
+	function issue_clicked(){
+		var card = document.getElementById("issue");
+		if (!card) return;
+		var x = document.getElementById("issue").selectedIndex;
+		var cardOptions = document.getElementById('issue').options;
+		var issues_name_list = "{{ issues_name_list }}";
+		if(card.selectedIndex != 0 && !issues_name_list.includes(cardOptions[card.selectedIndex].text)) {
+			let add = document.querySelector("#Add");
+			let warning = document.querySelector("#warning");
+			
+			add.classList.remove("d-none");
+			warning.classList.add("d-none");
+		}
+		else{
+			let warning = document.querySelector("#warning");
+			warning.classList.remove("d-none");
+			document.getElementById("name_of_issue").innerHTML = cardOptions[card.selectedIndex].text;
+			let add = document.querySelector("#Add");
+			add.classList.add("d-none");
+		}
+	}
+
+	(function() {
+		var searchInput = document.getElementById("issue_search");
+		var issueCardsWrap = document.getElementById("issue_cards");
+		var issueCards = Array.prototype.slice.call(document.querySelectorAll(".issue-card-option"));
+		var emptyState = document.getElementById("issue_card_empty");
+		if (!searchInput || !issueCardsWrap || issueCards.length === 0) return;
+
+		function rebuildCards(query) {
+			var lowered = (query || "").trim().toLowerCase();
+			var visibleCount = 0;
+
+			issueCards.forEach(function(card) {
+				var issueName = card.getAttribute("data-issue-name") || "";
+				var match = !lowered || issueName.indexOf(lowered) !== -1;
+				card.style.display = match ? "" : "none";
+				if (match) visibleCount += 1;
+			});
+
+			if (emptyState) {
+				emptyState.style.display = visibleCount === 0 ? "block" : "none";
+			}
+		}
+
+		searchInput.addEventListener("input", function() {
+			rebuildCards(searchInput.value);
+		});
+	})();
+
+	function select_issue_card(buttonEl) {
+		var selectedId = buttonEl.getAttribute("data-issue-id");
+		var selectedName = buttonEl.textContent.trim();
+		var issueValueInput = document.getElementById("issue_value");
+		var warning = document.getElementById("warning");
+		var addBtn = document.getElementById("Add");
+		var allCards = document.querySelectorAll(".issue-card-option");
+		var issues_name_list = "{{ issues_name_list }}";
+
+		allCards.forEach(function(cardEl) {
+			cardEl.classList.remove("active");
+		});
+		buttonEl.classList.add("active");
+
+		if (issueValueInput) {
+			issueValueInput.value = selectedId;
+		}
+
+		if (issues_name_list.includes(selectedName)) {
+			if (warning) warning.classList.remove("d-none");
+			document.getElementById("name_of_issue").innerHTML = selectedName;
+			if (addBtn) addBtn.classList.add("d-none");
+			return;
+		}
+
+		if (warning) warning.classList.add("d-none");
+		if (addBtn) addBtn.classList.remove("d-none");
+	}
+</script>
+{% endblock %}

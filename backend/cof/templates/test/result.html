@@ -1,0 +1,130 @@
+{% extends 'test/layout.html' %}{% block title %}Quiz Result{% endblock %} {% block main %}
+<section class="untree_co-hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center" style="margin-bottom: 20px;">
+
+                <h2 class="heading mb-4" style="color: #50565a;">
+                    {% if current_user.id == result.member.id %}Your personality is
+                    <a href="{{url_for('personality.display_personality',category_name=result.personality.category.name.lower(), personality_name=result.personality.name.lower())}}">
+						{{result.personality.name|lower}}
+					</a> {% else %} {{result.member.avatar_name}}'s result {% endif %}
+                </h2>
+
+            </div><br>
+            <div class="col-12">
+                <div class="row big">
+                    <div class="col-md-8 offset-md-2 text-center" data-aos="fade-up">
+                        <img src="{{url_for('static', filename='/img_personalities/' + result.personality.code.lower() + '.svg')}}" class="img-fluid text-center mb-4 tilt" style="max-height: 200px" />
+                        <br>
+                        <!-- <p><strong>Personality:</strong>
+                            <a href="{{url_for('personality.display_personality',category_name=result.personality.category.name.lower(), personality_name=result.personality.name.lower())}}">
+								{{result.personality.name|lower}}
+							</a>
+
+                        </p> -->
+                        <!--<p>
+							<strong>Category:</strong> {{result.personality.category.name}}
+						</p>
+						<p>
+							Know more about
+							<a
+								href="{{url_for('personality.display_personality',category_name=result.personality.category.name.lower(), personality_name=result.personality.name.lower())}}"
+							>
+								{{result.personality.name|lower}}
+							</a>
+						</p> -->
+                        {% if request.args.get('first_time') %}
+                        <button class="btn btn-primary mb-3" data-toggle="modal" id="ask" data-target="#ask-dialog">
+							Is there anything you are recently concerned about?
+						</button>
+                        <p>
+                            Feeling good? <a href="{{url_for('forum.index')}}">Help others</a>
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% if request.args.get('first_time') %}
+<!-- Modal -->
+<div class="modal fade" id="ask-dialog" tabindex="-1" role="dialog" aria-hidden="true" style="display: none">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <div class="col-11">
+                    <h4 class="modal-title font-weight-bold py-2">
+                        Is there anything you are recently concerned about?
+                    </h4>
+                </div>
+                <div class="col-1">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-10 offset-1">
+                        <div class="row">
+                            <div class="col-6">
+                                <a href="{{url_for('ist.index', has_issue=True)}}" class="btn btn-primary w-100">Yes</a>
+                            </div>
+                            <div class="col-6">
+                                <button data-toggle="modal" data-target="#second-ask-dialog" class="btn btn-warning w-100" data-dismiss="modal">
+									No, I'm good
+								</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="second-ask-dialog" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <div class="col-11">
+                    <h4 class="modal-title font-weight-bold py-2">
+                        Please let us help you
+                    </h4>
+                    <p>Most people don't know their issues until too late</p>
+                </div>
+                <div class="col-1">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-10 offset-1">
+                        <div class="row">
+                            <div class="col-6">
+                                <a href="{{url_for('ist.guess_issue')}}" class="btn btn-primary w-100">Show me my
+									issue</a>
+                            </div>
+                            <div class="col-6">
+                                <a href="{{url_for('forum.index')}}" class="btn btn-warning w-100">I'm good</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %} {% endblock %} {% block script %} {% if request.args.get('first_time') %}
+<script>
+    //setTimeout(() => {
+    //	$("#ask").click();
+    //}, 1000);
+</script>
+{% endif %} {% endblock %}

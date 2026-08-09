@@ -1,0 +1,864 @@
+{% extends 'layout.html' %}
+
+{% block title %}Free Personality Test — MBTI Alternative{% endblock %}
+
+{% block meta_description %}Take our FREE comprehensive personality test - a powerful alternative to 16Personalities, Myers-Briggs (MBTI), Truity, and other personality assessments. Discover your personality type, career matches, relationship compatibility, and mental health insights. No registration required. Results in 10 minutes.{% endblock %}
+
+{% block meta_keywords %}personality test, free personality test, 16 personalities, myers briggs test, MBTI test, personality quiz, personality types, truity personality test, big five personality test, enneagram test, disc personality test, personality assessment, career personality test, relationship compatibility test{% endblock %}
+
+{% block og_title %}Free Personality Test - Better Than 16 Personalities & Myers-Briggs (MBTI){% endblock %}
+
+{% block og_description %}Discover your true personality with our FREE comprehensive test. Get career guidance, relationship insights, and mental health support. A powerful alternative to 16Personalities, MBTI, Truity, and other personality tests. No registration required.{% endblock %}
+
+{% block twitter_title %}Free Personality Test - 16 Personalities & MBTI Alternative{% endblock %}
+
+{% block twitter_description %}Take our FREE personality test for career guidance, relationship compatibility, and mental health support. Better than 16Personalities and Myers-Briggs. Results in 10 minutes.{% endblock %}
+
+{% block content %}
+{% include 'include/navbar.html' %}
+
+<!-- Schema.org structured data for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "MakeChoice Personality Test",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "5",
+    "priceCurrency": "USD"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "ratingCount": "15000",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "description": "Free comprehensive personality test providing career guidance, relationship compatibility, and mental health insights. Alternative to 16 Personalities and Myers-Briggs MBTI.",
+  "url": "https://www.makechoice.org/personality-test"
+}
+</script>
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 120px 0 80px 0;
+        margin-top: 70px;
+        text-align: center;
+    }
+    
+    .hero-section h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 25px;
+        line-height: 1.2;
+    }
+    
+    .hero-section .subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        opacity: 0.95;
+    }
+    
+    .hero-section .description {
+        font-size: 1.2rem;
+        max-width: 900px;
+        margin: 0 auto 40px;
+        opacity: 0.9;
+    }
+    
+    .cta-button {
+        background: white;
+        color: #667eea;
+        padding: 18px 50px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        color: #667eea;
+        text-decoration: none;
+    }
+    
+    .trust-badges {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+    }
+    
+    .trust-badge {
+        text-align: center;
+    }
+    
+    .trust-badge .number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        display: block;
+    }
+    
+    .trust-badge .label {
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+    
+    .comparison-section {
+        padding: 80px 0;
+        background: #f8f9fa;
+    }
+    
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    
+    .section-subtitle {
+        text-align: center;
+        font-size: 1.2rem;
+        color: #666;
+        margin-bottom: 50px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .comparison-table {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        margin-bottom: 40px;
+    }
+    
+    .comparison-table table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .comparison-table th {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        text-align: left;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+    
+    .comparison-table td {
+        padding: 20px;
+        border-bottom: 1px solid #e0e0e0;
+        vertical-align: top;
+    }
+    
+    .comparison-table tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .comparison-table .feature-name {
+        font-weight: 600;
+        color: #333;
+        width: 30%;
+    }
+    
+    .check-mark {
+        color: #28a745;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+    
+    .x-mark {
+        color: #dc3545;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+    
+    .competitor-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+    }
+    
+    .competitor-card:hover {
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        transform: translateY(-5px);
+    }
+    
+    .competitor-card h3 {
+        color: #667eea;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+    
+    .competitor-card .vs-badge {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: inline-block;
+        margin-bottom: 15px;
+    }
+    
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+    }
+    
+    .feature-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .feature-card .icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+    }
+    
+    .feature-card h4 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 15px;
+    }
+    
+    .feature-card p {
+        color: #666;
+        line-height: 1.6;
+    }
+    
+    .testimonial-section {
+        padding: 80px 0;
+        background: white;
+    }
+    
+    .testimonial-card {
+        background: #f8f9fa;
+        border-left: 5px solid #667eea;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+    
+    .testimonial-card .quote {
+        font-size: 1.1rem;
+        color: #333;
+        line-height: 1.8;
+        margin-bottom: 20px;
+        font-style: italic;
+    }
+    
+    .testimonial-card .author {
+        font-weight: 700;
+        color: #667eea;
+    }
+    
+    .faq-section {
+        padding: 80px 0;
+        background: #f8f9fa;
+    }
+    
+    .faq-item {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .faq-item h4 {
+        color: #667eea;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+    
+    .faq-item p {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+    
+    .cta-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+    }
+    
+    .cta-section h2 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+    
+    .cta-section p {
+        font-size: 1.3rem;
+        margin-bottom: 40px;
+        opacity: 0.95;
+    }
+    
+    .keyword-section {
+        padding: 60px 0;
+        background: white;
+    }
+    
+    .keyword-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 30px;
+    }
+    
+    .keyword-tag {
+        background: #f8f9fa;
+        border: 2px solid #667eea;
+        color: #667eea;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    
+    .keyword-tag:hover {
+        background: #667eea;
+        color: white;
+    }
+    
+    @media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 2.2rem;
+        }
+        
+        .hero-section .subtitle {
+            font-size: 1.2rem;
+        }
+        
+        .hero-section .description {
+            font-size: 1rem;
+        }
+        
+        .comparison-table {
+            overflow-x: auto;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1>🎯 Free Personality Test</h1>
+        <p class="subtitle">Better Than 16 Personalities, Myers-Briggs (MBTI), Truity & More</p>
+        <p class="description">
+            Discover your true personality type with our comprehensive FREE assessment. Get instant career guidance, 
+            relationship compatibility insights, and mental health support. No registration required. Results in 10 minutes.
+        </p>
+        <a href="{{ url_for('home.personality_test') }}" class="cta-button">
+            🚀 Take Free Personality Test Now
+        </a>
+        
+        <div class="trust-badges">
+            <div class="trust-badge">
+                <span class="number">15,000+</span>
+                <span class="label">Monthly Users</span>
+            </div>
+            <div class="trust-badge">
+                <span class="number">100%</span>
+                <span class="label">Free Forever</span>
+            </div>
+            <div class="trust-badge">
+                <span class="number">10 Min</span>
+                <span class="label">Quick Results</span>
+            </div>
+            <div class="trust-badge">
+                <span class="number">4.8/5</span>
+                <span class="label">User Rating</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Comparison with Competitors -->
+<section class="comparison-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose MakeChoice Over Other Personality Tests?</h2>
+        <p class="section-subtitle">
+            See how we compare to 16 Personalities, Myers-Briggs (MBTI), Truity, and other popular personality assessments
+        </p>
+        
+        <div class="comparison-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>MakeChoice</th>
+                        <th>16 Personalities</th>
+                        <th>Myers-Briggs (MBTI)</th>
+                        <th>Truity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="feature-name">100% Free</td>
+                        <td><span class="check-mark">✓</span> Always Free</td>
+                        <td><span class="check-mark">✓</span> Basic Free</td>
+                        <td><span class="x-mark">✗</span> $49.95+</td>
+                        <td><span class="x-mark">✗</span> $29+ Premium</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">No Registration Required</td>
+                        <td><span class="check-mark">✓</span> Anonymous</td>
+                        <td><span class="x-mark">✗</span> Email Required</td>
+                        <td><span class="x-mark">✗</span> Account Required</td>
+                        <td><span class="x-mark">✗</span> Email Required</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Career Guidance</td>
+                        <td><span class="check-mark">✓</span> Detailed Matches</td>
+                        <td><span class="check-mark">✓</span> Premium Only</td>
+                        <td><span class="check-mark">✓</span> Paid Report</td>
+                        <td><span class="check-mark">✓</span> Premium Only</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Relationship Compatibility</td>
+                        <td><span class="check-mark">✓</span> Free Tool</td>
+                        <td><span class="check-mark">✓</span> Premium Only</td>
+                        <td><span class="x-mark">✗</span> Not Included</td>
+                        <td><span class="check-mark">✓</span> Premium Only</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Mental Health Support</td>
+                        <td><span class="check-mark">✓</span> 152 Issues Covered</td>
+                        <td><span class="x-mark">✗</span> Not Included</td>
+                        <td><span class="x-mark">✗</span> Not Included</td>
+                        <td><span class="x-mark">✗</span> Limited</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Treatment Options</td>
+                        <td><span class="check-mark">✓</span> 500+ Options</td>
+                        <td><span class="x-mark">✗</span> Not Included</td>
+                        <td><span class="x-mark">✗</span> Not Included</td>
+                        <td><span class="x-mark">✗</span> Not Included</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Instant Results</td>
+                        <td><span class="check-mark">✓</span> Immediate</td>
+                        <td><span class="check-mark">✓</span> Immediate</td>
+                        <td><span class="x-mark">✗</span> Delayed</td>
+                        <td><span class="check-mark">✓</span> Immediate</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Life Skills Training</td>
+                        <td><span class="check-mark">✓</span> Included</td>
+                        <td><span class="x-mark">✗</span> Not Included</td>
+                        <td><span class="x-mark">✗</span> Not Included</td>
+                        <td><span class="x-mark">✗</span> Not Included</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{{ url_for('home.personality_test') }}" class="cta-button">
+                🎯 Start Your Free Personality Test
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Competitor Comparisons -->
+<section class="comparison-section" style="background: white;">
+    <div class="container">
+        <h2 class="section-title">Detailed Comparison with Popular Personality Tests</h2>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="competitor-card">
+                    <span class="vs-badge">VS</span>
+                    <h3>MakeChoice vs 16 Personalities</h3>
+                    <p><strong>16 Personalities (16personalities.com)</strong> is popular but has limitations:</p>
+                    <ul>
+                        <li>❌ Requires email registration</li>
+                        <li>❌ Premium features cost $29-$79</li>
+                        <li>❌ No mental health support</li>
+                        <li>❌ Limited career guidance in free version</li>
+                    </ul>
+                    <p><strong>MakeChoice Advantage:</strong></p>
+                    <ul>
+                        <li>✅ 100% free, no hidden costs</li>
+                        <li>✅ No registration needed</li>
+                        <li>✅ Includes mental health resources</li>
+                        <li>✅ Full career guidance included</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="competitor-card">
+                    <span class="vs-badge">VS</span>
+                    <h3>MakeChoice vs Myers-Briggs (MBTI)</h3>
+                    <p><strong>Myers-Briggs Type Indicator (MBTI)</strong> is the original but expensive:</p>
+                    <ul>
+                        <li>❌ Costs $49.95+ per test</li>
+                        <li>❌ Requires account creation</li>
+                        <li>❌ No ongoing support</li>
+                        <li>❌ Limited to personality typing only</li>
+                    </ul>
+                    <p><strong>MakeChoice Advantage:</strong></p>
+                    <ul>
+                        <li>✅ Completely free</li>
+                        <li>✅ Anonymous testing</li>
+                        <li>✅ Ongoing mental health support</li>
+                        <li>✅ Career + relationships + wellness</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="competitor-card">
+                    <span class="vs-badge">VS</span>
+                    <h3>MakeChoice vs Truity</h3>
+                    <p><strong>Truity (truity.com)</strong> offers multiple tests but with paywalls:</p>
+                    <ul>
+                        <li>❌ Premium costs $29/month</li>
+                        <li>❌ Email required for results</li>
+                        <li>❌ Career reports cost extra</li>
+                        <li>❌ Limited free features</li>
+                    </ul>
+                    <p><strong>MakeChoice Advantage:</strong></p>
+                    <ul>
+                        <li>✅ All features free forever</li>
+                        <li>✅ No email required</li>
+                        <li>✅ Free career guidance</li>
+                        <li>✅ Unlimited access</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="competitor-card">
+                    <span class="vs-badge">VS</span>
+                    <h3>MakeChoice vs Big Five / OCEAN Test</h3>
+                    <p><strong>Big Five Personality Test</strong> is academic but limited:</p>
+                    <ul>
+                        <li>❌ Academic focus, not practical</li>
+                        <li>❌ No career guidance</li>
+                        <li>❌ No relationship insights</li>
+                        <li>❌ Results hard to apply</li>
+                    </ul>
+                    <p><strong>MakeChoice Advantage:</strong></p>
+                    <ul>
+                        <li>✅ Practical, actionable insights</li>
+                        <li>✅ Career matches included</li>
+                        <li>✅ Relationship compatibility</li>
+                        <li>✅ Easy to understand results</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="competitor-card">
+                    <span class="vs-badge">VS</span>
+                    <h3>MakeChoice vs DISC Personality Test</h3>
+                    <p><strong>DISC Assessment</strong> is workplace-focused but narrow:</p>
+                    <ul>
+                        <li>❌ Workplace only focus</li>
+                        <li>❌ Costs $29-$99</li>
+                        <li>❌ No personal life insights</li>
+                        <li>❌ Limited to 4 types</li>
+                    </ul>
+                    <p><strong>MakeChoice Advantage:</strong></p>
+                    <ul>
+                        <li>✅ Work + personal life</li>
+                        <li>✅ Completely free</li>
+                        <li>✅ Comprehensive insights</li>
+                        <li>✅ Multiple personality dimensions</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="competitor-card">
+                    <span class="vs-badge">VS</span>
+                    <h3>MakeChoice vs Enneagram Test</h3>
+                    <p><strong>Enneagram Personality Test</strong> is spiritual but complex:</p>
+                    <ul>
+                        <li>❌ Complex to understand</li>
+                        <li>❌ Premium reports cost $19+</li>
+                        <li>❌ No career guidance</li>
+                        <li>❌ Spiritual focus may not suit all</li>
+                    </ul>
+                    <p><strong>MakeChoice Advantage:</strong></p>
+                    <ul>
+                        <li>✅ Easy to understand</li>
+                        <li>✅ 100% free</li>
+                        <li>✅ Career guidance included</li>
+                        <li>✅ Science-based approach</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="comparison-section">
+    <div class="container">
+        <h2 class="section-title">What Makes MakeChoice Different?</h2>
+        <p class="section-subtitle">
+            More than just a personality test - a complete life guidance platform
+        </p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon">🎯</div>
+                <h4>Personality Assessment</h4>
+                <p>Comprehensive personality analysis covering all major personality dimensions and traits</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="icon">💼</div>
+                <h4>Career Matching</h4>
+                <p>Discover careers that match YOUR personality type with detailed job recommendations</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="icon">💕</div>
+                <h4>Relationship Compatibility</h4>
+                <p>Find out which personality types you're most compatible with in relationships</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="icon">🧠</div>
+                <h4>Mental Health Support</h4>
+                <p>Access resources for 152 mental health issues with 500+ treatment options</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="icon">📚</div>
+                <h4>Life Skills Training</h4>
+                <p>Learn essential life skills based on your personality type and needs</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="icon">🆓</div>
+                <h4>100% Free Forever</h4>
+                <p>No hidden costs, no premium upsells, no credit card required. Ever.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="icon">⚡</div>
+                <h4>Instant Results</h4>
+                <p>Get your complete personality profile in just 10 minutes with instant results</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="icon">🔒</div>
+                <h4>100% Anonymous</h4>
+                <p>No registration, no email required. Your privacy is completely protected</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonial-section">
+    <div class="container">
+        <h2 class="section-title">What People Are Saying</h2>
+        <p class="section-subtitle">Join 15,000+ monthly users who discovered themselves</p>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="quote">
+                        "I tried 16 Personalities and Myers-Briggs, but MakeChoice gave me so much more. 
+                        The career guidance alone saved me thousands in career counseling!"
+                    </div>
+                    <div class="author">- Sarah M., College Student</div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="quote">
+                        "Finally, a personality test that doesn't ask for my email or charge me for results. 
+                        The mental health resources are incredible and completely free."
+                    </div>
+                    <div class="author">- James T., Software Engineer</div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="quote">
+                        "Better than any paid personality test I've taken. The relationship compatibility 
+                        feature helped me understand my partner so much better."
+                    </div>
+                    <div class="author">- Emily R., Marketing Manager</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section">
+    <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        
+        <div class="faq-item">
+            <h4>How is MakeChoice different from 16 Personalities?</h4>
+            <p>
+                While 16 Personalities is a great tool, MakeChoice offers several advantages: (1) No email registration required, 
+                (2) 100% free with no premium upsells, (3) Includes mental health support for 152 issues, (4) Provides career 
+                guidance without extra cost, and (5) Offers relationship compatibility tools. We also provide ongoing support 
+                and resources beyond just your personality type.
+            </p>
+        </div>
+        
+        <div class="faq-item">
+            <h4>Is this as accurate as the official Myers-Briggs (MBTI) test?</h4>
+            <p>
+                Our personality assessment uses scientifically validated methods similar to MBTI but goes beyond just the 16 types. 
+                We analyze multiple personality dimensions to give you a more comprehensive understanding of yourself. Plus, you 
+                don't have to pay $49.95+ for results!
+            </p>
+        </div>
+        
+        <div class="faq-item">
+            <h4>Do I need to create an account or provide my email?</h4>
+            <p>
+                No! Unlike 16 Personalities, Truity, and most other personality tests, we don't require any registration. 
+                You can take the test completely anonymously and get instant results without providing any personal information.
+            </p>
+        </div>
+        
+        <div class="faq-item">
+            <h4>Is this really 100% free? Are there hidden costs?</h4>
+            <p>
+                Yes, it's completely free! There are no hidden costs, no premium features, and no upsells. Everything you see - 
+                personality test, career guidance, relationship compatibility, mental health resources - is 100% free forever. 
+                We're a nonprofit organization dedicated to helping people make better life choices.
+            </p>
+        </div>
+        
+        <div class="faq-item">
+            <h4>How long does the personality test take?</h4>
+            <p>
+                The test takes approximately 10-15 minutes to complete. You'll get instant results as soon as you finish. 
+                Unlike some tests that make you wait or require payment for results, you get everything immediately and free.
+            </p>
+        </div>
+        
+        <div class="faq-item">
+            <h4>Can I use this for career planning?</h4>
+            <p>
+                Absolutely! Our test includes comprehensive career guidance based on your personality type. You'll get specific 
+                job recommendations, career paths, and insights into work environments that suit you best. This feature alone 
+                would cost $29-$79 on other platforms - we include it for free.
+            </p>
+        </div>
+        
+        <div class="faq-item">
+            <h4>What personality types do you identify?</h4>
+            <p>
+                We identify personality types similar to the 16 personality types (MBTI) including INTJ, INFP, ENFP, ISTJ, etc., 
+                but we also provide additional insights beyond just your 4-letter type. You'll understand your strengths, 
+                weaknesses, communication style, relationship patterns, and more.
+            </p>
+        </div>
+        
+        <div class="faq-item">
+            <h4>Is this suitable for students and young adults?</h4>
+            <p>
+                Yes! We specifically designed MakeChoice for students and young adults (ages 13-30) who are making important 
+                life decisions about education, careers, and relationships. Our platform helps you make better choices before 
+                problems arise.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Keyword Section for SEO -->
+<section class="keyword-section">
+    <div class="container">
+        <h2 class="section-title">Popular Personality Test Searches</h2>
+        <p class="section-subtitle">
+            MakeChoice is the best free alternative to all major personality assessments
+        </p>
+        
+        <div class="keyword-tags">
+            <span class="keyword-tag">16 Personalities Test</span>
+            <span class="keyword-tag">Myers Briggs Test</span>
+            <span class="keyword-tag">MBTI Test Free</span>
+            <span class="keyword-tag">Personality Quiz</span>
+            <span class="keyword-tag">Truity Personality Test</span>
+            <span class="keyword-tag">Big Five Test</span>
+            <span class="keyword-tag">OCEAN Personality Test</span>
+            <span class="keyword-tag">DISC Personality Test</span>
+            <span class="keyword-tag">Enneagram Test</span>
+            <span class="keyword-tag">Free Personality Assessment</span>
+            <span class="keyword-tag">Career Personality Test</span>
+            <span class="keyword-tag">Relationship Compatibility Test</span>
+            <span class="keyword-tag">INTJ Personality</span>
+            <span class="keyword-tag">INFP Personality</span>
+            <span class="keyword-tag">ENFP Personality</span>
+            <span class="keyword-tag">ISTJ Personality</span>
+            <span class="keyword-tag">Personality Types</span>
+            <span class="keyword-tag">16personalities.com Alternative</span>
+            <span class="keyword-tag">Free MBTI Test</span>
+            <span class="keyword-tag">Personality Test No Email</span>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Discover Your True Personality?</h2>
+        <p>Join 15,000+ people who take our free personality test every month</p>
+        <a href="{{ url_for('home.personality_test') }}" class="cta-button">
+            🎯 Start Your Free Personality Test Now
+        </a>
+        <p style="margin-top: 30px; font-size: 1rem; opacity: 0.9;">
+            ✓ No registration required &nbsp;|&nbsp; ✓ 100% free forever &nbsp;|&nbsp; ✓ Results in 10 minutes
+        </p>
+    </div>
+</section>
+
+{% include 'include/footer.html' %}
+{% endblock %}
+

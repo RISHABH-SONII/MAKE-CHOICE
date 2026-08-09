@@ -1,0 +1,165 @@
+{% extends 'home/layout.html' %}
+{% block title %}Family Compatibility{% endblock %}
+{% block meta_description %}Strengthen family trust, communication, and emotional connection with family compatibility insights. Build a happier home and healthier relationships with MakeChoice.{% endblock %}
+{% block meta_keywords %}family compatibility, family communication, parenting support, emotional connection, healthier relationships, family personality insights{% endblock %}
+{% block og_title %}Family Compatibility for a Happier Home | MakeChoice{% endblock %}
+{% block og_description %}Improve family understanding, trust, and emotional wellbeing through practical compatibility guidance.{% endblock %}
+{% block twitter_title %}Family Compatibility for a Happier Home | MakeChoice{% endblock %}
+{% block twitter_description %}Build stronger family bonds with compatibility insights focused on trust, communication, and emotional support.{% endblock %}
+{% block main %}
+
+<style>
+    .family-page {
+        padding: 6.5rem 0 4rem;
+        background: linear-gradient(180deg, #f6faff 0%, #ffffff 38%);
+    }
+
+    .family-hero {
+        border-radius: 1.2rem;
+        padding: 2.1rem;
+        background: radial-gradient(circle at top right, #5c8df4 0%, #2f5fd1 45%, #15367f 100%);
+        color: #ffffff;
+        box-shadow: 0 20px 38px rgba(20, 54, 127, 0.25);
+    }
+
+    .family-badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 0.35rem 0.78rem;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        font-size: 0.78rem;
+        font-weight: 600;
+    }
+
+    .family-hero h1 {
+        margin-top: 0.95rem;
+        margin-bottom: 0.65rem;
+        font-weight: 700;
+    }
+
+    .family-hero p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.92);
+    }
+
+    .family-step-card {
+        border: 0;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 10px 24px rgba(13, 31, 74, 0.12);
+        background: #ffffff;
+        height: 100%;
+    }
+
+    .family-step-image {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+    }
+
+    .family-step-number {
+        margin-bottom: 0.35rem;
+        font-size: 0.76rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #2b5fd8;
+        font-weight: 700;
+    }
+
+    .family-step-title {
+        margin: 0;
+        color: #122653;
+        font-weight: 600;
+    }
+
+    .explore-block {
+        margin-top: 2.2rem;
+        border-radius: 1.1rem;
+        background: #ffffff;
+        box-shadow: 0 10px 24px rgba(14, 32, 77, 0.12);
+        padding: 1.25rem;
+    }
+
+    .video-frame {
+        width: 100%;
+        min-height: 220px;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        border-radius: 0.9rem;
+    }
+
+    @media (min-width: 992px) {
+        .family-page {
+            padding-top: 7rem;
+        }
+    }
+</style>
+
+<section class="family-page">
+    <div class="container">
+        <div class="family-hero">
+            <span class="family-badge">Family Compatibility</span>
+            <h1>Find whom you vibe with most</h1>
+            <p>Build stronger family bonds with better communication, trust, and understanding.</p>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-md-6 col-lg-3">
+                <article class="family-step-card">
+                    <img class="family-step-image" src="{{url_for('static', filename='images/family0.jpg')}}" alt="Find whom you vibe with most">
+                    <div class="p-3">
+                        <p class="family-step-number">Step 01</p>
+                        <p class="family-step-title">Find whom you vibe with most</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <article class="family-step-card">
+                    <img class="family-step-image" src="{{url_for('static', filename='images/family1.jpg')}}" alt="Build stronger family bonds">
+                    <div class="p-3">
+                        <p class="family-step-number">Step 02</p>
+                        <p class="family-step-title">Build stronger family bonds</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <article class="family-step-card">
+                    <img class="family-step-image" src="{{url_for('static', filename='images/family2.jpg')}}" alt="Find someone you can trust in difficult times">
+                    <div class="p-3">
+                        <p class="family-step-number">Step 03</p>
+                        <p class="family-step-title">Find trust in difficult times</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <article class="family-step-card">
+                    <img class="family-step-image" src="{{url_for('static', filename='images/family3.jpg')}}" alt="The way we talk to our children becomes their inner voice">
+                    <div class="p-3">
+                        <p class="family-step-number">Step 04</p>
+                        <p class="family-step-title">Your words shape your child's inner voice</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div class="explore-block">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between mb-3">
+                <h2 class="h3 mb-1 mb-lg-0">Explore More</h2>
+                <p class="text-muted mb-0">See how family compatibility can improve daily relationships.</p>
+            </div>
+            <iframe
+                class="video-frame"
+                src="https://www.youtube.com/embed/cf7EAuvCu-E"
+                title="Family compatibility journey"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

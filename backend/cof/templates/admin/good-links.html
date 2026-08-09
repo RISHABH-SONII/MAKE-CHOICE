@@ -1,0 +1,256 @@
+{% extends 'admin/layout.html' %} {% block title %}Good Link Manager{% endblock
+%} {% block style %}
+<style>
+	.preview-image.active {
+		cursor: pointer;
+	}
+
+
+.table td, .table th {
+    padding: 1rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+}
+
+</style>
+
+{% endblock %} {% block add_button %}
+<button
+	class="btn btn-primary"
+	data-toggle="modal"
+	data-target="#good-link-dialog"
+>
+	Add New Link
+</button>
+{% endblock %} {% block main_title %}
+<div  >Good Link Manager{% endblock %} {% block
+main %}
+
+<!-- modal -->
+<div class="modalPoll modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="exampleModalLongTitle">Are you sure you want to delete the Link</h3>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+	<button id="del" type="button" class="btn btn-secondary" data-dismiss="modal">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="table-responsive">
+	<table class="table">
+		<thead class="thead-dark">
+			<tr>
+				<th>#</th>
+				<th>URL</th>
+				<th>Caption</th>
+				<th>Thumbnail</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for link in links %}
+			<tr id="link-{{link.id}}">
+				<td>{{loop.index}}</td>
+				<td class="editable" data-name="url">{{link.url}}</td>
+				<td class="editable" data-name="caption">{{link.caption}}</td>
+				<td>
+					<img
+						src="{{url_for('static', filename='img_good_link/' + link.thumbnail)}}"
+						class="img-fluid preview-image"
+					/>
+					<input
+						type="file"
+						name="thumbnail"
+						class="d-none"
+						required
+						onchange="this.previousElementSibling.src = window.URL.createObjectURL(this.files[0]);"
+					/>
+				</td>
+				<td>
+					<!-- <a style="" class="" data-id="{{link.id}}">
+						<span class="material-icons">edit_note</span>
+					</a> -->
+					<!-- <a
+						href="{{url_for('admin.delete_good_link', good_link_id=link.id)}}"
+						class=""
+						><span class="material-icons">delete</span></a
+					> -->
+		    <a id = "link-{{link.id}}" type="button" style="" class="" data-toggle="modal" data-target="#exampleModalCenter"><span class="material-icons">delete</span></a>
+			<script>
+
+				document.querySelector("#link-{{link.id}}").addEventListener("click", function() {
+					let delbtn = document.createElement('a');
+					delbtn.setAttribute('href', "{{url_for('admin.delete_good_link', good_link_id=link.id)}}");
+					delbtn.setAttribute('class', 'btn btn-danger');
+					delbtn.setAttribute('id', 'del');
+					delbtn.innerText = 'Delete';
+					let ele = document.querySelector('.modal-footer');
+					console.log(ele.childNodes);
+					let del = document.querySelector('#del')
+					ele.removeChild(del);
+					ele.appendChild(delbtn);
+						
+				});
+				
+			</script>
+		
+				</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+{% endblock %} {% block content %} {{super()}}
+<!-- Modal -->
+<div
+	class="modal fade"
+	id="good-link-dialog"
+	tabindex="-1"
+	role="dialog"
+	aria-labelledby="AvatarLabel"
+	aria-hidden="true"
+>
+	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header text-center">
+				<div class="col-11">
+					<h4 class="modal-title font-weight-bold py-2">Add New Link</h4>
+				</div>
+				<div class="col-1">
+					<button
+						type="button"
+						class="close"
+						data-dismiss="modal"
+						aria-label="Close"
+					>
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-10 offset-1">
+						<form
+							action="{{url_for('admin.good_links')}}"
+							method="POST"
+							enctype="multipart/form-data"
+						>
+							<div class="form-group">
+								<label for="url">URL</label>
+								<input
+									type="url"
+									name="url"
+									id="url"
+									class="form-control"
+									required
+								/>
+							</div>
+							<div class="form-group">
+								<label for="caption">Caption</label>
+								<input
+									type="text"
+									name="caption"
+									id="caption"
+									class="form-control"
+									required
+								/>
+							</div>
+							<div class="form-group">
+								<label for="thumbnail">Thumbnail</label>
+								<input
+									type="file"
+									name="thumbnail"
+									id="thumbnail"
+									class="form-control"
+									required
+								/>
+								<img id="add-img-preview" src="" alt="" class="img-fluid" />
+							</div>
+							<div class="text-center">
+								<button type="submit" class="btn btn-primary">Add Link</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %} {% block script %} {{super()}}
+<script>
+	function previewImage(input, previewBox) {
+		if (input.files && input.files[0]) {
+			let reader = new FileReader();
+			reader.onload = function (e) {
+				previewBox.attr("src", e.target.result);
+			};
+			reader.readAsDataURL(input.files[0]);
+		}
+	}
+	$("#thumbnail").change(function () {
+		previewImage(this, $("add-img-preview"));
+	});
+	function editLink(linkId) {
+		document
+			.querySelector(`#link-${linkId}`)
+			.classList.add("bg-secondary", "text-white");
+		document.querySelectorAll(`#link-${linkId} .editable`).forEach((data) => {
+			data.toggleAttribute("contenteditable", "true");
+		});
+		document
+			.querySelector(`#link-${linkId} .preview-image`)
+			.classList.toggle("active");
+		document.querySelectorAll(".preview-image.active").forEach((previewBox) => {
+		previewBox.addEventListener("click", (e) => {
+			previewBox.nextElementSibling.click();
+		});
+	});
+	}
+	document.querySelectorAll(".btn-edit").forEach((btn) => {
+		btn.addEventListener("click", (e) => {
+			let linkId = btn.getAttribute("data-id");
+			editLink(linkId);
+			// Submit form on save
+			if (btn.classList.contains("active")) {
+				let submitForm = document.createElement("form");
+				submitForm.setAttribute("method", "POST");
+				submitForm.setAttribute("action", `/admin/goodlinks/${linkId}/edit`);
+				submitForm.setAttribute("enctype", "multipart/form-data");
+				let url = document.querySelector(
+					`#link-${linkId} .editable[data-name="url"]`
+				).innerHTML;
+				let caption = document.querySelector(
+					`#link-${linkId} .editable[data-name="caption"]`
+				).innerHTML;
+				let thumbnail = document.querySelector(`#link-${linkId} input[name="thumbnail"]`)
+				if (url && caption) {
+					submitForm.innerHTML = `<input type="url" required name="url" value="${url}" />
+                <input type="text" required name="caption" value="${caption}"/>`;
+
+					// Check if the thumbnail has been changed then add it to the edit form
+					if (thumbnail.files[0]) {
+						submitForm.appendChild(thumbnail)
+					}
+					document.body.appendChild(submitForm);
+					submitForm.submit();
+				}
+			}
+			// Change button content
+			else {
+				btn.innerHTML = "Save";
+				btn.classList.add("active");
+			}
+		});
+	});
+
+</script>
+{% endblock %}

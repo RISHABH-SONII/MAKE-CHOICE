@@ -233,8 +233,8 @@ class BestCareerForMeGraphController extends GetxController {
     if (!isConnected) return;
     var token = await SecureStorage().readSecureData("token");
     var userID = await SecureStorage().readSecureData("userID");
-    if (token == null || token.isEmpty) {
-      print("Login token is empty.");
+    if (token == null || token.isEmpty || userID == null) {
+      print("Login token or userID is empty.");
       return;
     }
     print("Token: $token");
@@ -247,16 +247,14 @@ class BestCareerForMeGraphController extends GetxController {
         print("Best Carrer data");
         print(value.data);
         bestCareerGraphResponce = value.data;
-        // addDataTRankList();
         generateRankedCareerList();
       } else {
         print("else get career");
+        isloading.value = false;
       }
+    }).onError((error, stackTrace) {
+      print("Error in getBestCareerGraph: $error");
+      isloading.value = false;
     });
-    // generateRankedCareerList();
-
-    //     .onError((error, stackTrace) {
-    //   print("Error: $error");
-    // });
   }
 }

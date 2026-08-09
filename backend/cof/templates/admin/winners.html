@@ -1,0 +1,67 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Scholarship Winners{% endblock %}
+{% block main_title %}Poll Manager{% endblock %}
+{% block main %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<div class="table-responsive">		
+    <table class="table">
+        <thead class="table-dark">
+            <tr>
+                
+                <th   style="cursor:pointer;" data-column='date' data-order='desc'>Date</th>
+                <th  style="cursor:pointer;" data-column='name' data-order='desc'>Winner</th>
+                <th  style="cursor:pointer;" data-column='poll' data-order='desc'>Poll</th>
+            </tr>
+        </thead>
+        <tbody id='mytable'>
+
+        </tbody>
+    </table>
+</div>
+
+<script>
+let l = JSON.parse('{{ l | tojson }}');
+
+$('th').on('click',function(){
+
+let column = $(this).data('column')
+let order = $(this).data('order')
+
+if(order=='desc'){
+  $(this).data('order','asc')
+  l = l.sort((a,b)=> a[column] > b[column] ? 1: -1 )
+}
+else{
+$(this).data('order','desc')
+
+l = l.sort((a,b)=> a[column] < b[column] ? 1: -1 )
+}
+
+buildtable(l);
+})
+buildtable(l);
+
+function buildtable(data){
+
+let table = document.getElementById('mytable');
+table.innerHTML = ''
+for(let i=0;i<data.length;i++){
+
+let row = `<tr>
+          <td>${data[i].date}</td>
+          <td>${data[i].name}</td>
+          <td>${data[i].poll}</td>
+   </tr>`
+
+table.innerHTML += row;
+}
+
+  }
+
+
+</script>
+
+{% endblock %}
+
+

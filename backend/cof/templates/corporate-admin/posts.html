@@ -1,0 +1,26 @@
+{% extends 'corporate-admin/layout.html' %} {% block title %}Post Manager{%
+endblock %} {% block main_title %}Post Manager{% endblock %} {% block main %}
+<div class="table-responsive">
+	<table class="table">
+		<thead class="thead-dark">
+			<tr>
+				<th>Date</th>
+				<th>Question/Answer</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for post in posts %}
+			<tr data-toggle="collapse" data-target=".post-{{loop.index}}">
+				<td>{{post.date_posted.strftime("%m-%d-%Y")}}</td>
+				<td>{{post.content}}</td>
+			</tr>
+			{% set post_index = loop.index %} {% for answer in post.answers %}
+			<tr class="collapse bg-secondary post-{{post_index}}">
+				<td></td>
+				<td class="text-white">{{answer.content}}</td>
+			</tr>
+			{% endfor %} {% endfor %}
+		</tbody>
+	</table>
+</div>
+{% endblock %}

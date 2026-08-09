@@ -1,0 +1,919 @@
+{% extends 'layout/base-layout.html' %} {% block title %}Home Page{% endblock %}
+{% block content %}
+	{% include 'include/gtag.html' %}
+	
+<section class="untree_co-hero" id="home-section">
+	<div class="container">
+		<div class="row align-items-center">
+			<div class="col-12">
+				<div class="dots"></div>
+				<div class="row align-items-center">
+					<div
+						class="col-lg-7 ml-auto order-lg-2"
+						data-aos="fade-right"
+						data-aos-delay="400"
+					>
+						<img
+							src="{{url_for('static', filename = 'images/market-launch-pana.svg')}}"
+							alt="Image"
+							class="img-fluid"
+						/>
+					</div>
+					<div class="col-lg-5">
+						<h1 class="heading" data-aos="fade-up" data-aos-delay="0">
+							My <span class="text-primary">choice</span><br /><span
+								class="text-primary"
+								>My</span
+							>
+							future
+						</h1>
+						<div class="excerpt" data-aos="fade-up" data-aos-delay="100">
+							<p>Your future depends on the choices you make</p>
+						</div>
+						<p data-aos="fade-up" data-aos-delay="200">
+							<a href="/test" class="btn btn-outline-primary smoothscroll"
+								>Start Your Journey</a
+							>
+						</p>
+					</div>
+				</div>
+				<div class="row bs-wizard animate-box fadeInUp animated-fast">
+					<div class="col-3 bs-wizard-step active">
+						<div class="text-center bs-wizard-stepnum"><h4>Step 1</h4></div>
+						<div class="progress">
+							<div class="bs-wizard-dot"></div>
+							<div class="progress-bar"></div>
+						</div>
+						<div class="bs-wizard-info text-center"><p>Start</p></div>
+					</div>
+
+					<div class="col-3 bs-wizard-step disabled">
+						<!-- complete -->
+						<div class="text-center bs-wizard-stepnum"><h4>2</h4></div>
+						<div class="progress">
+							<div class="bs-wizard-dot"></div>
+							<div class="progress-bar"></div>
+						</div>
+						<div class="bs-wizard-info text-center"><p>Know yourself</p></div>
+					</div>
+
+					<div class="col-3 bs-wizard-step disabled">
+						<!-- complete -->
+						<div class="text-center bs-wizard-stepnum"><h4>3</h4></div>
+						<div class="progress">
+							<div class="bs-wizard-dot"></div>
+							<div class="progress-bar"></div>
+						</div>
+						<div class="bs-wizard-info text-center"><p>Improve</p></div>
+					</div>
+
+					<div class="col-3 bs-wizard-step disabled">
+						<!-- active -->
+						<div class="text-center bs-wizard-stepnum"><h4>4</h4></div>
+						<div class="progress">
+							<div class="bs-wizard-dot"></div>
+							<div class="progress-bar"></div>
+						</div>
+						<div class="bs-wizard-info text-center"><p>Live happy life</p></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- Problem Section -->
+<section class="untree_co-section">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center" data-aos="fade-up">
+				<h2 class="heading">Life is complicated</h2>
+				<p>
+					If you feel the beauty then life becomes beautiful but when you see
+					only issues then life is complicated
+				</p>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img
+						src="{{url_for('static', filename='images/sad-1.jpg')}}"
+						class="img-fluid img-fit-container"
+						alt=""
+					/>
+					<div class="position-absolute issue-body">
+						<h5 class="text-black">Depression</h5>
+						<p class="issue-detail">
+							The leading cause of disability & suicidal deaths
+						</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img
+						src="{{url_for('static', filename='images/sad-2.jpg')}}"
+						class="img-fluid img-fit-container"
+						alt=""
+					/>
+					<div class="position-absolute issue-body">
+						<h5 class="text-black">Loneliness</h5>
+						<p class="issue-detail">
+							Lowers learning rate, causes depression & diseases
+						</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img
+						src="{{url_for('static', filename='images/sad-3.gif')}}"
+						class="img-fluid img-fit-container"
+						alt=""
+					/>
+					<div class="position-absolute issue-body">
+						<h5 class="text-black">Financial Issues</h5>
+						<p class="issue-detail">
+							Lead to unhealthy habits, sleep problems & diseases
+						</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img
+						src="{{url_for('static', filename='images/sad-4.jpg')}}"
+						class="img-fluid img-fit-container"
+						alt=""
+					/>
+					<div class="position-absolute issue-body">
+						<h5 class="text-black">Bad Habits</h5>
+						<p class="issue-detail">
+							They drain away both mental & physical energy
+						</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img
+						src="{{url_for('static', filename='images/sad-5.jpg')}}"
+						class="img-fluid img-fit-container"
+						alt=""
+					/>
+					<div class="position-absolute issue-body">
+						<h5 class="text-black">Unhealthy Relationship</h5>
+						<p class="issue-detail">
+							They lead to insecurity, pain & emotional breakdown
+						</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img
+						src="{{url_for('static', filename='images/sad-6.jpg')}}"
+						class="img-fluid img-fit-container"
+						alt=""
+					/>
+					<div class="position-absolute issue-body">
+						<h5 class="text-black">Health Issues</h5>
+						<p class="issue-detail">
+							People with mental disorders die 10 to 20 years earlier
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<hr class="text-center w-50 my-5" />
+		<div class="row">
+			<div class="col-md-4">
+				<h4 class="mb-4">Early patterns</h4>
+				<p class="text-justify">
+					Even though they are visible, they fail to be recognized which will
+					consequently lead to a complicated life.
+				</p>
+			</div>
+			<div class="col-md-4">
+				<h4 class="mb-4">Issues grow with time</h4>
+				<p class="text-justify">
+					Time may heal or scar the wound, but when is scars the wound, it may
+					lead to a complicated relationship.
+				</p>
+			</div>
+			<div class="col-md-4">
+				<h4 class="mb-4">Bad practices</h4>
+				<p class="text-justify">
+					Individuals develop a set of negative cognition of belief and
+					expectations for the world and themselves eventually isolating
+					themselves and leading into bad practices.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End Problem -->
+<!-- Result Section -->
+<section class="untree_co-section bg-light">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center">
+				<h2 class="heading">Life can be simple</h2>
+			</div>
+		</div>
+		<div class="row mb-4">
+			<div class="col-md-3 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img
+						src="{{url_for('static', filename='images/happy-1.jfif')}}"
+						class="img-fluid img-fit-container"
+						alt=""
+					/>
+					<div class="position-absolute issue-body">
+						<h5 class="text-black">Healthy Relationships</h5>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img
+						src="{{url_for('static', filename='images/happy-2.jfif')}}"
+						class="img-fluid img-fit-container"
+						alt=""
+					/>
+					<div class="position-absolute issue-body">
+						<h5 class="text-black">Healthy Mind & Body</h5>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img
+						src="{{url_for('static', filename='images/happy-3.jfif')}}"
+						class="img-fluid img-fit-container"
+						alt=""
+					/>
+					<div class="position-absolute issue-body">
+						<h5 class="text-black">Healthy Habits & Routines</h5>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img
+						src="{{url_for('static', filename='images/happy-4.jfif')}}"
+						class="img-fluid img-fit-container"
+						alt=""
+					/>
+					<div class="position-absolute issue-body">
+						<h5 class="text-black">Financial Stability</h5>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row mb-4 pt-4">
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<h5 class="text-black mb-4">Forgive past, others, and yourself</h5>
+				<div class="untree_co-testimonial">
+					<div class="text">
+						<blockquote>
+							&ldquo;All major religious traditions carry basically same
+							messages; that is love, compassion, and forgiveness.&rdquo;
+						</blockquote>
+					</div>
+					<div class="author d-flex">
+						<div class="pic mr-3">
+							<img
+								src="/static/images/dalai_lama.jpg"
+								alt="Dalai Lama"
+								class="img-fluid"
+							/>
+						</div>
+						<div class="d-flex">
+							<strong class="d-block align-self-center">Dalai Lama</strong>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<h5 class="text-black mb-4">Bring an attitude of gratitude to life</h5>
+				<div class="untree_co-testimonial">
+					<div class="text">
+						<blockquote>
+							&ldquo;'Thank you' is the best prayer that anyone could
+							say.&rdquo;
+						</blockquote>
+					</div>
+					<div class="author d-flex">
+						<div class="pic mr-3">
+							<img
+								src="/static/images/alice_walker.jpg"
+								alt="Alice Walker"
+								class="img-fluid"
+							/>
+						</div>
+						<div class="d-flex">
+							<strong class="d-block align-self-center">Alice Walker</strong>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<h5 class="text-black mb-4">Make right choice</h5>
+				<div class="untree_co-testimonial">
+					<div class="text">
+						<blockquote>
+							&ldquo;In the space between stimulus (what happens) and how we
+							respond, lies our freedom to choose.&rdquo;
+						</blockquote>
+					</div>
+					<div class="author d-flex">
+						<div class="pic mr-3">
+							<img
+								src="/static/images/stephen_r_covey.jpg"
+								alt="Stephen R. Covey"
+								class="img-fluid"
+							/>
+						</div>
+						<div class="d-flex">
+							<strong class="d-block align-self-center"
+								>Stephen R. Covey</strong
+							>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End Result -->
+<!-- Solution Section -->
+<section class="untree_co-section" id="features-section">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center">
+				<h2 class="heading">How can we change our future?</h2>
+			</div>
+		</div>
+		<div class="row mb-5">
+			<div class="col-md-6 text-center">
+				<h4 class="text-black font-weight-bold">
+					Move away from fixing one issue at a time
+				</h4>
+				<video
+					controls
+					muted
+					style="width: 100%; height: 280px; background-color: black"
+				>
+					<source src="{{url_for('static', filename = 'videos.mp4')}}" />
+				</video>
+			</div>
+			<div class="col-md-6 text-center">
+				<h4 class="text-black font-weight-bold">
+					Let's fix the root cause instead
+				</h4>
+				<picture>
+					<img
+						src="{{url_for('static', filename = 'images/choices.jpg')}}"
+						class="img-fluid"
+						alt="Fix the root cause"
+						style="height: 280px"
+					/>
+				</picture>
+			</div>
+		</div>
+		<div class="row mb-4" data-aos="fade-up">
+			<div class="col-md-4">
+				<h4 class="text-black">
+					<span class="icon-user mr-3 text-primary"></span><b>35,000</b> choices
+					per day
+				</h4>
+				<p class="text-justify">
+					An adult makes about 35,000 sub-conscious decisions each day whereas a
+					child makes about 3,000.
+				</p>
+			</div>
+			<div class="col-md-4">
+				<h4 class="text-black">
+					<span class="icon-eye mr-3 text-primary"></span><b>Two</b> primary
+					choices in life
+				</h4>
+				<p class="text-justify">
+					The choice to accept conditions as they exist, or accept the
+					responsibility for changing them.
+				</p>
+			</div>
+			<div class="col-md-4">
+				<h4 class="text-black">
+					<span class="icon-shield mr-3 text-primary"></span
+					><b>The domino effect</b>
+				</h4>
+				<p class="text-justify">
+					Choices often cause a chain reaction that leads to events.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End Solution -->
+<!-- What Motivate Section -->
+<section class="untree_co-section">
+	<div class="container">
+		<div class="row mb-4" data-aos="fade-up">
+			<div class="col-12 text-center">
+				<h2 class="heading">What motivates us to make a choice</h2>
+			</div>
+		</div>
+		<div class="row justify-content-between">
+			<div class="col-md-7">
+				<p>Choice blocks for a better life</p>
+				<ul class="list-unstyled ul-check primary">
+					<li><strong>Hope</strong> — Desire to succeed</li>
+					<li><strong>Love</strong> — Realization of family & society</li>
+					<li>
+						<strong>Peace</strong> — Focus & Meditation, Understanding Life
+					</li>
+					<li><strong>Health</strong> — Needs vs Wants, Nutrition</li>
+					<li>
+						<strong>Financial</strong> — Needs vs Wants, Rich dad vs Poor Dad
+					</li>
+					<li>
+						<strong>Empathy</strong> — Culture awareness, habits of highly
+						effective people
+					</li>
+				</ul>
+			</div>
+			<div class="col-md-4">
+				<img
+					class="img-fluid"
+					src="{{url_for('static', filename = 'images/choice_blocks.jpg')}}"
+					alt="choice blocks"
+				/>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End What Motivate -->
+<!-- Programming Section -->
+<section class="untree_co-section bg-light">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center">
+				<h2 class="heading">
+					Programming ourselves to make right choices automatically
+				</h2>
+				<p>Train your mind in making right choices every time</p>
+				<p>
+					Smart choice framework makes people 'Happy', 'Successful' and
+					‘Relevant' in fast changing world
+				</p>
+			</div>
+		</div>
+		<div class="row justify-content-between">
+			<div class="col-md-7">
+				<img
+					src="{{url_for('static', filename = 'images/how.png')}}"
+					alt="How it works"
+					class="img-fluid"
+				/>
+			</div>
+			<div class="col-md-4">
+				<div class="mb-4">
+					<h4><i class="icon-user mr-3 text-primary"></i>Realize & Accept</h4>
+					<p>Accept the fact that there is an issue.</p>
+				</div>
+				<div class="mb-4">
+					<h4>
+						<i class="icon-eye mr-3 text-primary"></i>Seek & find an answer
+					</h4>
+					<p>Seek answer for the issue at the earliest.</p>
+				</div>
+				<div class="mb-4">
+					<h4>
+						<i class="icon-shield mr-3 text-primary"></i>Implement the solution
+					</h4>
+					<p>Implement the solution without any hesitation.</p>
+				</div>
+				<div class="mb-4">
+					<h4>
+						<i class="icon-shield mr-3 text-primary"></i>Live a happy life
+					</h4>
+					<p>Live a happy & successful life.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End Programming -->
+<!-- Fingerprint Section -->
+<section class="untree_co-section">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center" data-aos="fade-up">
+				<h2 class="heading">Our Fingerprint</h2>
+				<p>Our choices are like our fingerprint - they make me unique</p>
+				<p>You are unique - Your choice framework too</p>
+			</div>
+		</div>
+		<div class="row mb-4">
+			<div class="col-12 text-center" data-aos="fade-up">
+				<img
+					src="{{url_for('static', filename = 'images/unique_choices.jpeg')}}"
+					alt="Unique Choices"
+					class="img-fluid"
+				/>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-3 mb-4">
+				<div class="untree_co-testimonial">
+					<div class="text">
+						<blockquote>
+							&ldquo;Sometimes it’s the smallest decisions that can change your
+							life forever.&rdquo;
+						</blockquote>
+					</div>
+					<div class="author d-flex">
+						<div class="pic mr-3">
+							<img
+								src="{{url_for('static', filename = 'images/keri_russell.jpg')}}"
+								alt="Keri Russell"
+								class="img-fluid"
+							/>
+						</div>
+						<div class="d-flex">
+							<strong class="d-block align-self-center">Keri Russell</strong>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3 mb-4">
+				<div class="untree_co-testimonial">
+					<div class="text">
+						<blockquote>
+							&ldquo;Your life changes the moment you make a new, congruent, and
+							committed decision.&rdquo;
+						</blockquote>
+					</div>
+					<div class="author d-flex">
+						<div class="pic mr-3">
+							<img
+								src="{{url_for('static', filename = 'images/tony_robbins.jpg')}}"
+								alt="Tony Robbins"
+								class="img-fluid"
+							/>
+						</div>
+						<div class="d-flex">
+							<strong class="d-block align-self-center">Tony Robbins</strong>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3 mb-4">
+				<div class="untree_co-testimonial">
+					<div class="text">
+						<blockquote>
+							&ldquo;Life is a matter of choices, and every choice you make
+							makes you.&rdquo;
+						</blockquote>
+					</div>
+					<div class="author d-flex">
+						<div class="pic mr-3">
+							<img
+								src="{{url_for('static', filename = 'images/john_c_maxwell.jpg')}}"
+								alt="John C. Maxwell"
+								class="img-fluid"
+							/>
+						</div>
+						<div class="d-flex">
+							<strong class="d-block align-self-center">John C. Maxwell</strong>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3 mb-4">
+				<div class="untree_co-testimonial">
+					<div class="text">
+						<blockquote>
+							&ldquo;Decisions are the frequent fabric of our daily
+							design.&rdquo;
+						</blockquote>
+					</div>
+					<div class="author d-flex">
+						<div class="pic mr-3">
+							<img
+								src="{{url_for('static', filename = 'images/don_yaeger.jpg')}}"
+								alt="Don Yaeger"
+								class="img-fluid"
+							/>
+						</div>
+						<div class="d-flex">
+							<strong class="d-block align-self-center">Don Yaeger</strong>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End Fingerprint -->
+<!-- Guarantee Section -->
+<section class="untree_co-section bg-light">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center" data-aos="fade-up" data-aos-delay="0">
+				<h2 class="heading">
+					Be who you are - 100% privacy and confidentiality
+				</h2>
+				<p>Everything you do on this website is anonymous</p>
+			</div>
+		</div>
+		<div class="row mb-4">
+			<div class="col-6 text-right">
+				<p class="text-danger my-0" style="font-size: 5em; line-height: 1">
+					NO
+				</p>
+			</div>
+			<div class="col-6 text-left">
+				<p>
+					Phone tracking<br />
+					Google tracking<br />
+					Facebook tracking
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End Guarantee -->
+<!-- Testimonials Section -->
+{% if testimony is defined %}
+<section class="untree_co-section" id="testimonials-section">
+	<div class="container">
+		<div class="row">
+			<div
+				class="col-lg-4 mb-5 text-center text-lg-left mb-lg-0"
+				data-aos="fade-up"
+				data-aos-delay="0"
+			>
+				<div class="mb-4">
+					<span class="caption">Testimonials</span>
+					<h2 class="heading">Our Customer Feedback</h2>
+				</div>
+				<div>
+					<a href="#" class="js-custom-prev-v2 cusotm-slider-nav custom-prev"
+						><span
+							><svg
+								class="bi bi-arrow-left"
+								width="1em"
+								height="1em"
+								viewBox="0 0 16 16"
+								fill="currentColor"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									fill-rule="evenodd"
+									d="M5.854 4.646a.5.5 0 0 1 0 .708L3.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0z"
+								/>
+								<path
+									fill-rule="evenodd"
+									d="M2.5 8a.5.5 0 0 1 .5-.5h10.5a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"
+								/></svg></span
+					></a>
+					<a href="#" class="js-custom-next-v2 cusotm-slider-nav custom-next"
+						><span>
+							<svg
+								class="bi bi-arrow-right"
+								width="1em"
+								height="1em"
+								viewBox="0 0 16 16"
+								fill="currentColor"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									fill-rule="evenodd"
+									d="M10.146 4.646a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L12.793 8l-2.647-2.646a.5.5 0 0 1 0-.708z"
+								/>
+								<path
+									fill-rule="evenodd"
+									d="M2 8a.5.5 0 0 1 .5-.5H13a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 8z"
+								/></svg
+						></span>
+					</a>
+				</div>
+			</div>
+			<div class="col-lg-8" data-aos="fade" data-aos-delay="200">
+				<div class="owl-2-slider owl-carousel">
+					{% for i in range(testimony|length) %}
+					<div class="item">
+						<div class="untree_co-testimonial d-flex">
+							<div class="text">
+								<blockquote>&ldquo;{{testimony[i][2]}}&rdquo;</blockquote>
+								<div class="author d-flex">
+									<div class="pic mr-3">
+										<img
+											src="{{url_for('static', filename = 'images/user.jpeg')}}"
+											alt="{{testimony[i][1]}}"
+											class="img-fluid"
+										/>
+									</div>
+									<div>
+										<strong class="d-block">{{testimony[i][1]}}</strong
+										><span class="d-block">{{testimony[i][0]}}</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+{% endif %}
+<!-- End Testimonials -->
+<!-- About Section -->
+<section
+	class="untree_co-section"
+	id="about-section"
+	style="background-color: lightcyan"
+>
+	<div class="container">
+		<div class="row">
+			<div class="col-12 text-center">
+				<h3>
+					Our mission is to
+					<b style="color: blue">build a smart choice framework</b> which
+					empowers people to make <b style="color: red">right choice</b> when
+					confronted with <b style="color: darkmagenta">real-life issues</b> and
+					keeping people
+					<b style="color: green">'Happy', 'Successful' and 'Relevant'</b> in
+					<b style="color: darkgoldenrod">fast changing world</b>.
+				</h3>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End About -->
+
+<!-- Donation Section -->
+<section class="untree_co-section">
+	<div class="container">
+		<div class="row mb-4" data-aos="fade-up">
+			<div class="col-12 text-center">
+				<h2 class="heading font-weight-bold">
+					We are able to do all the above with your support
+				</h2>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-10 offset-1 col-md-2 offset-md-5 text-center">
+				<a
+					href="https://www.paypal.com/us/fundraiser/charity/1236165"
+					target="_blank"
+				>
+					<img
+						src="{{url_for('static', filename = 'images/donate.png')}}"
+						alt="Donate once with PayPal"
+						class="img-fluid"
+				/></a>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End Donation -->
+<!-- Contact Section -->
+<section class="untree_co-section bg-light" id="contact-section">
+	<div class="container">
+		<div class="row mb-4" data-aos="fade-up" data-aos-delay="0">
+			<div class="col-12 text-center">
+				<h2 class="heading">Get In Touch</h2>
+				<p>Get our latest news & special gifts</p>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-lg-7">
+				<form
+					class="contact-form"
+					data-aos="fade-up"
+					data-aos-delay="100"
+					action="/send_message"
+					method="POST"
+				>
+					<div class="row">
+						<div class="col-6">
+							<div class="form-group">
+								<label for="name">Name</label>
+								<input
+									type="text"
+									class="form-control"
+									id="name"
+									required
+									name="name"
+								/>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="form-group">
+								<label for="email">Email address</label>
+								<input
+									type="email"
+									class="form-control"
+									id="email"
+									required
+									name="mail"
+								/>
+							</div>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="subject">Subject</label>
+						<input
+							type="text"
+							class="form-control"
+							id="subject"
+							required
+							name="subject"
+						/>
+					</div>
+					<div class="form-group">
+						<label class="" for="message">Message</label>
+						<textarea
+							name="message"
+							class="form-control"
+							id="message"
+							cols="30"
+							rows="5"
+							required
+						></textarea>
+					</div>
+					<button type="submit" class="btn btn-primary">Send Message</button>
+				</form>
+			</div>
+			<div class="col-lg-4 ml-auto" data-aos="fade-up" data-aos-delay="200">
+				<h3 class="h5 mb-4">Contact Info</h3>
+				<address class="text-black d-flex">
+					<span class="mt-1 icon-room mr-2"></span
+					><span>32108 Alvarado Blvd #331, Union City, CA 94587</span>
+				</address>
+				<ul class="list-unstyled ul-links mb-4">
+					<li>
+						<a href="tel:+19256218636" class="d-flex"
+							><span class="mt-1 icon-phone mr-2"></span
+							><span>(925) 621-8636</span></a
+						>
+					</li>
+					<li>
+						<a href="mailto:admin@makechoice.org" class="d-flex">
+							<span class="mt-1 icon-envelope mr-2"></span
+							><span
+								><span class="__cf_email__">admin@makechoice.org</span></span
+							></a
+						>
+					</li>
+					<li>
+						<a href="http://makechoice.org/" target="_blank" class="d-flex"
+							><span class="mt-1 icon-globe mr-2"></span
+							><span>makechoice.org</span></a
+						>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End Contact -->
+<!-- Motivational Section -->
+<section class="untree_co-section">
+	<div class="container">
+		<div class="row mb-4" data-aos="fade-up">
+			<div class="col-12 text-center">
+				<h2 class="heading">Motivational Resources</h2>
+			</div>
+		</div>
+		<div class="row mb-4" data-aos="fade-up">
+			<div class="col-12">
+				<div class="owl-carousel owl-theme owl-loaded owl-drag good_link_owl">
+					{% for i in range(good_links|length) %} {% if good_links[i][3] == 1 %}
+					<div class="item">
+						<a href="{{ good_links[i][0] }}" target="_blank">
+							<img
+								src="data:image/jpeg;base64,{{ good_images[i] }}"
+								alt=""
+								class="img-fluid"
+								style="height: 150px"
+							/>
+
+							<small class="font-weight-bold text-black">
+								{{ good_links[i][1] }}
+							</small>
+						</a>
+					</div>
+					{% endif %} {% endfor %}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End Motivational -->
+{% endblock %}

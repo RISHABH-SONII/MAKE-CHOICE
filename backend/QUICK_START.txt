@@ -1,0 +1,119 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    AI FORUM ASSISTANT - QUICK START GUIDE                    ║
+║                          MakeChoice.org Choice Rx                            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ WHAT IT DOES                                                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  ✅ Automatically answers unanswered questions using DeepSeek AI
+  ✅ Sends email notifications to users when answered
+  ✅ Works 24/7 when scheduled
+  ✅ 100% success rate (4/4 questions answered so far!)
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ QUICK COMMANDS                                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Answer 5 questions now:
+    cd /var/www/cof && ./answer_questions.sh
+
+  Answer 10 questions:
+    ./answer_questions.sh --max 10
+
+  Preview only (no changes):
+    ./answer_questions.sh --dry-run
+
+  Setup automatic answering:
+    ./setup_auto_answers.sh
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ CURRENT STATUS                                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  📊 Unanswered Questions: 36
+  ✅ Already Answered: 4
+  📧 Emails Sent: 4
+  🎯 Success Rate: 100%
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ FILES & LOCATIONS                                                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Main Script:       /var/www/cof/ai_forum_assistant.py
+  Quick Run:         /var/www/cof/answer_questions.sh
+  Setup Scheduler:   /var/www/cof/setup_auto_answers.sh
+  Logs:              /var/log/ai_forum_assistant.log
+  Documentation:     /var/www/cof/AI_FORUM_ASSISTANT_README.md
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MONITORING                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Watch logs in real-time:
+    tail -f /var/log/ai_forum_assistant.log
+
+  View last 50 lines:
+    tail -50 /var/log/ai_forum_assistant.log
+
+  Check for errors:
+    grep -i error /var/log/ai_forum_assistant.log
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ SCHEDULING OPTIONS                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Run ./setup_auto_answers.sh and choose:
+
+  1) Twice daily (9 AM & 9 PM)   - 5 questions each
+  2) Once daily (9 AM)           - 10 questions
+  3) Every 6 hours               - 3 questions each
+  4) Custom schedule             - Your choice
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ API & COSTS                                                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  API: DeepSeek (sk-cdcae533d85f46bc8a93e7b429eae28d)
+  Model: deepseek-chat
+  Cost per answer: ~$0.002-0.004
+  Monthly (5/day): ~$0.30/month
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ EXAMPLE OUTPUT                                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  [1/3] Processing Question #104
+  Question: how can i slow down my angry issues?...
+  Author: pragya
+  Posted: 2024-12-02 10:41
+  🤖 Generating AI answer...
+  ✅ Answer generated (1446 chars)
+  📝 Posting answer to forum...
+  ✅ Answer posted (ID: 108)
+  📧 Sending email to pragya.inurum@gmail.com...
+  ✅ Email sent to pragya.inurum@gmail.com
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ NEED HELP?                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  View detailed help:
+    python3 /var/www/cof/ai_forum_assistant.py --help
+
+  Read full documentation:
+    cat /var/www/cof/AI_FORUM_ASSISTANT_README.md
+
+  View implementation summary:
+    cat /var/www/cof/AI_IMPLEMENTATION_SUMMARY.md
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         🎉 READY TO USE! 🎉                                  ║
+║                                                                              ║
+║  Start with: cd /var/www/cof && ./answer_questions.sh                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Last Updated: November 2, 2025
+Status: ✅ FULLY OPERATIONAL
+

@@ -1,0 +1,1600 @@
+<!DOCTYPE HTML>
+<html>
+		{% include 'include/head.html' %}
+		<script type="text/javascript">
+			{% if session['email'] is not defined %}
+				window.location.href = window.location.origin;
+			{% endif %}
+		</script>
+
+<style media="screen">
+	.animate-box a h3{
+		font-weight: bolder;
+		color:darkorange;
+
+	}
+	.animate-box a span{
+		font-weight: bolder;
+		    color: papayawhip;
+	}
+	.bs-wizard-step .bs-wizard-stepnum h4{
+		color:darkorange;
+	}
+	img:hover, a:hover{
+	  cursor: pointer;
+	}
+	.overlay_tile{
+		position: fixed;
+		width: 93%;
+		bottom: 0;
+		left: 15px;
+		bottom: 0;
+		background-color: rgba(0,0,0,0.5);
+		z-index: 2;
+	}
+	.table-responsive {
+    overflow-x: hidden !important;
+	}
+	.tile1{
+	height: 90px;
+	border-radius: 0 0 24% 24%;
+	}
+	.tile2{
+		height: 20px;
+	}
+	.canvasjs-chart-credit{
+		display: none;
+	}
+	.modal-notify .modal-header {
+		border-radius: 3px 3px 0 0;
+	}
+	.modal-notify .modal-content {
+			border-radius: 3px;
+	}
+	.blog-text{
+		height : 300px;
+		overflow: hidden;
+	}
+	@media screen and (max-width: 768px){
+		.log{
+			float:right;
+			right:30px;
+			width: unset;
+		}
+	}
+
+	.active{
+		color: #EA9215;
+	}
+	 .table-top,.table-top:hover{
+		 background-color: #fdb545;
+		 height: 3.5em;
+	 }
+	 .col-t{
+	 	width: 60%;
+	 }
+	 .col-c{
+	 	width: 5%;
+	 }
+	 .fh5co-counter-label{
+		 font-weight: bolder;
+		 font-weight: bolder;
+		font-size: 1.2em !important;
+		letter-spacing: 1px !important;
+		text-decoration: underline !important;
+		text-decoration-style: double !important;
+	 }
+	 .active .fh5co-counter-label{
+		 text-decoration-color: red !important;
+	 }
+	 #fh5co-testimonial{
+		 background: white !important;
+		 padding-top: 0;
+	 }
+	 .row.outer-box.question{
+		 	background: blanchedalmond;
+			padding: 5px 0;
+			cursor: pointer;
+	    border: 1.5px solid #EA9215;
+	 }
+	 .inner-box{
+		 background: white;
+		 cursor: pointer;
+	 }
+	 .admin-menu{
+		 padding:0 !important;
+	 }
+
+
+	 .select2-selection__choice__display,.select2-selection__choice__remove span,.select2-selection__choice {
+			 color: #EA9215;
+	 }
+	 .select2-search__field{
+		 width : 100%;
+	 }
+
+	 .select2-container .select2-selection--multiple {
+			 height: 150px !important;
+	 }
+	  ul.select2-selection__rendered{
+	 	 display: block !important;
+	  }
+
+		.select2-container--default .select2-selection--single ,.select2-container--default .select2-selection--single .select2-selection__arrow{
+			height: 45px;
+		}
+		.select2-container--default .select2-search--dropdown .select2-search__field{
+			border: 1px solid #aaa;
+			background-color: blanchedalmond;
+		}
+		.select2-search--dropdown{
+			padding:0;
+		}
+		.select2-container--default .select2-results>.select2-results__options{
+			background-color: blanchedalmond;
+			color: black;
+		}
+		.select2-container--default .select2-selection--single .select2-selection__rendered{
+	    padding: 7px 26px;
+	    font-weight: bolder;
+	    font-size: large;
+		}
+		.admin-tabs{
+			min-height: 90vh !important;
+		}
+		.display-tc h2 b{
+			color:blanchedalmond;
+			font-size:1.5em;
+		}
+		@media screen and (max-width: 768px){
+			.menu_2 .btn-warning{
+				 padding: 5px 20px !important;
+				 font-size: 12px !important;
+				 line-height: 1.5;
+			}
+			.display-tc h2 b{
+				font-size:1em;
+			}
+		}
+		.highcharts-figure, .highcharts-data-table table {
+    min-width: 320px;
+    max-width: 800px;
+    margin: 1em auto;
+		}
+
+		.highcharts-data-table table {
+			font-family: Verdana, sans-serif;
+			border-collapse: collapse;
+			border: 1px solid #EBEBEB;
+			margin: 10px auto;
+			text-align: center;
+			width: 100%;
+			max-width: 500px;
+		}
+		.highcharts-data-table caption {
+		    padding: 1em 0;
+		    font-size: 1.2em;
+		    color: #555;
+		}
+		.highcharts-data-table th {
+			font-weight: 600;
+		    padding: 0.5em;
+				text-align: center;
+		}
+		.highcharts-data-table td, .highcharts-data-table th, .highcharts-data-table caption {
+			text-align: center;
+		    padding: 0.5em;
+		}
+		.highcharts-data-table thead tr, .highcharts-data-table tr:nth-child(even) {
+		    background: #f8f8f8;
+		}
+		.highcharts-data-table tr:hover {
+		    background: #f1f7ff;
+		}
+		#timeline-chart-high-chart-top > .highcharts-data-table tr:nth-child(2), #timeline-chart-high-chart-top > .highcharts-data-table tr td.number, #histogram-chart-high-chart-top > .highcharts-data-table tr td.number{
+			display: none !important;
+		}
+
+		input[type="number"] {
+			min-width: 50px;
+		}
+
+</style>
+
+	<body>
+
+	<div class="fh5co-loader"></div>
+
+	<div id="page">
+		{% include 'include/header.html' %}
+		<!-- XXX: COVER -->
+		<header id="fh5co-header" class="fh5co-cover" role="banner" style="background-image:url({{ url_for('static', filename ='images/img_bg_1.jpg')}});" data-stellar-background-ratio="0.5">
+			<div class="overlay"></div>
+			<div class="container">
+				<div class="row">
+					<div class="col-md-8 col-md-offset-2 text-center">
+						<div class="display-t">
+							<div class="display-tc animate-box" data-animate-effect="fadeIn">
+
+								{% if cred is defined %}
+									<h2>
+
+										{% if session['type'] == '0' %}
+											<div class="col-md-12 col-xs-12">USER</div>
+										{% elif session['type'] == '1' %}
+											<div class="col-md-12 col-xs-12">ADMIN</div>
+										{% elif session['type'] == '2' %}
+											<div class="col-md-5 col-xs-5 text-right">ADVISOR</div>
+											<div class="col-md-2 col-xs-2" style="font-size: 3em;line-height: 30px;color: #ea9215;font-weight: bolder">|</div>
+											<div class="col-md-5 col-xs-5 text-left">{{ cred[3] }}</div>
+										{% elif session['type'] == '3' %}
+											<div class="col-md-5 col-xs-5 text-right">EMPLOYEE</div>
+											<div class="col-md-2 col-xs-2" style="font-size: 3em;line-height: 30px;color: #ea9215;font-weight: bolder">|</div>
+											<div class="col-md-5 col-xs-5 text-left">{{ company }}</div>
+										{% elif session['type'] == '4' %}
+											<div class="col-md-12 col-xs-12">COMPANY</div>
+										{% endif %}
+										<br>
+									</h2>
+
+									<img class="img-responsive" {% if session['type'] == '2' or session['type'] == '4' %} src="data:image/jpeg;base64,{{ image }}" {% else %} src="{{ url_for('static', filename = 'img_avatars/' + (cred[6]|avatar_filename) )}}"  {% endif %} style="width:120px;border-radius: 65px;margin: auto;"  onerror="this.onerror=null; this.src='/static/img_avatars/avatars-1.png'" >
+
+									<h1>Welcome
+										<span style="font-weight:bold;color: #EA9215;"> {{ cred[0]|title }} <br>
+											<small> {% if session['type'] != '4' and cred[1] != '' %} ({{ cred[1] }})  {% endif %} </small>
+									 </span>
+								 </h1>
+									 <big style="font-weight:bold;">
+										 {% if session['type'] == '2' and cred[4]!='' %} <b>{{ cred[4] }}</b>  {% endif %}
+									</big>
+								{% endif %}
+
+								{% if session['type'] == '4' %}
+								<div class="col-md-12 col-xs-12" style="margin:30px 0;">
+									<h4 style="color:white;">Share Test Link</h4>
+									<div id="test_link_share" style="border: 1px solid grey;padding: 45px 0;margin: 0;">
+										http://www.makechoice.org/test
+									</div>
+									<span class="btn-toolbar btn-toolbar-light" id="toolbar-copy" style="padding: 9px; margin: auto; position: absolute; top: 40px; right: 15px;" onclick="copyToClipboard('#test_link_share')"> <i class="fa fa-copy" style="color:black;"></i> </span>
+									<span class="btn-toolbar btn-toolbar-light" id="toolbar-share" style="padding: 9px; margin: auto; position: absolute; top: 40px; right: 55px;"><i class="fa fa-share-alt"  style="color:black;"></i> </span>
+									<div id="toolbar-options-share" class="hidden toolbar-icons">
+										<a href="https://twitter.com/intent/tweet/?text=Take%20a%20personality%20test%20at%0A%0Ahttp%3A%2F%2Fwww.makechoice.org%2Ftest"><i class="fa fa-twitter" style="font-family: 'FontAwesome';"></i></a>
+										<a href="https://api.whatsapp.com/send?text=Take%20a%20personality%20test%20at%0A%0Ahttp%3A%2F%2Fwww.makechoice.org%2Ftest"><i class="fa fa-whatsapp" style="font-family: 'FontAwesome';"></i></a>
+									</div>
+									<div id="toolbar-options-copy" class="hidden toolbar-icons">
+										<a><i>copied</i></a>
+										<a><i></i></a>
+									</div>
+								</div>
+								{% endif %}
+
+								<br><br><br>
+								<p><a id="link_test" class="menu_redirect btn btn-primary btn-lg btn-learn">Take A Test</a>
+									<h2> <img src="{{ url_for('static', filename ='images/banner-7.png')}}" style="width:50%;" alt="Changing Our Futures"> </h2>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+
+			{% if session['type'] == '1' %}
+				<div id="fh5co-counter" class="fh5co-counters" style="padding:3em 3em 0 3em">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-xs-12 animate-box text-center menu_2" style="padding: 10px 0 30px 0;">
+								<a class="btn btn-warning menu_redirect" id="link_signup/add">ADD ADMIN/ADVISOR</a>
+						</div>
+						<div class="col-md-2 col-xs-6 text-center animate-box active admin-menu" id="my_result">
+							<span class="fh5co-counter-label">RESULTS</span>
+						</div>
+						<div class="col-md-3 col-xs-6 text-center animate-box admin-menu" id="all_suggestions">
+							<span class="fh5co-counter-label">SUGGESTIONS</span>
+						</div>
+						<div class="col-md-3 col-xs-6 text-center animate-box admin-menu" id="all_framework">
+							<span class="fh5co-counter-label">FRAMEWORK</span>
+						</div>
+						<div class="col-md-2 col-xs-6 text-center animate-box admin-menu" id="all_testimonials">
+							<span class="fh5co-counter-label">TESTIMONY</span>
+						</div>
+						<div class="col-md-2 col-xs-12 text-center animate-box admin-menu" id="all_good_links">
+							<span class="fh5co-counter-label">LINKS</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		{% elif session['type'] == '4' %}
+			<div id="fh5co-counter" class="fh5co-counters" style="padding:3em 3em 0 3em">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-3 col-xs-6 text-center animate-box active admin-menu" id="my_result">
+						<span class="fh5co-counter-label">MY RESULTS</span>
+					</div>
+					<div class="col-md-3 col-xs-6 text-center animate-box admin-menu" id="all_registration">
+						<span class="fh5co-counter-label">REGISTRATION</span>
+					</div>
+					<div class="col-md-3 col-xs-6 text-center animate-box admin-menu" id="all_employers">
+						<span class="fh5co-counter-label">EMPLOYEE LIST</span>
+					</div>
+					<div class="col-md-3 col-xs-6 text-center animate-box admin-menu" id="all_status">
+						<span class="fh5co-counter-label">STATISTICS</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	{% endif %}
+
+			<!-- RESULT -->
+			<div class="admin-tabs my_result" id="fh5co-project" style="padding-bottom: 0;" style="background:lightgrey;">
+				{% if result is defined %}
+				{% if result != '' %}
+				<div class="container">
+					<div class="row animate-box">
+						<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+							<h2> Results </h2>
+							<p></p>
+						</div>
+					</div>
+				</div>
+				<div class="fh5co-explore"  style="padding-bottom:0;">
+					<div class="container" >
+						<div class="row">
+							<div class="col-md-12 animate-box">
+								<div  class="owl-carousel-results owl-theme">
+									{% for j in range(result|length) %}
+									{% set path = 'img_personalities/' + (result[j][0].lower()) + '.svg' %}
+									<div class="item">
+										<div class="testimony-slide active text-center">
+											<div>
+												<div class="fh5co-blog animate-box">
+													<div class="blog-text">
+														<div id="toolbar-options-{{ j }}" class="hidden">
+															<a href="https://twitter.com/intent/tweet/?text=Name%3A%20{{ (cred[0]|title) }}%0ADate%3A%20{{ result[j][3] }}%0A%0APersonality%20type%3A%20{{ result[j][1] }}%0A%0ATake%20a%20free%20test%20makechoice.org"><i class="fa fa-twitter" style="font-family: 'FontAwesome';"></i></a>
+															<!-- XXX:
+															<a href="https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2Fmakechoice.org"><i class="fa fa-linkedin" style="font-family: 'FontAwesome';"></i></a>
+														-->
+															<a href="https://api.whatsapp.com/send?text=Name%3A%20{{ (cred[0]|title) }}%0ADate%3A%20{{ result[j][3] }}%0A%0APersonality%20type%3A%20{{ result[j][1] }}%0A%0ATake%20a%20free%20test%20on%20makechoice.org"><i class="fa fa-whatsapp" style="font-family: 'FontAwesome';"></i></a>
+														</div>
+														<div class="btn-toolbar btn-toolbar-warning" id="toolbar-{{ j }}" style="float:right !important;"> <i class="fa fa-share-alt fa-2x"></i> </div>
+														<a><img class="img-responsive" src="{{ url_for('static', filename = path)}}" alt=""></a>
+														<h3 class="posted_head"> Name : {{ result[j][1] }} <br> Category : {{ result[j][2] }}</h3>
+														<span class="posted_on">{{ result[j][3] }}</span>
+														<p class="posted">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									{% endfor %}
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="container">
+					<div class="row animate-box">
+						<div class="col-md-8 col-md-offset-2 text-center fh5co-heading" style="padding-top:40px;">
+							<h2> Personality Insights for me </h2>
+							<p></p>
+						</div>
+						<div class="col-md-6 text-center fh5co-heading">
+							<b id="timeline-chart-high-chart-top">
+							<div id="timeline-chart-high-chart" style="height: 500px;margin: 0px auto;"></div>
+						</b>
+						</div>
+						<div class="col-md-6 text-center fh5co-heading">
+							<div id="aggregate-chart-high-chart" style="height: 500px;margin: 0px auto;"></div>
+						</div>
+					</div>
+				</div>
+				{% else %}
+
+				<div class="container">
+					<div class="row animate-box">
+						<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+							<h2> No Results </h2>
+							<p></p>
+						</div>
+					</div>
+				</div>
+				{% endif %}
+				{% endif %}
+			 </div>
+
+
+		{% if session['type'] == '1' %}
+
+			<!-- TESTIMONIALS -->
+			<div class="admin-tabs all_testimonials" style="display:none;">
+				{% if testimonials != '' %}
+				<div id="fh5co-testimonial">
+					<div class="container">
+						<form action="profile/save" id="testimony" method="post" class="table table-responsive table-hover  animate-box text-center" style="color: black;">
+							<table class="table table-bordered ">
+								<thead>
+									<tr class="table-top">
+										<th class="align-middle text-center">Date</th>
+										<th class="align-middle text-center">Name</th>
+										<th class="align-middle text-center col3">Testimonial</th>
+										<th class="col4"></th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for i in testimonials %}
+									{% if i[3] == '0' %}
+									<tr class="table-primary">
+										<th class="align-middle text-center">{{ i[0] }}</th>
+										<td class="align-middle text-center">{{ i[1] }}</td>
+										<td class="col-t text-left">{{ i[2] }}</td>
+										<th class="align-middle text-left col-c"><input type="checkbox" name="date" value="{{ i[0] }}"><input type="hidden" name="name" value="{{ i[1] }}"><input type="hidden" name="testimonial" value="{{ i[2] }}"></th>
+									</tr>
+									{% else %}
+									<tr class="table-success">
+										<th class="align-middle text-center"> {{ i[0] }}</th>
+										<td class="align-middle text-center"> {{ i[1] }}</td>
+										<td class="col-t text-left"> {{ i[2] }}</td>
+										<th class="align-middle text-left col-c"><input type="checkbox" checked name="date" value="{{ i[0] }}"><input type="hidden" name="name" value="{{ i[1] }}"><input type="hidden" name="testimonial" value="{{ i[2] }}"></th>
+									</tr>
+									{% endif %}
+									{% endfor %}
+								</tbody>
+							</table>
+							<div style="padding:50px;">
+								<input type="button" class="btn btn-warning" onclick="update_testimonials()" value="UPDATE TESTIMONIALS">
+
+							</div>
+						</form>
+						</div>
+
+				</div>
+			  {% else %}
+				<div id="fh5co-testimonial">
+					<div class="container">
+						<div class="row animate-box">
+							<div class="col-md-6 col-md-offset-3 text-center fh5co-heading">
+								<h2>No Testimonials</h2>
+							</div>
+						</div>
+					</div>
+				</div>
+				{% endif %}
+				</div>
+			</div>
+
+			<!-- USER SUGGESTIONS -->
+			<div class="admin-tabs all_suggestions" style="display:none;">
+				<div id="fh5co-testimonial" style="padding: 30px !important;">
+					<div class="container">
+						<div class="row animate-box">
+							<div class="col-md-3 col-xs-5 text-left animate-box active admin-menu sub" id="all_symptoms">
+								<span class="fh5co-counter-label">SYMPTOMS</span>
+							</div>
+							<div class="col-md-3 col-xs-5 text-left animate-box admin-menu sub" id="all_treatments">
+								<span class="fh5co-counter-label">TREATMENTS</span>
+							</div>
+							<div class="col-md-6 col-xs-2 text-right">
+								<input type="button" class="btn btn-warning all_suggestions add-to-framework" value="ADD">
+							</div>
+						</div>
+					</div>
+				</div>
+				{% if suggestions != '' %}
+				<div id="fh5co-testimonial">
+					<div class="container  animate-box">
+						<div class="col-md-12">
+							Add user suggested symptoms & treatement to the Framework
+						</div>
+						<form action="profile/save" id="testimony" method="post" class="table table-responsive table-hover  animate-box text-center" style="color: black;">
+								<div class="container ">
+									<div class="col-md-12 col-xs-12 sub-admin-tabs all_symptoms all_treatments" style="width:98%;color:black;font-weight: bold;background: blanchedalmond;line-height: 40px;border: 2px solid #EA9215;">
+										<div class="col-md-4 text-left perform"> <b> Issue </b> </div>
+										<div class="col-md-8 text-left perform"> <b> Symptoms/Treatments </b> </div>
+									</div>
+									{% for i in range(suggestions|length) %}
+									{% set cls = 'all_symptoms' %}
+									{% if suggestions[5] == 't' %}
+										{% set cls = 'all_treatments' %}
+									{% endif %}
+									<div class="col-md-12 col-xs-12 sub-admin-tabs {{ cls }}" style="width:98%;color:black;background: blanchedalmond;line-height: 40px;border: 2px solid #EA9215;">
+										<div class="col-md-4 col-xs-4 text-left"> {{ suggestions[i][1] }} </div>
+										<div class="col-md-6 col-xs-5 text-left"> {{ suggestions[i][2] }} </div>
+										<div class="col-md-2 col-xs-3 text-right" id="{{ suggestions[i][4] }}">
+											{% if suggestions[i][3] == '1' %}
+												<i class="fa fa-check"></i>
+											{% else %}
+												<i></i>
+											{% endif %}
+											<i class="fa fa-plus-circle add_suggestions {{ suggestions[i][5] }}" id="{{ suggestions[i][0] }}" style="margin: 5px;"></i>
+											<i class="fa suggest fa-trash add_suggestions {{ suggestions[i][5] }}"></i>
+										</div>
+									</div>
+									{% endfor %}
+								</div>
+							</form>
+					</div>
+				</div>
+				{% else %}
+				<div id="fh5co-testimonial">
+					<div class="container">
+						<div class="row animate-box">
+							<div class="col-md-6 col-md-offset-3 text-center fh5co-heading">
+								<h2>No Entry</h2>
+							</div>
+						</div>
+					</div>
+				</div>
+				{% endif %}
+			</div>
+
+			<!-- FRAMEWORK -->
+			<div class="admin-tabs all_framework" style="display:none;">
+				<div id="fh5co-testimonial" style="padding-bottom:0;">
+					<div class="container">
+						<div class="row animate-box">
+							<div class="col-md-12 col-xs-12 text-right">
+								<input type="button" class="btn btn-warning add-to-framework" value="ADD">
+							</div>
+						</div>
+					</div>
+				</div>
+				{% if framework is defined and framework != '' %}
+				<div id="fh5co-testimonial">
+					<div class="container  animate-box">
+						<div class="col-md-12">
+							Add Questions & Answers from the Choice Framework as Issue, Symptoms & Treatments
+						</div>
+						<form action="profile/save" id="testimony" method="post" class="table table-responsive table-hover  animate-box text-center" style="color: black;">
+								<div class="container ">
+									<div class="row outer-box question" style="width:100%;">
+										<div class="col-md-2 col-xs-4 text-left perform"> <b> Date </b> </div>
+										<div class="col-md-9 col-xs-7 text-left perform"> <b> Question/Answer </b> </div>
+									</div>
+									<div class="row outer-box question"  id="{{ framework[0][0] }}" style="width:100%;">
+										<div class="col-md-2 col-xs-4 text-left perform"> {{ framework[0][2] }} </div>
+										<div class="col-md-9 col-xs-7 text-left perform"> {{ framework[0][1] }} </div>
+										<div class="col-md-1 col-xs-1 text-right"> <i class="fa fa-trash suggest"></i> </div>
+									</div>
+									<div class="row outer-box answers">
+
+										{% if framework[0][4] != '' %}
+										<div class="col-md-12 col-xs-12 inner-box question-{{ framework[0][0] }}" style="border: 2px solid burlywood;display:none;"  id="{{ framework[0][3] }}">
+											<div class="col-md-2 col-xs-4 text-left"> {{ framework[0][5] }} </div>
+											<div class="col-md-9 col-xs-6 text-left"> {{ framework[0][4] }} </div>
+											<div class="col-md-1 col-xs-2 text-right">
+												{% if framework[0][6] == '1' %}
+													<i class="fa fa-check"></i>
+												{% endif %}
+												<i class="fa fa-plus-circle" style="margin: 5px;"></i>
+												<i class="fa fa-trash suggests"></i>
+											</div>
+										</div>
+										{% else %}
+										<div class="col-md-12 col-xs-12 inner-box question-{{ framework[0][0] }}" style="border: 2px solid burlywood;display:none;" >
+											No Answers yet
+										</div>
+										{% endif %}
+									{% for i in range(1,framework|length) %}
+										{% if framework[i][0] == framework[i-1][0] %}
+										<div class="col-md-12 col-xs-12 inner-box question-{{ framework[i][0] }}" style="border: 2px solid burlywood;display:none;"  id="{{ framework[i][3] }}">
+											<div class="col-md-2 col-xs-4 text-left"> {{ framework[i][5] }} </div>
+											<div class="col-md-9 col-xs-6 text-left"> {{ framework[i][4] }} </div>
+											<div class="col-md-1 col-xs-2 text-right"> <i class="fa fa-plus-circle" style="margin: 5px;"></i><i class="fa fa-trash suggest"></i> </div>
+										</div>
+										{% else %}
+										</div>
+										<div class="row outer-box question"  id="{{ framework[i][0] }}" style="width:100%;">
+											<div class="col-md-2 col-xs-4 text-left perform"> {{ framework[i][2] }} </div>
+											<div class="col-md-9 col-xs-7 text-left perform"> {{ framework[i][1] }} </div>
+											<div class="col-md-1 col-xs-1 text-right"> <i class="fa fa-trash suggest"></i> </div>
+										</div>
+										<div class="row outer-box answers">
+											{% if framework[i][4] != '' %}
+												<div class="col-md-12 col-xs-12 inner-box question-{{ framework[i][0] }}" style="border: 2px solid burlywood;display:none;"  id="{{ framework[i][3] }}">
+													<div class="col-md-2 col-xs-4"> {{ framework[i][5] }} </div>
+													<div class="col-md-9 col-xs-6"> {{ framework[i][4] }} </div>
+													<div class="col-md-1 col-xs-2 text-right">
+														{% if framework[i][6] == '1' %}
+															<i class="fa fa-check"></i>
+														{% endif %}
+														<i class="fa fa-plus-circle" style="margin: 5px;"></i>
+														<i class="fa fa-trash suggest"></i>
+													 </div>
+												</div>
+											{% else %}
+											<div class="col-md-12 col-xs-12 inner-box question-{{ framework[i][0] }}" style="border: 2px solid burlywood;display:none;" >
+												No Answers yet
+											</div>
+
+											{% endif %}
+										{% endif %}
+									{% endfor %}
+
+								</div>
+								</div>
+
+						</form>
+					</div>
+				</div>
+				{% else %}
+				<div id="fh5co-testimonial">
+					<div class="container">
+						<div class="row animate-box">
+							<div class="col-md-6 col-md-offset-3 text-center fh5co-heading">
+								<h2>No Entry</h2>
+							</div>
+						</div>
+					</div>
+				</div>
+				{% endif %}
+			</div>
+
+			<!-- GOODLINKS -->
+			<div class="admin-tabs all_good_links" style="display:none;">
+				{% if good_links != '' %}
+				<script type="text/javascript">
+					var good_link_no = {{ good_links[(good_links|length)-1][4] }} + 1;
+				</script>
+				<div id="fh5co-testimonial">
+					<div class="container">
+
+						<div class="col-md-12">
+							Add new Motivational Resources
+						</div>
+						<form id="good_link_form" method="post" class="table table-responsive table-hover  animate-box text-center"  enctype="multipart/form-data" style="color: black;">
+							<table class="table table-bordered">
+								<thead>
+									<tr class="table-top">
+										<th class="align-middle text-center">No</th>
+										<th class="align-middle text-center">Caption</th>
+										<th class="align-middle text-center">image</th>
+										<th class="align-middle text-center col3">url</th>
+										<th class="col4"></th>
+									</tr>
+								</thead>
+								<tbody class="good_link_table">
+									{% for i in range(good_links|length) %}
+									<tr class="table-primary" id="{{ good_links[i][4] }}">
+										<th class="align-middle">{{ good_links[i][4] }}</th>
+										<td class="align-middle  text-left" contenteditable="true">{{ good_links[i][1] }}</td>
+										<td class="align-middle">
+											<img class="change-pic" src="data:image/jpeg;base64,{{ good_images[i] }}" style="width:100px;"  onerror="this.onerror=null; this.src='/static/img_good_links/0.png'">
+											<input type="file" name="photo-{{ good_links[i][4] }}" id="photo-{{ good_links[i][4] }}" accept="image/*" style="display:none;" onchange="this.previousElementSibling.src = window.URL.createObjectURL(this.files[0]); this.nextElementSibling.value = '1';">
+											<input type="hidden" name="change-{{ good_links[i][4] }}" value="0">
+										</td>
+										<td class="align-middle text-left" contenteditable="true">{{ good_links[i][0] }}</td>
+										<th class="align-middle text-center col-c"><input type="checkbox" name="good_link" {% if good_links[i][3] == 1 %} checked {% endif %} value="{{ good_links[i][4] }}"><br> <i class="fa remove_good_link fa-trash"></i> </th>
+									</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+							<div class="text-center" style="padding:50px;">
+								<input type="button" class="btn btn-warning" onclick="add_good_links()" value="ADD GOOD LINKS">
+								<input type="button" class="btn btn-warning" onclick="update_good_links()" value="UPDATE GOOD LINKS">
+
+							</div>
+						</form>
+						</div>
+
+				</div>
+			  {% else %}
+				<div id="fh5co-testimonial">
+					<div class="container">
+						<div class="row animate-box">
+							<div class="col-md-6 col-md-offset-3 text-center fh5co-heading">
+								<h2>No Links</h2>
+							</div>
+						</div>
+					</div>
+				</div>
+				{% endif %}
+				</div>
+			</div>
+
+		{% elif session['type'] == '4' %}
+
+			<!-- EMPLOYEE LIST -->
+			<div class="admin-tabs all_employers" style="display:none;">
+				{% if employers != '' %}
+				<div id="fh5co-testimonial">
+					<div class="container">
+
+							<table class="table table-bordered">
+								<thead>
+									<tr class="table-top">
+										<th class="align-middle text-center">Avatar</th>
+										<th class="align-middle text-center">Name</th>
+										<th class="align-middle text-center">Avatar Name</th>
+										<th class="align-middle text-center">Email</th>
+										<th class="align-middle text-center">Result</th>
+									</tr>
+								</thead>
+								<tbody class="good_link_table">
+									{% for i in range(employers|length) %}
+									<tr class="table-primary">
+										<th class="align-middle text-center"><img src="{{ url_for('static', filename = employers[i][3] )}}" style="width:30px;"></th>
+										<td class="align-middle text-center">{{ employers[i][0] }}</td>
+										<td class="align-middle text-center">{{ employers[i][1] }}</td>
+										<td class="align-middle text-center">{{ employers[i][2] }}</td>
+										<td class="align-middle text-center">{{ employers[i][4] }}</td>
+									</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						</div>
+
+				</div>
+				{% else %}
+				<div id="fh5co-testimonial">
+					<div class="container">
+						<div class="row animate-box">
+							<div class="col-md-6 col-md-offset-3 text-center fh5co-heading">
+								<h2>No Employers</h2>
+							</div>
+						</div>
+					</div>
+				</div>
+				{% endif %}
+				</div>
+			</div>
+
+			<!-- STATISTICS -->
+			<div class="admin-tabs all_status" style="display:none;">
+				<div class="container">
+					<div class="row animate-box">
+						<div class="col-md-8 col-md-offset-2 text-center fh5co-heading" style="padding-top:40px;">
+							<p></p>
+						</div>
+						<div class="col-md-6 text-center fh5co-heading">
+							<b id="histogram-chart-high-chart-top">
+							<div id="histogram-chart-high-chart" style="height: 500px;margin: 0px auto;"></div>
+						</b>
+						</div>
+						<div class="col-md-6 text-center fh5co-heading">
+							<div id="statistics-chart-high-chart" style="height: 500px;margin: 0px auto;"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- REGISTRATION -->
+			<div class="admin-tabs all_registration" style="display:none;">
+				<div class="container">
+					<div class="row animate-box">
+						<div class="col-md-8 col-md-offset-2 text-center fh5co-heading" style="padding-top:40px;">
+							<p></p>
+						</div>
+						<div class="col-md-4 text-center fh5co-heading" style="float:right;">
+							<h4>Share Registration Link</h4>
+							<div id="register_link_share" style="border: 1px solid grey;padding: 45px 0;margin: 0;">
+								http://www.makechoice.org/signup/employee
+							</div>
+							<span class="btn-toolbar btn-toolbar-light" id="toolbar-register-copy" style="padding: 9px; margin: auto; position: absolute; top: 40px; right: 15px;" onclick="copyToClipboard('#register_link_share')"> <i class="fa fa-copy" style="color:black;"></i> </span>
+							<span class="btn-toolbar btn-toolbar-light" id="toolbar-register-share" style="padding: 9px; margin: auto; position: absolute; top: 40px; right: 55px;"><i class="fa fa-share-alt"  style="color:black;"></i> </span>
+							<div id="toolbar-options-register-share" class="hidden toolbar-icons">
+								<a href="https://twitter.com/intent/tweet/?text=Register%20at%0A%0Ahttp%3A%2F%2Fwww.makechoice.org%2Fsignup%2Femployee"><i class="fa fa-twitter" style="font-family: 'FontAwesome';"></i></a>
+								<a href="https://api.whatsapp.com/send?text=Register%20at%0A%0Ahttp%3A%2F%2Fwww.makechoice.org%2Fsignup%2Femployee"><i class="fa fa-whatsapp" style="font-family: 'FontAwesome';"></i></a>
+							</div>
+							<div id="toolbar-options-register-copy" class="hidden toolbar-icons">
+								<a><i>copied</i></a>
+								<a><i></i></a>
+							</div>
+
+							<br>
+
+							<h4>Upload Employee List</h4>
+							<span>[name,avatar name,email].csv</span>
+							<div  style="border: 1px solid grey;padding: 45px 0;margin: 0;background-image:url({{ url_for('static', filename ='images/icon-plus.png')}});background-repeat: no-repeat;height: 35vh;background-position: center;" onclick="document.getElementById('fileInput').click();">
+							</div>
+							<div style="display:none;">
+								<input id="fileInput" type="file" accept=".csv" name="file" onchange='read_file(event)'/>
+							</div>
+
+						</div>
+						<div class="col-md-8 text-center fh5co-heading" style="float:right;">
+							<h4>Add Employee Detail</h4>
+							<div style="border: 1px solid grey;padding: 0;margin: 0;    min-height: 70vh;">
+								<table class="table table-bordered">
+									<thead>
+										<tr class="table-top">
+											<th class="align-middle text-center">Name</th>
+											<th class="align-middle text-center">Avatar Name</th>
+											<th class="align-middle text-center">Email</th>
+											<th style="width:10px;"><span class="btn-toolbar btn-toolbar-light add_employee"> <i class="fa fa-plus" style="color:black;" onclick="add_employee_row('','','');"></i> </span></th>
+										</tr>
+									</thead>
+									<tbody class="employee_table">
+										<tr class="table-primary">
+											<td class="align-middle text-center" contenteditable="true"></td>
+											<td class="align-middle text-center" contenteditable="true"></td>
+											<td class="align-middle text-center" contenteditable="true"></td>
+											<th><span class="btn-toolbar btn-toolbar-light remove_employee"> <i class="fa fa-minus" style="color:black;"></i> </span></th>
+										</tr>
+									</tbody>
+
+								</table>
+								* The <b>email</b> will be the temporary password of the created employee account
+							</div>
+							<br>
+							<button class="btn btn-primary btn-lg btn-learn" onclick="submit_employee()">Submit</button>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+		{% endif %}
+	</div>
+
+	<div class="modal fade" id="framework_dialog" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style=" width: 75%; margin: auto; margin-top: 5%;padding:0;">
+		<form id="framework" class="modal-dialog modal-dialog-centered modal-notify modal-warning" role="document" method="post" autocomplete="off">
+
+			<div class="modal-content">
+				<div class="modal-header text-center"  style="height:60px;background: #EA9215;">
+					<div class="col-md-10">
+						<h4 class="modal-title white-text w-100 font-weight-bold py-2" style="font-weight:bold;">&nbsp;&nbsp;&nbsp;Add to Framework</h4>
+					</div>
+					<div class="col-md-2">
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close" style="font-size: -webkit-xxx-large;margin-top: -10px;">
+							<span aria-hidden="true" class="white-text">&times;</span>
+						</button>
+					</div>
+				</div>
+
+				<div class="modal-body">
+
+					<div class="md-form mb-5">
+						<i class="fas fa-user prefix grey-text"></i>
+						<label data-error="wrong" data-success="right" for="form2">Category</label>
+						<select class="form-control validate" name="category" id="category">
+							<option value="i">issue</option>
+							<option value="s">symptoms</option>
+							<option value="t">treatment</option>
+						</select>
+					</div>
+
+					<div class="md-form issue">
+						<i class="fas fa-user prefix grey-text"></i>
+						<label data-error="wrong" data-success="right" for="form2">name</label>
+						<input type="text" name="issue-name" id="issue-name" class="form-control validate">
+					</div>
+
+					<div class="md-form non-issue" style="display:none;">
+						<i class="fas fa-user prefix grey-text"></i>
+						<label data-error="wrong" data-success="right" for="form2">Issue</label>
+						<br>
+						<select class="form-control validate" name="issue-select" id="issue-select" style="width:100%;">
+							<option value="" disabled selected></option>
+							{% for i in range(issues|length) %}
+									<option value="{{ issues[i][0] }}">{{ issues[i][1] }}</option>
+							{% endfor %}
+						</select>
+					</div>
+
+					<div class="md-form non-issue" style="display:none;">
+						<i class="fas fa-user prefix grey-text"></i>
+						<label data-error="wrong" data-success="right" for="form2">Detail</label>
+						<textarea name="detail" id="detail" rows="4"  style="width:100%;resize:none;"></textarea>
+					</div>
+
+
+				</div>
+
+				<div class="modal-footer" style="text-align: center !important;">
+					<input type="hidden" name="id" id="id">
+					<input type="hidden" name="no" id="no">
+					<input type="button" class="btn btn-warning" data-dismiss="modal" aria-label="Close" value="ADD" onclick="update_framework();" style="margin:0;"/>
+				</div>
+			</div>
+		</form>
+	</div>
+
+
+		{% include 'include/footer.html' %}
+		<script type="text/javascript">
+
+		function copyToClipboard(element) {
+		  var $temp = $("<input>");
+		  $("body").append($temp);
+		  $temp.val($(element).text()).select();
+		  document.execCommand("copy");
+		  $temp.remove();
+		}
+
+		$('#toolbar-share').toolbar({
+			content: '#toolbar-options-share',
+			event: 'click',
+			animation: 'bounce',
+			hideOnClick: true
+		});
+		$('#toolbar-copy').toolbar({
+			content: '#toolbar-options-copy',
+			event: 'click',
+			animation: 'bounce',
+			hideOnClick: true
+		});
+		$('#toolbar-register-share').toolbar({
+			content: '#toolbar-options-register-share',
+			event: 'click',
+			animation: 'bounce',
+			hideOnClick: true
+		});
+		$('#toolbar-register-copy').toolbar({
+			content: '#toolbar-options-register-copy',
+			event: 'click',
+			animation: 'bounce',
+			hideOnClick: true
+		});
+		$('.toolbar-icons a').on('click', function (event) {
+			event.preventDefault();
+		});
+		$('.btn-toolbar').on('toolbarItemClick', function (e, el) {
+			if (el.href) window.open(el.href, "_blank");
+		});
+
+		{% if result is defined and result != '' %}
+				jQuery(document).ready(function ($) {
+				    // Define any icon actions before calling the toolbar
+							{% for j in range(result|length) %}
+
+									$('#toolbar-{{ j }}').toolbar({
+										content: '#toolbar-options-{{ j }}',
+										event: 'click',
+										animation: 'bounce',
+										hideOnClick: true
+									});
+
+							{% endfor %}
+				});
+		{% endif %}
+
+
+	  $(document).ready(function(){
+
+				$('.owl-carousel-results').owlCarousel({
+						loop:true,
+						autoplay: true,
+						autoPlaySpeed: 5000,
+						autoPlayTimeout: 5000,
+						autoplayHoverPause: true,
+						padding:30,
+						pagination:false,
+						navigation:true,
+						singleItem:true,
+				    margin:10,
+				    responsive:{
+				        0:{
+				            items:1
+				        },
+				        600:{
+				            items:2
+				        },
+				        1000:{
+				            items:3
+				        }
+				    }
+				});
+
+				$('table').on("click",".change-pic",function(){
+					$(this).next().trigger('click');
+				});
+
+				$('.good_link_table').on("click",".fa-trash.remove_good_link",function(){
+					$(this).parents('tr').remove();
+				});
+
+
+					$('select#issue-select').select2();
+
+					$('.all_treatments').hide();
+					$('.all_symptoms').show();
+
+					$('.admin-menu').click(function(){
+						if (!$(this).hasClass('active'))
+						{
+							$(this).siblings().removeClass('active');
+							$(this).addClass('active');
+							if ($(this).hasClass('sub'))
+								$('.sub-admin-tabs').hide();
+							else
+								$('.admin-tabs').hide();
+							$('.'+$(this).attr('id')).show();
+						}
+					});
+
+					$('.perform').click(function(){
+						if ($(this).parents('.outer-box.question').hasClass('question'))
+							$('.question-'+$(this).parents('.outer-box.question').attr('id')).toggle();
+					});
+
+					$('.fa-plus-circle').click(function(){
+						if ($(this).hasClass('add_suggestions')){
+							if(!$(this).prev().hasClass('fa'))
+							{
+								$('#framework_dialog #issue-select').select2().val($(this).attr('id')).trigger("change");
+								if($(this).hasClass('s')){
+									$('#framework_dialog #category').val('s');
+									$('#framework_dialog #id').val('sym');
+								}
+								else{
+									$('#framework_dialog #id').val('trt');
+									$('#framework_dialog #category').val('t');
+								}
+
+								//alert($(this).parent().prev().html());
+								$('#framework_dialog #detail').html($.trim($(this).parent().prev().html()));
+								$('#framework_dialog #no').val($(this).parent().attr('id'));
+								$('.issue').hide();
+								$('.non-issue').show();
+								$('#framework_dialog').modal('show');
+							}
+							else {
+								my_alert('Symptom Already Added to the Framework.. Try Manually');
+							}
+						}
+						else {
+							var text = $.trim($(this).parent().prev().html());
+							$('#framework_dialog #detail').html(text);
+							$('#framework_dialog #id').val($(this).parents('.inner-box').attr('id'));
+							$('#framework_dialog').modal('show');
+						}
+					});
+
+					$('#category').change(function(){
+						$('.issue').hide();
+						$('.non-issue').hide();
+
+						if ($(this).val().localeCompare('i')==0)
+							$('.issue').show();
+						else
+							$('.non-issue').show();
+					});
+
+					$('.suggest.fa-trash').click(function(){
+						var par = $(this).parent().parent();
+						var type = '';
+						var text = '';
+						var data = {};
+						var id = '';
+						if (!$(this).hasClass('add_suggestions'))
+						{
+							type = 'answer';
+							var sub = '';
+							if (par.hasClass('question'))
+							{
+								type = 'question';
+								sub = ' and all its answers';
+							}
+							text = $(this).parent().prev().html();
+							id = par.attr('id');
+							text = 'Do you what to delete this '+type+sub+'\n\n"'+text+'"';
+						}
+						else
+						{
+							type = 's';
+							text = 'Do you want to delete this symptom';
+							if ($(this).hasClass('t'))
+							{
+								type = 't';
+								text = 'Do you want to delete this treatment';
+							}
+							id = $(this).parent().attr('id')
+						}
+						data = { mode : 'delete' , type : type , id : id};
+
+
+						console.log(data);
+						if (confirm(text))
+						{
+							load_screen('');
+							$.ajax({
+								url: window.location.origin+'/profile/save',
+								type: "post",
+								data: data,
+								success: function(response) {
+									console.log(response);
+										par.remove();
+										if (type.localeCompare("question")==0)
+											$('.question-'+par.attr('id')).remove();
+										close_load_screen();
+										my_alert("Successfully Deleted");
+								},
+								error: function(xhr) {
+									close_load_screen();
+								}
+							});
+						}
+					});
+
+					$('.add-to-framework').click(function(){
+						if ($(this).hasClass('all_suggestions'))
+						{
+							$('#framework_dialog #category').val('s');
+							$('.issue').hide();
+							$('.non-issue').show();
+						}
+						$('form#framework').trigger("reset");
+						$('.modal#framework_dialog').modal('show');
+					});
+
+						$('.fa-trash').click(function(){
+							$(this).parents('tr').remove();
+						});
+
+						function format_date(dt_str){
+							var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+							var d = new Date(dt_str);
+							var dt = d.getDate();
+							if (dt == 1)
+								dt = "1st";
+							else if (dt == 2)
+								dt = "2nd";
+							else if (dt == 3)
+								dt = "3rd";
+							else
+								dt = dt + "th";
+							var mm = months[d.getMonth()];
+							var yy = d.getFullYear();
+							date = dt+" "+ mm + " " + yy;
+							console.log(date);
+							return date;
+						}
+
+						var colors = ["#A588BA","#A588BA","#A588BA","#A588BA","#99C26F","#99C26F","#99C26F","#99C26F","#6FCACB","#6FCACB","#6FCACB","#6FCACB","darkgoldenrod","darkgoldenrod","darkgoldenrod","darkgoldenrod"];
+						var code = ['INTJ' , 'INTP' , 'ENTJ' , 'ENTP' , 'INFJ' , 'INFP' , 'ENFJ' , 'ENFP' , 'ISTJ' , 'ISFJ' , 'ESTJ' , 'ESFJ' , 'ISFP' , 'ESFP' , 'ISTP' , 'ESTP' ];
+						var type = ["ARCHITECT" , "LOGICIAN" , "COMMANDER" , "DEBATER" , "ADVOCATE" , "MEDIATOR" , "PROTAGONIST" , "CAMPAIGNER" , "LOGISTICIAN" , "DEFENDER" , "EXECUTIVE" , "CONSUL" , "ADVENTURER" , "ENTERTAINER" , "VIRTUOSO" , "ENTREPRENEUR"];
+
+						{% if result is defined and result != '' %}
+
+									var y = 0;
+									var type = ["ARCHITECT" , "LOGICIAN" , "COMMANDER" , "DEBATER" , "ADVOCATE" , "MEDIATOR" , "PROTAGONIST" , "CAMPAIGNER" , "LOGISTICIAN" , "DEFENDER" , "EXECUTIVE" , "CONSUL" , "ADVENTURER" , "ENTERTAINER" , "VIRTUOSO" , "ENTREPRENEUR"];
+									var points = [];
+									var pie = [];
+									var pie_points = [];
+
+									{% for i in range(result|length) %}
+										var date = format_date('{{ result[i][3] }}');
+										points.push({
+											name : date,
+											y: type.indexOf('{{ result[i][1] }}'),
+											color : colors[type.indexOf('{{ result[i][1] }}')]
+										});
+										pie['{{ result[i][1] }}'] = pie['{{ result[i][1] }}'] ? pie['{{ result[i][1] }}'] + 1 : 1;
+									{% endfor %}
+
+									for (const [key, value] of Object.entries(pie)) {
+										pie_points.push({
+											y: parseFloat((value*100/(points.length)).toFixed(2)),
+											name: key
+										});
+									}
+									console.log(points);
+									console.log(pie_points);
+
+									Highcharts.chart('timeline-chart-high-chart', {
+										chart: {
+														type: 'spline'
+												},
+												title: {
+														text: 'Personality Timeline'
+												},
+										    legend: {
+										        enabled: false
+										    },
+												xAxis: {
+													labels: {
+		            						formatter: function () {
+															if (points && points[this.value] && points[this.value]['name']) {
+																return points[this.value]['name'];
+															}
+															return '';
+														}
+													}
+												},
+												yAxis: {
+													title: {
+										            text: 'Personality'
+										        },
+													categories: ["ARCHITECT" , "LOGICIAN" , "COMMANDER" , "DEBATER" , "ADVOCATE" , "MEDIATOR" , "PROTAGONIST" , "CAMPAIGNER" , "LOGISTICIAN" , "DEFENDER" , "EXECUTIVE" , "CONSUL" , "ADVENTURER" , "ENTERTAINER" , "VIRTUOSO" , "ENTREPRENEUR"]
+												},
+												 tooltip: {
+														pointFormat: '<b>{point.category}</b><br/>',
+														shared: true
+												},
+												tooltip: {
+														formatter: function () {
+															if (points && points[this.x] && points[this.x]['name'] && type && type[this.y]) {
+																return points[this.x]['name']+'<br><b>' + type[this.y] + '</b>';
+															}
+															return '';
+														}
+												},
+												plotOptions: {
+														series: {
+																borderWidth: 5
+														}
+												},
+												series: [{
+													name : 'personality',
+							            data: points
+							        }]
+							    });
+
+									Highcharts.chart('aggregate-chart-high-chart', {
+									    chart: {
+									        plotBackgroundColor: null,
+									        plotBorderWidth: null,
+									        plotShadow: false,
+									        type: 'pie'
+									    },
+									    title: {
+													text: "Personality Mix",
+									    },
+									    tooltip: {
+									        pointFormat: '<b>{point.percentage:.1f}%</b>'
+									    },
+									    accessibility: {
+									        point: {
+									            valueSuffix: '%'
+									        }
+									    },
+									    plotOptions: {
+									        pie: {
+									            allowPointSelect: true,
+									            cursor: 'pointer',
+									            dataLabels: {
+									                enabled: true,
+									                format: '<b>{point.name}</b>: {point.percentage:.1f} %'
+									            }
+									        }
+									    },
+									    series: [{
+									        name: 'Percent',
+									        colorByPoint: true,
+									        data: pie_points
+									    }]
+									});
+
+
+					  {% endif %}
+						{% if employers is defined and employer != 1 %}
+							var points = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+							//var points = [{ y: 0, color: '#FF0000' },]
+							var pie = [];
+							var pie_points = [];
+
+							{% for i in range(employers|length) %}
+									pie['{{ employers[i][4] }}'] = pie['{{ employers[i][4] }}'] ? pie['{{ employers[i][4] }}'] + 1 : 1;
+									points[code.indexOf('{{ employers[i][4] }}')] ++;
+							{% endfor %}
+							for (const [key, value] of Object.entries(pie)) {
+								pie_points.push({
+									y: parseFloat((value*100/({{ employers|length }})).toFixed(2)),
+									name: key.localeCompare('test not taken') ? type[code.indexOf(key)] : 'test not taken'
+								});
+							}
+							console.log(points);
+							console.log(pie);
+							console.log(pie_points);
+							Highcharts.chart('statistics-chart-high-chart', {
+									chart: {
+											plotBackgroundColor: null,
+											plotBorderWidth: null,
+											plotShadow: false,
+											type: 'pie'
+									},
+									title: {
+											text: "Personality Mix",
+									},
+									tooltip: {
+											pointFormat: '<b>{point.percentage:.1f}%</b>'
+									},
+									accessibility: {
+											point: {
+													valueSuffix: '%'
+											}
+									},
+									plotOptions: {
+											pie: {
+													allowPointSelect: true,
+													cursor: 'pointer',
+													dataLabels: {
+															enabled: true,
+															format: '<b>{point.name}</b>: {point.percentage:.1f} %'
+													}
+											}
+									},
+									series: [{
+											name: 'Percent',
+											colorByPoint: true,
+											data: pie_points
+									}]
+							});
+
+							Highcharts.chart('histogram-chart-high-chart', {
+								chart: {
+												type: 'column'
+										},
+										title: {
+												text: 'Personality Histogram'
+										},
+										legend: {
+												enabled: false
+										},
+										xAxis: {
+											title: {
+														text: 'Personality'
+												},
+											categories: type
+										},
+										yAxis: {
+											title: {
+														text: 'Out of {{ employers|length  }} employees'
+												},
+												min:0,
+												max:{{ employers|length }},
+												allowDecimals: false
+										},
+										 tooltip: {
+												pointFormat: '<b>{point.category}</b><br/>',
+												shared: true
+										},
+										tooltip: {
+				                formatter: function() {
+				                    return '<b>'+ this.x +'</b> : '+ this.y + '/{{ employers|length }}';
+				                }
+				            },
+										plotOptions: {
+												series: {
+														borderWidth: 5
+												},
+												column: {
+														colorByPoint: true
+												}
+										},
+										colors: colors,
+										series: [{
+											name : 'personality',
+											data: points
+									}]
+							});
+
+						{% endif %}
+						$('.highcharts-credits').html('');
+
+			});
+
+			//$('.modal#framework_dialog').modal('show');
+			function update_framework(){
+				var category = $('#framework_dialog  #category').val();
+				var issue_name = $('#framework_dialog  #issue-name').val();
+				var issue_select = $('#framework_dialog  #issue-select').val();
+				var detail = $('#framework_dialog  #detail').val();
+				var id = $('#framework_dialog  #id').val();
+				var data = { mode : 'update_framework' , category : category , id : id , issue_name : issue_name , issue_select : issue_select , detail : detail };
+				load_screen('');
+				if ($('#framework_dialog  #no').val() || "")
+					data['no'] = $('#framework_dialog  #no').val();
+				console.log(data);
+
+				$.ajax({
+					url: window.location.origin+'/profile/save',
+					type: "post",
+					data: data ,
+					success: function(response) {
+						close_load_screen();
+					 load_screen("Framework Successfully Updated");
+					  location.reload();
+					},
+					error: function(xhr) {
+						close_load_screen();
+						console.log(xhr);
+					}
+				});
+			}
+
+			function update_testimonials(){
+				var name = [];
+				var testimonial = [];
+				var date = [];
+        $.each($("input[name='date']:checked"), function(){
+            date.push($(this).val());
+						name.push($(this).next().val());
+						testimonial.push($(this).next().next().val());
+        });
+
+				name = name.join('|||')
+				date = date.join('|||')
+				testimonial = testimonial.join('|||')
+
+				console.log(name);
+				console.log(testimonial);
+				console.log(date);
+
+				load_screen('');
+				$.ajax({
+					url: window.location.origin+'/profile/save',
+					type: "post",
+					data: { mode : 'update_testimonials' , name : name , testimonial : testimonial , date : date },
+					success: function(response) {
+						close_load_screen();
+						console.log(response);
+							my_alert("Testimonials Successfully Updated");
+					},
+					error: function(xhr) {
+						close_load_screen();
+					}
+				});
+			}
+
+			function add_good_links(){
+				$('.good_link_table').append(`
+					<tr class="table-primary new">
+					<th class="align-middle">`+good_link_no+`</th>
+					<td class="align-middle" contenteditable="true"></td>
+					<td class="align-middle">
+					<img class="change-pic" src="static/img_good_links/0.png" style="width:100px;"  onerror="this.onerror=null; this.src='/static/img_good_links/0.png'">
+					<input class=".new-pic" type="file" name="photo-`+good_link_no+`" accept="image/*"  style="display:none;"  onchange="this.previousElementSibling.src = window.URL.createObjectURL(this.files[0]); this.nextSibling.value = '1';">
+					<input type="hidden" id="change-`+ good_link_no +`" name="change-`+ good_link_no +`" value="0">
+					</td>
+					<td class="align-middle" contenteditable="true"></td>
+					<th class="align-middle text-center col-c"><input type="checkbox" name="good_link" value="`+good_link_no+`"> <br>  <i class="fa list fa-trash remove_good_link"></i> </th>
+					</tr>
+					`);
+					good_link_no += 1;
+			}
+
+			function update_good_links(){
+				var query_up = "";
+				var query_in = "";
+				$('.good_link_table').find('tr').each(function(){
+
+					var caption = $(this).find('td:eq(0)').html();
+					var url = $(this).find('td:eq(2)').html();
+					console.log(url);
+					var active = '0';
+					var no = $(this).find('th:eq(0)').html();
+
+					if ($(this).find('th:eq(1) > input').prop("checked") == true)
+						var active = '1';
+					if ($(this).hasClass('new')==0)
+						query_up = query_up + ("|||| caption = '" + caption + "' , url = '" + url + "' , active = '" + active + "' WHERE no = " + no );
+					else
+						query_in = query_in + (",('" + url + "','" + caption + "','" + no + "','" + active + "')");
+				});
+				query_up = query_up.substring(5);
+				query_in = query_in.substring(1);
+
+				console.log(query_up);
+				console.log(query_in);
+
+				var data = new FormData($('#good_link_form')[0]);
+
+				data.append('query_in' , query_in);
+				data.append('query_up' , query_up);
+				data.append('no',good_link_no);
+
+				console.log(data)
+				for (var pair of data.entries()) {
+				    console.log(pair[0]+ ', ' + pair[1]);
+				}
+
+				load_screen('');
+				$.ajax({
+					url: '/update_good_links',
+					type: "post",
+					data: data ,
+					processData: false,
+					contentType: false,
+					cache: false,
+					timeout: 600000,
+					enctype: 'multipart/form-data',
+					success: function(response) {
+						close_load_screen();
+						console.log(response);
+						my_alert("Good Links Successfully Updated");
+						location.reload();
+					},
+					error: function(xhr) {
+						close_load_screen();
+					}
+				});
+
+			}
+
+
+			{% if session['type']=='4' %}
+					function add_employee_row(name,avatar_name,email){
+						$('.employee_table').append(`<tr class="table-primary">
+							<td class="align-middle text-center" contenteditable="true">`+name+`</td>
+							<td class="align-middle text-center" contenteditable="true">`+avatar_name+`</td>
+							<td class="align-middle text-center" contenteditable="true">`+email+`</td>
+							<th><span class="btn-toolbar btn-toolbar-light remove_employee"> <i class="fa fa-minus" style="color:black;"></i> </span></th>
+						</tr>`);
+					}
+
+					function submit_employee(){
+						var flg = 1;
+						var name = [];
+						var avatar_name = [];
+						var email = [];
+						$('.employee_table td').each(function(){
+
+							if (!$(this).html().localeCompare("")){
+								flg = 0;
+								$(this).css("border-color","red");
+							}
+							else
+								$(this).css("border-color","#ddd");
+						});
+
+						if (flg) {
+							$('.employee_table tr').each(function(){
+								name.push($(this).find('td:eq(0)').html());
+								avatar_name.push($(this).find('td:eq(1)').html());
+								email.push($(this).find('td:eq(2)').html());
+							});
+
+							console.log(name.join('||'));
+							console.log(avatar_name.join('||'));
+							console.log(email.join('||'));
+
+							load_screen('Creating new Employee Accounts');
+							$.ajax({
+								url: window.location.origin+'/profile/save',
+								type: "post",
+								data: { mode : 'add_employee' , code : '{{ cred[3] }}', name : name.join('||') , avatar_name : avatar_name.join('||') , email : email.join('||') },
+								success: function(response) {
+									close_load_screen();
+									console.log(response);
+									if (!response.localeCompare("1")){
+										my_alert("Accounts Successfully Created");
+										$('.employee_table tr').remove();
+									}
+									else{
+										my_alert("The following email already exist.. Please use another email for the registration<br>"+response+"<br>");
+										email = response.split(',');
+										$('.employee_table tr').each(function(){
+											if(!email.includes($(this).find('td:eq(2)').html()))
+												$(this).remove();
+										});
+									}
+								},
+								error: function(xhr) {
+									close_load_screen();
+								}
+							});
+						}
+					}
+
+					$('table').on("click",".remove_employee .fa-minus",function(){
+						console.log($(this).parents('tr').html());
+						$(this).parents('tr').remove();
+					});
+
+					var read_file = function(event) {
+						var input = event.target;
+						var reader = new FileReader();
+						reader.onload = function(){
+							var rows = reader.result.split('\n');
+							var c=0;
+							for (var i = 0; i < rows.length; i++){
+								var fields = rows[i].split(',');
+								if (fields.length != 3){
+									c++;
+									continue;
+								}
+								add_employee_row(fields[0],fields[1],fields[2]);
+							}
+							if (c)
+								my_alert(c+" entry in the file is not in the specified order");
+						};
+
+						reader.readAsText(input.files[0]);
+					};
+
+			{% endif %}
+
+		</script>
+	</body>
+</html>

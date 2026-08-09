@@ -1,0 +1,23 @@
+{% extends 'corporate-admin/layout.html' %} {% block title %}Compatibility Test
+Manager{% endblock %} {% block main_title %}Compatibility Test Manager{%
+endblock %} {% block main %}
+<form action="{{request.path}}" method="get" class="mb-4 text-center">
+	<label for="start-date">Employee 1</label>
+	<select name="employee1", id="employee1"></select>
+	<label for="end-date">Employee 2</label>
+	<select name="employee2", id="employee2"></select>
+	<button type="submit" class="btn btn-primary rounded-0">Find</button>
+</form>
+
+{% endblock %} {% block script %} {{super()}}
+<script>
+	let select1 = document.querySelector("#employee1");
+	let select2 = document.querySelector("#employee2");
+	console.log("{{tests}}")
+	{% for test in tests %}
+	select1.innerHTML = select1.innerHTML + `<option value="{{test.personality.code}}">{{test.member.avatar_name}}</option>`;
+	select2.innerHTML = select2.innerHTML + `<option value="{{test.personality.code}}">{{test.member.avatar_name}}</option>`;
+	{% endfor %}
+	
+</script>
+{% endblock %}

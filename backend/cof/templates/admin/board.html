@@ -1,0 +1,243 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Board Manager{% endblock %}
+{% block style %}
+{{ super() }}
+<style>
+	.board-card {
+		border: 1px solid #dee2e6;
+		border-radius: 12px;
+		margin-bottom: 1.5rem;
+		padding: 1rem;
+	}
+
+	.board-card img {
+		border-radius: 100px;
+		height: 120px;
+		object-fit: cover;
+		width: 120px;
+	}
+</style>
+{% endblock %}
+{% block add_button %}
+<a class="btn btn-outline-primary" href="{{ url_for('home.board') }}" target="_blank">View Public Board</a>
+{% endblock %}
+{% block main_title %}<div>Board Manager</div>{% endblock %}
+{% block main %}
+<p class="text-muted text-center">
+	Update the advisor information shown on the public Board of Advisors page.
+	Card titles use <strong>Profile Display Name</strong> when it is set; otherwise they use <strong>Name</strong>.
+	Profile links always use <strong>Name</strong> (spaces become underscores in the URL).
+</p>
+
+{% if advisor_rows %}
+	{% for advisor, member in advisor_rows %}
+	<div class="board-card shadow-sm" id="advisor-{{ member.id }}">
+		<form
+			action="{{ url_for('admin.update_board_advisor', advisor_id=member.id) }}"
+			method="POST"
+			enctype="multipart/form-data"
+		>
+			<div class="row">
+				<div class="col-md-2 text-center mb-3">
+					<img
+						id="board-thumb-{{ member.id }}"
+						src="{{ url_for('static', filename='img_avatars/' + (member.avatar_image|avatar_filename)) }}"
+						alt="Photo of {{ member.name }}"
+						onerror="this.onerror=null; this.src='/static/img_avatars/avatars-1.png'"
+					/>
+					<div class="form-group mt-3">
+						<label for="avatar_image_{{ member.id }}">Photo</label>
+						<input
+							type="file"
+							name="avatar_image"
+							id="avatar_image_{{ member.id }}"
+							class="form-control-file"
+							accept="image/png,image/jpeg,image/gif,image/webp,image/bmp,image/heic,image/heif,.heic,.heif"
+							data-thumb-target="board-thumb-{{ member.id }}"
+							onchange="window.boardAdminPreviewAvatar(this)"
+						/>
+						<small class="form-text text-muted d-block mt-1">
+							PNG, JPG, GIF, WebP, BMP, or HEIC. After save, hard-refresh the public board if the old picture still appears.
+						</small>
+					</div>
+				</div>
+				<div class="col-md-10">
+					<div class="row">
+						<div class="form-group col-md-6">
+							<label for="name_{{ member.id }}">Name</label>
+							<input
+								type="text"
+								name="name"
+								id="name_{{ member.id }}"
+								class="form-control"
+								value="{{ member.name }}"
+								required
+							/>
+						</div>
+						<div class="form-group col-md-6">
+							<label for="avatar_name_{{ member.id }}">Profile Display Name</label>
+							<input
+								type="text"
+								name="avatar_name"
+								id="avatar_name_{{ member.id }}"
+								class="form-control"
+								value="{{ member.avatar_name }}"
+							/>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="form-group col-md-6">
+							<label for="email_{{ member.id }}">Email</label>
+							<input
+								type="email"
+								name="email"
+								id="email_{{ member.id }}"
+								class="form-control"
+								value="{{ member.email }}"
+								required
+							/>
+						</div>
+						<div class="form-group col-md-6">
+							<label for="advisor_position_{{ member.id }}">Board Title / Position</label>
+							<input
+								type="text"
+								name="advisor_position"
+								id="advisor_position_{{ member.id }}"
+								class="form-control"
+								value="{{ advisor.advisor_position }}"
+								required
+							/>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="description_{{ member.id }}">Description</label>
+						<textarea
+							name="description"
+							id="description_{{ member.id }}"
+							class="form-control"
+							rows="4"
+						>{{ advisor.description or '' }}</textarea>
+					</div>
+
+					<div class="row">
+						<div class="form-group col-md-4">
+							<label for="phone_{{ member.id }}">Phone</label>
+							<input
+								type="tel"
+								name="phone"
+								id="phone_{{ member.id }}"
+								class="form-control"
+								value="{{ advisor.phone or '' }}"
+							/>
+						</div>
+						<div class="form-group col-md-4">
+							<label for="address_{{ member.id }}">Address</label>
+							<input
+								type="text"
+								name="address"
+								id="address_{{ member.id }}"
+								class="form-control"
+								value="{{ advisor.address or '' }}"
+							/>
+						</div>
+						<div class="form-group col-md-4">
+							<label for="tenure_till_{{ member.id }}">Tenure Till</label>
+							<input
+								type="date"
+								name="tenure_till"
+								id="tenure_till_{{ member.id }}"
+								class="form-control"
+								value="{% if advisor.tenure_till %}{{ advisor.tenure_till.strftime('%Y-%m-%d') }}{% endif %}"
+							/>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="form-group col-md-4">
+							<label for="linkedin_link_{{ member.id }}">LinkedIn Link</label>
+							<input
+								type="text"
+								name="linkedin_link"
+								id="linkedin_link_{{ member.id }}"
+								class="form-control"
+								value="{{ advisor.linkedin_link or '' }}"
+							/>
+						</div>
+						<div class="form-group col-md-4">
+							<label for="facebook_link_{{ member.id }}">Facebook Link</label>
+							<input
+								type="text"
+								name="facebook_link"
+								id="facebook_link_{{ member.id }}"
+								class="form-control"
+								value="{{ advisor.facebook_link or '' }}"
+							/>
+						</div>
+						<div class="form-group col-md-4">
+							<label for="twitter_link_{{ member.id }}">Twitter Link</label>
+							<input
+								type="text"
+								name="twitter_link"
+								id="twitter_link_{{ member.id }}"
+								class="form-control"
+								value="{{ advisor.twitter_link or '' }}"
+							/>
+						</div>
+					</div>
+
+					<div class="d-flex align-items-center justify-content-between">
+						<div class="form-check">
+							<input
+								type="checkbox"
+								name="show_contact"
+								id="show_contact_{{ member.id }}"
+								class="form-check-input"
+								{{ 'checked' if advisor.show_contact }}
+							/>
+							<label class="form-check-label" for="show_contact_{{ member.id }}">
+								Show email and phone on profile page
+							</label>
+						</div>
+						<div>
+							<a
+								class="btn btn-outline-secondary"
+								href="{{ url_for('home.advisor', advisor_name=member.name.replace(' ', '_')) }}"
+								target="_blank"
+							>Preview</a>
+							<button type="submit" class="btn btn-primary">Save Changes</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+	{% endfor %}
+{% else %}
+	<div class="alert alert-info text-center">
+		No board advisors found. Add a user with the Advisor role from the Users tab.
+	</div>
+{% endif %}
+{% endblock %}
+{% block script %}
+{{ super() }}
+<script>
+window.boardAdminPreviewAvatar = function (input) {
+	var id = input.getAttribute('data-thumb-target');
+	if (!id || !input.files || !input.files[0]) return;
+	var img = document.getElementById(id);
+	if (!img) return;
+	img.src = window.URL.createObjectURL(input.files[0]);
+};
+(function () {
+	var params = new URLSearchParams(window.location.search);
+	var id = params.get('saved');
+	if (!id) return;
+	var el = document.getElementById('advisor-' + id);
+	if (!el) return;
+	el.classList.add('border', 'border-success');
+	el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+})();
+</script>
+{% endblock %}

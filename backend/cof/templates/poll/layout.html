@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}{% block style %}
+<!-- Font Awesome -->
+<link
+	rel="stylesheet"
+	href="{{url_for('static', filename='css/font-awesome.min.css')}}"
+/>
+
+<!-- AOS -->
+<link rel="stylesheet" href="{{url_for('static', filename = 'css/aos.css')}}" />
+{% endblock %} {% block script %}
+
+<!-- AOS -->
+<script src="{{url_for('static', filename = 'js/aos.js')}}"></script>
+
+{% endblock %} {% block content %} {% include 'include/navbar.html' %} {% block
+main %} {% endblock %} {% include 'include/footer.html' %} {% endblock %}

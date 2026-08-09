@@ -9,6 +9,13 @@ import 'package:make_choice/utils/validations.dart';
 
 class AftCreatePollCntroller extends GetxController {
   TextEditingController linkController = TextEditingController();
+
+  @override
+  void onClose() {
+    linkController.dispose();
+    super.onClose();
+  }
+
   Rx<DisplayPollResponse>? displayPoll = DisplayPollResponse().obs;
   Rx<Poll> pollData = Poll().obs;
   Rx<User> userData = User().obs;
@@ -19,13 +26,22 @@ class AftCreatePollCntroller extends GetxController {
   var isThumbsDownSelected = false.obs;
   var pollID;
   RxBool isEditing = false.obs;
+  var isCreatedByMe = false.obs;
+
   @override
   void onInit() {
-    // TODO: implement onInit
     super.onInit();
-    // pollID = Get.arguments["pollId"];
-    // print("pollid---${pollID}");
-    // print("pollid---${pollID.runtimeType}");
+    if (Get.arguments != null) {
+      if (Get.arguments["pollId"] != null) {
+        pollID = Get.arguments["pollId"].toString();
+      }
+      if (Get.arguments["isCreatedByMe"] != null) {
+        isCreatedByMe.value = Get.arguments["isCreatedByMe"] == true;
+      }
+    } else {
+      // Default to true if navigated directly after creation (when arguments might be empty/from creation)
+      isCreatedByMe.value = true;
+    }
     displayPollAPi();
   }
 
@@ -72,17 +88,16 @@ class AftCreatePollCntroller extends GetxController {
     }
 
     var token = await SecureStorage().readSecureData("token");
-    var pollId = await SecureStorage().readSecureData("pollId");
+    var targetPollId = pollID ?? await SecureStorage().readSecureData("pollId");
     log(" == $token");
-    log(" ==jfjnjkjgr $pollId");
-    log(" ==jfjnjkjgr ${pollId.runtimeType}");
+    log(" == targetPollId $targetPollId");
     var client = RestApiClient();
-    await client.getDisplayPollApi(pollId, "Bearer $token").then((value) {
+    await client.getDisplayPollApi(targetPollId.toString(), "Bearer $token").then((value) {
       log("${value}");
 
       if (value.response.statusCode == 200) {
         displayPoll?.value = value.data;
-        pollData.value = value.data.poll!;
+        pollData.value = value.data.poll ?? Poll();
         userData.value = value.data.user!;
         linkController.text = value.data.poll?.link ?? "";
         print("display poll::${displayPoll}");

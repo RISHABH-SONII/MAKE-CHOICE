@@ -1,0 +1,255 @@
+{% extends 'profile/layout.html' %}{% block title %}Edit{% endblock %} {% block
+    main %}
+    <section class="untree_co-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="row mb-4">
+                        <div class="col-12 text-center">
+                            <h2>Select role</h2>
+                        </div>
+                    </div>
+                    <div class="row" style="    background: blanchedalmond;
+        border: 1px solid;
+        border-radius: 50px;
+        padding-top: 10px;
+        padding-bottom: 10px;">
+                        <form
+                            action="{{url_for('admin.role_change', user_id=user.id)}}"
+                            method="post"
+                            class="form-section"
+                            data-aos="fade-up"
+                            enctype="multipart/form-data"
+                        >
+                            <div class="col-12 text-center">
+                                    <img
+                                        data-toggle="modal"
+                                        data-target="#image_dialog"
+                                        src="{{ url_for('static', filename = 'img_avatars/' + (user.avatar_image|avatar_filename|string))}}"
+                                        width="160"
+                                        height="160"
+                                        id="avatar_thumbnail"
+                                        class="rounded-circle"
+                                    />
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="file" name="avatar_image" accept="image/*" id="avatar_image" onchange="document.querySelector('#avatar_thumbnail').src = window.URL.createObjectURL(this.files[0]);">
+                            </div>
+                            
+                            <div class="form-group">
+                                <select class="form-control" name="role" id="role" onchange="role_change()" required>
+                                    <!-- <option value="customer" {{'selected' if user.role.name == 'customer'}}>Customer</option> -->
+                                    
+                                    <option value="advisor">Advisor</option>
+                                    <option value="admin">Company admin</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input
+                                    class="form-control"
+                                    type="text"
+                                    name="name"
+                                    value="{{user.name}}"
+                                    id="name"
+                                    required
+                                />
+                            </div>
+                            
+                            
+                            <!-- <div class="col-12 col-md-6">
+                                <label for="gender">Role</label>
+                                <select class="form-control" name="role" id="role" required>
+                                    <option value="customer" {{'selected' if user.role.name == 'customer'}}>Customer</option>
+                                    <option value="advisor" {{'selected' if user.role.name == 'advisor'}}>Advisor</option>
+                                    <option value="admin" {{'selected' if user.role.name == 'admin'}}>Admin</option>
+                                    <option value="company" {{'selected' if user.role.name == 'company'}}>Company</option>
+                                </select>
+                            </div> -->
+                        
+                            <div id="advisor-info" class="d-none">
+                                <div class="form-group">
+                                    <label for="advisor_position">Advisor Position</label>
+                                    <input
+                                        type="text"
+                                        name="advisor_position"
+                                        id="advisor_position"
+                                        class="form-control"
+                                        
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label for="description">Description</label>
+                                    <textarea
+                                        name="description"
+                                        id="description"
+                                        class="form-control"
+                                        cols="30"
+                                        rows="10"
+                                    ></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" name="phone" id="phone" class="form-control" >
+                                </div>
+                                <div class="form-group">
+                                    <label for="address">Address</label>
+                                    <input type="text" name="address" id="address" class="form-control" >
+                                </div>
+                                <div class="form-group">
+                                    <label for="tenure_till">Tenure Till</label>
+                                    <input
+                                        type="date"
+                                        name="tenure_till"
+                                        id="tenure_till"
+                                        class="form-control"
+                                        
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label for="linkedin_link">Linkedin Link</label>
+                                    <input
+                                        type="url"
+                                        name="linkedin_link"
+                                        id="linkedin_link"
+                                        class="form-control"
+                                       
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label for="facebook_link">Facebook Link</label>
+                                    <input
+                                        type="url"
+                                        name="facebook_link"
+                                        id="facebook_link"
+                                        class="form-control"
+                                        
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label for="twitter_link">Twitter Link</label>
+                                    <input
+                                        type="url"
+                                        name="twitter_link"
+                                        id="twitter_link"
+                                        class="form-control"
+                                        
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label for="show_contact">Show Contact?</label>
+                                    <input
+                                        type="checkbox"
+                                        name="show_contact"
+                                        id="show_contact"
+                                        class="required"
+                                        
+                                    />
+                                </div>
+                            </div>
+                            
+                            <div id="company-admin-info" class="d-none">
+                                <div class="form-group">
+                                    <label for="your_company">Your company</label>
+                                    <input
+                                        type="text"
+                                        name="your_company"
+                                        id="your_company"
+                                        class="form-control required"
+                                        value="{{company_name}}"
+                                    />
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary form-button">
+                                Save
+                            </button>
+                            <!-- <a href="{{url_for('admin.role_change', user_id=user_id)}}" class="btn btn-primary">Submit</a> -->
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+    
+        // let roleSelect = document.querySelector('select[name="role"]');
+        // roleSelect.addEventListener("change", (e) => {
+        //     let advisorInfoInput = document.querySelector("#advisor-info");
+        //     let companyInfoInput = document.querySelector("#company-admin-info");
+        //     let uploadAvatar = document.querySelector("#upload-avatar");
+        //     let systemAvatar = document.querySelector("#system-avatar");
+        //     let contactInfo = document.querySelector('#contact-info')
+        //     if (roleSelect.value == "advisor") {
+        //         advisorInfoInput.classList.remove("d-none");
+        //         companyInfoInput.classList.add("d-none");
+        //         uploadAvatar.classList.remove("d-none");
+        //         systemAvatar.classList.add("d-none");
+        //         contactInfo.classList.remove('d-none')
+        //         document.querySelectorAll('#contact-info input').forEach(inp => {
+        //             inp.setAttribute('required', true)
+        //         })
+        //         document.querySelectorAll("#advisor-info .required").forEach((inp) => {
+        //             inp.setAttribute("required", true);
+        //         });
+        //     } else if (roleSelect.value == "admin") {
+        //         advisorInfoInput.classList.add("d-none");
+        //         companyInfoInput.classList.remove("d-none");
+        //         uploadAvatar.classList.add("d-none");
+        //         systemAvatar.classList.remove("d-none");
+        //         contactInfo.classList.add('d-none')
+        //         document.querySelectorAll('#contact-info input').forEach(inp => {
+        //             inp.removeAttribute('required')
+        //         })
+        //         document.querySelectorAll("#advisor-info .required").forEach((inp) => {
+        //             inp.removeAttribute("required");
+        //         });
+        //     } else {
+        //         advisorInfoInput.classList.add("d-none");
+        //         companyInfoInput.classList.add("d-none");
+        //         uploadAvatar.classList.add("d-none");
+        //         systemAvatar.classList.remove("d-none");
+        //         contactInfo.classList.remove('d-none')
+        //         document.querySelectorAll('#contact-info input').forEach(inp => {
+        //             inp.setAttribute('required', true)
+        //         })
+        //         document.querySelectorAll("#advisor-info .required").forEach((inp) => {
+        //             inp.removeAttribute("required");
+        //         });
+        //     }
+        // });
+    
+        function chooseImage(selectedImageIndex) {
+            let avatar = document.querySelector("#avatar");
+            avatar.value = "avatars-" + selectedImageIndex + ".png";
+            let avatarThumbnail = document.querySelector("#avatar_thumbnail");
+    
+            // Set new image thumbnail
+            let newImgSource = avatarThumbnail
+                .getAttribute("src")
+                .replace(/avatars-[0-9]+\.png/, "avatars-" + selectedImageIndex + ".png");
+            avatarThumbnail.setAttribute("src", newImgSource);
+        }
+
+        function role_change(){
+            var card = document.getElementById("role");
+            var x = document.getElementById("role").selectedIndex;
+            if(card.selectedIndex == 0){
+                let advisorInfoInput = document.querySelector("#advisor-info");
+                let companyInfoInput = document.querySelector("#company-admin-info");
+                advisorInfoInput.classList.remove("d-none");
+                companyInfoInput.classList.add("d-none");
+            }
+            else{
+                let advisorInfoInput = document.querySelector("#advisor-info");
+                let companyInfoInput = document.querySelector("#company-admin-info");
+                advisorInfoInput.classList.add("d-none");
+                companyInfoInput.classList.remove("d-none");
+            }
+
+        }
+    </script>
+    {% endblock %}
+    

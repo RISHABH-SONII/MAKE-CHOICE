@@ -5,6 +5,7 @@ import 'package:make_choice/networking/rest_api_client.dart';
 import 'package:make_choice/routes/routes.dart';
 import 'package:make_choice/secure_storage.dart';
 import 'package:make_choice/utils/validations.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class DashboardController extends GetxController {
@@ -18,6 +19,7 @@ class DashboardController extends GetxController {
   var userName = ''.obs;
   var userMail = ''.obs;
   var testDate = ''.obs;
+  var appVersion = '1.2.5'.obs;
   var avatarPath = '';
   var avatarName = '';
   var imagePAth = '';
@@ -31,10 +33,7 @@ class DashboardController extends GetxController {
   Future<void> onInit() async {
     super.onInit();
 
-    // userId = Get.arguments["userId"];
-    // var userNM = await SecureStorage().readSecureData("userName");
-    // userName.value = userNM;
-    // print("username secure storage ==== ${userName}");
+    loadAppVersion();
     checkLoginStatus();
     getUserDetailApi();
 
@@ -42,6 +41,15 @@ class DashboardController extends GetxController {
       Get.offAllNamed(Routes.dialogSc);
     }
     print("testtaken===>${takeTest}");
+  }
+
+  Future<void> loadAppVersion() async {
+    try {
+      PackageInfo packageInfo = await PackageInfo.fromPlatform();
+      appVersion.value = packageInfo.version;
+    } catch (_) {
+      appVersion.value = '1.2.5';
+    }
   }
 
   Future<void> checkLoginStatus() async {
@@ -53,6 +61,29 @@ class DashboardController extends GetxController {
   }
 
   Future<void> deleteAccount() async {
+    var token = await SecureStorage().readSecureData("token");
+    var userID = await SecureStorage().readSecureData("userID");
+
+    if (token == null || userID == null) {
+      print("Login token or userID is empty.");
+      return;
+    }
+
+    try {
+      var client = RestApiClient();
+      await client.deleteAccountApi(int.parse(userID), "Bearer $token");
+    } catch (error) {
+      print("Delete account error: $error");
+      Get.snackbar(
+        "Error",
+        "Unable to delete your account right now. Please try again.",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
     await SecureStorage().deleteSecureData("isLogin");
     await SecureStorage().deleteSecureData("token");
     // await SecureStorage().deleteSecureData("avatarImage");
@@ -95,14 +126,14 @@ class DashboardController extends GetxController {
     isLoggedIn.value = true; // Update observable after login
   }
 
-  void getUserDetailApi() async {
+  Future<void> getUserDetailApi() async {
     final isConnected = await ValidationUtils.checkInternetConnectivity();
     if (!isConnected) return;
     var token = await SecureStorage().readSecureData("token");
     var userID = await SecureStorage().readSecureData("userID");
     var email = await SecureStorage().readSecureData("email");
-    if (token == null || token.isEmpty) {
-      print("Login token is empty.");
+    if (token == null || token.isEmpty || userID == null) {
+      print("Login token or userID is empty.");
       return;
     }
     print("Token: $token");
@@ -152,8 +183,6 @@ class DashboardController extends GetxController {
   Future<void> launchPaymentUrl() async {
     final Uri url = Uri.parse('https://www.paypal.com/us/fundraiser/charity/1236165');
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-      debugPrint('Could not launch qq $url');
-    } else {
       debugPrint('Could not launch $url');
       throw Exception('Could not launch $url');
     }

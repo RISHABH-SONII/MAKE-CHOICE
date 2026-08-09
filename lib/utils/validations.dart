@@ -31,11 +31,10 @@ class ValidationUtils {
     if (password.isEmpty) {
       passwordError.value = 'Password cannot be empty';
       return false;
-    }
-    /*  else if (password.length < 5) {
+    } else if (password.length < 5) {
       passwordError.value = 'Password must be at least 5 characters';
       return false;
-    }*/
+    }
     passwordError.value = '';
     return true;
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:make_choice/routes/routes.dart';
 import 'package:make_choice/screen/dashboard%20screen/dashboard_controller.dart';
 import 'package:make_choice/secure_storage.dart';
@@ -87,108 +88,243 @@ class DashboardScreen extends StatelessWidget {
   Widget _buildDrawer() {
     return Drawer(
       child: Container(
-        color: Colors.white,
+        color: const Color(0xFFF8F9FA),
         child: GetBuilder<DashboardController>(
           builder: (controller) {
             return Column(
               children: [
-                const SizedBox(height: 70),
-                controller.isLoggedIn.value
-                    ? (controller.avatarPath == null || controller.avatarPath.isEmpty
-                        ? CircleAvatar(
-                            radius: 50,
-                            backgroundColor: AppColors.PrimaryColor.withOpacity(0.4),
-                            child: Image.asset("assets/images/main_logo.jpg"),
-                          )
-                        : GestureDetector(
-                            onTap: () async {
-                              var loginToken = await SecureStorage().readSecureData("token");
-                              String? isLogin = await SecureStorage().readSecureData("isLogin");
-                              if (isLogin == "true" && loginToken != null && loginToken.isNotEmpty) {
-                                Get.toNamed(Routes.profile, arguments: {"userDetail": controller.userDetail?.value, "userMail": controller.userMail.value});
-                              } else {
-                                if(Get.context!=null)
-                                MyUtils.showLoginRequiredDialog(Get.context!);
-                              }
-                            },
-                            child: CircleAvatar(
-                              radius: 50,
-                              backgroundColor: Colors.white,
-                              child: ClipOval(
-                                child: RandomAvatar(
-                                  controller.avatarPath ?? "", // Use avatar if available
-                                  height: 100,
-                                  width: 100,
-                                ),
+                // ── Drawer Header ─────────────────────────────────────────
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.fromLTRB(20, 60, 20, 24),
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color(0xFFFF6B35), Color(0xFFFF8C42)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(24),
+                      bottomRight: Radius.circular(24),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      controller.isLoggedIn.value
+                          ? (controller.avatarPath == null ||
+                                  controller.avatarPath.isEmpty
+                              ? Container(
+                                  padding: const EdgeInsets.all(3),
+                                  decoration: const BoxDecoration(
+                                    color: Colors.white,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const CircleAvatar(
+                                    radius: 42,
+                                    backgroundImage: AssetImage(
+                                        'assets/images/main_logo.jpg'),
+                                  ),
+                                )
+                              : GestureDetector(
+                                  onTap: () async {
+                                    var loginToken = await SecureStorage()
+                                        .readSecureData("token");
+                                    String? isLogin = await SecureStorage()
+                                        .readSecureData("isLogin");
+                                    if (isLogin == "true" &&
+                                        loginToken != null &&
+                                        loginToken.isNotEmpty) {
+                                      Get.toNamed(Routes.profile, arguments: {
+                                        "userDetail":
+                                            controller.userDetail?.value,
+                                        "userMail": controller.userMail.value
+                                      });
+                                    } else {
+                                      if (Get.context != null) {
+                                        MyUtils.showLoginRequiredDialog(
+                                            Get.context!);
+                                      }
+                                    }
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.all(3),
+                                    decoration: const BoxDecoration(
+                                      color: Colors.white,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: CircleAvatar(
+                                      radius: 42,
+                                      backgroundColor: Colors.white,
+                                      child: ClipOval(
+                                        child: RandomAvatar(
+                                          controller.avatarPath ?? "",
+                                          height: 84,
+                                          width: 84,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ))
+                          : Container(
+                              padding: const EdgeInsets.all(3),
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const CircleAvatar(
+                                radius: 42,
+                                backgroundImage:
+                                    AssetImage('assets/images/main_logo.jpg'),
                               ),
                             ),
-                          ))
-                    : CircleAvatar(
-                        radius: 50,
-                        backgroundColor: AppColors.PrimaryColor.withOpacity(0.4),
-                        child: Image.asset("assets/images/main_logo.jpg"), // Show default logo if not logged in
-                      ),
-                const SizedBox(height: 15),
-                GestureDetector(
-                    onTap: () async {
-                      var loginToken = await SecureStorage().readSecureData("token");
-                      String? isLogin = await SecureStorage().readSecureData("isLogin");
-                      if (isLogin == "true" && loginToken != null && loginToken.isNotEmpty) {
-                        Get.toNamed(Routes.profile, arguments: {"userDetail": controller.userDetail?.value, "userMail": controller.userMail.value});
-                      } else {
-                        MyUtils.showLoginRequiredDialog(Get.context!);
-                      }
-                    },
-                    child: Text(
-                      "Go To Profile",
-                      style: AppFonts.IBMPlexSans.copyWith(),
-                    )),
-                const SizedBox(height: 15),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20),
-                  child: Divider(color: AppColors.PrimaryColor),
-                ),
-                const SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.only(top: 10,bottom: 10),
-                  child: buildAboutMe(),
-                ),
-                buildYourConcerns(),
-                _buildLogoutButton(),
-                buildDelete(),
-                const Spacer(),
-                GestureDetector(
-                  onTap: () {
-                    controller.launchPaymentUrl();
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Container(
-                      width: double.infinity, // Make the Donate button span the width of the drawer
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4),
-                        color: Colors.amber,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: Center(
-                          child: Text(
-                            "Donate",
-                            style: AppFonts.IBMPlexSans.copyWith(
-                              fontSize: 14,
-                              color: Colors.white,
-                            ),
+                      const SizedBox(height: 12),
+                      GestureDetector(
+                        onTap: () async {
+                          var loginToken =
+                              await SecureStorage().readSecureData("token");
+                          String? isLogin =
+                              await SecureStorage().readSecureData("isLogin");
+                          if (isLogin == "true" &&
+                              loginToken != null &&
+                              loginToken.isNotEmpty) {
+                            Get.toNamed(Routes.profile, arguments: {
+                              "userDetail": controller.userDetail?.value,
+                              "userMail": controller.userMail.value
+                            });
+                          } else {
+                            if (Get.context != null) {
+                              MyUtils.showLoginRequiredDialog(Get.context!);
+                            }
+                          }
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.2),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                "Go To Profile",
+                                style: GoogleFonts.nunito(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              const Icon(Icons.arrow_forward_ios_rounded,
+                                  color: Colors.white, size: 12),
+                            ],
                           ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
-                const Text(
-                  "Version 1.0.0",
-                  style: TextStyle(fontSize: 14, color: AppColors.PrimaryColor),
+
+                const SizedBox(height: 20),
+
+                // ── Navigation Menu Items ───────────────────────────────
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    children: [
+                      if (controller.isLoggedIn.value)
+                        _buildDrawerTile(
+                          icon: Icons.person_outline_rounded,
+                          title: "About Me",
+                          onTap: () => Get.toNamed(Routes.aboutMe),
+                        ),
+                      _buildDrawerTile(
+                        icon: Icons.healing_outlined,
+                        title: "Your Concern",
+                        onTap: () => Get.toNamed(Routes.symptomSelction),
+                      ),
+                      _buildDrawerTile(
+                        icon: controller.isLoggedIn.value
+                            ? Icons.logout_rounded
+                            : Icons.login_rounded,
+                        title: controller.isLoggedIn.value ? "Logout" : "Login",
+                        onTap: () {
+                          if (controller.isLoggedIn.value) {
+                            _showLogoutDialog();
+                          } else {
+                            Get.toNamed(Routes.login);
+                          }
+                        },
+                        iconColor: controller.isLoggedIn.value
+                            ? const Color(0xFFED8936)
+                            : const Color(0xFF38A169),
+                      ),
+                      if (controller.isLoggedIn.value)
+                        _buildDrawerTile(
+                          icon: Icons.delete_outline_rounded,
+                          title: "Delete Account",
+                          iconColor: const Color(0xFFE53E3E),
+                          onTap: () => _showDeleteAccountDialog(),
+                        ),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 50),
+
+                // ── Donate Button & Footer ──────────────────────────────
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: Column(
+                    children: [
+                      GestureDetector(
+                        onTap: () => controller.launchPaymentUrl(),
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFFFFB800), Color(0xFFFF9900)],
+                            ),
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFFFFB800).withOpacity(0.3),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.favorite_rounded,
+                                  color: Colors.white, size: 18),
+                              const SizedBox(width: 8),
+                              Text(
+                                "Donate",
+                                style: GoogleFonts.nunito(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Obx(() => Text(
+                            "Version ${controller.appVersion.value}",
+                            style: GoogleFonts.nunito(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: const Color(0xFFA0AEC0),
+                            ),
+                          )),
+                      const SizedBox(height: 10),
+                    ],
+                  ),
+                ),
               ],
             );
           },
@@ -197,87 +333,55 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildLogoutButton() {
-    return Row(
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 20),
-          child: Icon(
-            controller.isLoggedIn.value ? Icons.logout_sharp : Icons.login,
-            color: AppColors.PrimaryColor,
+  Widget _buildDrawerTile({
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+    Color iconColor = AppColors.PrimaryColor,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: Colors.grey.shade100),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: iconColor.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(icon, size: 20, color: iconColor),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: GoogleFonts.nunito(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF2D3748),
+                    ),
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded,
+                    size: 20, color: Color(0xFFA0AEC0)),
+              ],
+            ),
           ),
-        ),
-        TextButton(
-          onPressed: () {
-            if (controller.isLoggedIn.value) {
-              _showLogoutDialog();
-            } else {
-              Get.toNamed(Routes.login);
-            }
-          },
-          child: Text(
-            controller.isLoggedIn.value ? "Logout" : "Login",
-            style: AppFonts.IBMPlexSans.copyWith(color: AppColors.PrimaryColor, fontSize: 17, fontWeight: FontWeight.w800),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget buildAboutMe() {
-    return controller.isLoggedIn.value
-        ? GestureDetector(
-            onTap: () {
-              Get.toNamed(Routes.aboutMe);
-            },
-            child: Padding(
-              padding: const EdgeInsets.only(left: 20),
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.account_box_outlined,
-                    color: AppColors.PrimaryColor,
-                  ),
-                  const SizedBox(
-                    width: 12,
-                  ),
-                  Text(
-                    "About Me",
-                    style: AppFonts.IBMPlexSans.copyWith(color: AppColors.PrimaryColor, fontSize: 17, fontWeight: FontWeight.w800),
-                  ),
-                ],
-              ),
-            ),
-          )
-        : Container();
-  }
-
-  Widget buildDelete() {
-    return controller.isLoggedIn.value
-        ? GestureDetector(
-      onTap: () {
-        _showDeleteAccountDialog();
-      },
-      child: Padding(
-        padding: const EdgeInsets.only(left: 20),
-        child: Row(
-          children: [
-            const Icon(
-              Icons.delete_outline,
-              color: AppColors.PrimaryColor,
-            ),
-            const SizedBox(
-              width: 12,
-            ),
-            Text(
-              "Delete Account",
-              style: AppFonts.IBMPlexSans.copyWith(color: AppColors.PrimaryColor, fontSize: 17, fontWeight: FontWeight.w800),
-            ),
-          ],
         ),
       ),
-    )
-        : Container();
+    );
   }
 
   void _showDeleteAccountDialog() {

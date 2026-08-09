@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:make_choice/models/diagnosis_model.dart';
 import 'package:make_choice/utils/appFonts.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -15,33 +16,33 @@ class AllSymptomsController extends GetxController {
 
   @override
   void onInit() {
-    // Add data to the diagnosis list
+    // Add data to the diagnosis list with their issue IDs
     diagnosis.addAll([
-      DiagnosisModel2("Rage"),
-      DiagnosisModel2("Addiction"),
-      DiagnosisModel2("Betrayal"),
-      DiagnosisModel2("Tired"),
-      DiagnosisModel2("Worries About Health"),
-      DiagnosisModel2("Substance Abuse"),
-      DiagnosisModel2("HyperActive"),
-      DiagnosisModel2("Sexually Assaulted"),
-      DiagnosisModel2("Seeks to be the center of attraction"),
-      DiagnosisModel2("Breath in"),
-      DiagnosisModel2("Tic"),
-      DiagnosisModel2("Irritability"),
-      DiagnosisModel2("Friendship issue"),
-      DiagnosisModel2("Differentially Abled"),
-      DiagnosisModel2("Palpitations"),
-      DiagnosisModel2("Abdominal discomfort"),
-      DiagnosisModel2("Rapid Heart Rate"),
-      DiagnosisModel2("Ignoring Risk Factor"),
-      DiagnosisModel2("Impulsivity"),
-      DiagnosisModel2("Dispute & Conflicts"),
-      DiagnosisModel2("Talks Dramatically"),
-      DiagnosisModel2("An Inability To Make Decisions"),
-      DiagnosisModel2("Worries About Finance"),
-      DiagnosisModel2("Tension"),
-      DiagnosisModel2("Other symptoms"),
+      DiagnosisModel2("Rage",                               id: "MI-001"),
+      DiagnosisModel2("Addiction",                          id: "MI-002"),
+      DiagnosisModel2("Betrayal",                           id: "MI-003"),
+      DiagnosisModel2("Tired",                              id: "MI-004"),
+      DiagnosisModel2("Worries About Health",               id: "MI-005"),
+      DiagnosisModel2("Substance Abuse",                    id: "MI-006"),
+      DiagnosisModel2("HyperActive",                        id: "MI-007"),
+      DiagnosisModel2("Sexually Assaulted",                 id: "MI-008"),
+      DiagnosisModel2("Seeks to be the center of attraction", id: "MI-009"),
+      DiagnosisModel2("Breath in",                          id: "MI-010"),
+      DiagnosisModel2("Tic",                                id: "MI-011"),
+      DiagnosisModel2("Irritability",                       id: "MI-012"),
+      DiagnosisModel2("Friendship issue",                   id: "MI-013"),
+      DiagnosisModel2("Differentially Abled",               id: "MI-014"),
+      DiagnosisModel2("Palpitations",                       id: "MI-015"),
+      DiagnosisModel2("Abdominal discomfort",               id: "MI-016"),
+      DiagnosisModel2("Rapid Heart Rate",                   id: "MI-017"),
+      DiagnosisModel2("Ignoring Risk Factor",               id: "MI-018"),
+      DiagnosisModel2("Impulsivity",                        id: "MI-019"),
+      DiagnosisModel2("Dispute & Conflicts",                id: "MI-020"),
+      DiagnosisModel2("Talks Dramatically",                 id: "MI-021"),
+      DiagnosisModel2("An Inability To Make Decisions",     id: "MI-022"),
+      DiagnosisModel2("Worries About Finance",              id: "MI-023"),
+      DiagnosisModel2("Tension",                            id: "MI-024"),
+      DiagnosisModel2("Other symptoms",                     id: "OTHER_SYMPTOMS"),
     ]);
 
     // Load all symptoms at once
@@ -55,6 +56,8 @@ class AllSymptomsController extends GetxController {
     } else {
       selectedIndices.add(index); // Select if not selected
     }
+    selectedIndices.refresh();
+    displayedSymptoms.refresh();
   }
 }
 
@@ -105,87 +108,115 @@ class DonationController extends GetxController {
     bool dialogDismissed = false;
 
     Get.dialog(
-      GestureDetector(
-        onTap: () {
-          Get.back();
-        },
-        child: Container(
-          color: Colors.transparent,
-          child: GestureDetector(
-            onTap: () {},
-            child: AlertDialog(
-              contentPadding: const EdgeInsets.all(10),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(15),
-              ),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
+      Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+        ),
+        elevation: 10,
+        backgroundColor: Colors.white,
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Header Row with Title and Close Button
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          Get.back();
-                        },
-                        child: const Icon(Icons.cancel),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10, bottom: 20),
+                  Expanded(
                     child: Text(
-                      "Donate to help student",
-                      style: AppFonts.IBMPlexSans.copyWith(fontSize: 20, color: Colors.teal),
+                      "Donate to Help Students",
+                      style: GoogleFonts.nunito(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0xFF2D3748),
+                      ),
                     ),
                   ),
-                  GestureDetector(
+                  InkWell(
+                    borderRadius: BorderRadius.circular(20),
                     onTap: () {
-                      Get.back();
+                      if (Get.isDialogOpen == true) {
+                        Navigator.of(Get.overlayContext!).pop();
+                      }
                     },
-                    child: Image.asset(
-                      "assets/images/donation.png",
-                      height: 100,
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      _hasDonated = true;
-                      Get.back(); // Dismiss the dialog immediately on click
-                      launchPaymentUrl();
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4),
-                          color: Colors.amber,
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 35),
-                          child: Text(
-                            "Donate",
-                            style: AppFonts.IBMPlexSans.copyWith(fontSize: 14, color: Colors.white),
-                          ),
-                        ),
+                    child: Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFF1F5F9),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.close_rounded,
+                        size: 18,
+                        color: Color(0xFF64748B),
                       ),
                     ),
                   ),
                 ],
               ),
-            ),
+              const SizedBox(height: 20),
+
+              // Image Banner
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF7ED),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Image.asset(
+                  "assets/images/donation.png",
+                  height: 110,
+                  fit: BoxFit.contain,
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              // Donate Button
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    _hasDonated = true;
+                    if (Get.isDialogOpen == true) {
+                      Navigator.of(Get.overlayContext!).pop();
+                    }
+                    launchPaymentUrl();
+                  },
+                  icon: const Icon(Icons.favorite_rounded, color: Colors.white, size: 20),
+                  label: Text(
+                    "Donate Now",
+                    style: GoogleFonts.nunito(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFFF9F43),
+                    elevation: 3,
+                    shadowColor: const Color(0xFFFF9F43).withOpacity(0.4),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
-      barrierDismissible: false,
+      barrierDismissible: true,
     ).then((_) {
       dialogDismissed = true;
     });
 
-    Future.delayed(const Duration(seconds: 10), () {
+    Future.delayed(const Duration(seconds: 15), () {
       if (!dialogDismissed && Get.isDialogOpen == true) {
-        Get.back();
+        try {
+          Navigator.of(Get.overlayContext!).pop();
+        } catch (_) {}
       }
     });
 

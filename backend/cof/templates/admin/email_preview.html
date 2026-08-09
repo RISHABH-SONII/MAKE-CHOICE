@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Preview: {{ label }}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #1e293b; color: #e2e8f0; }
+        .toolbar {
+            position: sticky; top: 0; z-index: 10;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+            padding: 12px 20px; background: #0f172a; border-bottom: 1px solid #334155;
+        }
+        .toolbar h1 { margin: 0; font-size: 16px; font-weight: 600; }
+        .toolbar .subject { font-size: 13px; color: #94a3b8; margin-top: 4px; }
+        .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn {
+            padding: 8px 14px; border-radius: 8px; border: 1px solid #475569;
+            background: #334155; color: #f1f5f9; font-size: 13px; font-weight: 600;
+            cursor: pointer; text-decoration: none;
+        }
+        .btn:hover { background: #475569; }
+        .btn-primary { background: #407bff; border-color: #407bff; }
+        .btn-primary:hover { background: #5a6fd6; }
+        .panels { display: flex; height: calc(100vh - 57px); }
+        .panel { flex: 1; overflow: auto; }
+        .panel-email { background: #cbd5e1; padding: 24px; }
+        .panel-text { background: #0f172a; border-left: 1px solid #334155; padding: 20px; display: none; }
+        .panel-text pre { margin: 0; white-space: pre-wrap; font-size: 13px; line-height: 1.6; color: #cbd5e1; }
+        .panel-text h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin: 0 0 12px 0; }
+        body.show-text .panel-text { display: block; }
+        body.show-text .panel-email { flex: 1.4; }
+        iframe { width: 100%; min-height: 700px; border: none; border-radius: 12px; background: #fff; box-shadow: 0 8px 32px rgba(0,0,0,0.15); }
+        @media (max-width: 768px) {
+            .panels { flex-direction: column; height: auto; }
+            .panel-text { border-left: none; border-top: 1px solid #334155; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <div>
+            <h1>{{ label }}</h1>
+            <div class="subject">Subject: {{ subject }}</div>
+        </div>
+        <div class="toolbar-actions">
+            <button type="button" class="btn" id="toggleText">Plain text</button>
+            <a href="{{ url_for('admin.email_management') }}" class="btn">← Back</a>
+        </div>
+    </div>
+    <div class="panels">
+        <div class="panel panel-email">
+            <iframe src="{{ url_for('admin.email_preview', template_id=template_id, raw=1) }}" title="Email preview"></iframe>
+        </div>
+        <div class="panel panel-text">
+            <h2>Plain text version</h2>
+            <pre>{{ mail_body }}</pre>
+        </div>
+    </div>
+    <script>
+        document.getElementById('toggleText').addEventListener('click', function () {
+            document.body.classList.toggle('show-text');
+            this.textContent = document.body.classList.contains('show-text') ? 'Hide plain text' : 'Plain text';
+        });
+    </script>
+</body>
+</html>

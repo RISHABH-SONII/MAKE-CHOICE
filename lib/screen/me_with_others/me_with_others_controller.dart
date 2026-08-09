@@ -57,6 +57,8 @@ import 'package:make_choice/secure_storage.dart';
 import 'package:make_choice/utils/myUtils.dart';
 
 class MeWithOtherController extends GetxController {
+  var isModernUI = true.obs;
+
   final List<Color> allColors = [
     Colors.blue,
     Colors.orange,

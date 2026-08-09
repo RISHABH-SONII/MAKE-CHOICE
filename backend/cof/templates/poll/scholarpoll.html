@@ -1,0 +1,247 @@
+{% extends 'poll/layout.html' %} {% block title %}{{poll.title}}{% endblock %}
+{% block style %} {{super()}}
+ 
+<link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+
+<style>
+	.reaction.active i {
+		background-color: var(--primary);
+		color: var(--white);
+	}
+</style>
+{% endblock %} {% block main %}
+{% set like_counter = poll.member_reactions|selectattr('reaction.name', 'equalto', "like")|list|length %}
+{% set dislike_counter = poll.member_reactions|selectattr('reaction.name', 'equalto', "dislike")|list|length %}
+<section class="untree_co-hero" onload="hiding()">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-8 offset-md-2 text-center">
+					<p>
+					Share this link to your friends.
+						</p>
+				<p>
+                                         <input id="linkcopy" type="text" value="{{url_for('scholarpoll.display_poll', scholarpoll_underscore_title=poll.underscore_title,
+						_external=True)}}" ></input>
+
+                                        <button id="btncopy" class="btn btn-primary">Copy</button>
+			
+				<h1 class="mb-4" style="color:#ff003d; font-family: 'Righteous', cursive;text-transform: capitalize">{{poll.title}}</h1><br>
+				<div  >
+                                    <h2 class="mb-4">Scholarship: {{poll.reward}} </h2>
+				</div>
+				<img    
+					src="{{url_for('static', filename='poll_images/' + poll.image)}}" 
+					class="img-fluid mb-4"
+					style="border-radius: 10px; width: 60%;"
+					alt="{{poll.title}}"
+				/>
+			
+				<p style="white-space: pre-line;background-color: #80808014;padding: 30px;margin-bottom: 60px;border-radius: 10px;box-shadow: 1px 1px 8px 1px #dcd7d7;" class="text-justify" id="description" >{{poll.description}}</p>
+				{% if current_user.is_authenticated %}
+				{% if current_user.test_results|length == 0 %}
+				<div class="text-center">
+					<p>Kindly login to vote or see poll results</p>
+					<a href="{{url_for('test.index')}}" class="btn btn-primary">Take a test</a>
+				</div>
+				{% else %}
+				<div class="row">
+					<div class="col-md-6">
+						<button
+							class="btn btn-secondary  w-100" id="choice1"
+							data-choice="a">
+													
+							{{poll.choice_a}}
+						</button>
+					</div><br>
+					<div class="col-md-6">
+						<button
+							class="btn btn-secondary w-100"  id="choice2"
+							data-choice="b">
+							
+							{{poll.choice_b}}
+						</button>
+					</div><br>
+                                        <div class="col-md-6 mt-5" id="reasonbox">  <p> Give reason for your answer to win the Scholarship</p><br>
+
+                                        
+                                                 <textarea  placeholder="Give reason to support your answer" id="reason" rows="10" cols="70" ></textarea>
+                                            
+                                       <div class="col-md-8">  
+                                 
+                                             <button class="btn btn-primary ml-4 mt-5" id="sub"  >submit</button>
+                                 
+                                          
+                                        </div>
+
+
+                                                                       
+                                        </div>
+
+				</div>
+                             
+
+				{% endif %}
+				{% if current_user.id == poll.member_id or current_user.role.name == 'admin' %}
+				<a class="btn btn-info mt-4" href="{{url_for('scholarpoll.edit_poll', scholarpoll_id=scholarpoll_id)}}">Edit</a>
+				{% endif %}
+				{% else %}
+				<div class="text-center" style="background: #c3e3ff61;margin: 30px;padding: 20px;border-radius: 10px;border: 1px solid #0065ff4f;">
+					<p style="font-size: 20px;color: blue;">Kindly login to vote or see poll results</p>
+					<a href="{{url_for('auth.login')}}" class="btn btn-primary">Login</a>
+				</div>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</section>
+{% include 'include/share-buttons.html' %} {% endblock %} {% block script %}
+{{super()}}
+
+<script>
+const convertLinks = ( input ) => {
+
+  let text = input;
+  const linksFound = text.match( /(?:www|https?)[^\s]+/g );
+  const aLink = [];
+
+  if ( linksFound != null ) {
+
+    for ( let i=0; i<linksFound.length; i++ ) {
+      let replace = linksFound[i];
+      if ( !( linksFound[i].match( /(http(s?)):\/\// ) ) ) { replace = 'http://' + linksFound[i] }
+      let linkText = replace.split( '/' )[2];
+      if ( linkText.substring( 0, 3 ) == 'www' ) { linkText = linkText.replace( 'www.', '' ) }
+      if ( linkText.match( /vimeo/ ) ) {
+        let vimeoID = replace.split( '/' ).slice(-1)[0];
+        aLink.push( '<div class="video-wrapper"><iframe src="https://player.vimeo.com/video/' + vimeoID + '" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>' )
+      }
+      else {
+        aLink.push( '<a href="' + replace + '" target="_blank">' + linkText + '</a>' );
+      }
+      text = text.split( linksFound[i] ).map(item => { return aLink[i].includes('iframe') ? item.trim() : item } ).join( aLink[i] );
+    }
+    return text;
+
+  }
+  else {
+    return input;
+  }
+}
+
+ const x = document.getElementById('description');
+x.innerHTML = convertLinks(x.innerHTML);
+
+
+</script>
+
+
+
+<script>
+        document.querySelector("#reasonbox").hidden = true
+	let choice1 = document.getElementById("choice1")
+        let choice2 = document.getElementById("choice2")
+        let reasons = document.getElementById("reason");
+        let sub = document.getElementById("sub");
+        let form = document.createElement("form");
+
+        
+
+       choice1.addEventListener("click", (e) => {
+                         document.querySelector("#reasonbox").hidden = false;
+                         choice1.classList.remove("btn-secondary");
+                         choice1.classList.add("btn-primary");
+                         choice2.classList.remove("btn-primary");
+                         choice2.classList.add("btn-secondary");
+                        
+                        
+			choiceContent = e.target.getAttribute("data-choice");
+                        reasons.innerText = ` I support "${choice1.innerText}" because,`;
+
+                        
+			form.setAttribute("action", `{{url_for('scholarpoll.vote', scholarpoll_id=poll.id)}}`);
+			form.setAttribute("method", "POST");
+			let choiceInput = document.createElement("input");
+			choiceInput.setAttribute("type", "text");
+			choiceInput.setAttribute("name", "choice");
+			choiceInput.setAttribute("value", choiceContent);
+			form.appendChild(choiceInput);
+						
+		});
+	
+
+
+
+	
+	choice2.addEventListener("click", (e) => {
+                         document.querySelector("#reasonbox").hidden = false;
+                         choice2.classList.remove("btn-secondary");
+                         choice2.classList.add("btn-primary");
+                         choice1.classList.remove("btn-primary");
+                         choice1.classList.add("btn-secondary");
+
+                       	choiceContent = e.target.getAttribute("data-choice");
+                        reasons.innerText = ` I support "${choice2.innerText}" because, `;
+                        form.setAttribute("action", `{{url_for('scholarpoll.vote', scholarpoll_id=poll.id)}}`);
+			form.setAttribute("method", "POST");
+			let choiceInput = document.createElement("input");
+			choiceInput.setAttribute("type", "text");
+			choiceInput.setAttribute("name", "choice");
+			choiceInput.setAttribute("value", choiceContent);
+			form.appendChild(choiceInput);
+						
+		});
+	
+
+
+
+
+      sub.onclick = function(){
+        let reasonInput = document.createElement("input");
+
+        reasonContent = reasons.value;
+        reasonInput.setAttribute("type", "text");
+	reasonInput.setAttribute("name", "reason");
+	reasonInput.setAttribute("value", reasonContent); 
+
+        form.appendChild(reasonInput);
+        document.body.appendChild(form);
+        form.submit();
+
+     }
+
+</script>
+
+<script>
+
+
+        let linkcop = document.getElementById('linkcopy')
+        let butcop = document.getElementById('btncopy')
+        butcop.onclick = function(){
+         linkcop.select();
+         document.execCommand('Copy');
+        }
+
+	let reactionButtons = document.querySelectorAll("button.reaction");
+	reactionButtons.forEach((reactionButton) => {
+		reactionButton.addEventListener("click", (e) => {
+			let reaction = reactionButton.getAttribute("data-reaction");
+			$.ajax({
+				url: `{{url_for("poll.reaction")}}`,
+				method: "POST",
+				contentType: "application/json",
+				dataType: "json",
+				data: JSON.stringify({
+					reaction: reaction,
+					poll: `{{poll.id}}`,
+				}),
+				success: (result) => {
+					if (result) {
+						window.location.reload()
+					}
+				},
+			});
+		});
+	});
+</script>
+
+{% endblock %}

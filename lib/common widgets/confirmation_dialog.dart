@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:make_choice/utils/appColors.dart';
-import 'package:make_choice/utils/appFonts.dart';
-
-
 
 class ConfirmationDialog {
   static Future<void> show({
@@ -15,58 +13,102 @@ class ConfirmationDialog {
   }) async {
     return showDialog<void>(
       context: context,
+      barrierColor: Colors.black.withOpacity(0.54),
       builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text(
-            title,
-            style: AppFonts.IBMPlexSans.copyWith(
-              fontWeight: FontWeight.bold,
-              color: AppColors.PrimaryColor
-            ),
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
           ),
-          actions: <Widget>[
-            Row(
+          elevation: 8,
+          backgroundColor: Colors.white,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-
-                Expanded(
-                  child: GestureDetector(
-                    onTap: onConfirm ?? () => Navigator.of(context).pop(),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        color: AppColors.PrimaryColor, // Confirm button color
-                      ),
-                      alignment: Alignment.center, // Center the text
-                      child: Text(
-                        confirmText,
-                        style: const TextStyle(color: Colors.white), // Confirm text color
-                      ),
-                    ),
+                // Top Icon Badge
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppColors.PrimaryColor.withOpacity(0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.event_available_rounded,
+                    color: AppColors.PrimaryColor,
+                    size: 36,
                   ),
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: GestureDetector(
-                    onTap: onCancel ?? () => Navigator.of(context).pop(),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color:AppColors.PrimaryColor),
-                      ),
-                      alignment: Alignment.center, // Center the text
-                      child: Text(
-                        cancelText,
-                        style: const TextStyle(color: AppColors.PrimaryColor), // Cancel text color
-                      ),
-                    ),
+                const SizedBox(height: 18),
+
+                // Title / Message Text
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.nunito(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF2D3748),
+                    height: 1.4,
                   ),
                 ),
+                const SizedBox(height: 24),
 
+                // Action Buttons
+                Row(
+                  children: [
+                    Expanded(
+                      child: SizedBox(
+                        height: 46,
+                        child: ElevatedButton(
+                          onPressed: onConfirm ?? () => Navigator.of(context).pop(),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.PrimaryColor,
+                            elevation: 2,
+                            shadowColor: AppColors.PrimaryColor.withOpacity(0.3),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text(
+                            confirmText,
+                            style: GoogleFonts.nunito(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: SizedBox(
+                        height: 46,
+                        child: OutlinedButton(
+                          onPressed: onCancel ?? () => Navigator.of(context).pop(),
+                          style: OutlinedButton.styleFrom(
+                            side: BorderSide(color: Colors.grey.shade300, width: 1.5),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text(
+                            cancelText,
+                            style: GoogleFonts.nunito(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF718096),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
-          ],
+          ),
         );
       },
     );

@@ -13,7 +13,8 @@ class CompatibiltyGraphController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    name.value = Get.arguments["name"];
+    final args = (Get.arguments as Map?) ?? {};
+    name.value = args["name"] ?? "";
     print("Name===>${name}");
   }
 }

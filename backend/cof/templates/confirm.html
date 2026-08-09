@@ -1,0 +1,64 @@
+{% extends 'layout/base-layout.html' %} {% block title %}Confirmation{% endblock
+%} {% block content %}
+<section class="untree_co-section">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-8 col-md-offset-2" data-aos="fade-up">
+				<!-- The mode in this template is used for state control (form, result) -->
+				{% if mode == '1' %}
+				<form action="/forgot_password/send_link" id="confirm" method="post">
+					<div class="form-group">
+						<label for="email">Email</label>
+						<input
+							type="text"
+							class="form-control"
+							name="email"
+							id="email"
+							placeholder="email"
+							required
+						/>
+					</div>
+					<button type="submit" class="btn btn-primary form-button">
+						Send Link
+					</button>
+				</form>
+				{% elif mode == '2' %}
+
+				<h2>{{ message }}</h2>
+
+				{% elif mode == '3' %} {% if message is defined %} {% autoescape off %}
+				{{ message }} {% endautoescape %} {% else %}
+				<form action="/forgot_password/confirm" id="confirm" method="post">
+					<input type="hidden" name="email" value="{{ email }}" />
+					<div class="form-group">
+						<label for="pass1">New password</label>
+						<input
+							type="password"
+							class="form-control"
+							name="pass1"
+							id="pass1"
+							placeholder="password"
+							required
+						/>
+					</div>
+					<div class="form-group">
+						<label for="pass2"></label>
+						<input
+							type="password"
+							class="form-control"
+							name="pass2"
+							id="pass2"
+							placeholder="password"
+							required
+						/>
+					</div>
+					<button type="submit" class="btn btn-primary form-button">
+						Change Password
+					</button>
+				</form>
+				{% endif %} {% endif %}
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}

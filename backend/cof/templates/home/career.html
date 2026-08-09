@@ -1,0 +1,177 @@
+{% extends 'home/layout.html' %}
+{% block title %}Career{% endblock %}
+{% block meta_description %}Find a career that aligns with your personality, strengths, and purpose. Make happier, more successful career decisions with practical guidance from MakeChoice.{% endblock %}
+{% block meta_keywords %}career compatibility, personality career match, career guidance, meaningful work, career success, personality test career{% endblock %}
+{% block og_title %}Career Compatibility for Success | MakeChoice{% endblock %}
+{% block og_description %}Discover personality-aligned career paths that improve confidence, motivation, and long-term success.{% endblock %}
+{% block twitter_title %}Career Compatibility for Success | MakeChoice{% endblock %}
+{% block twitter_description %}Use career compatibility insights to choose work you enjoy and build a more successful future.{% endblock %}
+{% block main %}
+
+<style>
+    .career-page {
+        padding: 6.5rem 0 4rem;
+        background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 35%);
+    }
+
+    .career-hero {
+        border-radius: 1.25rem;
+        padding: 2rem;
+        background: radial-gradient(circle at top right, #4f8ef7 0%, #1f4fbf 45%, #0f2d75 100%);
+        color: #ffffff;
+        box-shadow: 0 22px 45px rgba(31, 79, 191, 0.25);
+    }
+
+    .career-badge {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.4rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+    }
+
+    .career-hero h1 {
+        margin-top: 1rem;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .career-hero p {
+        margin-top: 1rem;
+        margin-bottom: 0;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 680px;
+    }
+
+    .career-step-card {
+        border: 0;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 10px 24px rgba(14, 32, 77, 0.12);
+        background: #ffffff;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .career-step-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 30px rgba(14, 32, 77, 0.18);
+    }
+
+    .career-step-image {
+        aspect-ratio: 16 / 10;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .career-step-number {
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #2a5ed5;
+        letter-spacing: 0.08em;
+    }
+
+    .career-step-title {
+        margin: 0.45rem 0 0;
+        font-size: 1.05rem;
+        color: #10234f;
+        font-weight: 600;
+        line-height: 1.45;
+    }
+
+    .explore-block {
+        margin-top: 2.2rem;
+        border-radius: 1.1rem;
+        background: #ffffff;
+        box-shadow: 0 10px 24px rgba(14, 32, 77, 0.12);
+        padding: 1.25rem;
+    }
+
+    .video-frame {
+        width: 100%;
+        min-height: 220px;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        border-radius: 0.9rem;
+    }
+
+    @media (min-width: 992px) {
+        .career-page {
+            padding-top: 7rem;
+        }
+
+        .career-hero {
+            padding: 2.4rem 2.5rem;
+        }
+    }
+</style>
+
+<section class="career-page">
+    <div class="container">
+        <div class="career-hero">
+            <span class="career-badge">Career Journey</span>
+            <h1>Unveil your true career passion</h1>
+            <p>
+                Reimagined to help students and young adults make confident, personality-aligned career choices with clear next steps.
+            </p>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-md-6 col-lg-3">
+                <article class="career-step-card h-100">
+                    <img class="career-step-image" src="{{url_for('static', filename='images/career_00.jpg')}}" alt="Unveil your true career passion">
+                    <div class="p-3">
+                        <p class="career-step-number">Step 01</p>
+                        <p class="career-step-title">Unveil your true career passion</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <article class="career-step-card h-100">
+                    <img class="career-step-image" src="{{url_for('static', filename='images/career_1.jpg')}}" alt="Career choosing decision">
+                    <div class="p-3">
+                        <p class="career-step-number">Step 02</p>
+                        <p class="career-step-title">Make better career choosing decisions</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <article class="career-step-card h-100">
+                    <img class="career-step-image" src="{{url_for('static', filename='images/career_22.jpg')}}" alt="Personalized support">
+                    <div class="p-3">
+                        <p class="career-step-number">Step 03</p>
+                        <p class="career-step-title">Get personalized career support</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <article class="career-step-card h-100">
+                    <img class="career-step-image" src="{{url_for('static', filename='images/career_3.jpg')}}" alt="Plan your next steps">
+                    <div class="p-3">
+                        <p class="career-step-number">Step 04</p>
+                        <p class="career-step-title">Plan next steps and achieve your goals</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div class="explore-block">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between mb-3">
+                <h2 class="h3 mb-1 mb-lg-0">Explore More</h2>
+                <p class="text-muted mb-0">Watch how our process helps people choose the right path.</p>
+            </div>
+            <iframe
+                class="video-frame"
+                src="https://www.youtube.com/embed/XRiPrQXuWFg"
+                title="MakeChoice career journey"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

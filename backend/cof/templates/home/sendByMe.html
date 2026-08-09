@@ -1,0 +1,94 @@
+{% extends 'home/layout.html' %}{% block title %}Friends & Family{% endblock %}{% block main %}
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<style>
+    .selected {
+        background-color: #50ffad;
+        border-radius: 10px;
+    }
+    
+    .hovertext {
+        position: relative;
+        border-bottom: 1px dotted black;
+    }
+    
+    .hovertext:before {
+        content: attr(data-hover);
+        visibility: hidden;
+        opacity: 0;
+        background-color: black;
+        color: #fff;
+        text-align: center;
+        border-radius: 5px;
+        padding: 7px 3px;
+        transition: opacity 1s ease-in-out;
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        top: 110%;
+    }
+    
+    .hovertext:hover:before {
+        opacity: 1;
+        visibility: visible;
+    }
+</style>
+
+
+<section class="untree_co-hero text-center">
+    <br></br>
+
+
+    <div class="container">
+        <h1>{{curr_user}}'s Friends and Family</h1>
+        <nav class="navbar navbar-light bg-light justify-content-between">
+            <div class="d-flex">
+                <a href="{{url_for('home.interUserCompatibility' , user_id=user_id)}}" class="nav-link ">Approved</a>
+                <a href="{{url_for('home.pendingRequests' , user_id=user_id)}}" class="nav-link ">Incoming Invites</a>
+                <a href="{{url_for('home.sendByMe' , user_id=user_id)}}" class="nav-link selected">Sent by me</a>
+            </div>
+            <form class="form-inline" action="{{url_for('home.interUserCompatibility' , user_id=user_id )}}" method="post">
+                <div class="form-group mx-sm-3 mb-2">
+                    <label for="userId" class="sr-only">userId</label>
+                    <input type="email" class="form-control mr-sm-2  " id="userId" placeholder="Send invite by email " name="userID" required>
+                </div>
+                <button type="submit" class="btn btn-outline-success my-2 my-sm-0">Invite</button>
+            </form>
+        </nav>
+        <div>
+            {% include 'include/notification.html' %}
+        </div>
+
+
+
+        {% if showTable %}
+        <h5>Invites are auto deleted if recipient does not accept it within 2 days </h5>
+
+        <table class="table">
+            <thead class="thead-dark">
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Recipient</th>
+                    <th scope="col">Send On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in pendingReqs %}
+                <tr>
+                    <th scope="row">{{loop.index}}</th>
+                    <td>{{emails[loop.index-1]}}</td>
+                    <td>{{req.request_send_on}}</td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <h5 class="mt-4">All your invites are accepted </h5>
+        {% endif %}
+    </div>
+</section>
+
+
+
+{% endblock %}

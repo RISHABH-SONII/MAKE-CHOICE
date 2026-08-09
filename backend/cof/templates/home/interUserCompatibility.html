@@ -1,0 +1,162 @@
+{% extends 'home/layout.html' %}{% block title %}Friends & Family{% endblock %}{% block main %}
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<style>
+    .selected {
+        background-color: #50ffad;
+        border-radius: 10px;
+    }
+
+    .hovertext {
+        position: relative;
+        border-bottom: 1px dotted black;
+    }
+
+    .hovertext:before {
+        content: attr(data-hover);
+        visibility: hidden;
+        opacity: 0;
+        /* width: 140px; */
+        background-color: black;
+        color: #fff;
+        text-align: center;
+        border-radius: 5px;
+        padding: 7px 3px;
+        transition: opacity 1s ease-in-out;
+
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        top: 110%;
+    }
+
+    .hovertext:hover:before {
+        opacity: 1;
+        visibility: visible;
+    }
+</style>
+
+
+<section class="untree_co-hero text-center">
+    <br></br>
+
+    <div class="  container">
+
+        <h1>{{curr_user}}'s Friends and Family</h1>
+        <nav class="navbar navbar-light bg-light justify-content-between">
+            <div class="d-flex">
+                <a href="{{url_for('home.interUserCompatibility' , user_id=user_id)}}"
+                    class="nav-link selected">Approved</a>
+                <a href="{{url_for('home.pendingRequests' , user_id=user_id)}}" class="nav-link">Incoming Invites</a>
+                <a href="{{url_for('home.sendByMe' , user_id=user_id)}}" class="nav-link  ">Sent by me</a>
+            </div>
+            <form class="form-inline" action="{{url_for('home.interUserCompatibility' , user_id=user_id )}}"
+                method="post">
+                <div class="form-group mx-sm-3 mb-2">
+                    <label for="userId" class="sr-only">userId</label>
+                    <input type="email" class="form-control mr-sm-2  " id="userId" placeholder="Send invite by email "
+                        name="userID" required>
+                </div>
+                <button type="submit" class="btn btn-outline-success my-2 my-sm-0">Invite</button>
+            </form>
+        </nav>
+        <div>
+            {% include 'include/notification.html' %}
+        </div>
+
+        {% if showTable %}
+        <table class="table">
+            <thead class="thead-dark">
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col"></th>
+                    <th scope="col">Send By</th>
+                    <th scope="col">Send To</th>
+                    <th scope="col"></th>
+                    <th scope="col">Send On</th>
+                    <th scope="col">Compatibility</th>
+                    <th scope="col">Delete</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in approvedReqs %}
+                <tr>
+                    <th scope="row">{{loop.index}}</th>
+                    <td>
+                        <img data-toggle="modal" data-target="#image_dialog"
+                            src="{{ url_for('static', filename = 'img_avatars/' + (names[3][1][loop.index-1]|avatar_filename|string))}}" width="40"
+                            height="40" id="avatar_thumbnail" class="rounded-circle"
+                            alt="Avatar of {{ names[1][loop.index-1] }}" />
+                    </td>
+                    <td>{{names[1][loop.index-1]}}</td>
+                    <td>{{names[0][loop.index-1]}}</td>
+                    <td>
+                        <img data-toggle="modal" data-target="#image_dialog"
+                            src="{{ url_for('static', filename = 'img_avatars/' + (names[3][0][loop.index-1]|avatar_filename|string))}}" width="40"
+                            height="40" id="avatar_thumbnail" class="rounded-circle"
+                            alt="Avatar of {{ names[0][loop.index-1] }}" />
+                    </td>
+                    <td>{{req.request_send_on}}</td>
+                    <td>
+                        <a
+                            href="{{url_for('home.seeCompatibility' , member1_id=req.member_1_id , member2_id=req.member_2_id , user_id=user_id )}}">
+                            <span class="btn bg-primary bg-gradient hovertext text-light" data-hover="View Chart">View</span>
+
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{{url_for('home.deleteRequest' , member1_id=req.member_1_id , member2_id=req.member_2_id , user_id=user_id)}}"
+                            onclick="confirmation(event )">
+                            <span class="btn bg-light bg-gradient hovertext border border-4"
+                                data-hover="Remove from list">Delete</span>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+        <h5 class="mt-4">Consider sending invite first and wait for their response</h5>
+
+        {% endif %}
+    </div>
+
+</section>
+
+
+<script>
+
+    function confirmation(ev) {
+        var urlToRedirect = ev.currentTarget.getAttribute('href'); //use currentTarget because the click may be on the nested i tag and not a tag causing the href to be empty
+
+        ev.preventDefault()
+        console.log(urlToRedirect); // verify if this is the right URL
+
+        swal({
+
+            title: `Are you sure to delete ?`,
+            text: "Once deleted, user will be removed from list. \nYou can send invite again",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        })
+            .then((wilDO) => {
+                // redirect with javascript here as per your logic after showing the alert using the urlToRedirect value
+                if (wilDO) {
+                    swal("deleted", {
+                        icon: "success",
+                    });
+
+                    location.replace(urlToRedirect)
+                }
+
+            });
+    }
+
+
+</script>
+
+
+{% endblock %}

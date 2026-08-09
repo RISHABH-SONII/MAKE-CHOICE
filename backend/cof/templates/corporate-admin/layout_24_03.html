@@ -1,0 +1,84 @@
+{% extends 'layout.html' %} {% block content %}{% include 'include/navbar.html'
+%}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 text-center mb-4">
+				<h1 class="heading mb-4">{% block main_title %}{% endblock %}</h1>
+				{% block add_button %}{% endblock %}
+			</div>
+			<div class="col-12">
+				<ul class="nav nav-tabs">
+					<li class="nav-item">
+						<a
+							href="{{url_for('corporate.users')}}"
+							class="nav-link {{'active' if url_for('corporate.users') == request.path}}"
+							>Users</a
+						>
+					</li>
+					<li class="nav-item">
+						<a
+							href="{{url_for('corporate.tests')}}"
+							class="nav-link {{'active' if url_for('corporate.tests') == request.path}}"
+							>Personality Test Results</a
+						>
+					</li>
+					<li class="nav-item" style="display:none">
+						<a
+							href="{{url_for('corporate.posts')}}"
+							class="nav-link {{'active' if url_for('corporate.posts') == request.path}}"
+							>Framework</a
+						>
+					</li>
+
+					<li class="nav-item" style="display:none">
+						<a
+							href="{{url_for('corporate.compatibility')}}"
+							class="nav-link {{'active' if url_for('corporate.compatibility') == request.path}}"
+							>Compatibility</a
+						>
+					</li>
+
+				</ul>
+				<form action="{{request.path}}" method="get">
+					<div class="input-group my-3">
+						<input
+							type="text"
+							class="form-control"
+							placeholder="Find user by email/avatar name"
+							name="search"
+						/>
+						<button
+							type="submit"
+							class="input-group-append btn btn-primary rounded-0"
+						>
+							Search
+						</button>
+					</div>
+				</form>
+				<!-- Notifications -->
+				{% with messages = get_flashed_messages(with_categories=True) %} {% if
+				messages %}
+				<div data-aos="zoom-in-right">
+					{% for category, message in messages %}
+					<div
+						class="alert alert-{{category}} alert-dismissible fade show"
+						role="alert"
+					>
+						<span
+							type="button"
+							class="close"
+							data-dismiss="alert"
+							aria-label="Close"
+							><span aria-hidden="true">&times;</span></span
+						>
+						{{message}}
+					</div>
+					{% endfor %}
+				</div>
+				{% endif %} {% endwith %} {% block main %} {% endblock %}
+			</div>
+		</div>
+	</div>
+</section>
+{% include 'include/footer.html' %}{% endblock %}

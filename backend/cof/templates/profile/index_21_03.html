@@ -1,0 +1,74 @@
+{% extends 'profile/layout.html' %} {% block title %}{% if can_edit %}Your
+Profile {% else %} {{user.avatar_name}}'s Profile{% endif %}{% endblock %} {%
+block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12">
+				<div class="row mb-4" data-aos="fade-up">
+					<div class="col-12 text-center">
+						<h1 style="font-weight: bold;color: cornflowerblue;">
+							{% if can_edit %} Your Profile {% else %} {{user.avatar_name}}'s
+							Profile {% endif %}
+						</h1>
+					</div>
+				</div>
+			</div>
+			<div class="col-6 text-center" style="min-width: 360px; margin: 0 auto; background: #03a9f44a;padding-top: 10px;padding-bottom: 10px;border: 2px solid #9ed4c2;border-radius: 50px;">
+				<figure>
+					<img
+						data-toggle="modal"
+						data-target="#image_dialog"
+						src="{{ url_for('static', filename = 'img_avatars/' + (user.avatar_image|avatar_filename|string))}}"
+						width="160"
+						height="160"
+						id="avatar_thumbnail"
+						class="rounded-circle mb-4"
+					/>
+				</figure>
+				<table class="mb-4 mx-auto table table-borderless" style="width: unset">
+					{% if can_edit %}
+					<tr>
+						<th class="text-left">Name</th>
+						<td class="text-left">{{user.name}}</td>
+					</tr>
+					{% endif %}
+					<tr>
+						{% if user.role.name != 'advisor' %}
+						<th class="text-left">Avatar Name</th>
+						{% else %}
+						{% if can_edit %}
+						<th class="text-left">Avatar Name</th>
+						{% else %}
+						<th class="text-left">Name</th>
+						{% endif %}
+						{% endif %}
+						<td class="text-left">{{user.avatar_name}}</td>
+					</tr>
+					{% if can_edit %}
+					<tr>
+						<th class="text-left">Email</th>
+						<td class="text-left">{{user.email}}</td>
+					</tr>
+					<tr>
+						<th class="text-left">Date of Birth</th>
+						<td class="text-left">{{user.date_of_birth}}</td>
+					</tr>
+					{% endif %}
+					<tr>
+						<th class="text-left">Gender</th>
+						<td class="text-left">{{user.gender.name}}</td>
+					</tr>
+				</table>
+				{% if can_edit %}
+				<a
+					href="{{url_for('profile.edit_profile', user_id=user.id)}}"
+					class="btn btn-primary"
+					>Edit</a
+				>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}

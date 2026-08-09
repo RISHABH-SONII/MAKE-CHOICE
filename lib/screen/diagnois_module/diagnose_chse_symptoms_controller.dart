@@ -144,6 +144,7 @@ class ChooseSymptomsController extends GetxController {
   var progress = 0.0.obs; // Observable for the progress value
   var isLoading = true.obs;
   Rx<Issues?> selectedSymptom = Rx<Issues?>(null); // Track the selected symptom
+  RxList<String> selectedSymptomIds = <String>[].obs; // Track selected IDs
 
   @override
   void onInit() {
@@ -170,57 +171,48 @@ class ChooseSymptomsController extends GetxController {
       endIndex = diagnosis.length;
     }
 
-    List<Issues> currentSet = diagnosis.sublist(startIndex, endIndex);
+    List<Issues> currentSet = List<Issues>.from(diagnosis.sublist(startIndex, endIndex));
 
     // Always add "Other symptoms" at the 9th position if there are items
     if (currentSet.length == 8) {
-      currentSet.add(Issues(name: "Other symptoms"));
+      currentSet.add(Issues(id: 'OTHER_SYMPTOMS', name: "Other symptoms"));
     }
 
     return currentSet;
   }
 
-  // Method to update the index and load the next set
-/*
-  void loadNextSet(int clickedIndex) {
-    int maxIndex = (diagnosis.length / 8).ceil() - 1;
-
-    if (clickedIndex == 8) {
-      // If the 8th index (Other Symptoms) is clicked, refresh the symptoms list
-      onOtherSymptomsTap();
-    } else if (currentIndex.value < maxIndex) {
-      currentIndex.value += 1;
-      progress.value = ((currentIndex.value + 1) / getTotalPageCount()); // Update progress
+  void toggleSymptomSelection(Issues symptom) {
+    if (symptom.id == null || symptom.id == 'OTHER_SYMPTOMS') return;
+    if (selectedSymptomIds.contains(symptom.id)) {
+      selectedSymptomIds.remove(symptom.id);
+    } else {
+      selectedSymptomIds.add(symptom.id!);
+      selectedSymptom.value = symptom;
     }
-
-    // If an item is selected, update progress to 100% immediately
-    if (selectedSymptom.value != null) {
-      progress.value = 1.0;
-      navigateToNextScreen();
-    }
+    diagnosis.refresh();
   }
-*/
 
   void loadNextSet(int clickedIndex) {
-    int maxIndex = (diagnosis.length / 8).ceil() - 1;
+    int totalPages = getTotalPageCount();
+    int maxIndex = totalPages > 0 ? totalPages - 1 : 0;
 
     if (clickedIndex == 8) {
-      // If the 8th index (Other Symptoms) is clicked, refresh the symptoms list
-      onOtherSymptomsTap();
-    } else if (currentIndex.value < maxIndex) {
-      currentIndex.value += 1;
-      progress.value = ((currentIndex.value + 1) / getTotalPageCount()); // Update progress
-    }
-
-    // If an item is selected, update progress to 100% immediately and navigate to the next screen
-    if (selectedSymptom.value != null) {
-      progress.value = 1.0; // Set progress to 100%
-      navigateToNextScreen(); // Automatically navigate to the next screen
-    }
-
-    // Check if progress is 100% and navigate to the next screen
-    if (progress.value == 1.0) {
-      navigateToNextScreen();
+      // "Other symptoms" tile clicked -> load next page of symptoms
+      if (currentIndex.value < maxIndex) {
+        currentIndex.value += 1;
+        progress.value = (currentIndex.value + 1) / totalPages;
+      } else {
+        // Loop back to start page
+        currentIndex.value = 0;
+        progress.value = 1.0 / totalPages;
+      }
+    } else {
+      // Actual symptom tile clicked
+      final currentSet = getCurrentSet();
+      if (clickedIndex < currentSet.length) {
+        final item = currentSet[clickedIndex];
+        toggleSymptomSelection(item);
+      }
     }
   }
 

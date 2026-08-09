@@ -9,6 +9,13 @@ import 'package:make_choice/utils/validations.dart';
 
 class PostQuestionController extends GetxController {
   TextEditingController quesController = TextEditingController();
+
+  @override
+  void onClose() {
+    quesController.dispose();
+    super.onClose();
+  }
+
   RxList<Issues> concerns = <Issues>[].obs;
   //RxList<IssuesConcernList> concerns = <IssuesConcernList>[].obs;
   // Reactive selected concern
@@ -16,6 +23,7 @@ class PostQuestionController extends GetxController {
   var selectedConcern = "".obs;
   var redirectURL = "".obs;
   var isLoading = true.obs;
+  var isPosting = false.obs;
   var isButtonVisible = false.obs;
   RxString choosedId = ''.obs;
   @override
@@ -54,7 +62,7 @@ class PostQuestionController extends GetxController {
       print("${value}");
 
       if (value.response.statusCode == 200) {
-        concerns.value = value.data.issues!;
+        concerns.value = value.data.issues ?? [];
         print("get concern list-----${value.data.issues?[0].name}");
         print("get concern list-----${concerns}");
       } else {
@@ -70,36 +78,56 @@ class PostQuestionController extends GetxController {
   //post question api
 
   void postQuestionApi() async {
-    isLoading.value = true;
+    final questionText = quesController.text.trim();
+    if (questionText.isEmpty) {
+      MyUtils.showToast(message: "Please enter your question");
+      return;
+    }
+    if (choosedId.value.isEmpty) {
+      MyUtils.showToast(message: "Please select a concern");
+      return;
+    }
+
+    if (isPosting.value) return;
+    isPosting.value = true;
+
+    final isConnected = await ValidationUtils.checkInternetConnectivity();
+    if (!isConnected) {
+      isPosting.value = false;
+      return;
+    }
+
     final client = RestApiClient();
     String? loginToken = await SecureStorage().readSecureData("token");
     if (loginToken != null && loginToken.isNotEmpty) {
-      Map<String, dynamic> data = {"issue_id": choosedId.toString(), "content": quesController.text};
+      Map<String, dynamic> data = {"issue_id": choosedId.value, "content": questionText};
 
       print("SELECTEDsympID ======>>> $choosedId");
-      print("SELECTEDsympID ======>>> ${quesController.text}");
+      print("SELECTEDsympID ======>>> $questionText");
       await client.postQuestion("Bearer $loginToken", data).then((value) async {
         print("value of sendConcrn------$value");
 
-        isLoading.value = false;
+        isPosting.value = false;
         if (value.data.message == "Post created successfully") {
           await SecureStorage().writeSecureData("postId", value.data.post_id.toString());
-          await SecureStorage().writeSecureData("issueId", choosedId.toString());
+          await SecureStorage().writeSecureData("issueId", choosedId.value);
           print("Message==== ${value.data.message}");
           redirectURL.value = value.data.redirect_url ?? "";
           MyUtils.showToast(message: "${value.data.message}");
           Get.toNamed(Routes.answerQues, arguments: {"quesPostScreen": "postQuesSc", "quesID": value.data.post_id});
         } else {
+          MyUtils.showToast(message: "${value.data.message}");
           print("API response: ${value.data.message}");
         }
       }).onError((error, stackTrace) {
-        isLoading.value = false;
+        isPosting.value = false;
+        MyUtils.showToast(message: "Failed to post question. Please try again.");
         print("In Catch error $stackTrace");
         print("In Catch error $error");
       });
     } else {
-      isLoading.value = false;
-      print("Invalid or missing token, or no answers selected.");
+      isPosting.value = false;
+      MyUtils.showToast(message: "Session expired. Please login again.");
     }
   }
 }

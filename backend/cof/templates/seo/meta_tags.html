@@ -1,0 +1,43 @@
+{# SEO Meta Tags Template - Use this in your pages #}
+{% set page_title = page_title|default("Make Better Life Choices") %}
+{% set page_description = page_description|default("Free personality test and decision-making framework to help you make better life choices. Improve your mental health, relationships, career, and financial well-being.") %}
+{% set page_keywords = page_keywords|default("personality test, decision making, mental health, life choices, career guidance, relationship advice, free personality assessment") %}
+{% set page_url = page_url|default(request.url) %}
+{% set page_image = page_image|default(url_for('static', filename='images/main_logo.png', _external=True)) %}
+
+<!-- Primary Meta Tags -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>{{ page_title }} | MakeChoice.org</title>
+<meta name="description" content="{{ page_description }}">
+<meta name="keywords" content="{{ page_keywords }}">
+<meta name="author" content="MakeChoice.org - Changing Our Futures">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="{{ page_url }}">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ page_url }}">
+<meta property="og:title" content="{{ page_title }} | MakeChoice.org">
+<meta property="og:description" content="{{ page_description }}">
+<meta property="og:image" content="{{ page_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="MakeChoice.org">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="{{ page_url }}">
+<meta name="twitter:title" content="{{ page_title }} | MakeChoice.org">
+<meta name="twitter:description" content="{{ page_description }}">
+<meta name="twitter:image" content="{{ page_image }}">
+<meta name="twitter:site" content="@makechoice">
+<meta name="twitter:creator" content="@makechoice">
+
+<!-- Additional SEO -->
+<meta name="theme-color" content="#007bff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+

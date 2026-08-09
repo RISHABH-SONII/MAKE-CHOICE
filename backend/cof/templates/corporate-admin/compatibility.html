@@ -1,0 +1,214 @@
+{% extends 'home/layout.html' %} {% block title %}Compatibility{% endblock %} {% block main_title %} {% endblock %} {% block main %}
+<br><br>
+
+<section class="untree_co-hero">
+    <div class="container">
+        <h2 class="mt-3 text-center" >Below is compatibility history for {{ ptrN }}</h2>
+        <figure class="highcharts-figure">
+            <div id="container"></div>
+        </figure>
+        <h5 class="mt-3 text-center">Compatibility results can take up to 24 hours to generate</h5>
+    </div>
+</section>
+<style>
+    .highcharts-figure,
+    .highcharts-data-table table {
+        min-width: 360px;
+        max-width: 800px;
+        margin: 1em auto;
+    }
+    
+    .highcharts-data-table table {
+        font-family: Verdana, sans-serif;
+        border-collapse: collapse;
+        border: 1px solid #ebebeb;
+        margin: 10px auto;
+        text-align: center;
+        width: 100%;
+        max-width: 500px;
+    }
+    
+    .highcharts-data-table caption {
+        padding: 1em 0;
+        font-size: 1.2em;
+        color: #555;
+    }
+    
+    .highcharts-data-table th {
+        font-weight: 600;
+        padding: 0.5em;
+    }
+    
+    .highcharts-data-table td,
+    .highcharts-data-table th,
+    .highcharts-data-table caption {
+        padding: 0.5em;
+    }
+    
+    .highcharts-data-table thead tr,
+    .highcharts-data-table tr:nth-child(even) {
+        background: #f8f8f8;
+    }
+    
+    .highcharts-data-table tr:hover {
+        background: #f1f7ff;
+    }
+    
+    .highcharts-axis-labels {
+        font-size: 20px
+    }
+     
+</style>
+
+
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/heatmap.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/modules/export-data.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+<script src="https://code.highcharts.com/modules/no-data-to-display.js"></script>
+
+<script>
+    // let select1 = document.querySelector("#employee1");
+    // let select2 = document.querySelector("#employee2");
+    // console.log("{{tests}}")
+    // {% for test in tests %}
+    // select1.innerHTML = select1.innerHTML + `<option value="{{test.personality.code}}">{{test.member.avatar_name}}</option>`;
+    // select2.innerHTML = select2.innerHTML + `<option value="{{test.personality.code}}">{{test.member.avatar_name}}</option>`;
+    // {% endfor %}
+    // console.log("{{users}}");
+    // console.log("{{dates}}");
+    // console.log("{{color_array}}");
+
+    function getPointCategoryName(point, dimension) {
+        var series = point.series,
+            isY = dimension === 'y',
+            axis = series[isY ? 'yAxis' : 'xAxis'];
+        return axis.categories[point[isY ? 'y' : 'x']];
+    }
+    //Highcharts.setOptions({lang: {noData: }})
+    Highcharts.chart('container', {
+
+        chart: {
+            type: 'heatmap',
+            marginTop: 40,
+            marginBottom: 80,
+            plotBorderWidth: 1
+        },
+
+        title: {
+            text: ""
+        },
+
+        xAxis: {
+            categories: {{dates | tojson}} , 
+            labels: {
+            style: {
+                color: '#000000',
+                fontWeight: 'bold',
+                fontSize: '0.7em'
+            }
+        }
+        },
+
+        yAxis: {
+            categories: {{users | tojson}},
+            title: null,
+            reversed: true  , 
+            labels: {
+            style: {
+                color: '#000000',
+                fontWeight: 'bold',
+                fontSize: '0.7em'
+            }
+        }
+        },
+
+        accessibility: {
+            point: {
+                descriptionFormatter: function(point) {
+                    var ix = point.index + 1,
+                        xName = getPointCategoryName(point, 'x'),
+                        yName = getPointCategoryName(point, 'y'),
+                        val = point.value;
+                    return ix + '. ' + xName + ' sales ' + yName + ', ' + val + '.';
+                }
+            }
+        },
+
+        colorAxis: {
+            stops: [
+                [0, '#8B0000'],
+                [0.25, '#ffcccb'],
+                [0.5, "#ffffff"],
+                [0.75, '#90ee90'],
+                [1, 'green']
+            ],
+            min: 0,
+            max: 100
+        },
+
+        legend: {
+            align: 'right',
+            layout: 'vertical',
+            margin: 0,
+            verticalAlign: 'top',
+            y: 25,
+            symbolHeight: 280
+        },
+
+        tooltip: {
+            formatter: function() {
+                val = this.point.value
+                if (val <= 20) {
+                    return "Very Weak "
+                } else if (val <= 40) {
+                    return "Weak"
+                } else if (val <= 60) {
+                    return "Normal"
+                } else if (val <= 80) {
+                    return "Strong"
+                } else {
+                    return "Very Strong"
+                }
+                // return '<b>' + getPointCategoryName(this.point, 'x') + '</b> sold <br><b>' +
+                // 	this.point.value + '</b> items on <br><b>' + getPointCategoryName(this.point, 'y') + '</b>';
+            }
+        },
+
+        series: [{
+            name: 'Compatibility',
+            borderWidth: 1,
+            data: {{color_array | tojson}},
+            dataLabels: {
+                enabled: false,
+                color: '#000000'
+            }
+        }],
+
+        lang: {
+            noData: "There was no compatibility result for this user"
+        },
+
+        responsive: {
+            rules: [{
+                condition: {
+                    maxWidth: 500
+                },
+                chartOptions: {
+                    yAxis: {
+                        labels: {
+                            formatter: function() {
+                                return this.value.charAt(0);
+                            }
+                        }
+                    }
+                }
+            }]
+        }
+
+    });
+</script>
+
+ 
+{% endblock %}

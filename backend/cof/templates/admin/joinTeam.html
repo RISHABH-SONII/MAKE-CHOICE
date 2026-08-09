@@ -1,0 +1,93 @@
+{% extends 'profile/layout.html' %}{% block title %}Edit{% endblock %} {% block
+    main %}
+    <section class="untree_co-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="row mb-4">
+                        <div class="col-12 text-center">
+                            <h2>Select Team</h2>
+                            {% include 'include/notification.html' %}
+                        </div>
+                    </div>
+                    <div class="row" style="    background: blanchedalmond;
+        border: 1px solid;
+        border-radius: 50px;
+        padding-top: 10px;
+        padding-bottom: 10px;">
+        
+        
+                        <form
+                            action="{{url_for('admin.join_team', user_id=user.id)}}"
+                            method="post"
+                            class="form-section"
+                            data-aos="fade-up"
+                            enctype="multipart/form-data"
+                        >
+                            <div class="col-12 text-center">
+                                    <img
+                                        data-toggle="modal"
+                                        data-target="#image_dialog"
+                                        src="{{ url_for('static', filename = 'img_avatars/' + (user.avatar_image|avatar_filename|string))}}"
+                                        width="160"
+                                        height="160"
+                                        id="avatar_thumbnail"
+                                        class="rounded-circle"
+                                    />
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input
+                                    class="form-control"
+                                    type="text"
+                                    name="name"
+                                    value="{{user.name}}"
+                                    id="name"
+                                    style="background-color: rgba(0,0,0,0);"
+                                    disabled 
+                                    required
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="name">Teams</label>
+                                <select name="team" id="" class="form-control" required>
+                                 
+                                    {% for comp in companies %}
+                                        <option value="{{comp.id}}">{{comp.name}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                             
+                            
+                            <button type="submit" class="btn btn-primary form-button">
+                                Join
+                            </button>
+                           
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+    
+       
+    
+        function chooseImage(selectedImageIndex) {
+            let avatar = document.querySelector("#avatar");
+            avatar.value = "avatars-" + selectedImageIndex + ".png";
+            let avatarThumbnail = document.querySelector("#avatar_thumbnail");
+    
+            // Set new image thumbnail
+            let newImgSource = avatarThumbnail
+                .getAttribute("src")
+                .replace(/avatars-[0-9]+\.png/, "avatars-" + selectedImageIndex + ".png");
+            avatarThumbnail.setAttribute("src", newImgSource);
+        }
+
+       
+    </script>
+    {% endblock %}
+    

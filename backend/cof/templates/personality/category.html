@@ -1,0 +1,110 @@
+{% extends 'personality/layout.html' %}
+{% block title %}{{category.name|capitalize}} Personality Types{% endblock %}
+{% block meta_description %}Explore the {{category.name|capitalize}} personality category on MakeChoice. Understand traits, strengths, relationship style, and all personality types in this group.{% endblock %}
+{% block meta_keywords %}{{category.name|lower}} personality, {{category.name|lower}} types, personality traits, MBTI category, personality strengths{% endblock %}
+{% block og_title %}{{category.name|capitalize}} Personality Types | MakeChoice{% endblock %}
+{% block og_description %}Learn how {{category.name|capitalize}} personality types think, decide, and relate, with practical strengths and guidance.{% endblock %}
+{% block twitter_title %}{{category.name|capitalize}} Personality Category | MakeChoice{% endblock %}
+{% block twitter_description %}Traits, strengths, and practical guidance for the {{category.name|capitalize}} personality category.{% endblock %}
+{% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center" data-aos="fade-up">
+				<h1>Understanding <b>{{category.name|capitalize}}</b> Personality</h1>
+				<img
+					src="{{url_for('static', filename='img_personalities/' + category.name|lower + '.png')}}"
+					alt="{{category.name|capitalize}} personality group illustration"
+					class="img-fluid"
+				/>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-12 text-center mb-4" data-aos="fade-up">
+				<p class="mb-0">
+					Review the defining attributes of {{category.name|capitalize}} types, then explore each personality profile in detail.
+					<a href="{{url_for('personality.index')}}">See all personality categories</a>.
+				</p>
+			</div>
+			{% for attribute in category.attributes %}
+			<div class="col-md-6 mb-4">
+				<h4 style="color: #e89039"> {{attribute.name}}</h4>
+				<ul>
+					{% for detail in attribute.details %}
+					<li>{{detail}}</li>
+					{% endfor %}
+				</ul>
+			</div>
+			{% endfor %}
+		</div>
+		<div class="row">
+			{% for personality in category.personalities %}
+			<div class="col-lg-3 col-md-6 text-center" data-aos="fade-up">
+				<div class="bg-light p-3">
+					<img
+						src="{{url_for('static', filename='img_personalities/' + personality.code|lower +'-3.png')}}"
+						alt="{{personality.name}}"
+						class="img-fluid"
+					/>
+					<h4
+						class="text-uppercase font-weight-bold mt-3"
+						style="color: {{color}};"
+					>
+						{{personality.name}}
+					</h4>
+					<small class="d-block my-3">{{personality.code}}</small>
+					<a
+						href="{{url_for('personality.display_personality', category_name=category.name|lower, personality_name=personality.name|lower)}}"
+						class="btn text-white"
+						style="background-color: {{color}};"
+						>View</a
+					>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+		<div class="row mt-4">
+			<div class="col-12">
+				<h3 class="mb-3">Frequently Asked Questions</h3>
+			</div>
+			<div class="col-md-6 mb-3">
+				<h5>What defines the {{category.name|capitalize}} category?</h5>
+				<p class="mb-0">{{category.name|capitalize}} types share common preference patterns and behavioral tendencies that shape decision making and communication.</p>
+			</div>
+			<div class="col-md-6 mb-3">
+				<h5>How many personality types are in this group?</h5>
+				<p class="mb-0">This category includes {{category.personalities|length}} personality types.</p>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}
+{% block script %}
+{{ super() }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{category.name|capitalize}} Personality Types",
+  "description": "Traits and profiles for the {{category.name|capitalize}} personality category.",
+  "url": "https://www.makechoice.org{{ request.path }}"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "{{category.name|capitalize}} personality list",
+  "itemListElement": [
+    {% for personality in category.personalities %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "name": "{{ personality.name }}",
+      "url": "https://www.makechoice.org{{ url_for('personality.display_personality', category_name=category.name|lower, personality_name=personality.name|lower) }}"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}

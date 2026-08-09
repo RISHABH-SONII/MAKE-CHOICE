@@ -1,0 +1,260 @@
+{% extends 'ist/layout.html' %} {% block title %}Your Issue Treatment
+Dashboard{% endblock %} {% block main %}
+<style>
+
+	tbody tr:hover{
+		
+		background-color: #ff980070;
+	}
+
+	a:hover{
+		text-decoration: underline;
+		font-size:medium;
+	}
+
+	td{
+		border: 1px solid #f8cc92;
+		border-radius: 5px;	
+	}
+
+</style>
+
+<style>
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+</style>
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center mb-4">
+				<h1 style="font-family: system-ui;">Your concerns</h1>
+			</div>
+			<div class="col-12 text-center mb-4">
+				<button
+					data-toggle="modal"
+					data-target="#issue-options"
+					class="btn btn-primary"
+					style="border-radius: 5px"
+				>
+					Have a new concern?
+				</button>
+			</div>
+			<div class="col-md-8 offset-md-2" style=" background: #f7efef54; padding-top: 20px;  padding-bottom: 20px;  padding-left: 20px;  padding-right: 20px; border-radius: 8px; box-shadow: 2px 2px 15px #80808082;">
+				<div class="table-responsive">
+					<table class="table table-bordered" style="border-collapse: separate;border-spacing: 2px 7px;">
+						<thead class="thead table-primary">
+							<tr>
+								<!--<th>S.no</th> -->
+								<th>Issue</th>
+								
+								<th>Status</th>
+							</tr>
+						</thead>
+						<tbody style="background-color: antiquewhite;">
+								
+							{% for issue in current_user.issues %}
+							<script>
+								
+							</script>
+							<tr>
+								<!--<td>{{loop.index}}</td> -->
+								<td>
+									<a
+										id="link-{{issue.issue_id}}"			
+										href="{{url_for('ist.display_issue_treatment', issue_id=issue.issue_id)}}"
+										>{{issue.issue.name}}</a
+									>
+								</td>
+								
+								{% if issue.is_solved %}
+								<td style="display: flex;justify-content: space-between;align-items: center;">
+									<div>Solved</div>
+								</td>
+								{% else %}
+								<td style="display: flex;justify-content: space-between;align-items: center;">
+									<div>Unsolved</div>	
+								</td>
+								{% endif %}
+<script>
+
+if("{{ issue.is_solved }}" === "True"){
+	let input = document.querySelector("#check-{{issue.issue_id}}");
+	input.setAttribute("checked", true);
+}
+
+if("{{ issue.is_solved }}" === "False"){
+	let input = document.querySelector("#check-{{issue.issue_id}}");
+	input.setAttribute("disabled", true);
+}
+
+document.querySelector("#check-{{issue.issue_id}}").addEventListener("click", function(){
+	if("{{ issue.is_solved }}" === "True"){
+		let input = document.querySelector("#check-{{issue.issue_id}}");
+		input.setAttribute("checked", false);
+		$("body").append(
+			`<form action='{{url_for('ist.unsolve_issue', issue_id=issue.issue_id)}}' method='POST'></form>`
+		);
+		$("form").submit();
+				
+	}else {
+		$("#link-{{issue.issue_id}}").click();
+		
+	}
+});
+
+</script>									
+								</td>
+							</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- Modal -->
+<div
+	class="modal fade"
+	id="issue-options"
+	tabindex="-1"
+	role="dialog"
+	aria-labelledby="AvatarLabel"
+	aria-hidden="true"
+>
+	<div class="modal-dialog modal-dialog-centered modal-md" role="document">
+		<div class="modal-content">
+			<div class="modal-header" style="background-color: #a9a9a924;text-align: center;">
+				<div class="col-12">
+					<h4 class="modal-title font-weight-bold py-2" style="color: brown;">
+						Here are a few choices to help you
+					</h4>
+				</div>
+				<div class="" style="position: absolute;right: 3%;">
+					<button
+						type="button"
+						class="close"
+						data-dismiss="modal"
+						aria-label="Close"
+					>
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="modal-body avatar-body">
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="row mb-3">
+							<div class="col-12 text-center mb-2">
+								<a
+									href="{{url_for('ist.add_issue', cat='me2')}}"
+									class="btn w-100"
+									style="background-color:#4e9ff5; border-radius: 4px;"
+									>Concerns people "similar to you" have</a
+								>
+							</div>
+							<div class="col-12 text-center mb-2">
+								<a
+									href="{{url_for('ist.add_issue', cat='all2')}}"
+									class="btn w-100"
+									style="background-color:#e7d959; border-radius: 4px;"	
+									>General concerns we all have</a
+								>
+							</div>
+							<div class="col-12 text-center mb-2">
+								<a
+									href="{{url_for('ist.guess_issue')}}"
+									class="btn w-100"
+									style="background-color:#fbca8f; border-radius: 4px;"
+									>Diagnose issue<br />
+									<small
+										><i
+											>(System would ask you a few questions to identify)</i
+										></small
+									>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+<script>
+
+/*function toggle(e) {
+	let issue = e.getAttribute('iss');
+	console.log(issue);
+	$("body").append(
+		`<form action='{{url_for('ist.unsolve_issue', issue_id=issue)}}' method='POST'></form>`
+	);
+	$("form").submit();	
+
+}*/
+
+</script>
+</div>
+{% endblock %} {% block script %} {% if request.args.get('has_issue') %}
+<script>
+	document.querySelector('button[data-toggle="modal"]').click();
+</script>
+{% endif %} 
+{% endblock %}

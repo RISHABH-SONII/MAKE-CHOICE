@@ -1,0 +1,60 @@
+{% extends 'company/layout.html' %} {% block title %}Edit {{company.name}}{%
+endblock %} {% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center">
+				<h1 class="heading">Edit Company</h1>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-8 offset-md-2">
+				<form action="{{url_for('company.edit', company_id=company.id)}}" method="post" enctype="multipart/form-data">
+					<div class="form-group">
+						<label for="name">Company Name</label>
+						<input
+							class="form-control"
+							type="text"
+							name="name"
+							id="name"
+							value="{{company.name}}"
+							required
+						/>
+						{% with messages = get_flashed_messages() %} {% if messages %} {%
+						for message in messages %}
+						<small class="text-danger"><i>{{ message }}</i></small>
+						{% endfor %} {% endif %} {% endwith %}
+					</div>
+					<div class="form-group">
+						<label for="logo">Logo</label>
+						<img class="img-fluid" src="{{url_for('static', filename='img_company_logos/' + company.logo|string)}}" alt="" />
+						<input
+							type="file"
+							name="logo"
+							id="logo"
+							class="form-control"
+							onchange="this.previousElementSibling.src = window.URL.createObjectURL(this.files[0]);"
+						/>
+					</div>
+
+					<div class="form-group">
+						<label for="description">Description</label>
+						<textarea
+							class="form-control"
+							name="description"
+							id="description"
+							cols="30"
+							rows="10"
+						>
+{{company.description}}</textarea
+						>
+					</div>
+					<div class="form-group text-center">
+						<button class="btn btn-primary" type="submit">Save</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}

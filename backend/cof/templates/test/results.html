@@ -1,0 +1,470 @@
+{% extends 'test/layout.html' %} {% block style %} {{super()}}
+<style>
+	.results-shell { padding-top: 2.2rem; padding-bottom: 3rem; }
+	:root {
+		--g-blue: #4285f4;
+		--g-red: #ea4335;
+		--g-yellow: #fbbc05;
+		--g-green: #34a853;
+	}
+	.results-hero {
+		background: linear-gradient(150deg, #143a57 0%, #1d6b85 60%, #2e8ba5 100%);
+		color: #fff;
+		border-radius: 22px;
+		padding: 1.5rem 1.4rem;
+		box-shadow: 0 16px 36px rgba(20, 58, 87, 0.22);
+		margin-bottom: 1.25rem;
+	}
+	.results-hero .h1 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-bottom: 0.4rem; }
+	.results-muted { color: rgba(255, 255, 255, 0.88); margin-bottom: 0; }
+	.results-meta-card { background: #fff; border: 1px solid #dceaf3; border-radius: 16px; padding: 1rem; margin-bottom: 1.4rem; }
+	.results-meta-label { color: #5e7388; font-size: 0.9rem; margin-bottom: 0.3rem; }
+	.results-meta-date { color: #173e5b; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+	.result-history-card {
+		background: #fff; border: 1px solid #dfebf4; border-radius: 16px; padding: 1.15rem 0.95rem;
+		transition: transform 0.2s ease, box-shadow 0.2s ease; min-height: 100%;
+	}
+	.result-history-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(22, 64, 94, 0.12); }
+	.result-history-card img { max-width: 92px; margin: 0 auto 0.65rem; }
+	.result-history-date { color: #5f7387; font-size: 0.92rem; margin-bottom: 0; }
+	.result-history-type { color: #143a57; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+	.insight-grid { margin-bottom: 1.1rem; }
+	.insight-card {
+		background: #fff;
+		border: 1px solid #dfebf4;
+		border-radius: 14px;
+		padding: 0.9rem 1rem;
+		height: 100%;
+		cursor: pointer;
+		transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+	}
+	.insight-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(22, 64, 94, 0.1); }
+	.insight-card.active { border-width: 2px; }
+	.insight-card--blue { border-top: 4px solid var(--g-blue); }
+	.insight-card--red { border-top: 4px solid var(--g-red); }
+	.insight-card--yellow { border-top: 4px solid var(--g-yellow); }
+	.insight-card--green { border-top: 4px solid var(--g-green); }
+	.insight-card--blue.active { border-color: rgba(66, 133, 244, 0.55); }
+	.insight-card--red.active { border-color: rgba(234, 67, 53, 0.55); }
+	.insight-card--yellow.active { border-color: rgba(251, 188, 5, 0.7); }
+	.insight-card--green.active { border-color: rgba(52, 168, 83, 0.55); }
+	.insight-label { color: #61798f; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.3rem; }
+	.insight-value { color: #153d5b; font-size: 1.35rem; font-weight: 700; margin-bottom: 0; }
+	.insight-help { color: #6b8296; font-size: 0.82rem; margin-bottom: 0; }
+	.results-section-title { color: #173d5b; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.85rem; }
+	.interaction-bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 1rem;
+	}
+	.filter-chip {
+		border: 1px solid #d3e2ee;
+		background: #fff;
+		color: #31556f;
+		border-radius: 999px;
+		padding: 0.35rem 0.75rem;
+		font-size: 0.84rem;
+		font-weight: 600;
+	}
+	.filter-chip.active { background: #e8f0fe; border-color: #c4d9fb; color: #1f4fa7; }
+	.story-card {
+		background: #eef7ff;
+		border: 1px solid #cde4f8;
+		border-radius: 14px;
+		padding: 0.95rem 1rem;
+		margin-bottom: 1rem;
+		color: #244f70;
+	}
+	.story-card p { margin-bottom: 0; }
+	.charts-panel { background: #fff; border: 1px solid #dfebf4; border-radius: 18px; padding: 1rem; }
+	.chart-container { min-height: 360px; border-radius: 14px; background: #f7fbff; padding: 0.35rem; }
+	.empty-state { background: #fff; border: 1px dashed #bdd3e1; border-radius: 18px; padding: 2rem 1rem; text-align: center; }
+	.empty-state p { color: #4f667d; }
+	.result-cta { border-radius: 999px; padding: 0.56rem 1.1rem; }
+	@media (max-width: 767px) {
+		.results-shell { padding-top: 1.5rem; }
+		.results-hero { padding: 1.2rem; border-radius: 16px; }
+		.chart-container { min-height: 360px; }
+	}
+</style>
+{% endblock %} {% block script %} {{super()}} {% if data|length
+> 0 %}
+<!-- High Charts -->
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/modules/export-data.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+
+<script>
+	const paletteByCategory = {
+		"Analysts": "#7a57d1",
+		"Diplomats": "#2ea36a",
+		"Sentinels": "#2f9ab3",
+		"Explorers": "#be8d1f"
+	};
+	const axisBandColors = {
+		"Analysts": "rgba(122, 87, 209, 0.14)",
+		"Diplomats": "rgba(46, 163, 106, 0.14)",
+		"Sentinels": "rgba(47, 154, 179, 0.14)",
+		"Explorers": "rgba(190, 141, 31, 0.14)"
+	};
+	const fixedCategoryBands = [
+		{ name: "Analysts", from: -0.5, to: 3.5 },
+		{ name: "Diplomats", from: 3.5, to: 7.5 },
+		{ name: "Sentinels", from: 7.5, to: 11.5 },
+		{ name: "Explorers", from: 11.5, to: 15.5 }
+	];
+	const fallbackColor = "#1d6b85";
+	const personalityOrder = {{personalities | tojson}};
+	const allResults = [
+		{% for result in data %}
+		{
+			dateLabel: "{{result.date_test_taken.strftime('%d-%b-%y')}}",
+			personality: "{{result.personality.name}}",
+			category: "{{result.personality.category.name}}"
+		}{% if not loop.last %},{% endif %}
+		{% endfor %}
+	];
+
+	const dominantTypeEl = document.getElementById("dominant-type");
+	const stabilityScoreEl = document.getElementById("stability-score");
+	const categorySpreadEl = document.getElementById("category-spread");
+	const resultStoryEl = document.getElementById("result-story");
+	let timelineChart = null;
+	let pieChart = null;
+	let recurringChart = null;
+	let currentRange = "all";
+	let currentFocus = "all";
+
+	function computeModel(results) {
+		const categoryCount = {};
+		const personalityCount = {};
+		results.forEach(function (item) {
+			categoryCount[item.category] = (categoryCount[item.category] || 0) + 1;
+			personalityCount[item.personality] = (personalityCount[item.personality] || 0) + 1;
+		});
+
+		const timelineSeries = results.map(function (item, idx) {
+			const pointColor = paletteByCategory[item.category] || fallbackColor;
+			return {
+				x: idx,
+				y: Math.max(0, personalityOrder.indexOf(item.personality)),
+				name: item.personality,
+				category: item.category,
+				baseColor: pointColor,
+				color: pointColor
+			};
+		});
+
+		const categoryPieData = Object.keys(categoryCount).map(function (key) {
+			return { name: key, y: categoryCount[key], color: paletteByCategory[key] || fallbackColor };
+		});
+
+		const topRecurringData = Object.keys(personalityCount)
+			.map(function (key) { return { name: key, y: personalityCount[key] }; })
+			.sort(function (a, b) { return b.y - a.y; })
+			.slice(0, 6);
+
+		return { categoryCount, personalityCount, timelineSeries, categoryPieData, topRecurringData };
+	}
+
+	function getVisibleResults() {
+		if (currentRange === "all") return allResults;
+		const amount = parseInt(currentRange, 10);
+		return allResults.slice(Math.max(0, allResults.length - amount));
+	}
+
+	function updateInsights(results, model) {
+		const dominantType = model.topRecurringData.length ? model.topRecurringData[0] : null;
+		const stabilityScore = dominantType ? Math.round((dominantType.y / results.length) * 100) : 0;
+		const categoryDiversity = Object.keys(model.categoryCount).length;
+		if (dominantTypeEl && dominantType) dominantTypeEl.textContent = dominantType.name;
+		if (stabilityScoreEl) stabilityScoreEl.textContent = stabilityScore + "%";
+		if (categorySpreadEl) categorySpreadEl.textContent = categoryDiversity + " categories";
+		if (resultStoryEl) {
+			resultStoryEl.textContent = dominantType
+				? "In the selected range, " + dominantType.name + " appears most (" + stabilityScore + "%), spanning " + categoryDiversity + " category" + (categoryDiversity > 1 ? "ies" : "y") + "."
+				: "Take more tests over time to unlock stronger trend insights.";
+		}
+	}
+
+	function applyFocus(model) {
+		if (!timelineChart) return;
+		const latest = allResults[allResults.length - 1];
+		const dominant = model.topRecurringData.length ? model.topRecurringData[0].name : null;
+		const focusPersonality = currentFocus === "current" && latest ? latest.personality :
+			(currentFocus === "dominant" ? dominant : null);
+		const focusCategory = currentFocus === "category" && latest ? latest.category : null;
+
+		timelineChart.series[0].points.forEach(function (point) {
+			let highlight = true;
+			if (focusPersonality) highlight = point.name === focusPersonality;
+			if (focusCategory) highlight = point.category === focusCategory;
+			point.update({
+				color: highlight ? (point.options.baseColor || fallbackColor) : "#d5dee7",
+				marker: { radius: highlight ? 8 : 5 }
+			}, false);
+		});
+		timelineChart.redraw();
+	}
+
+	function renderCharts(results, model) {
+		const dominantCategory = model.categoryPieData.slice().sort(function (a, b) { return b.y - a.y; })[0];
+		if (!timelineChart) timelineChart = Highcharts.chart("timeline", {
+		chart: { type: "line", height: 360 },
+		title: { text: "Personality Progression Timeline" },
+		xAxis: {
+			categories: [],
+			title: { text: "Test Date" }
+		},
+		yAxis: {
+			allowDecimals: false,
+			min: 0,
+			max: Math.max(0, personalityOrder.length - 1),
+			title: { text: "Personality Type" },
+			categories: personalityOrder,
+			plotBands: fixedCategoryBands.map(function (band) {
+				return {
+					from: band.from,
+					to: band.to,
+					color: axisBandColors[band.name] || "rgba(29, 107, 133, 0.08)",
+					label: {
+						text: band.name,
+						align: "right",
+						x: -10,
+						style: { color: "#4b6479", fontSize: "10px", fontWeight: "600" }
+					}
+				};
+			})
+		},
+		tooltip: {
+			formatter: function () {
+				return "<b>" + this.series.xAxis.categories[this.point.x] + "</b><br/>" +
+					this.point.name + " (" + this.point.category + ")";
+			}
+		},
+		legend: { enabled: false },
+		credits: { enabled: false },
+		series: [{
+			name: "Results",
+			data: [],
+			marker: { radius: 6, symbol: "circle" },
+			lineWidth: 3,
+			color: "#2b6f92"
+		}]
+	});
+		timelineChart.xAxis[0].setCategories(results.map(function (item) { return item.dateLabel; }), false);
+		timelineChart.series[0].setData(model.timelineSeries, false);
+		timelineChart.redraw();
+
+		if (!pieChart) pieChart = Highcharts.chart("pie", {
+		chart: { type: "pie", height: 360 },
+		title: { text: "Category Distribution" },
+		tooltip: { pointFormat: "<b>{point.y} tests</b> ({point.percentage:.1f}%)" },
+		plotOptions: {
+			pie: {
+				innerSize: "55%",
+				dataLabels: { enabled: true, format: "{point.name}: {point.percentage:.1f}%" }
+			}
+		},
+		credits: { enabled: false },
+		series: [{ name: "Tests", data: [] }]
+	});
+		pieChart.series[0].setData(model.categoryPieData, true);
+
+		if (!recurringChart) recurringChart = Highcharts.chart("recurring", {
+		chart: { type: "bar", height: 360 },
+		title: { text: "Most Recurring Personality Types" },
+		xAxis: { categories: [], title: { text: null } },
+		yAxis: { allowDecimals: false, title: { text: "Number of times" } },
+		legend: { enabled: false },
+		credits: { enabled: false },
+		series: [{
+			name: "Occurrences",
+			data: [],
+			color: "#1d6b85"
+		}]
+	});
+		recurringChart.xAxis[0].setCategories(model.topRecurringData.map(function (item) { return item.name; }), false);
+		recurringChart.series[0].update({ color: dominantCategory ? (dominantCategory.color || "#1d6b85") : "#1d6b85" }, false);
+		recurringChart.series[0].setData(model.topRecurringData.map(function (item) { return item.y; }), false);
+		recurringChart.redraw();
+		applyFocus(model);
+	}
+
+	function refreshView() {
+		const visible = getVisibleResults();
+		const model = computeModel(visible);
+		updateInsights(visible, model);
+		renderCharts(visible, model);
+	}
+
+	document.querySelectorAll(".js-range-chip").forEach(function (chip) {
+		chip.addEventListener("click", function () {
+			currentRange = chip.getAttribute("data-range");
+			document.querySelectorAll(".js-range-chip").forEach(function (btn) { btn.classList.remove("active"); });
+			chip.classList.add("active");
+			refreshView();
+		});
+	});
+
+	document.querySelectorAll(".js-insight-card").forEach(function (card) {
+		card.addEventListener("click", function () {
+			currentFocus = card.getAttribute("data-focus") || "all";
+			document.querySelectorAll(".js-insight-card").forEach(function (el) { el.classList.remove("active"); });
+			card.classList.add("active");
+			refreshView();
+		});
+	});
+
+	const defaultCard = document.querySelector('.js-insight-card[data-focus="all"]');
+	if (defaultCard) defaultCard.classList.add("active");
+	refreshView();
+</script>
+{% endif %} {% endblock %} {% block title %}Quiz Result{% endblock %} {% block
+main %}
+<section class="untree_co-hero results-shell">
+	<div class="container">
+		<div class="row">
+			<div class="col-12">
+				<div class="results-hero text-center">
+					<p class="h1">
+						{% if current_user.id == customer.id %}Knowing yourself{% else %}
+						Knowing {{customer.name}} {% endif %}
+					</p>
+					<p class="results-muted">Track your personality pattern over time and revisit your latest insights.</p>
+				</div>
+			</div>
+			{% if data|length > 0 %}
+			<div class="col-12 mb-4">
+				<div class="results-meta-card text-center">
+					<p class="results-meta-label">Last quiz taken</p>
+					<p class="results-meta-date">{{ data[-1].date_test_taken.strftime("%B %d, %Y") }}</p>
+				{% if current_user.id == customer.id %}
+					{% if is_available %}
+					<a
+						href="{{ url_for('test.index') }}"
+						class="btn btn-primary result-cta"
+						>Take the quiz again</a
+					>
+					<p class="small text-muted mt-2 mb-0">
+						The personality quiz can be taken once every 30 days.
+					</p>
+					{% elif next_test_date %}
+					<p class="mb-0">
+						You can take the quiz again on
+						<b class="text-success"
+							>{{ next_test_date.strftime("%m-%d-%Y") }}</b
+						>
+					</p>
+					{% endif %}
+				{% endif %}
+				</div>
+			</div>
+			{% endif %}
+			<div class="col-12 mb-5">
+				{% if data|length > 0 %}
+				<div class="row g-3 insight-grid">
+					<div class="col-lg-2 col-md-4 col-sm-6">
+						<div class="insight-card insight-card--blue text-center js-insight-card" data-focus="all">
+							<p class="insight-label">Total Tests</p>
+							<p class="insight-value">{{ data|length }}</p>
+						</div>
+					</div>
+					<div class="col-lg-2 col-md-4 col-sm-6">
+						<div class="insight-card insight-card--red text-center js-insight-card" data-focus="current">
+							<p class="insight-label">Current Type</p>
+							<p class="insight-value">{{ data[-1].personality.name }}</p>
+						</div>
+					</div>
+					<div class="col-lg-2 col-md-4 col-sm-6">
+						<div class="insight-card insight-card--yellow text-center js-insight-card" data-focus="category">
+							<p class="insight-label">Current Category</p>
+							<p class="insight-value">{{ data[-1].personality.category.name }}</p>
+						</div>
+					</div>
+					<div class="col-lg-3 col-md-6 col-sm-6">
+						<div class="insight-card insight-card--green text-center js-insight-card" data-focus="dominant">
+							<p class="insight-label">Dominant Type</p>
+							<p class="insight-value" id="dominant-type">{{ data[-1].personality.name }}</p>
+							<p class="insight-help">Most recurring personality</p>
+						</div>
+					</div>
+					<div class="col-lg-3 col-md-6 col-sm-12">
+						<div class="insight-card insight-card--blue text-center js-insight-card" data-focus="spread">
+							<p class="insight-label">Stability + Spread</p>
+							<p class="insight-value"><span id="stability-score">0%</span> / <span id="category-spread">0 categories</span></p>
+							<p class="insight-help">Consistency vs variety over time</p>
+						</div>
+					</div>
+				</div>
+				<div class="interaction-bar">
+					<button type="button" class="filter-chip active js-range-chip" data-range="all">All</button>
+					<button type="button" class="filter-chip js-range-chip" data-range="6">Last 6</button>
+					<button type="button" class="filter-chip js-range-chip" data-range="12">Last 12</button>
+					<button type="button" class="filter-chip js-range-chip" data-range="24">Last 24</button>
+				</div>
+				<div class="story-card">
+					<p id="result-story">Building your trend story...</p>
+				</div>
+				<p class="results-section-title">Personality Transition History</p>
+				<div class="row g-3">
+					{% for result in data|reverse %}
+					<div class="col-lg-3 col-md-4 col-sm-6">
+						<div class="text-center position-relative result-history-card">
+							<a href="{{url_for('personality.display_personality',category_name=result.personality.category.name.lower(), personality_name=result.personality.name.lower())}}">
+								<img
+									src="{{url_for('static', filename='/img_personalities/' + result.personality.code.lower() + '.svg')}}"
+									alt="{{result.personality.name}}"
+								/>
+								<p class="result-history-type">{{result.personality.name}}</p>
+								<h6>{{result.personality.category.name}}</h6>
+								<p class="result-history-date">{{result.date_test_taken.strftime("%d-%b-%y")}}</p>
+							</a>
+						</div>
+					</div>
+					{% endfor %}
+				</div>
+				{% else %} {% if current_user.id == customer.id %}
+				<div class="empty-state">
+					<p class="mb-3">You haven't taken any test yet.</p>
+					<div>
+					<a class="btn btn-primary result-cta" href="{{url_for('test.index')}}"
+						>Take a test</a
+					>
+					</div>
+				</div>
+				{% else %}
+				<div class="empty-state">
+				<p class="mb-0">
+					{{customer.avatar_name}} hasn't taken any test yet.
+				</p>
+				</div>
+				{% endif %} {% endif %}
+			</div>
+			{% if data|length > 0 %}
+			<div class="col-12">
+				<div class="row mb-4 charts-panel">
+					<div class="col-md-6">
+						<div class="chart-container" id="timeline"></div>
+					 
+					</div>
+					<div class="col-md-6">
+						<div class="chart-container" id="pie"></div>
+					</div>
+				</div>
+				<div class="row mb-4 charts-panel">
+					<div class="col-12">
+						<div class="chart-container" id="recurring"></div>
+					</div>
+				</div>
+				<div class="text-center">
+					<a href="{{url_for('ist.index')}}" class="btn btn-primary result-cta">Issue treatment dashboard</a>
+				</div>
+			</div>
+			{% endif %}
+		</div>
+	</div>
+</section>
+{% endblock %}

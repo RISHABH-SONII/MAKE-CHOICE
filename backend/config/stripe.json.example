@@ -1,0 +1,16 @@
+{
+  "secret_key": "sk_live_YOUR_SECRET_KEY_HERE",
+  "publishable_key": "pk_live_YOUR_PUBLISHABLE_KEY_HERE",
+  "webhook_secret": "whsec_YOUR_WEBHOOK_SECRET_HERE",
+  "location_price_id": "",
+  "payment_method_types": [
+    "card",
+    "us_bank_account",
+    "link"
+  ],
+  "automatic_payment_methods": {
+    "enabled": true,
+    "allow_redirects": "always"
+  }
+}
+

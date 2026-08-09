@@ -1,0 +1,308 @@
+{% extends 'auth/layout.html' %} {% block title %}Sign Up{% endblock %} {% block
+main %}
+<style>
+
+/* Popup container - can be anything you want */
+.popup {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* The actual popup */
+.popup .popuptext {
+  visibility: hidden;
+  width: 160px;
+  background-color: #555;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 8px 0;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  margin-left: -80px;
+}
+
+/* Popup arrow */
+.popup .popuptext::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #555 transparent transparent transparent;
+}
+
+/* Toggle this class - hide and show the popup */
+.popup .show {
+  visibility: visible;
+  -webkit-animation: fadeIn 1s;
+  animation: fadeIn 1s;
+}
+
+/* Add animation (fade in the popup) */
+@-webkit-keyframes fadeIn {
+  from {opacity: 0;} 
+  to {opacity: 1;}
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity:1 ;}
+}
+
+</style>
+<section id="sign-up" class="untree_co-section">
+	<div
+		class="d-flex justify-content-between justify-content-md-end align-items-center">
+	
+		<p class="d-md-none">
+			<a href="{{url_for('home.index')}}" class="logo text-black">MakeChoice</a>
+		</p>
+		<p>
+			<span class="d-none d-md-inline">Already have an account? </span
+			><a href="{{url_for('auth.login')}}" class="text-primary">Log In</a>
+		</p>
+	</div>
+
+	{% if for_employee %}
+                <h4 " class="text-center mb-4"><a href="{{url_for('home.corporate_about')}}">Benefits of corporate account</a></h4>
+        {% endif %}
+	<h2 class="heading text-center mb-4" data-aos="fade-up">
+		{% if for_employee %}
+             		Create a corporate user account
+                
+		{% else %}
+		Create a individual user account
+		{% endif %}
+	</h2>
+	<p class="text-center mb-4" data-aos="fade-up">
+		{% if for_employee %}
+		Personality results are visible to only you and company admin 
+		{% else %}
+		Personality results are visible to only you
+		{% endif %}
+	</p>
+	<form
+		action="{{url_for('auth.register')}}"
+		method="post"
+		class="form-section"
+		data-aos="fade-up"
+	>
+		{% include 'include/notification.html' %}
+		<div class="col-md-12 col-xs-12 text-center">
+			<figure>
+				<img
+					data-toggle="modal"
+					data-target="#image_dialog"
+					src="{{ url_for('static', filename = 'img_avatars/avatars-1.png')}}"
+					width="160"
+					height="160"
+					id="avatar_thumbnail"
+					style="border-radius: 100px; cursor: pointer"
+				/>
+			</figure>
+		</div>
+		<h4
+			class="text-center"
+			data-toggle="modal"
+			data-target="#image_dialog"
+			style="cursor: pointer"
+		>
+			Pick an avatar
+		</h4>
+		<input
+			type="hidden"
+			name="avatar_image"
+			value="avatars-1.png"
+			id="avatar"
+		/>
+		{% if for_employee %}
+		<div class="form-group">
+			<label for="company">Your company</label>
+			<select class="form-control" name="company" id="company">
+				{% for company in companies %}
+				<option value="{{company.id}}">{{company.name}}</option>
+				{% endfor %}
+			</select>
+		</div>
+		{% endif %}
+		<div class="form-group">
+			<label for="name">Name</label>
+			<input class="form-control" type="text" name="name" id="name" required />
+		</div>
+		<div class="form-group">
+			<label for="avatar-name">Avatar name</label>
+			<p>
+				<small class="text-info"
+					>* An avatar name can keep your anonymity and give you complete
+					privacy</small
+				>
+			</p>
+			<input
+				class="form-control"
+				type="text"
+				name="avatar_name"
+				id="avatar-name"
+				required
+			/>
+		</div>
+		<div class="form-group">
+			<label for="email">Email</label>
+			<input
+				class="form-control"
+				type="email"
+				name="email"
+				id="email"
+				required
+			/>
+		</div>
+		<div class="form-group row">
+			<p>
+				<small class="text-info"
+					>* We are asking this to find best answers relevant to you</small
+				>
+			</p>
+			<div class="col-12 col-md-6">
+				<label for="date_of_birth">Date of birth</label>
+				<input
+					class="form-control"
+					type="date"
+					name="date_of_birth"
+					id="date_of_birth"
+					required
+				/>
+			</div>
+			<div class="col-12 col-md-6">
+				<label for="gender">Gender</label>
+				<select class="form-control" name="gender" id="gender" required>
+					<option value="male">Male</option>
+					<option value="female">Female</option>
+					<option value="others">Others</option>
+				</select>
+			</div>
+			<!-- <div class="popup" onclick="myFunction()">
+				<i class="fa fa-info-circle" aria-hidden="true"></i>
+  				<span class="popuptext" id="myPopup">A Simple Popup!</span>
+			</div> -->
+		</div>
+		<div class="form-group">
+			<label for="password">Password</label>
+			<input
+				class="form-control"
+				type="password"
+				name="password"
+				id="password"
+				required
+			/>
+		</div>
+		<div class="form-group">
+			<label for="confirm-password">Confirm password</label>
+			<input
+				class="form-control"
+				type="password"
+				name="confirm_password"
+				id="confirm-password"
+				required
+			/>
+		</div>
+		<div class="g-recaptcha mb-3" data-sitekey="6Le3Jm0aAAAAAPm9fKc1xDFhc7vQJUF00YRHn6r7"></div>
+		<button type="submit" class="btn btn-primary form-button">Sign Up</button>
+	</form>
+</section>
+
+<!-- Modal -->
+<div
+	class="modal fade"
+	id="image_dialog"
+	tabindex="-1"
+	role="dialog"
+	aria-labelledby="AvatarLabel"
+	aria-hidden="true"
+>
+	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header text-center">
+				<div class="col-10">
+					<h4 class="modal-title font-weight-bold py-2">Choose Your Avatar</h4>
+				</div>
+				<div class="col-2">
+					<button
+						type="button"
+						class="close"
+						data-dismiss="modal"
+						aria-label="Close"
+					>
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="modal-body avatar-body">
+				<div class="row">
+					{% for i in range(30) %} {% set path = 'img_avatars/avatars-'+
+					(i|string) +'.png'%}
+					<img
+						src="{{ url_for('static', filename = path )}}"
+						data-dismiss="modal"
+						aria-label="Close"
+						class="avatars col-md-2 col-6 rounded-circle"
+						id="avatar-{{i}}"
+						onclick="chooseImage('{{i}}');"
+						width="100"
+						height="100"
+					/>
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}{% block script %} {{super()}}
+<script src="https://www.google.com/recaptcha/api.js"></script>
+<script>
+	function onSubmit(token) {
+		document.getElementById("login-form").submit();
+	}
+</script>
+<script>
+// When the user clicks on div, open the popup
+function myFunction() {
+  var popup = document.getElementById("myPopup");
+  popup.classList.toggle("show");
+}
+</script>
+<script>
+	function validatePassword() {
+		let password = document.querySelector("#password");
+		let confirmPassword = document.querySelector("#confirm-password");
+		if (password.value != confirmPassword.value) {
+			confirmPassword.setCustomValidity("Passwords don't match");
+		} else {
+			confirmPassword.setCustomValidity("");
+		}
+	}
+	document.querySelector("#confirm-password").onkeyup = validatePassword;
+
+	function chooseImage(selectedImageIndex) {
+		let avatar = document.querySelector("#avatar");
+		avatar.value = "avatars-" + selectedImageIndex + ".png";
+		let avatarThumbnail = document.querySelector("#avatar_thumbnail");
+
+		// Set new image thumbnail
+		let newImgSource = avatarThumbnail
+			.getAttribute("src")
+			.replace(/avatars-[0-9]+\.png/, "avatars-" + selectedImageIndex + ".png");
+		avatarThumbnail.setAttribute("src", newImgSource);
+	}
+</script>
+
+{% endblock %}

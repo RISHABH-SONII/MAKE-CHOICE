@@ -1,0 +1,171 @@
+{% extends 'home/layout.html' %}
+{% block title %}Contact{% endblock %}
+{% block meta_description %}Contact MakeChoice for support, feedback, partnerships, or questions about personality guidance. We help people become happier, more successful, and more self-aware.{% endblock %}
+{% block meta_keywords %}contact MakeChoice, support, personality guidance, mental wellness support, life choices help, partnerships{% endblock %}
+{% block og_title %}Contact MakeChoice | Support and Guidance{% endblock %}
+{% block og_description %}Reach out for support and guidance on personality insights, life choices, and emotional wellbeing.{% endblock %}
+{% block twitter_title %}Contact MakeChoice | Support and Guidance{% endblock %}
+{% block twitter_description %}Get help, share feedback, or connect with our team focused on happier and more successful life outcomes.{% endblock %}
+{% block main %}
+
+<style>
+    .contact-np-intro {
+        max-width: 36rem;
+        margin: 0 auto 1.5rem;
+        font-size: 0.95rem;
+        color: #5c6b7a;
+        line-height: 1.55;
+    }
+    .contact-np-badge {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #0f2847;
+        background: #e8f0fe;
+        border-radius: 999px;
+        padding: 0.3rem 0.7rem;
+        margin-bottom: 0.75rem;
+    }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contact | MakeChoice",
+  "description": "Contact MakeChoice for support, feedback, and guidance on personality insights and life choices.",
+  "url": "https://www.makechoice.org/contact",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "Changing Our Futures",
+    "url": "https://www.makechoice.org",
+    "email": "admin@makechoice.org",
+    "telephone": "+1-925-621-8636",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "32108 Alvarado Blvd #331",
+      "addressLocality": "Union City",
+      "addressRegion": "CA",
+      "postalCode": "94587",
+      "addressCountry": "US"
+    }
+  }
+}
+</script>
+<section class="untree_co-section">
+	<div class="container">
+		<div class="row mb-4" data-aos="fade-up" data-aos-delay="0">
+			<div class="col-12 text-center">
+				<span class="contact-np-badge">501(c)(3) · EIN 47-1878490</span>
+				<h2 class="heading">Contact our team</h2>
+				<p class="contact-np-intro">Questions about donating, volunteering, partnerships, or our community programs? Send a message—we read every note.</p>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-lg-7">
+				{% include 'include/notification.html' %}
+				<form
+					class="contact-form"
+					data-aos="fade-up"
+					data-aos-delay="100"
+					action="{{url_for('home.contact')}}"
+					method="POST"
+					id="contact-form"
+				>
+					<div class="row">
+						<div class="col-6">
+							<div class="form-group">
+								<label class="" for="name">Name</label>
+								<input
+									type="text"
+									class="form-control"
+									id="name"
+									required
+									name="name"
+								/>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="form-group">
+								<label for="email">Email address</label>
+								<input
+									type="email"
+									class="form-control"
+									id="email"
+									required
+									name="mail"
+								/>
+							</div>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="subject">Subject</label>
+						<input
+							type="text"
+							class="form-control"
+							id="subject"
+							required
+							name="subject"
+						/>
+					</div>
+					<div class="form-group">
+						<label class="" for="message">Message</label>
+						<textarea
+							name="message"
+							class="form-control"
+							id="message"
+							cols="30"
+							rows="5"
+							required
+						></textarea>
+					</div>
+					<div class="g-recaptcha mb-3" data-sitekey="6Le3Jm0aAAAAAPm9fKc1xDFhc7vQJUF00YRHn6r7"></div>
+					<button type="submit" class="btn btn-primary">Send Message</button>
+				</form>
+			</div>
+			<div class="col-lg-4 ml-auto" data-aos="fade-up" data-aos-delay="200">
+				<h3 class="h5 mb-4">Organization</h3>
+				<p class="small text-muted mb-3">Changing Our Futures (MakeChoice.org) · Tax-exempt nonprofit</p>
+				<address class="text-black d-flex mb-3">
+					<span class="mt-1 icon-room mr-2"></span
+					><span>32108 Alvarado Blvd #331, Union City, CA 94587</span>
+				</address>
+				<ul class="list-unstyled ul-links mb-4">
+					<li>
+						<a href="tel:+19256218636" class="d-flex"
+							><span class="mt-1 icon-phone mr-2"></span
+							><span>(925) 621-8636</span></a
+						>
+					</li>
+					<li>
+						<a href="mailto:admin@makechoice.org" class="d-flex">
+							<span class="mt-1 icon-envelope mr-2"></span
+							><span
+								><span class="__cf_email__">admin@makechoice.org</span></span
+							></a
+						>
+					</li>
+					<li>
+						<a href="http://makechoice.org/" target="_blank" class="d-flex"
+							><span class="mt-1 icon-globe mr-2"></span
+							><span>makechoice.org</span></a
+						>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+{% endblock %}
+{% block script %}
+{{super()}}
+<script src="https://www.google.com/recaptcha/api.js"></script>
+<script>
+	function onSubmit(token) {
+		document.getElementById("contact-form").submit();
+	}
+</script>
+{% endblock %}

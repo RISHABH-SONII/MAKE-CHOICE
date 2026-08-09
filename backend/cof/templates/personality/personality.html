@@ -1,0 +1,224 @@
+{% extends 'personality/layout.html' %}
+{% block title %}{{personality.name|capitalize}} Personality ({{personality.code}}){% endblock %}
+{% block meta_description %}Understand {{personality.name|capitalize}} ({{personality.code}}): traits, strengths, weaknesses, relationships, cognitive functions, and career paths on MakeChoice.{% endblock %}
+{% block meta_keywords %}{{personality.name|lower}}, {{personality.code|lower}}, personality strengths, personality weaknesses, cognitive functions, personality career paths{% endblock %}
+{% block og_title %}{{personality.name|capitalize}} ({{personality.code}}) Personality Guide | MakeChoice{% endblock %}
+{% block og_description %}Explore {{personality.name|capitalize}} personality traits, relationship tips, cognitive functions, and practical career guidance.{% endblock %}
+{% block twitter_title %}{{personality.name|capitalize}} Personality Guide{% endblock %}
+{% block twitter_description %}Traits, strengths, weaknesses, and career fit for {{personality.name|capitalize}} ({{personality.code}}).{% endblock %}
+{% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center" data-aos="fade-up">
+				<h1>
+					Understanding <b>{{personality.name|capitalize}}</b> Personality
+				</h1>
+				<p class="font-weight-bold">{{personality.code}}</p>
+				<p class="mb-3">
+					<a href="{{url_for('personality.index')}}">All personality categories</a>
+					{% if personality.category %} / 
+					<a href="{{url_for('personality.display_category', category_name=personality.category.name|lower)}}">{{personality.category.name|capitalize}}</a>
+					{% endif %}
+				</p>
+				<img
+					src="{{url_for('static', filename='img_personalities/' + personality.code|lower + '-3.png')}}"
+					alt="{{personality.name|lower}}"
+					class="img-fluid"
+				/>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-8">
+				<div class="mb-4">
+					<h3 class="mb-4">Cognitive Functions</h3>
+					<p>
+						Based upon the Jungian personality theory, the test suggests that
+						personality is composed of a number of different cognitive
+						functions. These functions can be focused primarily outward
+						(extraverted) or inward (introverted). Each of these functions
+						relate to how people perceive the world and make decisions.
+					</p>
+					<p>
+						The dominant function is the most prominent aspect of personality,
+						while the auxiliary function plays a supporting role. The tertiary
+						function has a weaker influence, but can become more apparent when a
+						person is under stress. The inferior function is primarily
+						unconscious and is often a point of weakness.
+					</p>
+					<p>
+						Developing this aspect can help people form a more balanced
+						personality.
+					</p>
+				</div>
+				{% for inferior in data[4] %}
+				<div class="mb-4">
+					<h4 class="mb-4 font-weight-bold">
+						{% if loop.index0 == 0 %}Dominant:
+						{% elif loop.index0 == 1 %}Auxiliary:
+						{% elif loop.index0 == 2 %}Tertiary:
+						{% else %}Inferior:
+						{% endif %}
+						{{inferior}}
+					</h4>
+					<ul>
+						{% for attribute in data[4][inferior] %}
+						<li>{{attribute}}</li>
+						{% endfor %}
+					</ul>
+				</div>
+				{% endfor %}
+				<div class="mb-4">
+					<h3 class="mb-4">Relationships</h3>
+					<h4 class="mb-4 font-weight-bold">
+						In case of Personal Relationship
+					</h4>
+					<ul>
+						{% for attr in data[5][0] %}
+						<li>{{attr}}</li>
+						{% endfor %}
+					</ul>
+				</div>
+				<div class="mb-4">
+					<h4 class="mb-4 font-weight-bold">Friendship Tips</h4>
+					<ul>
+						{% for attr in data[5][1] %}
+						<li>{{attr}}</li>
+						{% endfor %}
+					</ul>
+				</div>
+				<div class="mb-4">
+					<h4 class="mb-4 font-weight-bold">Parental Tips</h4>
+					<ul>
+						{% for attr in data[5][2] %}
+						<li>{{attr}}</li>
+						{% endfor %}
+					</ul>
+				</div>
+				<div class="mb-4">
+					<h4 class="mb-4 font-weight-bold">Relationship Tips</h4>
+					<ul>
+						{% for attr in data[5][3] %}
+						<li>{{attr}}</li>
+						{% endfor %}
+					</ul>
+				</div>
+				<div class="mb-4">
+					<h4 class="mb-4 font-weight-bold">If they are into you</h4>
+					<ul>
+						{% for attr in data[5][4] %}
+						<li>{{attr}}</li>
+						{% endfor %}
+					</ul>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<div class="mb-4">
+					<h3 class="mb-4">Characteristics</h3>
+					<ul>
+						{% for attr in data[1] %}
+						<li>{{attr}}</li>
+						{% endfor %}
+					</ul>
+				</div>
+				<div class="mb-4">
+					<h3 class="mb-4">Strength</h3>
+					<ul>
+						{% for attr in data[2] %}
+						<li>{{attr}}</li>
+						{% endfor %}
+					</ul>
+				</div>
+				<div class="mb-4">
+					<h3 class="mb-4">Weakness</h3>
+					<ul>
+						{% for attr in data[3] %}
+						<li>{{attr}}</li>
+						{% endfor %}
+					</ul>
+				</div>
+				<div class="mb-4">
+					<h3 class="mb-4">Favourable Hobby to be adopted</h3>
+					<h4 class="mb-4 font-weight-bold">{{data[7][0]}}</h4>
+					<p>{{data[7][1]}}</p>
+				</div>
+				<div class="mb-4">
+					<h3 class="mb-4">Career Paths</h3>
+					<ul>
+						{% for attr in data[6][0] %}
+						<li>{{attr}}</li>
+						{% endfor %}
+					</ul>
+				</div>
+				<div class="mb-4">
+					<h4 class="mb-4 font-weight-bold">Popular Careers</h4>
+					<ul>
+						{% for attr in data[6][1] %}
+						<li>{{attr}}</li>
+						{% endfor %}
+					</ul>
+				</div>
+				<div class="mb-4">
+					<h3 class="mb-4">Some Famous Personalities</h3>
+					<ul>
+						{% for attr in data[8] %}
+						<li>{{attr}}</li>
+						{% endfor %}
+					</ul>
+				</div>
+				<div class="mb-4">
+					<h3 class="mb-4">Quick Answers</h3>
+					<h5>What is {{personality.name|capitalize}} ({{personality.code}})?</h5>
+					<p>{{personality.name|capitalize}} is one of the 16 personality types and is grouped under {{personality.category.name|capitalize if personality.category else 'a core category'}}.</p>
+					<h5>How should this type use these insights?</h5>
+					<p>Use these patterns as guidance for growth, communication, and career planning rather than fixed labels.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}
+{% block script %}
+{{ super() }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "{{personality.name|capitalize}} Personality ({{personality.code}})",
+  "description": "Detailed profile for {{personality.name|capitalize}} including strengths, weaknesses, relationships, and careers.",
+  "url": "https://www.makechoice.org{{ request.path }}"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is {{personality.name|capitalize}} ({{personality.code}})?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{{personality.name|capitalize}} ({{personality.code}}) is one of the 16 personality types in the MakeChoice framework."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are key strengths of {{personality.name|capitalize}}?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This page lists the primary strengths, cognitive tendencies, and relationship patterns associated with {{personality.name|capitalize}}."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which careers fit {{personality.name|capitalize}}?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Career paths and popular professions are provided for {{personality.name|capitalize}} to support practical decision-making."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'layout.html' %} {% block style %}
+
+<!-- AOS -->
+<link rel="stylesheet" href="{{url_for('static', filename = 'css/aos.css')}}" />
+<link rel="stylesheet" href="{{url_for('static', filename = 'css/all.min.css')}}" />
+
+{% endblock %} {% block script %}
+
+<!-- AOS -->
+<script src="{{url_for('static', filename = 'js/aos.js')}}"></script>
+
+{% endblock %} {% block content %} {% include 'include/navbar.html' %} {% block
+main %} {% endblock %} {% include 'include/footer.html' %} {% endblock %}

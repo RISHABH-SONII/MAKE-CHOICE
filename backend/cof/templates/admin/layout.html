@@ -1,0 +1,138 @@
+{% extends 'layout.html' %} {% block content %}{% include 'include/navbar.html'
+%}
+<style>
+.table td, .table th {
+    padding: 1rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+}
+
+</style>
+
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 text-center mb-4">
+				<h1 class="heading mb-4">{% block main_title %}{% endblock %}</h1>
+				{% block add_button %}{% endblock %}
+			</div>
+			<div class="col-12">
+				<!-- admin-nav: Donations tab removed 2026-04 -->
+				<ul class="nav nav-tabs">
+					<li class="nav-item">
+						<a
+							href="{{url_for('admin.dashboard')}}"
+							class="nav-link {{'active' if url_for('admin.dashboard') == request.path}}"
+							><i class="fa fa-dashboard"></i> Dashboard</a
+						>
+					</li>
+					<li class="nav-item">
+						<a
+							href="{{url_for('admin.users')}}"
+							class="nav-link {{'active' if url_for('admin.users') == request.path}}"
+							><i class="fa fa-users"></i> Users</a
+						>
+					</li>
+					<li class="nav-item">
+						<a
+							href="{{url_for('admin.board_advisors')}}"
+							class="nav-link {{'active' if url_for('admin.board_advisors') == request.path}}"
+							><i class="fa fa-address-card"></i> Board</a
+						>
+					</li>
+					<li class="nav-item">
+						<a
+							href="{{url_for('admin.reports')}}"
+							class="nav-link {{'active' if url_for('admin.reports') == request.path}}"
+							><i class="fa fa-chart-bar"></i> Reports</a
+						>
+					</li>
+					<li class="nav-item">
+						<a
+							href="{{url_for('admin.good_links')}}"
+							class="nav-link {{'active' if url_for('admin.good_links') == request.path}}"
+							><i class="fa fa-link"></i> Good Links</a
+						>
+					</li>
+					<li class="nav-item">
+						<a
+							href="{{url_for('admin.other_websites')}}"
+							class="nav-link {{'active' if url_for('admin.other_websites') == request.path}}"
+							><i class="fa fa-globe"></i> Other Websites</a
+						>
+					</li>
+					<li class="nav-item">
+						<a
+							href="{{url_for('admin.testimonials')}}"
+							class="nav-link {{'active' if url_for('admin.testimonials') == request.path}}"
+							><i class="fa fa-star"></i> Reviews</a
+						>
+					</li>
+					<li class="nav-item">
+						<a
+							href="{{url_for('admin.posts')}}"
+							class="nav-link {{'active' if url_for('admin.posts') == request.path}}"
+							><i class="fa fa-file-text"></i> Framework</a
+						>
+					</li>
+					<li class="nav-item">
+						<a
+							href="{{url_for('admin.polls')}}"
+							class="nav-link {{'active' if url_for('admin.polls') == request.path}}"
+							><i class="fa fa-poll"></i> Polls</a
+						>
+					</li>
+                                        <li class="nav-item" >
+                                            <a href="{{url_for('admin.adminpolls')}}" 
+                                               class="nav-link {{'active' if url_for('admin.adminpolls') == request.path}}"
+                                               ><i class="fa fa-graduation-cap"></i> Scholarship Polls</a>
+                                        </li>
+
+					<li class="nav-item">
+						<a
+							href="{{url_for('admin.test_results')}}"
+							class="nav-link {{'active' if url_for('admin.test_results') == request.path}}"
+							><i class="fa fa-clipboard-list"></i> Results</a
+						>
+					</li>
+					<li class="nav-item">
+						<a
+							href="{{url_for('admin.ist')}}"
+							class="nav-link {{'active' if url_for('admin.ist') == request.path or (data and url_for('admin.edit_ist', category=category, id=data.id) == request.path)}}"
+							><i class="fa fa-cogs"></i> IST</a
+						>
+			</li>
+		<li class="nav-item">
+			<a
+				href="{{url_for('admin.email_management')}}"
+				class="nav-link {{'active' if url_for('admin.email_management') == request.path}}"
+				><i class="fa fa-envelope"></i> Emails</a
+			>
+		</li>
+		</ul>
+				<!-- Notifications -->
+				{% with messages = get_flashed_messages(with_categories=True) %} {% if
+				messages %}
+				<div data-aos="zoom-in-right">
+					{% for category, message in messages %}
+					<div
+						class="alert alert-{{category}} alert-dismissible fade show"
+						role="alert"
+					>
+						<span
+							type="button"
+							class="close"
+							data-dismiss="alert"
+							aria-label="Close"
+							><span aria-hidden="true">&times;</span></span
+						>
+						{{message}}
+					</div>
+					{% endfor %}
+				</div>
+				{% endif %} {% endwith %} {% block main %} {% endblock %}
+			</div>
+		</div>
+	</div>
+</section>
+{% include 'include/footer.html' %}{% endblock %}

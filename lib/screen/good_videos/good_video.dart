@@ -1,270 +1,249 @@
-/*
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
-
-import 'good_video_controller.dart';
-
-class GoodVideoScreen extends StatelessWidget {
-  const GoodVideoScreen({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    final GoodVideoController videoController = Get.put(GoodVideoController());
-
-    // Set the video URL and title (this could also come from another part of your app)
-    videoController.setVideo(
-      'https://youtu.be/Isl8FjCuEi8?si=ohwKpTXiAB65fnQy', // Replace with your video URL
-      'Discover your future', // Replace with your video title
-    );
-
-    Future<void> launchURL() async {
-      if (await canLaunch(videoController.videoUrl.value)) {
-        await launch(videoController.videoUrl.value);
-      } else {
-        throw 'Could not launch ${videoController.videoUrl.value}';
-      }
-    }
-
-    return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 80,
-        backgroundColor: Colors.white,
-        title: Image.asset(
-          'assets/images/main_logo.jpg',
-          height: 220,
-          width: 250,
-          fit: BoxFit.fill,
-        ),
-      ),
-      body: Column(
-        children: [
-          GestureDetector(
-            onTap: launchURL,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Obx(() => Image.network(
-                      videoController.thumbnailUrl,
-                      fit: BoxFit.cover,
-                    )), // Display video thumbnail
-                SizedBox(height: 10),
-                Obx(() => Text(
-                      videoController.videoTitle.value,
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                      textAlign: TextAlign.center,
-                    )),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}*/
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:make_choice/common%20widgets/commonAppbar.dart';
 import 'package:make_choice/screen/good_videos/video_play_widgets.dart';
 import 'package:make_choice/utils/appColors.dart';
 import 'package:readmore/readmore.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'good_video_controller.dart';
 
 class GoodVideoScreen extends StatelessWidget {
   const GoodVideoScreen({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     final GoodVideoController controller = Get.put(GoodVideoController());
 
-    Future<void> launchURL() async {
-         Navigator.push(context, MaterialPageRoute(builder: (context) => VideoPlayWidgets(videoUrl: controller.videoUrl.value,),));
-
-      // if (await canLaunch(controller.videoUrl.value)) {
-      //   await launch(controller.videoUrl.value);
-      // } else {
-      //   throw 'Could not launch ${controller.videoUrl.value}';
-      // }
+    void launchURL() {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => VideoPlayWidgets(
+            videoUrl: controller.videoUrl.value,
+            description: controller.goodLinkList.length > 1 ? controller.goodLinkList[1].description : null,
+          ),
+        ),
+      );
     }
 
     return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FA),
       appBar: CommonAppBar(
         toolbarHeight: 60,
       ),
       body: Obx(() {
-
         if (controller.goodLinkList.isEmpty || controller.goodLinkList.length <= 1) {
-          return Center(child: CupertinoActivityIndicator(
-            color: AppColors.PrimaryColor,
-            radius: 24,
-          ));
+          return const Center(
+            child: CupertinoActivityIndicator(
+              color: AppColors.PrimaryColor,
+              radius: 20,
+            ),
+          );
         }
+
         if (controller.goodLinkList.length > 1) {
           controller.setVideo(
             controller.goodLinkList[1].url ?? "",
             controller.goodLinkList[1].description ?? "",
           );
         }
-        return SingleChildScrollView(
-          child: Column(
-            children: [
 
-            GestureDetector(
-            onTap: launchURL,
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Obx(() => Card(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12), // Rounded corners for the card
-                ),
-                elevation: 4,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(12), // Curved top left corner
-                    topRight: Radius.circular(12), // Curved top right corner
-                   bottomRight: Radius.circular(12),
-                    bottomLeft: Radius.circular(12)
-                  ),
-                  child: Stack(
-                    alignment: Alignment.bottomCenter,
-                    children: [
-                      Image.network(
-                        controller.thumbnailUrl,
-                        width: double.infinity,
-                        height: 200, // Adjust image height as needed
-                        fit: BoxFit.cover,
-                      ),
-                      Positioned(
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-                          decoration: BoxDecoration(
-                            color: Colors.black, // Semi-transparent background
-                            borderRadius: BorderRadius.only(
-                              bottomLeft: Radius.circular(12), // Curved bottom left
-                              bottomRight: Radius.circular(12), // Curved bottom right
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              CircleAvatar(
-                                radius: 20,
-                                backgroundColor: Colors.grey,
-                                backgroundImage: NetworkImage(controller.thumbnailUrl),
-                              ),
-                              SizedBox(width: 10),
-                              Expanded(
-                                child: Text(
-                                  controller.goodLinkList[1].description ?? "",
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white,
-                                  ),
-                                  textAlign: TextAlign.start,
-                                  overflow: TextOverflow.ellipsis, // Handle long text gracefully
-                                  maxLines: 1, // Adjust based on text length
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+        return SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Featured Video Card
+              GestureDetector(
+                onTap: launchURL,
+                child: Container(
+                  margin: const EdgeInsets.only(bottom: 20),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.06),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
                       ),
                     ],
                   ),
-                ),
-              )),
-            ),
-          ),
-
-
-        ListView.builder(
-        shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemCount: controller.items.length,
-          itemBuilder: (context, index) {
-            final item = controller.items[index];
-
-            return Container(
-              margin: EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Colors.grey[200],
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(12), // Rounded corners for the whole card
-                child: Stack(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(12),
-                        topRight: Radius.circular(12),
-                      ),
-                      child: Image.asset(
-                        item.image ?? "",
-                        height: 180,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    Positioned(
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.only(
-                          bottomLeft: Radius.circular(12), // Curved bottom-left corner
-                          bottomRight: Radius.circular(12), // Curved bottom-right corner
-                        ),
-                        child: Container(
-                          padding: EdgeInsets.all(8), // Adjust the padding here if necessary
-                          color: Colors.black.withOpacity(0.5), // Semi-transparent black background
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                item.title ?? "",
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                overflow: TextOverflow.ellipsis, // Handle long titles
-                                maxLines: 1, // Ensure it doesn't overflow
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Thumbnail with Play Button Badge
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Image.network(
+                              controller.thumbnailUrl,
+                              width: double.infinity,
+                              height: 200,
+                              fit: BoxFit.cover,
+                            ),
+                            Container(
+                              width: double.infinity,
+                              height: 200,
+                              color: Colors.black.withOpacity(0.2),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.9),
+                                shape: BoxShape.circle,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.2),
+                                    blurRadius: 10,
+                                  ),
+                                ],
                               ),
-                              SizedBox(height: 4),
+                              child: const Icon(
+                                Icons.play_arrow_rounded,
+                                color: AppColors.PrimaryColor,
+                                size: 36,
+                              ),
+                            ),
+                          ],
+                        ),
 
-                         ReadMoreText(
-                         "${item.description ?? ""}",
-                           style: TextStyle(color: Colors.white,fontSize: 14),
-                   trimMode: TrimMode.Line,
-                  trimLines: 1,
-             colorClickableText: AppColors.PrimaryColor,
-             trimCollapsedText: 'Show more',
-             lessStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.bold,color: AppColors.PrimaryColor),
-            trimExpandedText: ' Show less',
-            moreStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.bold,color: AppColors.PrimaryColor),
-            ),
+                        // Title Bar
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Row(
+                            children: [
+                              CircleAvatar(
+                                radius: 18,
+                                backgroundColor: AppColors.PrimaryColor.withOpacity(0.1),
+                                backgroundImage: NetworkImage(controller.thumbnailUrl),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  controller.goodLinkList[1].description ?? "",
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w800,
+                                    color: const Color(0xFF2D3748),
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 2,
+                                ),
+                              ),
                             ],
                           ),
                         ),
-                      ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
-            );
-          },
-        )
 
+              // Section Header
+              Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 12),
+                child: Text(
+                  "Key Life Insights",
+                  style: GoogleFonts.nunito(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF2D3748),
+                  ),
+                ),
+              ),
 
+              // Issues / Insights Cards List
+              ListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: controller.items.length,
+                itemBuilder: (context, index) {
+                  final item = controller.items[index];
 
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.04),
+                          blurRadius: 10,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                      border: Border.all(color: Colors.grey.shade200),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Cover Image
+                          Image.asset(
+                            item.image ?? "",
+                            height: 180,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
 
+                          // Card Body
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item.title ?? "",
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w800,
+                                    color: const Color(0xFF2D3748),
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                ),
+                                const SizedBox(height: 6),
 
+                                ReadMoreText(
+                                  item.description ?? "",
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: const Color(0xFF718096),
+                                    height: 1.4,
+                                  ),
+                                  trimMode: TrimMode.Line,
+                                  trimLines: 2,
+                                  colorClickableText: AppColors.PrimaryColor,
+                                  trimCollapsedText: ' Show more',
+                                  lessStyle: GoogleFonts.nunito(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.PrimaryColor,
+                                  ),
+                                  trimExpandedText: '  Show less',
+                                  moreStyle: GoogleFonts.nunito(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.PrimaryColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         );

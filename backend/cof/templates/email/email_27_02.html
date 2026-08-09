@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <style>
+      .button1 {
+        background-color: #407BFF;
+        /* Green */
+        border: none;
+        color: white;
+        padding: 15px 32px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 14px;
+        border-radius: 6px;
+        font-family: Arial, sans-serif;
+        transition-duration: 0.4s;
+        margin-right: 6px;
+      }
+
+      .button2 {
+        background-color: white;
+        /* Green */
+        padding: 13.5px 32px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 14px;
+        border-radius: 6px;
+        border: 1px solid #407BFF;
+        font-family: Arial, sans-serif;
+        color: #407BFF;
+        transition-duration: 0.4s;
+      }
+
+      .button2:hover {
+        background-color: #407BFF;
+        color: white;
+
+      }
+
+      .button1:hover {
+        background-color: #5489FF;
+      }
+
+      .divclass {
+        display: flex;
+        justify-content: center;
+        margin: auto;
+      }
+
+      .bodytext {
+        font-family: Arial, sans-serif;
+
+      }
+
+    </style>
+  </head>
+
+  <body>
+    <p class='bodytext'>
+      Hello,
+    </p>
+    <p class='bodytext'>
+      There may have been updates for the concerns that you mentioned a few days ago. Please use the link given below to login and view them.
+    </p><br>
+    {% with app = app.test_request_context() %}
+    <div class='divclass'>
+      <a href="{{url_for('auth.login', _external = True)}}" class="button1">Login</a>
+    </div>
+    {% endwith %}
+  </body>
+
+</html>

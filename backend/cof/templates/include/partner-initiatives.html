@@ -1,0 +1,259 @@
+{# Money Choice, KFN (kfn.one), Wellness Pulse — Google-inspired palette for clearer UX. #}
+<style>
+	/* Google brand hues: blue #4285F4, red #EA4335, yellow #FBBC04, green #34A853 */
+	.partner-init-wrap {
+		background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 50%);
+		border-bottom: 1px solid rgba(32, 33, 36, 0.08);
+	}
+	.partner-init-wrap .partner-init-heading-bar {
+		height: 4px;
+		width: min(280px, 70%);
+		margin: 0 auto 1rem;
+		border-radius: 4px;
+		background: linear-gradient(
+			90deg,
+			#4285f4 0%,
+			#4285f4 25%,
+			#ea4335 25%,
+			#ea4335 50%,
+			#fbbc04 50%,
+			#fbbc04 75%,
+			#34a853 75%,
+			#34a853 100%
+		);
+	}
+	.partner-init-card {
+		display: block;
+		height: 100%;
+		border-radius: 16px;
+		border: 1px solid rgba(32, 33, 36, 0.1);
+		text-decoration: none !important;
+		color: inherit;
+		position: relative;
+		overflow: hidden;
+		box-shadow: 0 1px 3px rgba(60, 64, 67, 0.12), 0 4px 12px rgba(60, 64, 67, 0.08);
+		transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+		padding: 0;
+	}
+	.partner-init-card:hover,
+	.partner-init-card:focus-visible {
+		transform: translateY(-5px);
+		color: inherit;
+	}
+	.partner-init-card:focus-visible {
+		outline: 3px solid #4285f4;
+		outline-offset: 3px;
+	}
+	.partner-init-card__stripe {
+		display: block;
+		height: 5px;
+		width: 100%;
+		background: linear-gradient(
+			90deg,
+			#4285f4 0%,
+			#4285f4 25%,
+			#ea4335 25%,
+			#ea4335 50%,
+			#fbbc04 50%,
+			#fbbc04 75%,
+			#34a853 75%,
+			#34a853 100%
+		);
+	}
+	.partner-init-card__inner {
+		padding: 1.25rem 1.35rem 1.35rem;
+	}
+	.partner-init-card--money {
+		background: linear-gradient(160deg, #e8f0fe 0%, #ffffff 55%, #fafcff 100%);
+		border-color: rgba(66, 133, 244, 0.35);
+	}
+	.partner-init-card--money:hover,
+	.partner-init-card--money:focus-visible {
+		box-shadow: 0 2px 6px rgba(66, 133, 244, 0.2), 0 12px 28px rgba(66, 133, 244, 0.18);
+		border-color: rgba(66, 133, 244, 0.55);
+	}
+	.partner-init-card--kfn {
+		background: linear-gradient(160deg, #e6f4ea 0%, #ffffff 55%, #fbfefc 100%);
+		border-color: rgba(52, 168, 83, 0.35);
+	}
+	.partner-init-card--kfn:hover,
+	.partner-init-card--kfn:focus-visible {
+		box-shadow: 0 2px 6px rgba(52, 168, 83, 0.2), 0 12px 28px rgba(52, 168, 83, 0.16);
+		border-color: rgba(52, 168, 83, 0.55);
+	}
+	.partner-init-card--kfn:focus-visible {
+		outline-color: #34a853;
+	}
+	.partner-init-card--wpulse {
+		background: linear-gradient(160deg, #e8eaf6 0%, #ffffff 55%, #fafbff 100%);
+		border-color: rgba(57, 73, 171, 0.35);
+	}
+	.partner-init-card--wpulse:hover,
+	.partner-init-card--wpulse:focus-visible {
+		box-shadow: 0 2px 6px rgba(57, 73, 171, 0.2), 0 12px 28px rgba(57, 73, 171, 0.14);
+		border-color: rgba(57, 73, 171, 0.55);
+	}
+	.partner-init-card--wpulse:focus-visible {
+		outline-color: #3949ab;
+	}
+	.partner-init-eyebrow {
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		margin-bottom: 0.4rem;
+	}
+	.partner-init-card--money .partner-init-eyebrow {
+		color: #1967d2;
+	}
+	.partner-init-card--kfn .partner-init-eyebrow {
+		color: #137333;
+	}
+	.partner-init-card--wpulse .partner-init-eyebrow {
+		color: #303f9f;
+	}
+	.partner-init-title {
+		font-size: 1.35rem;
+		font-weight: 700;
+		margin-bottom: 0.55rem;
+		color: #202124;
+		letter-spacing: -0.02em;
+	}
+	.partner-init-body {
+		font-size: 0.95rem;
+		line-height: 1.55;
+		color: #3c4043;
+		margin-bottom: 0;
+	}
+	.partner-init-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		margin-top: 1.1rem;
+		padding: 0.5rem 1.1rem;
+		border-radius: 999px;
+		font-weight: 600;
+		font-size: 0.875rem;
+		transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+	}
+	.partner-init-card--money .partner-init-pill {
+		background: #4285f4;
+		color: #fff;
+		box-shadow: 0 1px 2px rgba(60, 64, 67, 0.2);
+	}
+	.partner-init-card--money:hover .partner-init-pill,
+	.partner-init-card--money:focus-visible .partner-init-pill {
+		background: #1967d2;
+		box-shadow: 0 2px 8px rgba(66, 133, 244, 0.45);
+	}
+	.partner-init-card--kfn .partner-init-pill {
+		background: #34a853;
+		color: #fff;
+		box-shadow: 0 1px 2px rgba(60, 64, 67, 0.2);
+	}
+	.partner-init-card--kfn:hover .partner-init-pill,
+	.partner-init-card--kfn:focus-visible .partner-init-pill {
+		background: #188038;
+		box-shadow: 0 2px 8px rgba(52, 168, 83, 0.42);
+	}
+	.partner-init-card--wpulse .partner-init-pill {
+		background: #5c6bc0;
+		color: #fff;
+		box-shadow: 0 1px 2px rgba(60, 64, 67, 0.2);
+	}
+	.partner-init-card--wpulse:hover .partner-init-pill,
+	.partner-init-card--wpulse:focus-visible .partner-init-pill {
+		background: #3949ab;
+		box-shadow: 0 2px 8px rgba(57, 73, 171, 0.42);
+	}
+</style>
+<section
+	class="untree_co-section py-4 partner-init-wrap home-scroll-section"
+	id="our-initiatives"
+	data-home-section="Initiatives"
+	aria-labelledby="our-initiatives-title"
+>
+	<div class="container">
+		<div class="row justify-content-center mb-3">
+			<div class="col-lg-10 text-center" data-aos="fade-up">
+				<div class="partner-init-heading-bar" aria-hidden="true"></div>
+				<h2 id="our-initiatives-title" class="heading h4 mb-2">
+					Our initiatives to help you improve your life
+				</h2>
+				<p class="text-muted mb-0 small">
+					Sister programs from the same nonprofit as MakeChoice. Each link opens in a new tab when you are ready to explore.
+				</p>
+			</div>
+		</div>
+		<div class="row g-4 justify-content-center">
+			<div class="col-md-6 col-lg-4" id="money-choice" data-aos="fade-up" data-aos-delay="50">
+				<a
+					class="partner-init-card partner-init-card--money"
+					href="https://moneychoice.us/"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Money Choice — help with money and market choices, opens in a new tab"
+				>
+					<span class="partner-init-card__stripe" aria-hidden="true"></span>
+					<div class="partner-init-card__inner">
+						<div class="partner-init-eyebrow">Money &amp; choices</div>
+						<div class="partner-init-title">Money Choice</div>
+						<p class="partner-init-body">
+							Helping you make the best money choices for your future.
+						</p>
+						<span class="partner-init-pill">
+							Visit Money Choice <span aria-hidden="true">→</span>
+						</span>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-4" id="kfn" data-aos="fade-up" data-aos-delay="100">
+				<a
+					class="partner-init-card partner-init-card--kfn"
+					href="https://kfn.one/"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="KFN — stay informed on how the future is shaping up, opens in a new tab"
+				>
+					<span class="partner-init-card__stripe" aria-hidden="true"></span>
+					<div class="partner-init-card__inner">
+						<div class="partner-init-eyebrow">The road ahead</div>
+						<div class="partner-init-title">KFN — Key Future Network</div>
+						<p class="partner-init-body">
+							Take a look at what's happening in the future.
+						</p>
+						<span class="partner-init-pill">
+							Visit KFN <span aria-hidden="true">→</span>
+						</span>
+					</div>
+				</a>
+			</div>
+			<div
+				class="col-md-6 col-lg-4 offset-md-3 offset-lg-0"
+				id="wellness-pulse"
+				data-aos="fade-up"
+				data-aos-delay="150"
+			>
+				<a
+					class="partner-init-card partner-init-card--wpulse"
+					href="https://wpulse.org/"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Wellness Pulse — anonymous feedback on what others think about you, opens in a new tab"
+				>
+					<span class="partner-init-card__stripe" aria-hidden="true"></span>
+					<div class="partner-init-card__inner">
+						<div class="partner-init-eyebrow">Anonymous feedback</div>
+						<div class="partner-init-title">Wellness Pulse</div>
+						<p class="partner-init-body">
+							Use it to ask anyone anonymously what other people think about you.
+						</p>
+						<span class="partner-init-pill">
+							Visit Wellness Pulse <span aria-hidden="true">→</span>
+						</span>
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>

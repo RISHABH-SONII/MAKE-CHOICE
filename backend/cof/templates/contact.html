@@ -1,0 +1,180 @@
+<!DOCTYPE HTML>
+<html>
+{% include 'include/head.html' %}
+<body>
+<style media="screen">
+	.animate-box a h3{
+		font-weight: bolder;
+		color: crimson;
+	}
+	.animate-box a span{
+		font-weight: bolder;
+		    color: papayawhip;
+	}
+	.bs-wizard-step .bs-wizard-stepnum h4{
+		color:darkorange;
+	}
+	@media screen and (max-width: 768px){
+		.log{
+			float:right;
+			right:30px;
+			width: unset;
+		}
+	}
+	.active{
+		color: #EA9215;
+	}
+	input, textarea{
+		color: black !important;
+		font-weight: bold !important;
+	}
+	</style>
+
+	<div class="fh5co-loader"></div>
+
+	<div id="page">
+
+		{% include 'include/header.html' %}
+		<header id="fh5co-header" class="fh5co-cover" role="banner" style="background-image:url({{ url_for('static', filename ='images/img_bg_1.jpg') }});" data-stellar-background-ratio="0.5">
+			<div class="overlay"></div>
+			<div class="container">
+				<div class="row">
+					<div class="col-md-8 col-md-offset-2 text-center">
+						<div class="display-t">
+							<div class="display-tc animate-box" data-animate-effect="fadeIn">
+								<h1 style="font-weight:bold;color: #EA9215;"> <img src="{{ url_for('static', filename ='images/banner-7.png')}}" style="width:80%;" alt="Changing Our Futures">
+									<br> <small style="color: #EA9215;font-weight:bolder;">Contact</small> </h1>
+								<h2>“Changing our Futures” mission is to share the principle's which help people make the “right choice“ when confronted with real-life issues. </h2>
+								<p><button class="btn btn-primary btn-lg btn-learn" onclick="go_send();">Give us a Message</button>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+
+	<div id="fh5co-contact"   class="fh5co-bg-section" >
+		<div class="container">
+			<div class="row">
+				<div class="col-md-5 col-md-push-1 animate-box">
+
+					<div class="fh5co-contact-info">
+						<h3>Contact Information</h3>
+						<ul>
+							<li class="address">32108 Alvarado Blvd #331, Union City, CA 94587</li>
+							<li class="phone"><a href="tel:+19256218636">(925) 621-8636</a></li>
+							<li class="email"><a href="mailto:admin@makechoice.org">admin@makechoice.org</a></li>
+							<li class="url"><a class="menu_redirect" id="link_" target="_blank">http://www.makechoice.org</a></li>
+						</ul>
+					</div>
+
+				</div>
+				<div class="col-md-6 animate-box">
+					<h3>Get In Touch</h3>
+					<form id="mail" autocomplete="off" method="post">
+						<div class="row form-group">
+							<div class="col-md-12">
+								<!-- <label for="fname">First Name</label> -->
+								<input type="text" id="name" name="name" class="form-control" placeholder="Your fullname">
+							</div>
+						</div>
+
+						<div class="row form-group">
+							<div class="col-md-12">
+								<!-- <label for="email">Email</label> -->
+								<input type="email" id="email" name="mail" class="form-control" placeholder="Your email address">
+							</div>
+						</div>
+
+						<div class="row form-group">
+							<div class="col-md-12">
+								<!-- <label for="subject">Subject</label> -->
+								<input type="text" id="subject" name="subject" class="form-control" placeholder="Your subject of this message">
+							</div>
+						</div>
+
+						<div class="row form-group">
+							<div class="col-md-12">
+								<!-- <label for="message">Message</label> -->
+								<textarea name="message" id="message" name="message" cols="30" rows="10" class="form-control" placeholder="Say something about us"></textarea>
+							</div>
+						</div>
+						<div class="form-group">
+							<input type="button" value="Send Message" class="btn btn-primary" onclick="send_message()">
+						</div>
+
+					</form>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<div class="fh5co-bg-section" >
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12animate-box">
+
+					<iframe width="100%" height="500" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" id="gmap_canvas" src="https://maps.google.com/maps?width=668&amp;height=400&amp;hl=en&amp;q=32108%20Alvarado%20Blvd%20%23331%20Union%20City%20CA%2094587+()&amp;t=h&amp;z=20&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe> <a href='https://www.add-map.net/'>google map on my website</a> <script type='text/javascript' src='https://embedmaps.com/google-maps-authorization/script.js?id=00baca83df070d88a8118475048c21b455456370'></script>
+
+						<br><br>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	</div>
+
+	{% include 'include/footer.html' %}
+	<script type="text/javascript">
+
+				function go_send(){
+					$('html, body').animate({scrollTop: $('#fh5co-contact').offset().top+70 }, 100,'linear');
+				}
+
+				function send_message()
+				{
+					flg = 1;
+					$('form#mail').find('input,textarea').each(function(){
+						if ( $(this).attr('id') != undefined){
+							if ($(this).val().localeCompare("")==0){
+								$(this).css("border","2px solid red");flg = 0;}
+							else
+								$(this).css("border","2px solid rgba(0, 0, 0, 0.1)");
+						}
+						console.log($(this));
+					});
+
+					if (flg)
+					{
+							load_screen('');
+							$.ajax({
+							 url: window.location.origin+'/send_message',
+							 type: "post",
+							 data: { name : $('form#mail').find('#name').val(), mail : $('form#mail').find('#email').val(), subject : $('form#mail').find('#subject').val(), message : $('form#mail').find('#message').val()},
+							 success: function(response) {
+									 close_load_screen();
+									 my_alert(response);
+									 $('form#mail').find('#subject').val('');
+									 $('form#mail').find('#message').val('');
+							 },
+							 error: function(xhr) {
+								 //Do Something to handle error
+							 }
+						 });
+					}
+					else
+						 my_alert('Invalid Entry');
+				}
+	</script>
+
+			{% if result is defined %}
+				<script type="text/javascript">
+					$('#name').val('{{result[0][0]}}');
+					$('#email').val('{{result[0][1]}}');
+				</script>
+			{% endif %}
+
+	</body>
+</html>

@@ -34,9 +34,9 @@ class CareerController extends GetxController {
       print("${value}");
 
       if (value.response.statusCode == 200) {
-        Bcareers.value = value.data.careers!;
-        name.value = value.data.name!;
-        rank.value = value.data.ranks!;
+        Bcareers.value = value.data.careers ?? [];
+        name.value = value.data.name ?? '';
+        rank.value = value.data.ranks ?? [];
         // bCareer.value = value.careers;
         print("qqqqqqqqqqqqqqq${Bcareers}");
         print("qqqqqqqqqqqqqqq${name}");

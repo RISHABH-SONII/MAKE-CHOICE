@@ -1,0 +1,165 @@
+{% extends 'layout.html' %}
+{% block title %}Email Preferences{% endblock %}
+{% block content %}
+
+<section class="untree_co-hero" style="padding-top: 150px; padding-bottom: 100px;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-lg" style="border-radius: 15px; border: none;">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="fa fa-cog" style="font-size: 64px; color: #407BFF;"></i>
+                            <h2 class="mt-3" style="color: #333;">Email Preferences</h2>
+                            <p style="color: #666;">Control what emails you receive from MakeChoice.org</p>
+                        </div>
+                        
+                        <form method="POST" action="{{ url_for('email_prefs.preferences') }}">
+                            
+                            <!-- Master Control -->
+                            <div class="card mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                                <div class="card-body">
+                                    <div class="custom-control custom-switch" style="padding-left: 3rem;">
+                                        <input type="checkbox" class="custom-control-input" id="receive_all" 
+                                               name="receive_all" {{ 'checked' if can_send_email == 1 }}
+                                               onchange="toggleAll(this)">
+                                        <label class="custom-control-label text-white" for="receive_all" style="font-size: 18px; font-weight: 600;">
+                                            <i class="fa fa-envelope mr-2"></i>
+                                            Receive All Emails
+                                        </label>
+                                        <p class="text-white mb-0 mt-2" style="opacity: 0.9; font-size: 14px;">
+                                            Master switch to enable/disable all emails at once
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Individual Preferences -->
+                            <h5 class="mb-3"><i class="fa fa-list-ul mr-2"></i>Individual Email Types</h5>
+                            
+                            <div class="list-group">
+                                <!-- Forum Answers -->
+                                <div class="list-group-item">
+                                    <div class="custom-control custom-switch">
+                                        <input type="checkbox" class="custom-control-input email-pref" 
+                                               id="receive_forum_answers" name="receive_forum_answers"
+                                               {{ 'checked' if (not preferences or preferences[1]) }}>
+                                        <label class="custom-control-label" for="receive_forum_answers">
+                                            <strong><i class="fa fa-comments text-primary"></i> Forum Answer Notifications</strong>
+                                            <br><small class="text-muted">Get notified when your Choice Rx questions are answered</small>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Test Reminders -->
+                                <div class="list-group-item">
+                                    <div class="custom-control custom-switch">
+                                        <input type="checkbox" class="custom-control-input email-pref" 
+                                               id="receive_test_reminders" name="receive_test_reminders"
+                                               {{ 'checked' if (not preferences or preferences[2]) }}>
+                                        <label class="custom-control-label" for="receive_test_reminders">
+                                            <strong><i class="fa fa-clipboard-check text-success"></i> Personality Test Reminders</strong>
+                                            <br><small class="text-muted">Reminders to retake personality quiz after 30 days</small>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Issue Follow-ups -->
+                                <div class="list-group-item">
+                                    <div class="custom-control custom-switch">
+                                        <input type="checkbox" class="custom-control-input email-pref" 
+                                               id="receive_issue_followups" name="receive_issue_followups"
+                                               {{ 'checked' if (not preferences or preferences[3]) }}>
+                                        <label class="custom-control-label" for="receive_issue_followups">
+                                            <strong><i class="fa fa-redo text-warning"></i> Issue Follow-up Emails</strong>
+                                            <br><small class="text-muted">Check-ins on your personal issues every 15 days</small>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Compatibility -->
+                                <div class="list-group-item">
+                                    <div class="custom-control custom-switch">
+                                        <input type="checkbox" class="custom-control-input email-pref" 
+                                               id="receive_compatibility_invites" name="receive_compatibility_invites"
+                                               {{ 'checked' if (not preferences or preferences[4]) }}>
+                                        <label class="custom-control-label" for="receive_compatibility_invites">
+                                            <strong><i class="fa fa-handshake text-info"></i> Compatibility Invitations</strong>
+                                            <br><small class="text-muted">Invites from friends/family to check compatibility</small>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Team Notifications -->
+                                <div class="list-group-item">
+                                    <div class="custom-control custom-switch">
+                                        <input type="checkbox" class="custom-control-input email-pref" 
+                                               id="receive_team_notifications" name="receive_team_notifications"
+                                               {{ 'checked' if (not preferences or preferences[5]) }}>
+                                        <label class="custom-control-label" for="receive_team_notifications">
+                                            <strong><i class="fa fa-users text-secondary"></i> Team Notifications</strong>
+                                            <br><small class="text-muted">Updates about team joins, approvals, and assignments</small>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Poll Notifications -->
+                                <div class="list-group-item">
+                                    <div class="custom-control custom-switch">
+                                        <input type="checkbox" class="custom-control-input email-pref" 
+                                               id="receive_poll_notifications" name="receive_poll_notifications"
+                                               {{ 'checked' if (not preferences or preferences[6]) }}>
+                                        <label class="custom-control-label" for="receive_poll_notifications">
+                                            <strong><i class="fa fa-trophy text-warning"></i> Poll & Scholarship Notifications</strong>
+                                            <br><small class="text-muted">Winner announcements and poll updates</small>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Note about critical emails -->
+                            <div class="alert alert-info mt-4">
+                                <i class="fa fa-info-circle"></i>
+                                <strong>Note:</strong> You will always receive critical account emails (password resets, account verification) regardless of these settings.
+                            </div>
+                            
+                            <!-- Save Button -->
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg" style="min-width: 200px;">
+                                    <i class="fa fa-save"></i> Save Preferences
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <!-- Contact Support -->
+                        <div class="text-center mt-4">
+                            <p style="color: #999; font-size: 13px;">
+                                Having issues? <a href="{{ url_for('home.contact') }}">Contact Support</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function toggleAll(checkbox) {
+    const emailPrefs = document.querySelectorAll('.email-pref');
+    emailPrefs.forEach(pref => {
+        pref.checked = checkbox.checked;
+    });
+}
+
+// Update master switch if any individual pref changes
+document.querySelectorAll('.email-pref').forEach(pref => {
+    pref.addEventListener('change', function() {
+        const allChecked = Array.from(document.querySelectorAll('.email-pref')).every(p => p.checked);
+        document.getElementById('receive_all').checked = allChecked;
+    });
+});
+</script>
+
+{% endblock %}
+

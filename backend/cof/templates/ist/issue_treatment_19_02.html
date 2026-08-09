@@ -1,0 +1,179 @@
+{% extends 'ist/layout.html' %} {% block title
+%}{{issue_treatment.issue.name}}{% endblock %} {% block style %}
+<style>
+	.treatment {
+		min-height: 150px;
+		height: 100%;
+	}
+	.treatmentsubmit {
+		min-height: 150px;
+		height: 100%;
+		cursor: pointer;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		background-color: var(--success);
+		color: var(--white);
+		transition: 0.3s ease-in-out;
+	}
+	.treatmentsubmit.active {
+		opacity: 0.6;
+	}
+	.treatmentsubmit:hover {
+		opacity: 0.6;
+	}
+</style>
+{% endblock %} {% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row" style="padding-bottom: 1px;">
+			<div class="col-12">
+				<center><h1  style="background: #c5e0e0;border-radius: 10px; padding-left: 10px;">Issue: {{issue_treatment.issue.name}}</h1></center>
+				<p>{{issue_treatment.issue.detail}}</p><br>
+				<div class="row mb-2 ml-2" style="align-content: center;">
+					
+					<h2 style= "align-content: center;">Verified Treatments</h2>
+				</div>
+				<div class="row mb-4">
+					{% if not verified %}
+					<div class="row ml-3">
+						<h4 class="text-danger mb-3 ml-2">No verified treatments found</h4><br>
+					</div>
+					{% else %}	
+						{% for k2, v2 in verified.items() %}
+								
+								<div class="col-lg-4 col-md-3 mb-4">
+									<div class="rounded border shadow p-3 treatment big">
+										<h4 class="text-success mb-3">{{k2}}</h4>
+										<p>{{v2}}</p>
+									</div>
+								</div>
+							
+						{% endfor %}
+					{% endif %}	
+				</div>
+
+				<h2 class="row mb-2 ml-2" style= "align-content: center; padding: 0px;">Generic Treatments</h2>
+				
+				<div class="row mb-4" style="padding: 20px;">
+					{% if not generic %}
+					<div class="row ml-3">					
+						<h4 class="text-danger mb-2 ml-2" >No generic treatments found</h4>
+					</div>
+					{% else %}
+						{% for k1, v1 in generic.items() %}
+							<div class="col-lg-4 col-md-3 mb-4">
+								<div class="rounded border shadow p-3 treatment big">
+									<h4 class="text-success mb-3">{{k1}}</h4>
+									<p>{{v1}}</p>
+								</div>
+							</div>							
+						{% endfor %}
+					{% endif %}	
+					</div>
+					
+				</div>
+				
+			</div>
+			<div class="text-center">
+				<a href="{{url_for('forum.new_post')}}" class="btn btn-primary ml-3"
+					>Get help from others</a
+				>
+				{% if not issue_treatment.is_solved %}
+				<button
+					class="btn btn-outline-primary"
+					data-toggle="modal"
+					data-target="#treatments-dialog"
+					id="treatment-feedback-button"
+				>Have solved your issue?</button>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</section>
+{% if not issue_treatment.is_solved %}
+<!-- Modal -->
+<div
+	class="modal fade"
+	id="treatments-dialog"
+	tabindex="-1"
+	role="dialog"
+	aria-labelledby="AvatarLabel"
+	aria-hidden="true"
+>
+	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header text-center">
+				<div class="col-11">
+					<h4 class="modal-title font-weight-bold py-2">
+						Which treatment helped you solve {{issue_treatment.issue.name}}?
+					</h4>
+				</div>
+				<div class="col-1">
+					<button
+						type="button"
+						class="close"
+						data-dismiss="modal"
+						aria-label="Close"
+					>
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+			</div>
+			<div class="modal-body avatar-body">
+				
+				<div class="row mb-3">
+					{% for treatment in issue_treatment.issue.treatments %}
+					<div class="col-lg-3 col-md-4">
+						<div class="border p-3 treatmentsubmit" data-id="{{treatment.treatment.id}}">
+							<h5>{{treatment.treatment.name}}</h5>
+						</div>
+					</div>
+					{% endfor %}
+				</div>
+				<div class="row">
+					<div class="col-12 text-center">
+						<button
+							class="btn btn-secondary"
+							data-dismiss="modal"
+							aria-label="Close"
+						>
+							I haven't solve my issue yet
+						</button>
+
+						<button
+							id="tsubmit"
+							class="btn btn-warning text-center col-12"	
+						>
+							Submit
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endif %} {% endblock %} {% block script %} {{super()}} {% if feedback %}
+<script>
+	$('#treatment-feedback-button').click();
+</script>
+{% endif %} {% if not issue_treatment.is_solved %}
+<script>
+	document.querySelectorAll(".treatmentsubmit").forEach((treatmentsubmit) => {
+		treatmentsubmit.addEventListener("click", (e) => {
+			treatmentsubmit.classList.toggle('active');
+		});
+	});
+	
+	document.querySelector("#tsubmit").addEventListener("click", (e) => {
+		let alltreatments = document.querySelectorAll('.treatmentsubmit.active');
+		let submitForm = $(`<form action="{{url_for('ist.solve_issue', issue_id=issue_treatment.issue_id)}}" method="POST"></form>`)
+		alltreatments.forEach(treatmentsubmit => {
+			submitForm.append(`<input name='alltreatments' type='text' value='${treatmentsubmit.getAttribute('data-id')}' />`)
+		})
+		console.log(alltreatments)
+		$('body').append(submitForm);
+		submitForm.submit()
+	})
+</script>
+{% endif %} {% endblock %}

@@ -1,0 +1,307 @@
+{% extends 'ist/layout.html' %} {% block title %}Your Issue Treatment
+Dashboard{% endblock %} {% block main %}
+<style>
+
+	tbody tr:hover{
+		
+		background-color: #ff980070;
+	}
+
+	a:hover{
+		text-decoration: underline;
+		font-size:medium;
+	}
+
+	td{
+		border: 1px solid #f8cc92;
+		border-radius: 5px;	
+	}
+
+</style>
+
+<style>
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.btn_click1 {
+	background: url(https://uploads-ssl.webflow.com/621b252a92e1097327f87039/6223860926cf7e783f090721_5929157_connection_network_people_sharing_social_icon.svg) no-repeat;
+    background-size: contain;
+    cursor: pointer;
+    display: inline-block;
+    height: 100px;
+    width: 100px;
+  border: solid black 4px;
+  border-radius: 6px;
+}
+.btn_click1:hover{
+  background-color: yellow;
+  transition: 0.4s ease-in-out;
+}
+.btn_click2 {
+	background: url(https://uploads-ssl.webflow.com/621b252a92e1097327f87039/62238609508be03e7acb0636_6387546_coronavirus_group_people_transmission_virus_icon.svg) no-repeat;
+    background-size: contain;
+    cursor: pointer;
+    display: inline-block;
+    height: 100px;
+    width: 100px;
+  border: solid black 4px;
+  border-radius: 6px;
+}
+.btn_click2:hover{
+  background-color: yellow;
+  transition: 0.4s ease-in-out;
+}
+.btn_click3 {
+	background: url(https://uploads-ssl.webflow.com/621b252a92e1097327f87039/62236dd094125f280503be39_5875841_bacteria_diagnose_lab_researcher_scientist_icon.svg) no-repeat;
+    background-size: contain;
+    cursor: pointer;
+    display: inline-block;
+    height: 100px;
+    width: 100px;
+  border: solid black 4px;
+  border-radius: 6px;
+}
+.btn_click3:hover{
+  background-color: yellow;
+  transition: 0.4s ease-in-out;
+}
+</style>
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center mb-4">
+				<h1 style="font-family: system-ui;">Your concerns</h1>
+			</div>
+			<div class="col-12 text-center mb-4">
+				<button
+					data-toggle="modal"
+					data-target="#issue-options"
+					class="btn btn-primary"
+					style="border-radius: 5px"
+				>
+					Have a new concern?
+				</button>
+			</div>
+			<div class="col-md-8 offset-md-2" style=" background: #f7efef54; padding-top: 20px;  padding-bottom: 20px;  padding-left: 20px;  padding-right: 20px; border-radius: 8px; box-shadow: 2px 2px 15px #80808082;">
+				<div class="table-responsive">
+					<table class="table table-bordered" style="border-collapse: separate;border-spacing: 2px 7px;">
+						<thead class="thead table-primary">
+							<tr>
+								<!--<th>S.no</th> -->
+								<th>Issue</th>
+								
+								<th>Status</th>
+							</tr>
+						</thead>
+						<tbody style="background-color: antiquewhite;">
+								
+							{% for issue in current_user.issues %}
+							<script>
+								
+							</script>
+							<tr>
+								<!--<td>{{loop.index}}</td> -->
+								<td>
+									<a
+										id="link-{{issue.issue_id}}"			
+										href="{{url_for('ist.display_issue_treatment', issue_id=issue.issue_id)}}"
+										>{{issue.issue.name}}</a
+									>
+								</td>
+								
+								{% if issue.is_solved %}
+								<td style="display: flex;justify-content: space-between;align-items: center;">
+									<div>Solved</div>
+									<div>
+										<label class="switch">
+  										<input id="check-{{issue.issue_id}}" type="checkbox">
+  										<span class="slider round"></span>
+										</label>
+									</div>
+								</td>
+								{% else %}
+								<td style="display: flex;justify-content: space-between;align-items: center;">
+									<div>Unsolved</div>
+									<div>
+										<label class="switch">
+  										<input id="check-{{issue.issue_id}}" type="checkbox">
+  										<span class="slider round"></span>
+										</label>
+									</div>	
+								</td>
+								{% endif %}
+<script>
+
+if("{{ issue.is_solved }}" === "True"){
+	let input = document.querySelector("#check-{{issue.issue_id}}");
+	input.setAttribute("checked", true);
+}
+
+if("{{ issue.is_solved }}" === "False"){
+	let input = document.querySelector("#check-{{issue.issue_id}}");
+	input.setAttribute("checked", true);
+	input.removeAttribute("checked", true);
+}
+
+document.querySelector("#check-{{issue.issue_id}}").addEventListener("click", function(){
+	if("{{ issue.is_solved }}" === "True"){
+		let input = document.querySelector("#check-{{issue.issue_id}}");
+		input.setAttribute("checked", false);
+		$("body").append(
+			`<form action='{{url_for('ist.unsolve_issue', issue_id=issue.issue_id)}}' method='POST'></form>`
+		);
+		$("form").submit();
+				
+	}else if("{{ issue.is_solved }}" === "False") {
+		let input = document.querySelector("#check-{{issue.issue_id}}");
+		input.removeAttribute("checked", true);
+		location.href="{{url_for('ist.display_issue_treatment', issue_id=issue.issue_id)}}";
+		input.removeAttribute("checked", true);
+	}
+});
+
+</script>									
+								</td>
+							</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- Modal -->
+<div
+	class="modal fade"
+	id="issue-options"
+	tabindex="-1"
+	role="dialog"
+	aria-labelledby="AvatarLabel"
+	aria-hidden="true"
+>
+	<div class="modal-dialog modal-dialog-centered modal-md" role="document">
+		<div class="modal-content">
+
+			<div class="modal-body avatar-body">
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="row mb-3">
+							<div class="col-12 text-center mb-2 mt-3">
+								<a
+									href="{{url_for('ist.add_issue', cat='me2')}}"
+									class="btn_click1 w-20 h-20"
+									></a>
+									<p  id="similar_concerns" style="font-family: Arial, Helvetica, sans-serif;">Concerns people "similar to you" have</p>
+							</div>
+							
+							<div class="col-12 text-center mb-2">
+								<a
+									href="{{url_for('ist.add_issue', cat='all2')}}"
+									class="btn_click2 w-20 h-20"
+										
+									></a>
+									<p style="font-family: Arial, Helvetica, sans-serif;">General concerns</p>
+							</div>
+							<div class="col-12 text-center mb-2">
+								<a
+									href="{{url_for('ist.guess_issue')}}"
+									class="btn_click3 w-20 h-20"
+									
+									></a>
+									<p style="font-family: Arial, Helvetica, sans-serif;">Diagnose issue</p>
+									<small><i style="font-family: Arial, Helvetica, sans-serif;">(System would ask you a few questions to identify)</i></small>
+								
+							</div>
+						</div>
+						
+						<div class="text-center justify-content-center">
+							<button class="btn btn-warning btn-sm" data-dismiss="modal" aria-label="Close">Close</button>
+						</div>
+					
+				</div>
+			</div>
+		</div>
+	</div>
+<script>
+
+/*function toggle(e) {
+	let issue = e.getAttribute('iss');
+	console.log(issue);
+	$("body").append(
+		`<form action='{{url_for('ist.unsolve_issue', issue_id=issue)}}' method='POST'></form>`
+	);
+	$("form").submit();	
+
+}*/
+
+</script>
+</div>
+{% endblock %} {% block script %} {% if request.args.get('has_issue') %}
+<script>
+	document.querySelector('button[data-toggle="modal"]').click();
+
+	function show_text(){
+		let similar_concerns = document.getElementById("#similar_concerns");
+		similar_concerns.classList.remove("d-none");
+	}
+</script>
+{% endif %} 
+{% endblock %}

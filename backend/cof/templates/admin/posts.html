@@ -1,0 +1,109 @@
+{% extends 'admin/layout.html' %} {% block title %}Post Manager{% endblock %} {%
+block main_title %}<div style="">Post Manager </div>{% endblock %} {% block main %}
+
+<style>
+.table td, .table th {
+    padding: 1rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+}
+
+</style>
+
+
+<!-- modal -->
+<div class="modalPoll modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="exampleModalLongTitle">Are you sure you want to delete the framework</h3>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+	<button id="del" type="button" class="btn btn-secondary" data-dismiss="modal">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="accordion">
+	<div class="table-responsive">
+		<table class="table table-hover">
+			<thead class="thead-dark">
+				<tr>
+					<th>Date</th>
+					<th>Question/Answer</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for post in posts %}
+				<tr data-toggle="collapse" data-target=".post-{{loop.index}}">
+					<td>{{post.date_posted.strftime("%m-%d-%Y")}}</td>
+					<td>{{post.content}}</td>
+					<td>
+						<!-- <a
+							href="{{url_for('admin.delete_post', post_id=post.id)}}"
+							class="btn btn-danger"
+							>Delete</a
+						> -->
+		    <a id = "post-{{post.id}}" type="button" style="" class="" data-toggle="modal" data-target="#exampleModalCenter"><span class="material-icons">delete</span></a>
+			<script>
+
+				document.querySelector("#post-{{post.id}}").addEventListener("click", function() {
+					let delbtn = document.createElement('a');
+					delbtn.setAttribute('href', "{{url_for('admin.delete_post', post_id=post.id)}}");
+					delbtn.setAttribute('class', 'btn btn-danger');
+					delbtn.setAttribute('id', 'del');
+					delbtn.innerText = 'Delete';
+					let ele = document.querySelector('.modal-footer');
+					console.log(ele.childNodes);
+					let del = document.querySelector('#del')
+					ele.removeChild(del);
+					ele.appendChild(delbtn);
+						
+				});
+				
+			</script>
+					</td>
+				</tr>
+                {% set post_index = loop.index %}
+				{% for answer in post.answers %}
+				<tr class="collapse bg-secondary post-{{post_index}}">
+					<td></td>
+					<td class="text-white">{{answer.content}}</td>
+					<td>
+						<!-- <a
+							href="{{url_for('admin.delete_answer', answer_id=answer.id)}}"
+							class="btn btn-danger"
+							>Delete</a
+						> -->
+		    <a id = "answer-{{answer.id}}" type="button" style="background-color: pink;" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">Delete</a>
+			<script>
+
+				document.querySelector("#answer-{{answer.id}}").addEventListener("click", function() {
+					let delbtn = document.createElement('a');
+					delbtn.setAttribute('href', "{{url_for('admin.delete_answer', answer_id=answer.id)}}");
+					delbtn.setAttribute('class', 'btn btn-danger');
+					delbtn.setAttribute('id', 'del');
+					delbtn.innerText = 'Delete';
+					let ele = document.querySelector('.modal-footer');
+					console.log(ele.childNodes);
+					let del = document.querySelector('#del')
+					ele.removeChild(del);
+					ele.appendChild(delbtn);
+						
+				});
+				
+			</script>
+					</td>
+				</tr>
+				{% endfor %} {% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>
+{% endblock %}

@@ -90,7 +90,7 @@ class _RankingChartState extends State<RankingChart> {
                 child: Row(
                   children: [
                     // Job bars
-                    for (int i = 0; i < labels.length - 1; i++)
+                    for (int i = 0; i < labels.length; i++)
                       jobsList.length - 1 >= i
                           ? labels[i].toString().toLowerCase() == jobsList[i].toLowerCase()
                               ? Padding(

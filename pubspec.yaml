@@ -37,22 +37,19 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.6
+  package_info_plus: ^8.0.0
 #  flutter_secure_storage: ^5.0.2
   flutter_youtube_view:
     path: plugins/flutter_youtube_view
   fluttertoast: ^8.2.8
   random_avatar: ^0.0.8
   shared_preferences: ^2.3.3
-  google_fonts: ^6.2.1
+  google_fonts: ^6.3.3
   url_launcher: ^6.3.1
   readmore: ^3.0.0
 
   #api
   get: ^4.6.6
-  retrofit_generator: ^8.1.2
-  flutter_gen_runner: ^5.4.0
-  built_value_generator: ^8.9.1
-  build_runner: ^2.4.13
   retrofit: ^4.4.1
   dio: ^5.6.0
   built_value: ^8.9.2
@@ -64,7 +61,7 @@ dependencies:
   webview_flutter: ^4.10.0
   fl_chart: ^0.69.2
   intl: ^0.20.2
-  flutter_native_splash: any
+  flutter_native_splash: ^2.4.4
   change_app_package_name: ^1.5.0
 #  flutter_secure_storage: ^4.2.1
   flutter_secure_storage: ^9.2.4
@@ -86,6 +83,9 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^4.0.0
   build_runner: ^2.4.13
+  retrofit_generator: ^8.1.2
+  flutter_gen_runner: ^5.4.0
+  built_value_generator: ^8.9.1
   json_serializable: ^6.8.0
   pretty_dio_logger: ^1.4.0
   image_picker: ^1.1.2

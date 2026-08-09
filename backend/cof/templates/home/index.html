@@ -1,0 +1,585 @@
+{% extends 'home/layout.html' %}
+{% block title %}Changing Our Futures — 501(c)(3) Nonprofit{% endblock %}
+{% block meta_description %}Changing Our Futures (MakeChoice.org) is a 501(c)(3) tax-exempt nonprofit (EIN 47-1878490) serving communities through mentorship, education, and food security since 2014.{% endblock %}
+{% block meta_keywords %}501c3 nonprofit, tax deductible donation, mentorship programs, food bank support, community education, Changing Our Futures, MakeChoice, volunteer, donate{% endblock %}
+{% block og_title %}Changing Our Futures | 501(c)(3) Community Nonprofit{% endblock %}
+{% block og_description %}Mentorship, education, and food banks — strengthening Bay Area communities and beyond since 2014. EIN 47-1878490.{% endblock %}
+{% block twitter_title %}Changing Our Futures | 501(c)(3) Nonprofit{% endblock %}
+{% block twitter_description %}A registered 501(c)(3) helping neighbors through mentorship, education, and food relief. Donations are tax-deductible where allowed by law.{% endblock %}
+
+{% block main %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "Changing Our Futures",
+  "alternateName": "MakeChoice.org",
+  "url": "https://www.makechoice.org",
+  "logo": "https://www.makechoice.org/static/images/main_logo.png",
+  "description": "A 501(c)(3) nonprofit focused on mentorship, education, food security, and community wellbeing.",
+  "nonprofitStatus": "Nonprofit501c3",
+  "taxID": "47-1878490",
+  "foundingDate": "2014",
+  "email": "admin@makechoice.org",
+  "telephone": "+1-925-621-8636",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "32108 Alvarado Blvd #331",
+    "addressLocality": "Union City",
+    "addressRegion": "CA",
+    "postalCode": "94587",
+    "addressCountry": "US"
+  }
+}
+</script>
+
+<style>
+    .np-home {
+        --np-navy: #0f2847;
+        --np-blue: #1a5fb4;
+        --np-teal: #0d9488;
+        --np-warm: #c45c26;
+        --np-text: #1a2332;
+        --np-muted: #5c6b7a;
+        --np-bg: #f6f8fb;
+        --np-border: rgba(15, 40, 71, 0.1);
+        --np-radius: 14px;
+        --np-shadow: 0 2px 16px rgba(15, 40, 71, 0.08);
+        font-family: 'Poppins', system-ui, sans-serif;
+        color: var(--np-text);
+        padding-bottom: 2rem;
+    }
+
+    .np-section { padding: 2.5rem 0; }
+    .np-section--alt { background: var(--np-bg); }
+
+    .np-hero {
+        position: relative;
+        min-height: min(62vh, 520px);
+        display: flex;
+        align-items: center;
+        padding: 5.75rem 0 2.5rem;
+        overflow: hidden;
+    }
+
+    .np-hero__bg { position: absolute; inset: 0; z-index: 0; }
+    .np-hero__bg img { width: 100%; height: 100%; object-fit: cover; }
+    .np-hero__overlay {
+        position: absolute; inset: 0; z-index: 1;
+        background: linear-gradient(105deg, rgba(15, 40, 71, 0.92) 0%, rgba(13, 148, 136, 0.55) 100%);
+    }
+    .np-hero .container { position: relative; z-index: 2; }
+
+    .np-badge {
+        display: inline-block;
+        padding: 0.35rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #fff;
+        margin: 0 0.35rem 0.35rem 0;
+    }
+
+    .np-hero__org {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.02em;
+    }
+
+    .np-hero h1 {
+        font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.12;
+        margin-bottom: 0.85rem;
+        max-width: 22ch;
+    }
+
+    .np-hero__lead {
+        font-size: 1.02rem;
+        color: rgba(255, 255, 255, 0.93);
+        max-width: 34rem;
+        line-height: 1.6;
+        margin-bottom: 1.25rem;
+    }
+
+    .np-hero__actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1rem; }
+
+    .np-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.7rem 1.35rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none !important;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .np-btn:hover { transform: translateY(-1px); }
+
+    .np-btn--primary { background: #fff; color: var(--np-navy) !important; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+    .np-btn--outline { border: 2px solid rgba(255, 255, 255, 0.7); color: #fff !important; }
+    .np-btn--teal { background: var(--np-teal); color: #fff !important; }
+    .np-btn--blue { background: var(--np-blue); color: #fff !important; }
+
+    .np-hero__trust {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .np-hero__trust a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+
+    .np-trust-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem 1.5rem;
+        padding: 0.85rem 1rem;
+        background: #fff;
+        border: 1px solid var(--np-border);
+        border-radius: var(--np-radius);
+        box-shadow: var(--np-shadow);
+        margin-top: -1.5rem;
+        position: relative;
+        z-index: 3;
+        font-size: 0.8rem;
+        color: var(--np-muted);
+    }
+    .np-trust-strip strong { color: var(--np-navy); }
+    .np-trust-strip a { color: var(--np-blue); font-weight: 600; text-decoration: none; }
+    .np-trust-strip a:hover { text-decoration: underline; }
+
+    .np-impact-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        margin-top: 1.25rem;
+        border-radius: var(--np-radius);
+        box-shadow: var(--np-shadow);
+        overflow: hidden;
+        border: 1px solid var(--np-border);
+        background: #fff;
+    }
+    @media (max-width: 767px) { .np-impact-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .np-impact-item {
+        padding: 1rem 0.65rem;
+        text-align: center;
+        border-right: 1px solid var(--np-border);
+    }
+    .np-impact-item:last-child { border-right: none; }
+    .np-impact-item strong { display: block; font-size: 1.2rem; color: var(--np-blue); font-weight: 700; }
+    .np-impact-item span { font-size: 0.68rem; color: var(--np-muted); text-transform: uppercase; font-weight: 600; letter-spacing: 0.03em; }
+
+    .np-section h2 {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--np-navy);
+        margin-bottom: 0.4rem;
+    }
+    .np-section .sub { color: var(--np-muted); font-size: 0.95rem; margin-bottom: 1.35rem; max-width: 40rem; line-height: 1.55; }
+
+    .np-about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        align-items: start;
+    }
+    @media (max-width: 767px) { .np-about-grid { grid-template-columns: 1fr; } }
+
+    .np-about-card {
+        background: #fff;
+        border: 1px solid var(--np-border);
+        border-radius: var(--np-radius);
+        padding: 1.25rem 1.35rem;
+        box-shadow: var(--np-shadow);
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: var(--np-muted);
+    }
+    .np-about-card h3 { font-size: 1rem; color: var(--np-navy); margin-bottom: 0.5rem; font-weight: 700; }
+    .np-about-card ul { margin: 0; padding-left: 1.1rem; }
+    .np-about-card li { margin-bottom: 0.35rem; }
+
+    .np-program-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.1rem;
+    }
+
+    .np-program-card {
+        background: #fff;
+        border-radius: var(--np-radius);
+        border: 1px solid var(--np-border);
+        box-shadow: var(--np-shadow);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+    .np-program-card__img { height: 130px; overflow: hidden; }
+    .np-program-card__img img { width: 100%; height: 100%; object-fit: cover; }
+    .np-program-card__body { padding: 1.1rem 1.15rem 1.2rem; flex: 1; display: flex; flex-direction: column; }
+    .np-program-card__tag {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--np-teal);
+        margin-bottom: 0.35rem;
+    }
+    .np-program-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--np-navy); }
+    .np-program-card p { font-size: 0.88rem; color: var(--np-muted); margin: 0 0 0.75rem; line-height: 1.5; flex: 1; }
+
+    .np-involve-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    .np-involve-card {
+        text-align: center;
+        padding: 1.35rem 1rem;
+        background: #fff;
+        border: 1px solid var(--np-border);
+        border-radius: var(--np-radius);
+        box-shadow: var(--np-shadow);
+    }
+    .np-involve-card__icon {
+        width: 48px; height: 48px;
+        margin: 0 auto 0.75rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e8f0fe, #e6f7f5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+    }
+    .np-involve-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .np-involve-card p { font-size: 0.82rem; color: var(--np-muted); margin-bottom: 0.85rem; line-height: 1.45; }
+
+    .np-leadership-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 1rem;
+        max-width: 720px;
+    }
+    .np-leader {
+        text-align: center;
+        text-decoration: none !important;
+        color: inherit;
+        background: #fff;
+        border: 1px solid var(--np-border);
+        border-radius: var(--np-radius);
+        padding: 1rem 0.75rem;
+        box-shadow: var(--np-shadow);
+        transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .np-leader:hover { border-color: var(--np-blue); transform: translateY(-2px); }
+    .np-leader img {
+        width: 72px; height: 72px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 0.6rem;
+        border: 2px solid #e8f0fe;
+    }
+    .np-leader strong { display: block; font-size: 0.88rem; color: var(--np-navy); }
+    .np-leader span { font-size: 0.75rem; color: var(--np-muted); }
+
+    .np-mission-band {
+        text-align: center;
+        padding: 1.35rem 1.25rem;
+        background: linear-gradient(90deg, #e8f0fe, #e6f7f5);
+        border-radius: var(--np-radius);
+        border: 1px solid rgba(26, 95, 180, 0.12);
+        font-size: 0.98rem;
+        line-height: 1.55;
+        color: var(--np-text);
+    }
+
+    .np-transparency {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.1rem 1.25rem;
+        background: #fff;
+        border: 1px solid var(--np-border);
+        border-radius: var(--np-radius);
+        margin-bottom: 1.25rem;
+        font-size: 0.88rem;
+        color: var(--np-muted);
+    }
+    .np-transparency strong { color: var(--np-navy); display: block; margin-bottom: 0.2rem; }
+
+    .np-cta {
+        background: linear-gradient(135deg, var(--np-navy), var(--np-teal));
+        border-radius: var(--np-radius);
+        padding: 2rem 1.5rem;
+        text-align: center;
+        color: #fff;
+    }
+    .np-cta h2 { color: #fff; font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .np-cta p { color: rgba(255, 255, 255, 0.92); font-size: 0.92rem; margin-bottom: 1.1rem; max-width: 32rem; margin-left: auto; margin-right: auto; line-height: 1.55; }
+    .np-cta .np-btn--primary { margin: 0 0.35rem 0.5rem; }
+    .np-cta .np-btn--outline { margin: 0 0.35rem 0.5rem; }
+    .np-cta__fine { font-size: 0.78rem; opacity: 0.88; margin: 0.75rem 0 0; }
+
+    .np-foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.75rem;
+        justify-content: center;
+        font-size: 0.88rem;
+        color: var(--np-muted);
+        text-align: center;
+        padding-top: 0.25rem;
+    }
+    .np-foot a { color: var(--np-blue); font-weight: 500; }
+
+    .np-quote {
+        margin: 0;
+        padding: 1.15rem 1.35rem;
+        background: #fff;
+        border-left: 4px solid var(--np-teal);
+        border-radius: 0 var(--np-radius) var(--np-radius) 0;
+        font-size: 0.95rem;
+        font-style: italic;
+        box-shadow: var(--np-shadow);
+        line-height: 1.55;
+    }
+</style>
+
+<div class="np-home" id="main-content">
+
+    <section class="np-hero" id="home-section" aria-label="Welcome">
+        <div class="np-hero__bg" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1200&q=80&auto=format"
+                alt="Volunteers supporting community members" loading="eager" width="1200" height="675" />
+        </div>
+        <div class="np-hero__overlay" aria-hidden="true"></div>
+        <div class="container">
+            <p class="np-hero__org">Changing Our Futures · MakeChoice.org</p>
+            <span class="np-badge">501(c)(3) tax-exempt</span>
+            <span class="np-badge">EIN 47-1878490</span>
+            <h1>Community programs rooted in care and accountability.</h1>
+            <p class="np-hero__lead">
+                We are a registered nonprofit helping neighbors through <strong>mentorship</strong>, <strong>education</strong>, and <strong>food security</strong>—so more people can make choices that lead to stable, hopeful futures.
+            </p>
+            <div class="np-hero__actions">
+                <a href="{{ url_for('home.donate') }}" class="np-btn np-btn--primary">Make a tax-deductible gift</a>
+                <a href="{{ url_for('home.contact') }}" class="np-btn np-btn--outline">Partner or volunteer</a>
+            </div>
+            <ul class="np-hero__trust">
+                <li>Founded 2014 · Union City, CA</li>
+                <li><a href="https://www.guidestar.org/profile/47-1878490" target="_blank" rel="noopener noreferrer">View on GuideStar</a></li>
+                <li>Donations tax-deductible where allowed by law</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="np-trust-strip" role="contentinfo" aria-label="Nonprofit credentials">
+            <span><strong>501(c)(3)</strong> · IRS EIN 47-1878490</span>
+            <span><strong>Legal name:</strong> Changing Our Futures</span>
+            <a href="https://www.guidestar.org/profile/47-1878490" target="_blank" rel="noopener noreferrer">GuideStar profile ↗</a>
+        </div>
+
+        <div class="np-impact-grid" aria-label="Organization at a glance">
+            <div class="np-impact-item">
+                <strong>2014</strong>
+                <span>Founded</span>
+            </div>
+            <div class="np-impact-item">
+                <strong>501(c)(3)</strong>
+                <span>Tax-exempt status</span>
+            </div>
+            <div class="np-impact-item">
+                <strong>3</strong>
+                <span>Core programs</span>
+            </div>
+            <div class="np-impact-item">
+                <strong>Bay Area</strong>
+                <span>Home base</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="np-section" id="about" aria-labelledby="np-about-heading">
+        <div class="container">
+            <h2 id="np-about-heading">Who we are</h2>
+            <p class="sub">A community nonprofit with clear governance, public contact information, and programs you can support with confidence.</p>
+            <div class="np-about-grid">
+                <div class="np-about-card">
+                    <h3>Our mission</h3>
+                    <p><strong>My Choice = My Future.</strong> We share principles—hope, love, peace, health, and empathy—so people stay resilient and make thoughtful decisions when life gets hard.</p>
+                </div>
+                <div class="np-about-card">
+                    <h3>Accountability</h3>
+                    <ul>
+                        <li>Registered 501(c)(3) nonprofit organization</li>
+                        <li>Public board of advisors and contact channels</li>
+                        <li>Tax-deductible contributions where permitted by IRS rules</li>
+                        <li>Transparent listing on <a href="https://www.guidestar.org/profile/47-1878490" target="_blank" rel="noopener noreferrer">GuideStar</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="np-section np-section--alt" id="programs" aria-labelledby="np-programs-heading">
+        <div class="container">
+            <h2 id="np-programs-heading">Community programs</h2>
+            <p class="sub">Free and low-barrier services funded by donors and community partners—not advertising or paywalls.</p>
+            <div class="np-program-grid">
+                <article class="np-program-card">
+                    <div class="np-program-card__img">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80&auto=format"
+                            alt="Mentors meeting with community members" loading="lazy" width="600" height="400" />
+                    </div>
+                    <div class="np-program-card__body">
+                        <span class="np-program-card__tag">Program</span>
+                        <h3>Mentorship</h3>
+                        <p>Volunteer advisors support youth and adults navigating school, work, and personal crossroads—with respect and confidentiality.</p>
+                        <a href="{{ url_for('home.contact') }}" class="np-btn np-btn--blue" style="font-size: 0.82rem; padding: 0.5rem 1rem; align-self: flex-start;">Ask about mentoring</a>
+                    </div>
+                </article>
+                <article class="np-program-card">
+                    <div class="np-program-card__img">
+                        <img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=600&q=80&auto=format"
+                            alt="Community education workshop" loading="lazy" width="600" height="400" />
+                    </div>
+                    <div class="np-program-card__body">
+                        <span class="np-program-card__tag">Program</span>
+                        <h3>Education</h3>
+                        <p>Workshops and learning circles focused on wellbeing, life skills, and values that help families plan for the future.</p>
+                        <a href="{{ url_for('home.contact') }}" class="np-btn np-btn--blue" style="font-size: 0.82rem; padding: 0.5rem 1rem; align-self: flex-start;">Request a workshop</a>
+                    </div>
+                </article>
+                <article class="np-program-card">
+                    <div class="np-program-card__img">
+                        <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=600&q=80&auto=format"
+                            alt="Food bank volunteers organizing supplies" loading="lazy" width="600" height="400" />
+                    </div>
+                    <div class="np-program-card__body">
+                        <span class="np-program-card__tag">Program</span>
+                        <h3>Food security</h3>
+                        <p>Pantry and relief coordination so neighbors are not forced to choose between groceries and rent during difficult months.</p>
+                        <a href="{{ url_for('home.contact') }}" class="np-btn np-btn--blue" style="font-size: 0.82rem; padding: 0.5rem 1rem; align-self: flex-start;">Refer someone in need</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="np-section" id="get-involved" aria-labelledby="np-involve-heading">
+        <div class="container">
+            <h2 id="np-involve-heading">Ways to help</h2>
+            <p class="sub">Every contribution—financial or personal—strengthens programs that stay free for the people who need them.</p>
+            <div class="np-involve-grid">
+                <div class="np-involve-card">
+                    <div class="np-involve-card__icon" aria-hidden="true">♥</div>
+                    <h3>Donate</h3>
+                    <p>Secure online giving. U.S. gifts are tax-deductible to the extent allowed by law (EIN 47-1878490).</p>
+                    <a href="{{ url_for('home.donate') }}" class="np-btn np-btn--blue">Give now</a>
+                </div>
+                <div class="np-involve-card">
+                    <div class="np-involve-card__icon" aria-hidden="true">✉</div>
+                    <h3>Volunteer or partner</h3>
+                    <p>Share your time, expertise, or in-kind support. We reply to every serious inquiry.</p>
+                    <a href="{{ url_for('home.contact') }}" class="np-btn np-btn--teal">Contact us</a>
+                </div>
+                <div class="np-involve-card">
+                    <div class="np-involve-card__icon" aria-hidden="true">★</div>
+                    <h3>Meet our board</h3>
+                    <p>Volunteer leaders who guide strategy and keep our mission accountable to the public.</p>
+                    <a href="{{ url_for('home.board') }}" class="np-btn np-btn--outline" style="border: 2px solid var(--np-blue); color: var(--np-blue) !important;">View leadership</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if board_preview is defined and board_preview|length > 0 %}
+    <section class="np-section np-section--alt" aria-labelledby="np-leadership-heading">
+        <div class="container">
+            <h2 id="np-leadership-heading">Leadership</h2>
+            <p class="sub">Our board of advisors is listed publicly. <a href="{{ url_for('home.board') }}">See full profiles →</a></p>
+            <div class="np-leadership-grid">
+                {% for leader in board_preview %}
+                <a class="np-leader" href="{{ url_for('home.advisor', advisor_name=leader.slug) }}">
+                    <img src="{{ url_for('static', filename='img_avatars/' + (leader.avatar|avatar_filename)) }}"
+                        alt="{% if leader.name %}Photo of {{ leader.name }}{% else %}MakeChoice board advisor{% endif %}"
+                        onerror="this.onerror=null; this.src='{{ url_for('static', filename='img_avatars/avatars-1.png') }}'" />
+                    {% if leader.name %}<strong>{{ leader.name }}</strong>{% endif %}
+                    <span>{{ leader.title }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="np-section pt-0">
+        <div class="container">
+            <div class="np-mission-band">
+                <strong>Changing Our Futures</strong> exists so people can make the <em>right choice</em> when it matters most—building happier, more stable lives in a fast-changing world.
+            </div>
+        </div>
+    </section>
+
+    {% if testimonials is defined and testimonials|length > 0 %}
+    <section class="np-section pt-0" aria-label="Community voice">
+        <div class="container">
+            <blockquote class="np-quote">&ldquo;{{ testimonials[0].content }}&rdquo;
+                <footer class="mt-2 text-muted small" style="font-style: normal;">— {{ testimonials[0].member.avatar_name }}</footer>
+            </blockquote>
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="np-section" id="donate-section" aria-labelledby="np-donate-heading">
+        <div class="container">
+            <div class="np-transparency">
+                <div>
+                    <strong>Transparency</strong>
+                    Changing Our Futures (MakeChoice.org) · 501(c)(3) · EIN 47-1878490<br />
+                    32108 Alvarado Blvd #331, Union City, CA 94587
+                </div>
+                <a href="https://www.guidestar.org/profile/47-1878490" class="np-btn np-btn--outline" style="border-color: var(--np-blue); color: var(--np-blue) !important;" target="_blank" rel="noopener noreferrer">Verify on GuideStar ↗</a>
+            </div>
+            <div class="np-cta">
+                <h2 id="np-donate-heading">Support our neighbors today</h2>
+                <p>Your gift funds mentorship hours, education materials, and food relief. We are grateful for donors at every level—and welcome you even if you cannot give right now.</p>
+                <a href="{{ url_for('home.donate') }}" class="np-btn np-btn--primary">Donate securely</a>
+                <a href="{{ url_for('home.donors') }}" class="np-btn np-btn--outline">Donor recognition</a>
+                <p class="np-cta__fine">Questions? Call <a href="tel:+19256218636" style="color:#fff;">(925) 621-8636</a> or email <a href="mailto:admin@makechoice.org" style="color:#fff;">admin@makechoice.org</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="np-section np-section--alt" id="contact-section">
+        <div class="container">
+            <div class="np-foot">
+                <span>32108 Alvarado Blvd #331, Union City, CA 94587</span>
+                <a href="tel:+19256218636">(925) 621-8636</a>
+                <a href="mailto:admin@makechoice.org">admin@makechoice.org</a>
+                <a href="{{ url_for('home.contact') }}">Contact form →</a>
+                <a href="{{ url_for('home.privacy_policy') }}">Privacy</a>
+                <a href="{{ url_for('home.terms_of_service') }}">Terms</a>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

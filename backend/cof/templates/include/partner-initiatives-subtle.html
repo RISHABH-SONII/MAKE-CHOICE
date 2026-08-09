@@ -1,0 +1,46 @@
+{# Prominent homepage block — full cards and copy on /about#our-initiatives #}
+<section class="compat-programs" aria-labelledby="compat-programs-title">
+	<div class="compat-programs__header text-center">
+		<div class="compat-programs__bar" aria-hidden="true"></div>
+		<h2 id="compat-programs-title" class="compat-programs__title">Money Choice, KFN &amp; Wellness Pulse</h2>
+		<p class="compat-programs__intro">
+			Three dedicated programs from <strong>Changing Our Futures</strong> — alongside the six steps above.
+			<a href="{{ url_for('home.about') }}#our-initiatives">See full descriptions on our about page</a>.
+		</p>
+	</div>
+
+	<div class="row g-4 compat-programs__grid">
+		<div class="col-md-4" id="money-choice">
+			<article class="compat-program-card compat-program-card--money">
+				<h3 class="compat-program-card__name">Money Choice</h3>
+				<p class="compat-program-card__desc">Make better money and market choices for your future.</p>
+				<div class="compat-program-card__actions">
+					<a href="{{ url_for('home.about') }}#money-choice" class="compat-program-card__link compat-program-card__link--primary">Learn more</a>
+					<a href="https://moneychoice.us/" class="compat-program-card__link" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>
+				</div>
+			</article>
+		</div>
+
+		<div class="col-md-4" id="kfn">
+			<article class="compat-program-card compat-program-card--kfn">
+				<h3 class="compat-program-card__name">KFN</h3>
+				<p class="compat-program-card__desc">Key Future Network — stay informed on how the future is shaping up.</p>
+				<div class="compat-program-card__actions">
+					<a href="{{ url_for('home.about') }}#kfn" class="compat-program-card__link compat-program-card__link--primary">Learn more</a>
+					<a href="https://kfn.one/" class="compat-program-card__link" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>
+				</div>
+			</article>
+		</div>
+
+		<div class="col-md-4" id="wellness-pulse">
+			<article class="compat-program-card compat-program-card--wpulse">
+				<h3 class="compat-program-card__name">Wellness Pulse</h3>
+				<p class="compat-program-card__desc">Ask anyone anonymously what others think about you — honest feedback, privately.</p>
+				<div class="compat-program-card__actions">
+					<a href="{{ url_for('home.about') }}#wellness-pulse" class="compat-program-card__link compat-program-card__link--primary">Learn more</a>
+					<a href="https://wpulse.org/" class="compat-program-card__link" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>
+				</div>
+			</article>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,305 @@
+{% extends 'home/layout.html' %}
+{% block title %}Recommended Websites{% endblock %}
+
+{% block style %}
+<style>
+    .websites-hero {
+        background: #f8f9fa;
+        color: #333;
+        padding: 80px 0 40px;
+        padding-top: 140px;
+        margin-top: 0;
+        margin-bottom: 40px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .websites-hero h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #333;
+    }
+    
+    .websites-hero p {
+        font-size: 1.1rem;
+        color: #666;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .websites-container {
+        padding: 40px 0 80px;
+    }
+    
+    .search-section {
+        background: white;
+        padding: 25px 30px;
+        border-radius: 10px;
+        margin-bottom: 40px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .search-box {
+        position: relative;
+    }
+    
+    .search-box input {
+        width: 100%;
+        padding: 15px 50px 15px 20px;
+        border: 2px solid #e0e0e0;
+        border-radius: 50px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .search-box input:focus {
+        outline: none;
+        border-color: #333;
+        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .search-box i {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+        font-size: 1.2rem;
+    }
+    
+    .websites-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+    }
+    
+    .website-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        border: 1px solid #f0f0f0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .website-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: #333;
+    }
+    
+    .website-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .website-icon {
+        width: 60px;
+        height: 60px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+        color: #333;
+    }
+    
+    .website-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 12px;
+    }
+    
+    .website-specialty {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        min-height: 50px;
+    }
+    
+    .website-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        background: #333;
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .website-link:hover {
+        background: #000;
+        color: white;
+        text-decoration: none;
+        transform: translateX(5px);
+    }
+    
+    .website-link i {
+        font-size: 1rem;
+    }
+    
+    .no-results {
+        text-align: center;
+        padding: 60px 20px;
+        color: #999;
+    }
+    
+    .no-results i {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        color: #ddd;
+    }
+    
+    @media (max-width: 768px) {
+        .websites-hero {
+            padding-top: 120px;
+        }
+        
+        .websites-hero h1 {
+            font-size: 2rem;
+        }
+        
+        .websites-hero p {
+            font-size: 1rem;
+        }
+        
+        .websites-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .search-section {
+            padding: 20px;
+        }
+    }
+    
+    .fade-in {
+        animation: fadeIn 0.5s ease-in;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .count-badge {
+        display: inline-block;
+        background: #333;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        margin-top: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<section class="websites-hero text-center">
+    <div class="container">
+        <h1>Recommended Websites</h1>
+        <p>Trusted resources we recommend for mental health, wellness, and making better financial choices</p>
+        <span class="count-badge">{{ websites|length }} Trusted Resources</span>
+    </div>
+</section>
+
+<section class="websites-container">
+    <div class="container">
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by name or specialty...">
+                <i class="fa fa-search"></i>
+            </div>
+        </div>
+        
+        <!-- Websites Grid -->
+        <div class="websites-grid" id="websitesGrid">
+            {% for website in websites %}
+            <div class="website-card fade-in" 
+                 data-name="{{ website.name_of_site|lower }}" 
+                 data-specialty="{{ website.specality|lower }}"
+                 style="animation-delay: {{ loop.index * 0.1 }}s;">
+                <div class="website-icon">
+                    <i class="fa fa-globe"></i>
+                </div>
+                <div class="website-name">{{ website.name_of_site }}</div>
+                <div class="website-specialty">{{ website.specality }}</div>
+                <a href="{{ website.link if website.link.startswith('http') else 'https://' + website.link }}" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="website-link">
+                    Visit Website <i class="fa fa-external-link-alt"></i>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- No Results Message -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <i class="fa fa-search"></i>
+            <h3>No websites found</h3>
+            <p>Try adjusting your search criteria</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    const websiteCards = document.querySelectorAll('.website-card');
+    const noResults = document.getElementById('noResults');
+    
+    function filterWebsites() {
+        const searchTerm = searchInput.value.toLowerCase();
+        let visibleCount = 0;
+        
+        websiteCards.forEach(card => {
+            const name = card.dataset.name;
+            const specialty = card.dataset.specialty;
+            
+            const matchesSearch = searchTerm === '' || 
+                                 name.includes(searchTerm) || 
+                                 specialty.includes(searchTerm);
+            
+            if (matchesSearch) {
+                card.style.display = 'block';
+                card.classList.add('fade-in');
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        
+        // Show/hide no results message
+        if (visibleCount === 0) {
+            noResults.style.display = 'block';
+        } else {
+            noResults.style.display = 'none';
+        }
+    }
+    
+    // Search input event
+    searchInput.addEventListener('input', filterWebsites);
+</script>
+
+{% endblock %}

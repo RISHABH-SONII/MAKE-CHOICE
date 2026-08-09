@@ -32,10 +32,9 @@ class PerDescriptionController extends GetxController {
   var prsnalty;
   @override
   void onInit() {
-    // TODO: implement onInit
+    prsnalty = (Get.arguments as Map?)?["persnality"];
     getAllPernlity();
     super.onInit();
-    prsnalty = Get.arguments["persnality"];
   }
 
   void getAllPernlity() async {
@@ -46,16 +45,20 @@ class PerDescriptionController extends GetxController {
       return;
     }
 
+    if (prsnalty == null || prsnalty.toString().isEmpty) {
+      prsnalty = await SecureStorage().readSecureData("personality_name") ?? "CAMPAIGNER";
+    }
+
     var token = await SecureStorage().readSecureData("token");
     print(" == $token");
     var client = RestApiClient();
-    await client.getprsnaltyDescription(prsnalty, "Bearer $token").then((value) {
+    await client.getprsnaltyDescription(prsnalty.toString(), "Bearer $token").then((value) {
       print("${value}");
 
       if (value.response.statusCode == 200) {
-        characteristics.value = value.data.Characteristics!;
-        weekNess.value = value.data.weaknesses!;
-        strengths.value = value.data.strengths!;
+        characteristics.value = value.data.Characteristics ?? [];
+        weekNess.value = value.data.weaknesses ?? [];
+        strengths.value = value.data.strengths ?? [];
         // bCareer.value = value.careers;
         print("characteristics===>>${characteristics}");
         print("strengths===>>${strengths}");

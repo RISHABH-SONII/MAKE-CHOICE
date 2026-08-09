@@ -1,0 +1,160 @@
+{% block body %}
+  <style media="screen">
+    .nav-menu{
+      display : none;
+    }
+    @media screen and (max-width: 768px){
+    	.side-bar-menu{
+        display:block !important;
+      }
+    }
+    .open > .dropdown-menu {
+
+      background: blanchedalmond !important;
+      margin-top: 13px !important;
+    }
+    .fh5co-nav a{
+      font-weight:bolder !important;
+    }
+    #gritter-notice-wrapper
+    {
+      background: grey;
+      border-radius: 20px;
+      opacity: .8;
+      left: 5px !important;
+    }
+    .modal-content{
+      top: 100px !important;
+    }
+    @media screen and (max-width: 768px){
+      .modal-header .close {
+        margin-top: -35px !important;
+        margin-right: -20px !important;
+      }
+      .row div div.banner{
+        display:none !important;
+      }
+      .fh5co-cover {
+          height: 100vh;
+      }
+      .bs-wizard {
+          margin-top:50px !important;
+      }
+    }
+    @media screen and (min-width: 768px){
+      .menu-1 ul li a div{
+        text-align:center;
+        line-height: 15px;
+      }
+    }
+
+    .fh5co-cover .display-t, .fh5co-cover .display-tc {
+        margin-top: 100px !important;
+    }
+    h1, h2, h3{
+      font-family : Lobster;
+      font-size : 1.5em;
+    }
+    h2{
+      font-size:2em !important;
+    }
+    .bs-wizard > .bs-wizard-step .bs-wizard-info {
+        color:white !important;
+
+    }
+    div.banner{
+      color:white;
+      margin-top: -10px;
+    }
+  </style>
+  <nav class="fh5co-nav" role="navigation"  style="color:white !important;">
+    <div class="top-menu" style="background-image: linear-gradient(to right, #1B100C , #49371F); opacity: 0.7; box-shadow: 5px 10px #49371F;">
+      <div class="container" style="margin: 0;width: 100%;">
+        <div class="row">
+
+          <div class="col-xs-2 col-md-3">
+            <div class="col-md-3" style="padding-left:5px;">
+              <a class="dropdown-item disabled menu_redirect"  id="link_index"  style="color: #EA9215;">
+                <img src="{{ url_for('static', filename ='images/logo.png')}}"  style="height: 50px;opacity: 1;cursor: pointer;filter: invert(100%);">
+              </a>
+            </div>
+            <div class="col-md-9 banner">
+              <div class="col-md-12">  <b><big> Make Choice </big></b> </div>
+              <div class="col-md-12"> <small> Changing our Future </small> </div>
+            </div>
+          </div>
+
+          <div class="col-xs-4 col-md-6 menu-1 text-right">
+            <ul>
+              <li><a href="#" class="menu_redirect side-bar-menu" id="link_test"> Personality Test </a></li>
+              <li><a class="side-bar-menu" onclick="goto_ist();"> Choice Framework </a></li>
+
+              {% if session['email'] is not defined %}
+              <li>
+                <span class="dropdown">
+                  <a id="dropdownMenuButtonCompany" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  style="color:#EA9215;">
+                    Company <i class="fa fa-angle-down"></i>
+                  </a>
+                  <div class="dropdown-menu dropdown-menu-left" aria-labelledby="dropdownMenuButtonCompany" style="background-color:transparent;border:1px solid grey;">
+                    <a class="dropdown-item disabled menu_redirect" id="link_signup/company" style="color: #EA9215;font-size:0.9em !important;">Company Register</a><br>
+                    <a class="dropdown-item disabled" data-toggle="modal" data-target="#login_dialog" style="color: #EA9215;font-size:0.9em !important;" onclick="document.getElementById('login_mode').value = '4';"> Company Login</a><br>
+                    <a class="dropdown-item disabled menu_redirect" id="link_signup/employee" style="color: #EA9215;font-size:0.9em !important;">Employee Register</a><br>
+                    <a class="dropdown-item disabled" data-toggle="modal" data-target="#login_dialog" style="color: #EA9215;font-size:0.9em !important;" onclick="document.getElementById('login_mode').value = '3';"> Employee Login</a><br>
+                  </div>
+                </span>
+              </li>
+              {% endif %}
+
+              <li><a href="#" class="menu_redirect side-bar-menu" id="link_personality_types" style="display:none;">  Personality Types </a></li>
+              <li><a href="#" class="menu_redirect side-bar-menu" id="link_contact" style="display:none;"> Contact </a></li>
+              <li><a href="#" class="menu_redirect side-bar-menu" id="link_index" style="display:none;">
+                <div class="text-center" style="color:white;margin-top: 80px;">
+                  <img src="{{ url_for('static', filename ='images/logo.png')}}"  style="height: 50px;opacity: 1;cursor: pointer;filter: invert(100%);">
+                  <div class="col-md-12">  <b><big> Make Choice </big></b> </div>
+                  <div class="col-md-12"> <small> Changing our Future </small> </div>
+                </div>
+              </a>
+            </li>
+            </ul>
+          </div>
+
+          <div class="log col-xs-6 col-md-3 text-right" style="float:right;right:25px;">
+            {% if session['email'] is defined %}
+                  <span class="dropdown">
+                    <a id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  style="color:#EA9215;">
+                      <img src="{{ url_for('static', filename ='images/profile.png')}}" style="height: 40px;max-width:100%;opacity:0.5;cursor:pointer;">
+                    </a>
+                    <div class="dropdown-menu  dropdown-menu-right" aria-labelledby="dropdownMenuButton" style="background-color:transparent;border:1px solid grey;">
+                      {% if session['type'] is defined and session['type'] == '2' %}
+                        <a class="dropdown-item disabled menu_redirect"  id="link_board/{{ session['name']|replace(' ','_') }}"  style="color: #EA9215;">About Me</a><br>
+                        <a class="dropdown-item disabled menu_redirect"  id="link_profile"  style="color: #EA9215;">My Results</a><br>
+                      {% elif session['type'] is defined and session['type'] == '3' %}
+                        <a class="dropdown-item disabled menu_redirect"  id="link_profile"  style="color: #EA9215;">About Me</a><br>
+            					  <a class="dropdown-item menu_redirect" id="link_signup/edit_employee" style="color: #EA9215;">Settings</a><br>
+                      {% elif session['type'] is defined and session['type'] == '4' %}
+                        <a class="dropdown-item disabled menu_redirect"  id="link_profile"  style="color: #EA9215;">My Company</a><br>
+                        <a class="dropdown-item menu_redirect" id="link_signup/edit_company" style="color: #EA9215;">Settings</a><br>
+                      {% else %}
+            					  <a class="dropdown-item disabled menu_redirect"  id="link_profile"  style="color: #EA9215;">About Me</a><br>
+            					  <a class="dropdown-item menu_redirect" id="link_signup/edit" style="color: #EA9215;">Settings</a><br>
+          					  {% endif %}
+                      <a class="dropdown-item" onclick="signout();" style="color: #EA9215;">Log out</a>
+                    </div>
+                  </span>
+            {% else %}
+                <a class="log-sign" data-toggle="modal" data-target="#login_dialog"  style="padding:0;">
+                  <img src="{{ url_for('static', filename ='images/login.png')}}" style="height: 40px;max-width:100%;opacity:0.5;cursor:pointer;">
+                </a>
+                <a class="log-sign menu_redirect" id="link_signup/user" style="padding-left:0;">
+                  <img src="{{ url_for('static', filename ='images/signup.png')}}" style="height: 47px;margin-top: -10px;max-width:100%;opacity:0.5;cursor:pointer;">
+                </a>
+            {% endif %}
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+{% endblock %}

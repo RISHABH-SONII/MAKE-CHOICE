@@ -1,29 +1,24 @@
-import 'dart:math';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../common widgets/commonAppbar.dart';
 import '../screen/career_module/career_controller.dart';
 import '../utils/appColors.dart';
-import '../utils/appFonts.dart';
 import '../utils/strings.dart';
 import 'best_career_for_me_graph_controller.dart';
 
 class BestCareerForMeGraphScreen extends StatefulWidget {
-  BestCareerForMeGraphScreen({super.key});
+  const BestCareerForMeGraphScreen({super.key});
 
   @override
-  State<BestCareerForMeGraphScreen> createState() => _bestCareerForMeGraphScreenState();
+  State<BestCareerForMeGraphScreen> createState() => _BestCareerForMeGraphScreenState();
 }
 
-class _bestCareerForMeGraphScreenState extends State<BestCareerForMeGraphScreen> {
+class _BestCareerForMeGraphScreenState extends State<BestCareerForMeGraphScreen> {
   final BestCareerForMeGraphController controller = Get.put(BestCareerForMeGraphController());
-  final CareerController controllername = Get.put(CareerController());
-
-  //List labels = ['Entrepreneur', 'Computer support technician', 'Sales agent', 'Paramedic', 'Police officers', 'Detectives', 'Marketer', 'Scientist', 'Business analyst', 'Software developer', 'Company CEO or manager', 'University professor', 'Human resources manager', 'Lawyer', 'Counselor', 'Musician', 'Athletic coach', 'Child care provider', 'Psychologist', 'Actor', 'Artist', 'Fashion designer', 'Social worker', 'Judge', 'Teacher', 'Engineer', 'Mathematician', 'Dentist', 'Doctor'];
-  List labels = ['Entrepreneur', 'Computer support technician', 'Sales agent', 'Paramedic', 'Police officers', 'Detectives', 'Marketer', 'Scientist', 'Lawyer', 'Business analyst', 'Software developer', 'Company CEO or manager', 'University professor', 'Human resources manager', 'Counselor', 'Musician', 'Athletic coach', 'Child care provider', 'Psychologist', 'Actor', 'Artist', 'Fashion designer', 'Social worker', 'Judge', 'Teacher', 'Engineer', 'Mathematician', 'Dentist', 'Doctor'];
+  final CareerController controllerName = Get.put(CareerController());
 
   @override
   void initState() {
@@ -33,135 +28,248 @@ class _bestCareerForMeGraphScreenState extends State<BestCareerForMeGraphScreen>
 
   @override
   Widget build(BuildContext context) {
-    var isPortrait = MediaQuery.of(context).orientation == Orientation.portrait;
     return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FA),
       appBar: CommonAppBar(
         toolbarHeight: 60,
       ),
-      body: Padding(
-        padding: EdgeInsets.all(MediaQuery.of(context).size.width * 0.03),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Obx(() => Text(
-                      "${Strings.bstCarerFr} ${controllername.name.value}",
-                      maxLines: 2,
-                      style: AppFonts.IBMPlexSans.copyWith(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.PrimaryColor),
-                    )),
-              ],
+      body: Obx(() {
+        if (controller.isloading.value) {
+          return const Center(
+            child: CupertinoActivityIndicator(
+              radius: 20,
+              color: AppColors.PrimaryColor,
             ),
-            Padding(
-              padding: EdgeInsets.all(5.0),
-              child: FittedBox(
-                  child: Text(
-                "Different careers are shown as per rank (higher rank is better) ",
-                style: TextStyle(fontSize: 12),
-              )),
-            ),
-            Expanded(
-              child: Container(
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(17), color: Colors.white),
-                child: Padding(
-                  padding: const EdgeInsets.all(2.0),
-                  child: ListView(
-                    scrollDirection: !isPortrait ? Axis.horizontal : Axis.vertical,
-                    shrinkWrap: true,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(right: 30),
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.vertical,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const SizedBox(
-                                height: 15,
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(right: 30),
-                                child: Row(
-                                  children: [
-                                    Obx(
-                                      () {
-                                        return controller.isloading.value
-                                            ? const Center(
-                                                child: Padding(
-                                                  padding: EdgeInsets.all(20.0),
-                                                  child: CupertinoActivityIndicator(
-                                                    radius: 20,
-                                                  ),
-                                                ),
-                                              )
-                                            : Column(
-                                                children: [
-                                                  Padding(
-                                                    padding: const EdgeInsets.only(left: 20),
-                                                    child: Column(
-                                                        mainAxisAlignment: MainAxisAlignment.start,
-                                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                                        children: List.generate(
-                                                          controller.rankLit.length,
-                                                          (index) => controller.rankLit[index],
-                                                        ) //...controller.rankLit.value
-                                                        ),
-                                                  ),
-                                                  Padding(
-                                                    padding: const EdgeInsets.only(left: 4, right: 4, top: 5),
-                                                    child: headers(),
-                                                  )
-                                                ],
-                                              );
-                                      },
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
+          );
+        }
+
+        final bestCareersList = controller.bestCareerGraphResponce?.bestCareers ?? [];
+
+        // Group careers by rank
+        final Map<int, List<String>> rankMap = {};
+        for (var item in bestCareersList) {
+          final rank = item.careerRank ?? 1;
+          final careerName = item.career ?? "";
+          if (careerName.isNotEmpty) {
+            rankMap.putIfAbsent(rank, () => []).add(careerName);
+          }
+        }
+
+        final sortedRanks = rankMap.keys.toList()..sort();
+
+        return SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header Title
+              Center(
+                child: Text(
+                  "${Strings.bstCarerFr} ${controllerName.name.value}",
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.nunito(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.PrimaryColor,
+                    height: 1.25,
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+              const SizedBox(height: 12),
 
-  Widget headers() {
-    final all = labels
-        .map((e) => Opacity(
-              opacity: 0,
-              child: Text(
-                e,
-              ),
-            ))
-        .toList();
-    return Transform.translate(
-      offset: const Offset(65, -15), // because we pivot around bottom center, raise text up a bit
-      child: Row(
-          children: labels
-              .map((e) => Transform.rotate(
-                  alignment: Alignment.topCenter,
-                  angle: pi / 4,
-                  child: RotatedBox(
-                    quarterTurns: -3,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 4,
-                      ),
-                      child: Stack(children: [SizedBox(height: 25, child: Transform.flip(flipY: true, flipX: true, child: Text(e))), ...all]),
+              // Description Info Box
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: Colors.grey.shade200),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.03),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2),
                     ),
-                  )))
-              .toList()),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: AppColors.PrimaryColor.withOpacity(0.1),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.bar_chart_rounded,
+                        color: AppColors.PrimaryColor,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        "Different careers are shown as per rank (Rank 1 is highest match)",
+                        style: GoogleFonts.nunito(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF4A5568),
+                          height: 1.3,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Rank Groups List
+              if (sortedRanks.isEmpty)
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(40),
+                    child: Column(
+                      children: [
+                        Icon(Icons.folder_open_rounded, size: 48, color: Colors.grey.shade400),
+                        const SizedBox(height: 10),
+                        Text(
+                          "No Career Recommendations Available",
+                          style: GoogleFonts.nunito(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              else
+                ...sortedRanks.map((rank) {
+                  final jobs = rankMap[rank] ?? [];
+                  Color rankBadgeColor;
+                  switch (rank) {
+                    case 1:
+                      rankBadgeColor = const Color(0xFF22C55E); // Green
+                      break;
+                    case 2:
+                      rankBadgeColor = const Color(0xFF3B82F6); // Blue
+                      break;
+                    case 3:
+                      rankBadgeColor = const Color(0xFFF59E0B); // Amber
+                      break;
+                    default:
+                      rankBadgeColor = const Color(0xFF8B5CF6); // Purple
+                      break;
+                  }
+
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.04),
+                          blurRadius: 10,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                      border: Border.all(color: Colors.grey.shade200),
+                    ),
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Rank Header Badge
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: rankBadgeColor.withOpacity(0.12),
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(color: rankBadgeColor.withOpacity(0.3)),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.military_tech_rounded, size: 16, color: rankBadgeColor),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    "Rank $rank",
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w800,
+                                      color: rankBadgeColor,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Spacer(),
+                            Text(
+                              "${jobs.length} Options",
+                              style: GoogleFonts.nunito(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFF718096),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 14),
+                        const Divider(height: 1, color: Color(0xFFEDF2F7)),
+                        const SizedBox(height: 14),
+
+                        // Career Chips List
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 10,
+                          children: jobs.map((job) {
+                            return Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF8FAFC),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(color: Colors.grey.shade200),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    width: 8,
+                                    height: 8,
+                                    decoration: BoxDecoration(
+                                      color: rankBadgeColor,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    job,
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w700,
+                                      color: const Color(0xFF2D3748),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(),
+              const SizedBox(height: 16),
+            ],
+          ),
+        );
+      }),
     );
   }
 }

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>MakeChoice.org - Scholarship Winner</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; border-radius: 10px 10px 0 0; }
+        .content { background: #ffffff; padding: 30px; border: 1px solid #e0e0e0; }
+        .winner-box { background: #fff3e0; padding: 25px; border-left: 4px solid #ff9800; margin: 20px 0; border-radius: 5px; text-align: center; }
+        .reward-box { background: #e8f5e9; padding: 20px; border-left: 4px solid #4caf50; margin: 20px 0; border-radius: 5px; }
+        .mission-box { background: #f0f4ff; padding: 20px; border-left: 4px solid #667eea; margin: 20px 0; border-radius: 5px; }
+        .button { background: #667eea; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 20px 0; font-weight: bold; }
+        .footer { background: #f8f9fa; padding: 20px; text-align: center; border-radius: 0 0 10px 10px; font-size: 0.9em; color: #666; }
+        .trophy { max-height: 150px; margin: 0 auto 20px; display: block; }
+        h1 { margin: 0; }
+        h2 { color: #667eea; margin-top: 0; }
+        .reward-amount { font-size: 2em; font-weight: bold; color: #4caf50; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrfM4SZG50xLuS6MaGH3x3VgWOzkWmn3jgrg&usqp=CAU'
+                 class="trophy" alt="Winners trophy" />
+            <h1>?? Congratulations, {{user.name}}!</h1>
+        </div>
+        <div class="content">
+            <div class="winner-box">
+                <p style="margin: 0; font-size: 1.2em;"><strong>?? You're a Scholarship Winner!</strong></p>
+            </div>
+            
+            <div class="reward-box">
+                <p style="margin: 0;"><strong>?? Scholarship Award:</strong></p>
+                <p class="reward-amount" style="margin: 10px 0;">{{poll.reward}}</p>
+                <p style="margin: 5px 0;"><strong>Poll:</strong> "{{poll.title}}"</p>
+            </div>
+            
+            <p>Your response to our scholarship poll was unique and was greatly appreciated by our team. Your thoughtful contribution stood out among all submissions!</p>
+            
+            <div class="mission-box">
+                <p style="margin: 0;"><strong>?? Our Mission:</strong></p>
+                <p style="margin: 5px 0;">Our mission is to make people more <strong>'Happy'</strong>, <strong>'Successful'</strong>, and <strong>'Relevant'</strong> in this fast-changing world. We are creating a framework in which people learn to make the right choices so that they don't have problems in the future.</p>
+            </div>
+            
+            <p><strong>?? Look, your name is in the winner's circle!</strong></p>
+            
+            <div style="text-align: center;">
+                <a href="{{url_for('home.winners_display', scholarpoll_id = poll.id,_external=True)}}" class="button">View Winners Circle</a>
+            </div>
+        </div>
+        <div class="footer">
+            <p><strong>Changing Our Futures</strong></p>
+            <p>My Choice = My Future</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">
+                <a href="https://www.makechoice.org" style="color: #667eea;">Visit our website</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

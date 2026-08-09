@@ -1,0 +1,83 @@
+{% extends 'corporate-admin/layout.html' %} {% block title %}Pending Requests {% endblock %} {% block main_title %}Pending Requests for team {{company_name}}{% endblock %} {% block main %}
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<style>
+    .btn {
+        color: #3E00FF;
+        background-color: #B5FFD9;
+    }
+</style>
+
+
+
+<div class="table-responsive">
+    <table class="table text-center">
+
+        <thead class="thead-dark">
+            <tr>
+                <th cope="col">#</th>
+                <th cope="col">Email</th>
+                <th cope="col">Name</th>
+                <th cope="col">Request send on</th>
+                <th cope="col">Action</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users_list %}
+            <tr>
+                <td>{{loop.index}}</td>
+                <td>{{user.email}}</td>
+                <td>{{user.name}}</td>
+                <td>{{user.applied_on}}</td>
+
+
+                <td>
+                    <a href="{{url_for('corporate.requestAction' , user_id=user.id , flag=1 )}}" onclick="confirmation(event , 'Are you sure to approve?' , 'User will be added in your team as a member!')">
+                        <span class="btn bg-primary bg-gradient hovertext text-light">Approve</span>
+
+                    </a>
+                    <a href="{{url_for('corporate.requestAction' , user_id=user.id , flag=0 )}}" onclick="confirmation(event , 'Are you sure to reject?' , 'User can send request again in future !')">
+                        <span class="btn bg-light bg-gradient hovertext border border-4">Reject</span>
+                    </a>
+                </td>
+
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %} {% block script %} {{super()}} {% if True %}
+
+<script>
+    function confirmation(ev, title, text) {
+
+        var urlToRedirect = ev.currentTarget.getAttribute('href'); //use currentTarget because the click may be on the nested i tag and not a tag causing the href to be empty
+
+        ev.preventDefault()
+        console.log(urlToRedirect); // verify if this is the right URL
+        swal({
+                title: title,
+                text: text,
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+            .then((willDelete) => {
+                // redirect with javascript here as per your logic after showing the alert using the urlToRedirect value
+                if (willDelete) {
+
+                    swal("Success !", {
+                        icon: "success",
+                    });
+
+                    location.replace(urlToRedirect)
+                }
+
+            });
+    }
+</script>
+
+
+{% endif %} {% endblock %}

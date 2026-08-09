@@ -18,6 +18,14 @@ class ProfileController extends GetxController {
   TextEditingController showAvatarNAmeController = TextEditingController();
   TextEditingController emailController = TextEditingController();
 
+  @override
+  void onClose() {
+    firstnameController.dispose();
+    showAvatarNAmeController.dispose();
+    emailController.dispose();
+    super.onClose();
+  }
+
   var showLoader = false.obs;
   var usermail = "".obs;
   File? image;
@@ -72,8 +80,12 @@ class ProfileController extends GetxController {
     avartPath();
     getTeamList();
     print('Printing arguments :- ${Get.arguments}');
-    profileUserData?.value = Get.arguments["userDetail"] ?? "";
-    usermail.value = Get.arguments["userMail"] ?? "";
+    final args = (Get.arguments as Map?) ?? {};
+    final userDetail = args["userDetail"];
+    if (userDetail is GetUserDetailResponse) {
+      profileUserData?.value = userDetail;
+    }
+    usermail.value = args["userMail"] ?? "";
 
     if (profileUserData != null) {
       firstnameController.text = profileUserData?.value.name ?? "";
@@ -95,8 +107,20 @@ class ProfileController extends GetxController {
     var token = await SecureStorage().readSecureData("token");
     var userID = await SecureStorage().readSecureData("userID");
 
+    if (token == null || userID == null) {
+      showLoader.value = false;
+      print("Login token or userID is empty.");
+      return;
+    }
+
+    // Fall back to the previously saved avatar if the user never opened the
+    // avatar picker, so editing only the name doesn't wipe the saved avatar.
+    String avatarToSave = selectedAvatarName.value.isNotEmpty
+        ? selectedAvatarName.value
+        : (avatarNAme ?? "");
+
     Map<String, String> data = {
-      "avatar_image": selectedAvatarName.value, // Use selected avatar
+      "avatar_image": avatarToSave, // Use selected avatar
       "name": firstnameController.text
     };
 
@@ -104,7 +128,7 @@ class ProfileController extends GetxController {
       showLoader.value = false;
       if (value.response.statusCode == 200) {
         await SecureStorage().writeSecureData("isLogin", "true");
-        await SecureStorage().writeSecureData("avatarImage", selectedAvatarName.value);
+        await SecureStorage().writeSecureData("avatarImage", avatarToSave);
         print("Profile updated: ${value.data.message}");
         Get.offAllNamed(Routes.dashboard);
       } else {
@@ -128,12 +152,17 @@ class ProfileController extends GetxController {
     var userID = await SecureStorage().readSecureData("userID");
     print(" == $token");
     print(" == $userID");
+    if (token == null || userID == null) {
+      showLoader.value = false;
+      print("Login token or userID is empty.");
+      return;
+    }
     var client = RestApiClient();
     await client.getTeamList(int.parse(userID), "Bearer $token").then((value) {
       print("${value}");
 
       if (value.response.statusCode == 200) {
-        teams.value = value.data.companies!;
+        teams.value = value.data.companies ?? [];
         print("get concern list-----${value.data.companies?[0].name}");
         print("get concern list-----${teams}");
       } else {
@@ -154,7 +183,13 @@ class ProfileController extends GetxController {
     var userID = await SecureStorage().readSecureData("userID");
     // String? postID = await SecureStorage().readSecureData("postId");
 
-    if (loginToken != null && loginToken.isNotEmpty) {
+    if (choosedTeamId.value.isEmpty) {
+      showLoader.value = false;
+      MyUtils.showToast(message: "Please select a team first");
+      return;
+    }
+
+    if (loginToken != null && loginToken.isNotEmpty && userID != null) {
       print("chooseId--${choosedTeamId}");
       print("chooseId--${choosedTeamId.toString().runtimeType}");
       print("chooseId--${int.parse(choosedTeamId.toString()).runtimeType}");
@@ -192,6 +227,29 @@ class ProfileController extends GetxController {
   //   Get.back(); // Close the dialog after logging out
   // }
   Future<void> deleteAccount() async {
+    var token = await SecureStorage().readSecureData("token");
+    var userID = await SecureStorage().readSecureData("userID");
+
+    if (token == null || userID == null) {
+      print("Login token or userID is empty.");
+      return;
+    }
+
+    try {
+      var client = RestApiClient();
+      await client.deleteAccountApi(int.parse(userID), "Bearer $token");
+    } catch (error) {
+      print("Delete account error: $error");
+      Get.snackbar(
+        "Error",
+        "Unable to delete your account right now. Please try again.",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
     await SecureStorage().deleteSecureData("isLogin");
     await SecureStorage().deleteSecureData("token");
     // await SecureStorage().deleteSecureData("avatarImage");

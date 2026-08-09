@@ -1,165 +1,328 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:make_choice/common%20widgets/commonAppbar.dart';
 import 'package:make_choice/networking/response/symptom_list_response/symptoms_list_response.dart';
 import 'package:make_choice/screen/post_question/post_question_controller.dart';
 import 'package:make_choice/utils/appColors.dart';
-
-import '../../common widgets/common_cnfrm_button.dart';
-import '../../utils/appFonts.dart';
-import '../../utils/strings.dart';
+import 'package:make_choice/utils/strings.dart';
 
 class PostQuestionScreen extends StatelessWidget {
   const PostQuestionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final PostQuestionController controller = Get.put(PostQuestionController());
+    final PostQuestionController controller =
+        Get.put(PostQuestionController());
 
     return Scaffold(
-      appBar: CommonAppBar(),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  Strings.plsPstyrQotrHlpU,
-                  style: AppFonts.IBMPlexSans.copyWith(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 24,
-                    color: AppColors.PrimaryColor
+      backgroundColor: const Color(0xFFF8F9FA),
+      appBar: CommonAppBar(toolbarHeight: 60),
+      body: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Column(
+          children: [
+            // ── Header Banner Card ──────────────────────────────────────────
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(24, 20, 24, 26),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(28),
+                  bottomRight: Radius.circular(28),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0x0A000000),
+                    blurRadius: 10,
+                    offset: Offset(0, 4),
                   ),
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Text(
-                  Strings.urQ,
-                  style: AppFonts.IBMPlexSans.copyWith(fontSize: 18, color: Colors.grey),
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
-                  child: TextFormField(
-                    controller: controller.quesController,
-                    maxLines: null,
-                    keyboardType: TextInputType.multiline,
-
-                  ),
-                ),
-                /*            Obx(() {
-                  return Container(
+                ],
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(8)), // Rounded corners for style points! 🎨
-                      border: Border.all(color: Colors.grey), // And here’s that grey border you wanted!
+                      color: AppColors.PrimaryColor.withOpacity(0.1),
+                      shape: BoxShape.circle,
                     ),
-                    child: Padding(
-                      padding: rconst EdgeInsets.all(8.0),
-                      child: DropdownButton<String>(
-                        value: controller.selectedConcern.value.isEmpty ? null : controller.selectedConcern.value,
-                        hint: const Text("Select your concern"),
-                        isExpanded: true,
-                        underline: SizedBox.shrink(),
-                        onChanged: (newValue) {
-                          if (newValue != null) {
-                            controller.updateSelectedConcern(newValue);
-                          }
-                        },
-                        items: controller.concerns.map((concern) {
-                          return DropdownMenuItem<String>(
-                            value: concern.id,
-                            child: Text(concern.name ?? ""),
-                          );
-                        }).toList(),
-                      ),
-                    ),
-                  );
-                }),*/
-
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Obx(() {
-                    if (controller.isLoading.value) {
-                      return const Center(child: CupertinoActivityIndicator(color: AppColors.PrimaryColor,));
-                    }
-                    if (controller.concerns.isEmpty && controller.concerns == null) {
-                      return Center(child: Text("No concerns available"));
-                    }
-                    return Container(
-                      height: 50,
-                      width: 350,
-                      decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.all(Radius.circular(8)), // Rounded corners
-                        border: Border.all(color: AppColors.PrimaryColor), // Border color
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Obx(
-                              () {
-                            return DropdownButton<String>(
-                              value: controller.choosedId.value.isEmpty ? null : controller.choosedId.value,
-                              hint: const Text("Select your concern"),
-                              isExpanded: true, // Ensure the dropdown button takes full width
-                              underline: SizedBox.shrink(),
-                              items: controller.concerns.map<DropdownMenuItem<String>>((Issues concern) {
-                                return DropdownMenuItem<String>(
-                                  value: concern.id, // Ensure this is consistent
-                                  child: Text(
-                                    concern.name ?? "", // Ensure the name is not null
-                                    overflow: TextOverflow.ellipsis, // Add ellipsis if text overflows
-                                    maxLines: 1, // Ensure it does not take more than one line
-                                  ),
-                                );
-                              }).toList(),
-                              onChanged: (String? newId) {
-                                print(" newChooseId----${newId} "); // This id should be used in post API
-                                if (newId != null) {
-                                  controller.updateSelectedConcernId(newId);
-                                  final selectedConcern = controller.concerns.firstWhere(
-                                        (concern) => concern.id == newId,
-                                    orElse: () => Issues(id: '', name: 'Unknown'), // Provide a fallback
-                                  );
-
-                                  final selectedConcernName = selectedConcern.name ?? "Unknown";
-
-                                  print("Selected Concern Name: $selectedConcernName");
-                                  controller.setButtonVisibility(true); // Show the button when an option is selected
-                                }
-                              },
-                            );
-                          },
-                        ),
-                      ),
-                    );
-
-
-                  }),
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: CommonConfirmButton(
-                    text: Strings.pstQstn,
-                    fontSize: 18,
-                    textColor: Colors.white,
-                    onTap: () {
-                      controller.postQuestionApi();
-                      //Get.toNamed(Routes.feedBack);
-                    },
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
+                    child: const Icon(
+                      Icons.help_center_rounded,
+                      size: 36,
                       color: AppColors.PrimaryColor,
                     ),
                   ),
-                ),
-                // Display selected concern
-              ],
+                  const SizedBox(height: 14),
+                  Text(
+                    Strings.plsPstyrQotrHlpU,
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.nunito(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                      color: const Color(0xFF2D3748),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    "Ask the community for advice & real shared experiences",
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.nunito(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF718096),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
+
+            const SizedBox(height: 24),
+
+            // ── Form Input Card ───────────────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: Colors.grey.shade200, width: 1.5),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.03),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      Strings.urQ,
+                      style: GoogleFonts.nunito(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0xFF2D3748),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+
+                    // Question Textarea Field
+                    TextFormField(
+                      controller: controller.quesController,
+                      maxLines: 4,
+                      minLines: 3,
+                      keyboardType: TextInputType.multiline,
+                      style: GoogleFonts.nunito(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF2D3748),
+                      ),
+                      decoration: InputDecoration(
+                        hintText: "Type your question here...",
+                        hintStyle: GoogleFonts.nunito(
+                          fontSize: 14,
+                          color: const Color(0xFFA0AEC0),
+                        ),
+                        filled: true,
+                        fillColor: const Color(0xFFF8F9FA),
+                        contentPadding: const EdgeInsets.all(16),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: BorderSide(color: Colors.grey.shade200),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: BorderSide(color: Colors.grey.shade200),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: const BorderSide(
+                              color: AppColors.PrimaryColor, width: 1.5),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    Text(
+                      "Select Concern",
+                      style: GoogleFonts.nunito(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0xFF2D3748),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+
+                    // Concern Dropdown
+                    Obx(() {
+                      if (controller.isLoading.value) {
+                        return const Center(
+                          child: Padding(
+                            padding: EdgeInsets.all(16.0),
+                            child: CupertinoActivityIndicator(
+                              color: AppColors.PrimaryColor,
+                              radius: 16,
+                            ),
+                          ),
+                        );
+                      }
+
+                      if (controller.concerns.isEmpty) {
+                        return Text(
+                          "No concerns available",
+                          style: GoogleFonts.nunito(
+                              color: Colors.grey.shade600, fontSize: 13),
+                        );
+                      }
+
+                      return Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF8F9FA),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: controller.choosedId.value.isNotEmpty
+                                ? AppColors.PrimaryColor
+                                : Colors.grey.shade200,
+                            width: 1.5,
+                          ),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 4),
+                        child: DropdownButtonHideUnderline(
+                          child: DropdownButton<String>(
+                            value: controller.choosedId.value.isEmpty
+                                ? null
+                                : controller.choosedId.value,
+                            hint: Row(
+                              children: [
+                                const Icon(Icons.search_rounded,
+                                    color: Color(0xFFA0AEC0), size: 20),
+                                const SizedBox(width: 10),
+                                Text(
+                                  "Select your concern",
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: const Color(0xFFA0AEC0),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            isExpanded: true,
+                            icon: const Icon(Icons.keyboard_arrow_down_rounded,
+                                color: AppColors.PrimaryColor, size: 26),
+                            style: GoogleFonts.nunito(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF2D3748),
+                            ),
+                            items: controller.concerns
+                                .map<DropdownMenuItem<String>>((Issues concern) {
+                              return DropdownMenuItem<String>(
+                                value: concern.id,
+                                child: Text(
+                                  concern.name ?? "",
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                    color: const Color(0xFF2D3748),
+                                  ),
+                                ),
+                              );
+                            }).toList(),
+                            onChanged: (String? newId) {
+                              if (newId != null) {
+                                controller.updateSelectedConcernId(newId);
+                                controller.setButtonVisibility(true);
+                              }
+                            },
+                          ),
+                        ),
+                      );
+                    }),
+
+                    const SizedBox(height: 28),
+
+                    // Submit Button with loader
+                    Obx(() {
+                      final isPosting = controller.isPosting.value;
+
+                      return GestureDetector(
+                        onTap: isPosting
+                            ? null
+                            : () {
+                                controller.postQuestionApi();
+                              },
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: isPosting
+                                  ? [Colors.grey.shade400, Colors.grey.shade500]
+                                  : [
+                                      const Color(0xFFFF6B35),
+                                      const Color(0xFFFF8C42)
+                                    ],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            borderRadius: BorderRadius.circular(50),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.PrimaryColor.withOpacity(0.3),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: Center(
+                            child: isPosting
+                                ? const SizedBox(
+                                    height: 22,
+                                    width: 22,
+                                    child: CircularProgressIndicator(
+                                      color: Colors.white,
+                                      strokeWidth: 2.5,
+                                    ),
+                                  )
+                                : Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      const Icon(Icons.send_rounded,
+                                          color: Colors.white, size: 18),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        Strings.pstQstn,
+                                        style: GoogleFonts.nunito(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w900,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                          ),
+                        ),
+                      );
+                    }),
+                  ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 40),
+          ],
         ),
       ),
     );

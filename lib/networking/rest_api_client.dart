@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:make_choice/networking/response/adminFlow/get_compatibility_by_userID/get_compatibility.dart';
 import 'package:make_choice/networking/response/adminFlow/pending_req_response/pending_req_response.dart';
 import 'package:make_choice/networking/response/adminFlow/remove_from_team/remove_user_response.dart';
@@ -73,11 +75,14 @@ abstract class RestApiClient {
         connectTimeout: const Duration(seconds: 60));
     // dio.options.headers['accept'] = 'application/json';
 
-    dio.interceptors.add(PrettyDioLogger(
-        requestBody: true,
-        requestHeader: true,
-        responseBody: true,
-        responseHeader: true));
+    if (kDebugMode) {
+      dio.interceptors.add(PrettyDioLogger(
+          requestBody: true,
+          requestHeader: true,
+          responseBody: true,
+          responseHeader: true));
+      dio.interceptors.add(CurlLoggerInterceptor());
+    }
     dio.interceptors.add(InterceptorsWrapper(
       onResponse: (response, handler) {
         final contentType = response.headers.value('content-type') ?? '';
@@ -401,4 +406,77 @@ abstract class RestApiClient {
     @Header("Authorization") String token,
     @Body() Map<String, String> bodyData,
   );
+
+  @DELETE("profile/{userId}/delete")
+  Future<HttpResponse> deleteAccountApi(
+    @Path("userId") int userId,
+    @Header("Authorization") String token,
+  );
 }
+
+class CurlLoggerInterceptor extends Interceptor {
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    try {
+      final curl = _toCurl(options);
+      print('┌' + '─' * 80);
+      print('│ cURL Request:');
+      print('├' + '─' * 80);
+      for (final line in curl.split('\n')) {
+        print('│ $line');
+      }
+      print('└' + '─' * 80);
+    } catch (e) {
+      print('Failed to generate cURL log: $e');
+    }
+    super.onRequest(options, handler);
+  }
+
+  String _toCurl(RequestOptions options) {
+    final List<String> components = ['curl -i -X ${options.method}'];
+
+    // Add headers
+    options.headers.forEach((key, value) {
+      if (key != 'cookie') {
+        components.add('-H "$key: $value"');
+      }
+    });
+
+    // Add request body data
+    if (options.data != null) {
+      final data = options.data;
+      if (data is Map) {
+        try {
+          final jsonStr = json.encode(data);
+          components.add('-d \'$jsonStr\'');
+        } catch (_) {
+          components.add('-d \'${data.toString()}\'');
+        }
+      } else if (data is FormData) {
+        for (final field in data.fields) {
+          components.add('-F "${field.key}=${field.value}"');
+        }
+        for (final file in data.files) {
+          components.add('-F "${file.key}=@${file.value.filename}"');
+        }
+      } else {
+        components.add('-d \'${data.toString()}\'');
+      }
+    }
+
+    // Resolve URL with query params
+    String url = '${options.baseUrl}${options.path}';
+    if (options.queryParameters.isNotEmpty) {
+      final query = Uri(
+        queryParameters: options.queryParameters.map(
+          (key, value) => MapEntry(key, value.toString()),
+        ),
+      ).query;
+      url += '?$query';
+    }
+    components.add('"$url"');
+
+    return components.join(' \\\n  ');
+  }
+}
+

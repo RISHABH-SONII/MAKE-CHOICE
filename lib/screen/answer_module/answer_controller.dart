@@ -10,7 +10,15 @@ import 'package:make_choice/utils/validations.dart';
 
 class AnswerController extends GetxController {
   TextEditingController ansController = TextEditingController();
+
+  @override
+  void onClose() {
+    ansController.dispose();
+    super.onClose();
+  }
+
   var isLoading = true.obs;
+  var isPostingAnswer = false.obs;
   var showLoader = true.obs;
   RxList<Answers> answersOfQuestion = <Answers>[].obs;
   //Post? postQuestion;
@@ -61,7 +69,7 @@ class AnswerController extends GetxController {
       postQueSc = Get.arguments['quesPostScreen']; // post question screen
       //queId = Get.arguments['queId']; // choice screen
       postID = Get.arguments["quesID"]; // post question screen
-      choiceRxSc = Get.arguments["scName"]; // answering and fecting all the answers question screen
+      choiceRxSc = Get.arguments["scName"] ?? Get.arguments["screenNm"]; // answering and fecting all the answers question screen
       print("screen route check $question");
       print("screen route check $choiceRxSc");
       print("screen route check $screen");
@@ -69,7 +77,8 @@ class AnswerController extends GetxController {
       print("screen route check $queId");
       print("screen route check $postID");
       update();
-      if (postQueSc == "postQuesSc" || choiceRxSc == "choicerx") {
+      if (postQueSc == "postQuesSc" || choiceRxSc == "choicerx" || screen == "choicerx") {
+        choiceRxSc = "choicerx";
         getQuestionApi();
       }
       // if (choiceRxSc == "choicerx") {
@@ -117,11 +126,9 @@ class AnswerController extends GetxController {
 
   // post answer api
   void postAnswerApi() async {
-    // appy internet check
-    isLoading.value = true;
+    isPostingAnswer.value = true;
     final client = RestApiClient();
     String? loginToken = await SecureStorage().readSecureData("token");
-    // String? postID = await SecureStorage().readSecureData("postId");
 
     if (loginToken != null && loginToken.isNotEmpty) {
       Map<String, dynamic> data = {"content": ansController.text};
@@ -130,7 +137,7 @@ class AnswerController extends GetxController {
       await client.postAnswer(postID.toString(), "Bearer $loginToken", data).then((value) async {
         print("value of postAnswer------$value");
 
-        isLoading.value = false;
+        isPostingAnswer.value = false;
         if (value.data.message == "Answer posted successfully") {
           await SecureStorage().writeSecureData("postId", value.data.post_id.toString());
           print("Message==== ${value.data.message}");
@@ -145,12 +152,12 @@ class AnswerController extends GetxController {
           print("API response: ${value.data.message}");
         }
       }).onError((error, stackTrace) {
-        isLoading.value = false;
+        isPostingAnswer.value = false;
         print("In Catch error $stackTrace");
         print("In Catch error $error");
       });
     } else {
-      isLoading.value = false;
+      isPostingAnswer.value = false;
       print("Invalid or missing token, or no answers selected.");
     }
   }
@@ -172,8 +179,10 @@ class AnswerController extends GetxController {
       if (value.response.statusCode == 200) {
         allAnsw.value = value.data.post;
         allAnsOfQues.value = value.data.post?.answers ?? [];
-        print("generic Detail value :- ${postQuestion}");
-        print("generic Detail value :- ${answersOfQuestion[0].content}");
+        print("generic Detail value :- ${postQuestion.value}");
+        if (answersOfQuestion.isNotEmpty) {
+          print("generic Detail value :- ${answersOfQuestion[0].content}");
+        }
       } else {
         print("else statement execution");
       }

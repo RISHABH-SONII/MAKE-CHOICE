@@ -1,0 +1,1018 @@
+
+<!DOCTYPE HTML>
+<html>
+	{% include 'include/head.html' %}
+	<style media="screen">
+	.animate-box a h3{
+		font-weight: bolder;
+		color:darkorange;
+
+	}
+	.animate-box a span{
+		font-weight: bolder;
+		    color: papayawhip;
+	}
+	.bs-wizard-step .bs-wizard-stepnum h4{
+		color:darkorange;
+	}
+	img:hover, a:hover{
+	  cursor: pointer;
+	}
+	.overlay_tile{
+		position: fixed;
+		width: 93%;
+		bottom: 0;
+		left: 15px;
+		bottom: 0;
+		background-color: rgba(0,0,0,0.5);
+		z-index: 2;
+	}
+	.tile1{
+	height: 90px;
+	border-radius: 0 0 24% 24%;
+	}
+	.tile2{
+		height: 20px;
+	}
+	.modal-notify .modal-header {
+		border-radius: 3px 3px 0 0;
+}
+.modal-notify .modal-content {
+		border-radius: 3px;
+}
+@media screen and (max-width: 768px){
+	.log{
+		float:right;
+		right:30px;
+		width: unset;
+	}
+	.fh5co-bg-section .proj-bottom .row .fh5co-project a span{
+		font-size: 0.8em;
+	}
+}
+li.active, h1 > span{
+	color: #EA9215;
+  font-weight : bold;
+}
+.mt{
+      margin-top: 20px;
+}
+.price-box.diplomats .btn-select-plan, .price-box.diplomats .classes li.color {
+    background: #99C26F ;
+}
+.price-box.diplomats .price {
+    color: #99C26F;
+}
+.price-box.analyst .btn-select-plan, .price-box.analyst .classes li.color {
+    background: #A588BA;
+}
+.price-box.analyst .price {
+    color: #A588BA;
+}
+.price-box.sentinels .btn-select-plan, .price-box.sentinels .classes li.color {
+    background: #6FCACB;
+}
+.price-box.sentinels .price {
+    color: #6FCACB;
+}
+.price-box.explorers .btn-select-plan, .price-box.explorers .classes li.color {
+    background: darkgoldenrod;
+}
+.price-box.explorers .price {
+    color: darkgoldenrod;
+}
+.price-box .color {
+		border-radius: 10px;
+}
+.price-box .price {
+  font-size: 170%;
+  text-transform: uppercase;
+}
+.price-box .price small{
+  font-weight:bolder;
+}
+
+.price-box figure{
+margin-bottom: 10px;
+display: -moz-inline-stack;
+display: inline-block;
+zoom: 1;
+}
+.price-box figure img{
+width: 100px;
+-webkit-border-radius: 50%;
+-moz-border-radius: 50%;
+-ms-border-radius: 50%;
+border-radius: 50%;
+}
+.price-box .classes li.color {
+    text-decoration: underline;
+    text-transform: uppercase;
+    font-weight: bolder;
+    color:black;
+}
+.fh5co-explore .container .row{
+  padding-bottom:10px;
+}
+.data-item{
+    padding: 15px 10px;
+}
+.data-item ul{
+	padding-bottom: 30px;
+	text-align: left;
+}
+.data-item{
+	 text-align:left;
+}
+.fh5co-nav a {
+    padding: 0;
+	}
+
+
+.fh5co-contact-info ul li {
+    margin: 0 0 10px 0 !important;
+}
+.boa .row div .mt{
+	padding-bottom : 20px !important;
+}
+</style>
+	<body>
+
+	<div class="fh5co-loader"></div>
+	<div id="page">
+		{% include 'include/header.html' %}
+
+	<!-- XXX: COVER -->
+	<header id="fh5co-header" class="fh5co-cover" role="banner" style="background-image:url({{ url_for('static', filename ='images/img_bg_1.jpg')}});" data-stellar-background-ratio="0.5">
+		<div class="overlay"></div>
+		<div class="container">
+			<div class="row">
+
+
+
+						<div class="col-md-12 col-xs-12" id="routes" style="padding-top:100px;font-weight: bolder;">
+
+						</div>
+						<div class="col-md-8 col-md-offset-2 text-center">
+							<div class="display-t">
+								<div class="display-tc animate-box" data-animate-effect="fadeIn" style="padding-top: 50px;display: block !important;">
+										{% set title = ''  %}
+										{% set h2 = 'Invalid Entry' %}
+										{% if res is defined and (res|length) > 1 %}
+											{% set title = (res[0][2]|title) + ' ('+res[0][0]+')'  %}
+											{% set h2 = 'The ' + (res[0][3]|title) %}
+											{% for i in range(4,(res[0]|length)) %}
+												{% set h2 = h2 + 'The' + (res[0][i]|title) %}
+											{% endfor %}
+										{% elif result is defined and result != '' %}
+											{% set title = 'The ' + (result|title)  %}
+											{% set h2 = '' %}
+										{% elif boa is defined %}
+											{% if type is defined and type == 'member' %}
+												{% if boa == '' %}
+													{% set h2 = 'No Internet Connection' %}
+												{% else %}
+													{% set title = (boa[0]|title)  %}
+													{% set h2 = boa[4] %}
+												{% endif %}
+											{% else %}
+												{% set title = 'About Us'  %}
+												{% set h2 = 'Board of Advisors' %}
+											{% endif %}
+										{% elif result is not defined and res is not defined %}
+											{% set title = 'Personality Types'  %}
+											{% set h2 = 'All you need to know about your personality type, how it is calculated & how our Framework is constructed' %}
+										{% endif %}
+
+										<h1><img src="{{ url_for('static', filename ='images/banner-7.png')}}" style="width:100%;" alt="Changing Our Futures"><br>
+											<b style="color:#fff;"> {{ title }} </b>
+										</h1>
+										<h2>
+											<b> {{ h2 }}</b>
+										 </h2>
+								</div>
+							</div>
+						</div>
+
+			</div>
+		</div>
+	</header>
+
+	{% if (res is defined and (res|length) > 1) or (result is defined and result != '') %}
+		<script type="text/javascript">
+			var url = window.location.pathname.split('/');
+
+				var html = "";
+				html += `<a id='link_personality_types' class='menu_redirect'>Personality Types</a>`;
+				{% if result is defined %}
+					html += ` &mdash; <a id='link_personality_types/`+ url[2] +`' class='menu_redirect'> {{ (result|title) }} </a>`;
+				{% else %}
+					html += ` &mdash; <a id='link_personality_types/`+ url[2] +`' class='menu_redirect'> {{ (res[9]|title) }} </a>`;
+					html += ` &mdash; <a id='link_personality_types/`+ url[2] + `/` + url[3] + `' class='menu_redirect'> {{ (res[0][2]|title) }} </a>`;
+				{% endif %}
+				document.getElementById("routes").innerHTML = html;
+
+		</script>
+	{% endif %}
+
+  {% if res is defined and  (res|length) > 1 %}
+			<div id="fh5co-project"  style="padding-bottom: 0;">
+				<div class="container">
+					<div class="row animate-box">
+						<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+							<h2>Understanding <b>{{ (res[0][2]|title) }}</b> Personality </h2>
+							<h4>  </h4>
+						</div>
+					</div>
+
+
+					<div class="row animate-box">
+						<div class="col-md-8 text-center data-item">
+							<h3> Cognitive Functions </h3>
+							Based upon the Jungian personality theory, the MBTI suggests that personality is composed of a number of different cognitive functions.
+							These functions can be focused primarily outward (extraverted) or inward (introverted).
+							Each of these functions relate to how people perceive the world and make decisions.<br>
+							<br>The dominant function is the most prominent aspect of personality, while the auxiliary function plays a supporting role.
+							The tertiary function has a weaker influence, but can become more apparent when a person is under stress.
+							The inferior function is primarily unconscious and is often a point of weakness.
+							<br><br>Developing this aspect can help people form a more balanced personality.
+							<br><br>
+
+							{% set k = 0 %}
+							{% for key, value in res[4].items() %}
+								<h4><b>
+									{% if i == 0 %}		Dominant:
+									{% elif i == 1 %} Auxiliary:
+									{% elif i == 2 %} Tertiary:
+									{% else %}				Inferior:
+									{% endif %}
+									{{ key }}
+								</b></h4>
+
+							<ul>
+									{% for i in range(0,(value|length)) %}
+									<li> {{ value[i] }} </li>
+									{% endfor %}
+							</ul>
+							{% endfor %}
+
+
+
+							<h3> Relationships </h3>
+
+							<h4><b>	In case of Personal Relationship </b></h4>
+							<ul>
+									{% for i in range(0,(res[5][0]|length)) %}
+									<li> {{ res[5][0][i] }} </li>
+									{% endfor %}
+							</ul>
+
+							<h4><b>	Friendship Tips </b></h4>
+							<ul>
+									{% for i in range(0,(res[5][1]|length)) %}
+									<li> {{ res[5][1][i] }} </li>
+									{% endfor %}
+							</ul>
+
+							<h4><b>	Parental Tips </b></h4>
+							<ul>
+									{% for i in range(0,(res[5][2]|length)) %}
+									<li> {{ res[5][2][i] }} </li>
+									{% endfor %}
+							</ul>
+
+							<h4><b>	Relationship Tips </b></h4>
+							<ul>
+									{% for i in range(0,(res[5][3]|length)) %}
+									<li> {{ res[5][3][i] }} </li>
+									{% endfor %}
+							</ul>
+
+							<h4><b>	If they are into you </b></h4>
+							<ul>
+									{% for i in range(0,(res[5][4]|length)) %}
+									<li> {{ res[5][4][i] }} </li>
+									{% endfor %}
+							</ul>
+
+							{% if res[5][5] is defined %}
+								<h4><b>	If they are not into you </b></h4>
+								<ul>
+										{% for i in range(0,(res[5][5]|length)) %}
+										<li> {{ res[5][5][i] }} </li>
+										{% endfor %}
+								</ul>
+							{% endif %}
+						</div>
+						<div class="col-md-4 text-center data-item">
+							<h3> Characteristics </h3>
+							<ul>
+								{% for i in range(0,(res[1]|length)) %}
+									<li> {{ res[1][i] }} </li>
+								{% endfor %}
+							</ul>
+							<h3> Strength </h3>
+							<ul>
+								{% for i in range(0,(res[2]|length)) %}
+									<li> {{ res[2][i] }} </li>
+								{% endfor %}
+							</ul>
+							<h3> Weakness </h3>
+							<ul>
+								{% for i in range(0,(res[3]|length)) %}
+									<li> {{ res[3][i] }} </li>
+								{% endfor %}
+							</ul>
+							<h3> Favourable Hobby to be adopted </h3>
+							<h4>
+								<b>{{ res[7][0] }}</b>
+							</h4>
+							{{ res[7][1] }}
+						</div>
+						<div class="col-md-4 text-center data-item" >
+							<h3> Career Paths </h3>
+							<ul>
+								{% for i in range(0,(res[6][0]|length)) %}
+								<li> {{ res[6][0][i] }} </li>
+								{% endfor %}
+							</ul>
+							<h4><b>	Popular Careers </b></h4>
+							<ul>
+								{% for i in range(0,(res[6][1]|length)) %}
+								<li> {{ res[6][1][i] }} </li>
+								{% endfor %}
+							</ul>
+
+							<h3> Some Famous Personalities </h3>
+							<ul>
+								{% for i in range(0,(res[8]|length)) %}
+								<li> {{ res[8][i] }} </li>
+								{% endfor %}
+							</ul>
+						</div>
+
+
+				</div>
+
+				</div>
+			</div>
+
+	{% elif result is defined and result != '' %}
+		<style media="screen">
+			.price-box {
+				height: 1100px !important;
+			}
+		</style>
+			<div id="fh5co-project"  style="padding-bottom: 0;">
+				<div class="container">
+					<div class="row animate-box">
+						<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+							<h2>Understanding <b>{{ (result|title) }}</b> Personality </h2>
+
+							<div class="col-md-12 animate-box">
+								<br>
+								{% set path = 'img_avatars/' + ((result ~ '.png')|avatar_filename) %}
+								<img class="img-responsive" src="{{ url_for('static', filename = path)}}" alt="work" style="width:100%;">
+							</div>
+						</div>
+					</div>
+
+
+					{% for key, value in data.items() %}
+					<div class="col-md-6 text-center data-item  animate-box">
+						<h3> {{key}} </h3>
+						<ul>
+							{% for i in range(0,(value|length)) %}
+								<li>{{value[i]}}</li>
+							{% endfor %}
+						</ul>
+					</div>
+					{% endfor %}
+				</div>
+
+				</div>
+			</div>
+
+			<div id="fh5co-pricing">
+
+				<div class="container">
+					<div class="row animate-box">
+						<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+							<h2>Four Categories of {{ (result|title) }}</h2>
+							<p>  </p>
+						</div>
+					</div>
+				</div>
+
+				<div class="container">
+					<div class="row  animate-box">
+						<div class="pricing">
+
+							{% for i in range(0,4) %}
+							<div class="col-md-3 animate-box fadeInUp animated-fast">
+								<div class="price-box {{ result }}">
+									 {% set path = 'img_personalities/'+ (table[i][0][0]|lower) +'-3.png' %}
+									 <img src="{{ url_for('static', filename = path)}}" alt="user" width="100%">
+									<div class="price">{{ table[i][0][1] }}<small>{{ table[i][0][0] }}</small></div>
+									<ul class="classes">
+										{% for j in range(2,7) %}
+										<li>{{ table[i][0][j] }}</li>
+										{% endfor %}
+										<li class="color">Strength</li>
+										{% for j in range(0,(table[0][1]|length)) %}
+											<li>{{ table[i][1][j] }}</li>
+										{% endfor %}
+										<li class="color">Weakness</li>
+										{% for j in range(0,(table[0][2]|length)) %}
+											<li>{{ table[i][2][j] }}</li>
+										{% endfor %}
+									</ul>
+									<a id="link_personality_types/{{ result +'/'+ table[i][0][1] }}" class="btn btn-select-plan btn-sm menu_redirect">View</a>
+								</div>
+							</div>
+							{% endfor %}
+
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+	{% elif boa is defined %}
+
+			<style media="screen">
+				table.data{
+					width:100%;
+				}
+				table.data input, table.data select, .personal-data input{
+					height:35px;
+					border : 0;
+					padding-left: 10px;
+					padding-right: 0;
+					font-size: 15px;
+				}
+				table.data i{
+					color : #EA9215;
+				}
+				table.data .what{
+					width:20px;
+				}
+				#update_profile input[readonly], #update_profile select[disabled], #update_profile textarea[disabled]
+				{
+					 background-color:white;
+					 cursor:auto;
+				 }
+
+			</style>
+
+			{% if boa == '' %}
+			<div id="fh5co-testimonial" style="background: #fff;">
+				<div class="container">
+					<div class="row animate-box">
+						<div class="col-md-6 col-md-offset-3 text-center fh5co-heading">
+							<h1>No Internet Connectivity</h1>
+						</div>
+					</div>
+				</div>
+			</div>
+			{% elif type is defined  and type == 'member' %}
+			<div id="fh5co-project"  style="padding-bottom: 0;">
+				<div class="container">
+					<div class="row animate-box">
+						<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+							<h2>
+									{% if session['email'] == boa[7] %} <br>
+									<input id="edit_profile" type="button" class="btn btn-warning" value="Edit Profile"/>
+									{% endif %}
+
+									<h2> <img id="avatar_thumbnail" class="inactive avatar_thumbnail" src="data:image/jpeg;base64,{{ image }}" style="width:120px;border-radius: 65px;" onerror="this.onerror=null; this.src='/static/img_avatars/avatars-1.png'" > </h2>
+
+							</h2>
+
+						</div>
+					</div>
+				</div>
+			</div>
+			{% autoescape off %}
+			<div id="fh5co-project" class="boa"  style="padding: 0;">
+
+				<div class="fh5co-explore fh5co-explore1">
+					<div class="container">
+
+						<div class="row">
+							<form id="update_profile" method="post" enctype=multipart/form-data class="col-md-12 animate-box text-center" >
+							<div class="col-md-3 animate-box personal-data">
+								<div class="mt">
+									<h2> <br> Position</h2>
+									<td style="padding-left: 10px !important;float: left;"> {% if boa[4] != '' %} {{ boa[4] }} {% endif %}  </td>
+
+									<table class="data">
+										<tr class="data-tenure">
+											<td align="center" style="min-width: 100px;"> <i>Tenure Till</i> </td>
+											<td><input type="date" class="form-control" {% if boa[9] != '' %} value="{{ boa[9] }}" {% endif %} placeholder="tenure_till" name="tenure_till" style="width: 90%;" readonly></td>
+										</tr>
+									</table>
+									<div class="data-tenure text-left">
+											Kindly update the time till which you would like be active with MakeChoice.org<br>
+										<br> Your profile would be shown in board of advisors only till the date you select above <br><br>
+										All fields here are optional, and you can only choose to fill those data which you would like to show to everyone.
+									</div>
+
+								</div>
+							</div>
+							<div class="col-md-6 animate-box">
+								<div class="mt">
+										<h2> <br> About Me</h2>
+										<textarea class="form-control" rows="15" name="about_me" style="overflow:overlay;resize: none;border:0;" v-resizable disabled>{% if boa[5] != '' %} {{ boa[5] }} {% endif %}</textarea>
+
+								</div>
+							</div>
+							<div class="col-md-3 animate-box">
+								<div class="mt">
+									<div class="fh5co-contact-info">
+										<h3> <br>Contact Information <br></h3>
+										<table class="data">
+											<tr class="data-email">
+												<td class="what" align="center"> <i class="fa fa-send"></i> </td>
+												<td style="padding-left: 10px !important;float: left;">{{ boa[7] }}</td>
+											</tr>
+											<tr class="show_mail" style="display:none;" >
+												<td><input type="checkbox" class="form-check-input" name="show_email" value="Y" style="height: 20px !important;" data-toggle="tooltip" title="Check this to show email on public profile" {% if boa[10] == 'Y' %}  checked {% endif %}></td>
+												<td style="padding-left: 10px !important;float: left;">Show Email </td>
+											</tr>
+											<tr>
+												<td>&nbsp;</td>
+												<td>&nbsp;</td>
+											</tr>
+											<tr class="data-name">
+												<td class="what" align="center"> <i class="fa fa-user"></i> </td>
+												<td><input type="text" class="form-control" value="{{ boa[0] }}" placeholder="name" name="name" readonly></td>
+											</tr>
+											<tr class="data-avatar_name">
+												<td class="what" align="center"> <i class="fa fa-smile-o"></i> </td>
+												<td><input type="text" class="form-control" value="{{ boa[1] }}" placeholder="avatar_name" name="avatar_name" data-toggle="tooltip" title="Avatar name can keep your anonmity and give you more privacy" readonly></td>
+											</tr>
+											<!-- XXX:
+											<tr class="data-age">
+												<td class="what" align="center"> <i>age</i> </td>
+												<td><input type="text" class="form-control" value="{{ boa[2] }}" placeholder="age" name="age" readonly></td>
+											</tr>
+										 -->
+											<tr class="data-gender">
+												<td class="what" align="center"> <i class="fa fa-venus-mars"></i> </td>
+												<td>
+													<select class="form-control" placeholder="gender" name="gender" disabled>
+														<option value="m" {% if boa[3]=="m" %} selected {% endif %}>Male</option>
+														<option value="f" {% if boa[3]=="f" %} selected {% endif %}>Female</option>
+														<option value="o" {% if boa[3]=="o" %} selected {% endif %}>Others</option>
+													</select>
+												</td>
+										</tr>
+										<tr class="data-age">
+											<td class="what" align="center"> <i class="fa fa-address-book"></i> </td>
+											<td><input type="text" class="form-control" {% if boa[8] != 'None'  %} value="{{ boa[8] }}" {% endif %}  placeholder="address" name="address" readonly></td>
+										</tr>
+										<!-- XXX:
+									-->
+										<tr class="data-phone">
+											<td class="what" align="center"> <i class="fa fa-phone"></i> </td>
+											<td><input type="text" class="form-control" {% if boa[6] != 'None'  %} value="{{ boa[6] }}" {% endif %} placeholder="phone" name="mobile" readonly></td>
+										</tr>
+										<tr class="data-twitter">
+											<td class="what" align="center"> <i class="fab fa-twitter"></i> </td>
+											<td><input type="text" class="form-control" {% if boa[12] != 'None'  %} value="{{ boa[12] }}" {% endif %} placeholder="twitter" name="link_twitter" readonly></td>
+										</tr>
+										<tr class="data-linkedIn">
+											<td class="what" align="center"> <i class="fab fa-linkedin"></i> </td>
+											<td><input type="text" class="form-control" {% if boa[13] != 'None'  %} value="{{ boa[13] }}" {% endif %} placeholder="linkedIn" name="link_linkedin" readonly></td>
+										</tr>
+										<tr class="data-facebook">
+											<td class="what" align="center"> <i class="fab fa-facebook"></i> </td>
+											<td><input type="text" class="form-control" {% if boa[11] != 'None'  %} value="{{ boa[11] }}" {% endif %} placeholder="facebook" name="link_facebook" readonly></td>
+										</tr>
+									</table>
+
+								</div>
+							</div>
+						</div>
+
+
+							<div class="row col-md-12 edit-mode-buttons" style="display:none;">
+									<input type="button" name="btn" class="btn btn-warning" value="Cancel" onclick="window.location.href = window.location.origin;" style="min-width:20%;"/>
+									<input type="button" name="btn" class="btn btn-warning" value="Save" onclick="save_profile()" style="min-width:20%;"/>
+									<input type="file" name="file" id="file" accept="image/*" onchange="document.getElementById('avatar_thumbnail').src = window.URL.createObjectURL(this.files[0])" style="display:none;">
+									<br>
+									<input type="button" value="Change Password" class="btn btn-warning" class="dropdown-item" data-toggle="modal" data-target="#dialog_password">
+							</div>
+						</form>
+
+						</div>
+
+					</div>
+				</div>
+
+			</div>
+			{% endautoescape %}
+			{% elif boa!= '' %}
+			<div id="fh5co-testimonial" style="background: #fff;">
+				<div class="container">
+					<div class="row animate-box">
+						<div class="col-md-6 col-md-offset-3 text-center fh5co-heading">
+							<h1>Visionaries making world a better place for future generations</h1>
+						</div>
+					</div>
+					{% if boa != '' %}
+						<div class="row">
+							<div class="col-md-12">
+
+								{% for i in range((boa|length)) %}
+									<div class="col-lg-3 col-md-3">
+									<div class="fh5co-blog animate-box">
+										<div class="blog-text text-center" style="height: 420px;">
+										<a id="link_board/{{ boa[i][0]|replace(' ','_') }}" class="menu_redirect">
+
+											<img class="img-responsive" src="data:image/jpeg;base64,{{ images[i] }}" style="border-radius: 100px;height: 150px;margin: auto;"  onerror="this.onerror=null; this.src='/static/img_avatars/avatars-1.png'" >
+										</a>
+										<h3>{{ boa[i][0] }}</h3>
+										<b> {{ boa[i][1] }} </b>
+										<p> {{ boa[i][2] }} </p>
+									</div>
+									</div>
+								</div>
+								{% endfor %}
+
+							</div>
+						</div>
+					{% endif %}
+				</div>
+			</div>
+			{% endif %}
+
+	{% elif result is not defined and res is not defined %}
+		<style media="screen">
+
+		.price-box{
+					height: 1200px !important;
+		}
+		</style>
+	  <div id="fh5co-project"  style="padding-bottom: 0;">
+	    <div class="container">
+	      <div class="row animate-box">
+	        <div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+	          <h2>Understanding the Basics of this test</h2>
+	          <p> Myers - Briggs Test Indicator (MBTI) </p>
+	        </div>
+	      </div>
+	    </div>
+	  </div>
+
+	  <div id="fh5co-project"  style="padding: 0;">
+
+	    <div class="fh5co-explore fh5co-explore1">
+	      <div class="container">
+	        <div class="row">
+	          <div class="col-md-5 animate-box">
+	            <br>
+	            <img class="img-responsive" src="{{ url_for('static', filename ='images/personality-intro.jpg')}}" alt="work">
+	          </div>
+	          <div class="col-md-7 animate-box">
+	            <div class="mt">
+	              <p>Personality typing is a system of categorizing people according to their tendencies to think and act in particular ways, sorting people into meaningful groups.</p>
+	              <p>The personality types described here were created by Isabel Briggs Myers and her mother, Katharine Briggs, in the 1960s.</p>
+	              <p> Their theories were based on the work of psychologist Carl Jung.</p>
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+	    </div>
+
+	    <div class="fh5co-explore fh5co-explore1" style="margin-bottom:30px;">
+	      <div class="container">
+	        <div class="row">
+	          <div class="col-md-5 animate-box"  style="float:right;">
+	            <br>
+	            <img class="img-responsive" src="{{ url_for('static', filename ='images/personality-test.jfif')}}" alt="work">
+	          </div>
+	          <div class="col-md-7 animate-box">
+	            <div class="mt">
+	              <p>Myers and Briggs proposed that there were four key dimensions described as a dichotomy, or an either/or choice between two styles of being that could be used to categorize people.</p>
+	              <p>The sum of a person's four preferred styles becomes their personality type.</p>
+	              <p>Myers and Briggs theorized these dimensions would combine to create predictable patterns in thought and behavior so that people with the same four preferences would share many commonalities.</p>
+
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+	    </div>
+
+	  </div>
+
+		<div id="fh5co-explore"  class="fh5co-bg-section" >
+
+			<div class="container">
+				<div class="row animate-box">
+					<div class="col-md-6 col-md-offset-3 text-center fh5co-heading">
+						<h2>Four Dichotomy of Personality</h2>
+						<p>  </p>
+					</div>
+				</div>
+			</div>
+
+
+			<div class="fh5co-explore"  style="padding-bottom:0;">
+				<div class="container">
+	        <div class="row">
+						<div class="col-md-6 animate-box">
+							<img class="img-responsive" src="{{ url_for('static', filename ='images/ref-1.jpg')}}" alt="work" style="height:350px;width:100%;">
+						</div>
+						<div class="col-md-6 animate-box">
+							<div class="mt">
+								<div>
+	               &nbsp;
+									<h4><i class="icon-user"></i> <b>I/E</b> &mdash; <b>I</b>ntroversion or <b>E</b>xtraversion </h4>
+									<p> <b>How a person manages their energy.</b>
+	                  <ul>
+	                    <li> <b>Introverts</b> spend <u>quiet time alone or with a small group</u>.<br>They tend to be more <u>reserved and thoughtful.</u> </li>
+	                    <li> <b>Extraverts</b> spend <u>time with people and in busy, active surroundings</u>. <br>They tend to be more <u>expressive and outspoken.</u> </li>
+	                  </ul>
+	                </p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+	        <div class="row">
+						<div class="col-md-6 animate-box" style="float:right;">
+							<img class="img-responsive" src="{{ url_for('static', filename ='images/ref-2.jpg')}}" alt="work" style="height:350px;width:100%;">
+						</div>
+						<div class="col-md-6 animate-box">
+							<div class="mt">
+								<div>
+	               &nbsp;
+	                <h4><i class="icon-video2"></i> <b>S/N</b> &mdash; <b>S</b>ensing or I<b>N</b>tuition  </h4>
+									<p> <b>How an individual processes information.</b>
+	                  <ul>
+	                    <li><b>Sensors</b> focus on <u>their senses & are interested in them</u>.<br>They tend to be <u>hands-on learners and are called as "practical."</u> </li>
+	                    <li><b>Intuitives</b> focus on <u>abstract level thinking - theories, hypothesis</u>.<br>They tend to be <u>concerned more with the future and called as "creative."</u> </li>
+	                  </ul>
+	                </p>
+								</div>
+							</div>
+						</div>
+					</div>
+	        <div class="row">
+						<div class="col-md-6 animate-box">
+							<img class="img-responsive" src="{{ url_for('static', filename ='images/ref-3.jpg')}}" alt="work" style="height:350px;width:100%;">
+						</div>
+						<div class="col-md-6 animate-box">
+							<div class="mt">
+								<div>
+	               &nbsp;
+	                <h4><i class="icon-shield"></i>  <b>T/F</b> &mdash; <b>T</b>hinking or <b>F</b>eeling </h4>
+									<p> <b>Describes how people make decisions.</b>
+	                  <ul>
+	                    <li> <b>Thinkers</b> tend to make decisions with their <u>heads</u>.<br>they are interested in <u>finding the most logical, reasonable choice.</u> </li>
+	                    <li> <b>Feelers</b> tend to make decisions with their <u>hearts</u>.<br>they are interested in <u>how a decision will affect people, and whether it fits in with their values.</u> </li>
+	                  </ul>
+	                </p>
+								</div>
+							</div>
+						</div>
+					</div>
+	        <div class="row">
+	          <div class="col-md-6 animate-box" style="float:right;">
+	            <img class="img-responsive" src="{{ url_for('static', filename ='images/ref-4.jpg')}}" alt="work" style="height:350px;width:100%;">
+	          </div>
+	          <div class="col-md-6 animate-box">
+	            <div class="mt">
+	              <div>
+	               &nbsp;
+	                <h4><i class="icon-shield"></i> <b>J/P</b> &mdash; <b>J</b>udging or <b>P</b>erceiving  </h4>
+	                <p> <b>How people approach to structure in their lives.</b>
+	                  <ul>
+	                    <li> <b>Judgers</b> appreciate <u>structure and order</u>.<br>They like <u>things planned, and dislike last-minute changes.</u> </li>
+	                    <li> <b>Perceivers</b> appreciate <u>flexibility and spontaneity</u>. <br>They like <u>to leave things open so they can change their minds.</u> </li>
+	                  </ul>
+	                </p>
+	              </div>
+	            </div>
+	          </div>
+	        </div>
+				</div>
+			</div>
+			</div>
+
+	  <div id="fh5co-pricing">
+
+	      <div class="container">
+	        <div class="row animate-box">
+	          <div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+	            <h2>Four Categories of Personality</h2>
+	            <p>  </p>
+	          </div>
+	        </div>
+	      </div>
+
+	    <div class="container">
+				<div class="row">
+					<div class="col-md-12 animate-box">
+						<br>
+						<img class="img-responsive" src="{{ url_for('static', filename ='img_personalities/details.png')}}" alt="work" style="width:100%;">
+					</div>
+				</div>
+	      <div class="row  animate-box">
+	        <div class="pricing">
+	          <div class="col-md-3 animate-box fadeInUp animated-fast">
+	            <div class="price-box analyst">
+	               <img src="{{ url_for('static', filename ='img_personalities/analyst.png')}}" alt="user" style="width:100%">
+	              <div class="price">Analyst<small>[ _NT_ ]</small></div>
+	              <ul class="classes">
+	                <li>Intuitive & Thinking</li>
+	                <li>Logical & Enterprising</li>
+	                <li class="color">Traits</li>
+	                <li>Thinkers, Not Robots</li>
+	                <li>Driven by Curiosity</li>
+	                <li>Socially Selective</li>
+	                <li>Independent Minds</li>
+	                <li>&nbsp;</li>
+	                <li class="color">Types</li>
+	                <li><a class="menu_redirect" id="link_personality_types/analyst/architect">INTJ Architect</a></li>
+	                <li><a class="menu_redirect" id="link_personality_types/analyst/logician">INTP Logician</a></li>
+	                <li><a class="menu_redirect" id="link_personality_types/analyst/commander">ENTJ Commander</a></li>
+	                <li><a class="menu_redirect" id="link_personality_types/analyst/debater">ENTP Debater</a></li>
+	              </ul>
+	              <a id="link_personality_types/analyst" class="btn btn-select-plan btn-sm menu_redirect">View</a>
+	            </div>
+	          </div>
+
+	          <div class="col-md-3 animate-box fadeInUp animated-fast">
+	            <div class="price-box diplomats">
+	                <img src="{{ url_for('static', filename ='img_personalities/diplomats.png')}}" alt="user" style="width:100%">
+	              <div class="price">Diplomats<small>[ _NF_ ]</small></div>
+	              <ul class="classes">
+	                <li>Intuitive & Feeling</li>
+	                <li>Passionate & Caring</li>
+	                <li class="color">Traits</li>
+	                <li>Longing for Connection</li>
+	                <li>Striving for Change</li>
+	                <li>A Higher Purpose</li>
+	                <li>Need to Belong</li>
+	                <li>&nbsp;</li>
+	                <li class="color">Types</li>
+	                <li><a class="menu_redirect" id="link_personality_types/diplomats/advocate">INFJ Advocate </a></li>
+	                <li><a class="menu_redirect" id="link_personality_types/diplomats/mediator">INFP Mediator </a></li>
+	                <li><a class="menu_redirect" id="link_personality_types/diplomats/protagonist">ENFJ Protagonist</a></li>
+	                <li><a class="menu_redirect" id="link_personality_types/diplomats/campaigner">ENFP Campaigner</a></li>
+	              </ul>
+	              <a id="link_personality_types/diplomats" class="btn btn-select-plan btn-sm menu_redirect">View</a>
+	            </div>
+	          </div>
+
+	          <div class="col-md-3 animate-box fadeInUp animated-fast">
+	            <div class="price-box sentinels">
+	                <img src="{{ url_for('static', filename ='img_personalities/sentinels.png')}}" alt="user" style="width:100%">
+	              <div class="price">Sentinels<small> [ _S_J ]</small></div>
+	              <ul class="classes">
+	                <li>Observant & Judging</li>
+	                <li>Hardworking & Dutiful</li>
+	                <li class="color">Traits</li>
+	                <li>Competence</li>
+	                <li>Steady Progress</li>
+	                <li>Guidance & Wisdom</li>
+	                <li>Love and Care</li>
+	                <li>Due Diligence</li>
+	                <li class="color">Types</li>
+	                <li><a class="menu_redirect" id="link_personality_types/sentinels/logistician">ISTJ Logistician</a></li>
+	                <li><a class="menu_redirect" id="link_personality_types/sentinels/defender">ISFJ Defender</a></li>
+	                <li><a class="menu_redirect" id="link_personality_types/sentinels/executive">ESTJ Executive</a></li>
+	                <li><a class="menu_redirect" id="link_personality_types/sentinels/consul">ESFJ Consul </a></li>
+	              </ul>
+	              <a id="link_personality_types/sentinels" class="btn btn-select-plan btn-sm menu_redirect">View</a>
+	            </div>
+	          </div>
+
+	          <div class="col-md-3 animate-box fadeInUp animated-fast">
+	            <div class="price-box explorers">
+	                <img src="{{ url_for('static', filename ='img_personalities/explorers.png')}}" alt="user" style="width:100%">
+	              <div class="price">Explorers<small> [ _S_P ] </small></div>
+	              <ul class="classes">
+	                <li>Observing & Prospecting</li>
+	                <li>Curious & Fun-seeking</li>
+	                <li class="color">Traits</li>
+	                <li>Living for Change</li>
+	                <li>Explorers in Love</li>
+	                <li>Doing the Work</li>
+	                <li>Power of Risk</li>
+	                <li>&nbsp;</li>
+	                <li class="color">Types</li>
+	                <li><a class="menu_redirect" id="link_personality_types/explorers/virtuoso">ISTP Virtuoso</a></li>
+	                <li><a class="menu_redirect" id="link_personality_types/explorers/adventurer">ISFP Adventurer</a></li>
+	                <li><a class="menu_redirect" id="link_personality_types/explorers/entrepreneur">ESTP Entrepreneur</a></li>
+	                <li><a class="menu_redirect" id="link_personality_types/explorers/entertainer">ESFP Entertainer</a></li>
+	              </ul>
+	              <a id="link_personality_types/emplorers" class="btn btn-select-plan btn-sm menu_redirect">View</a>
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+	    </div>
+	  </div>
+	{% endif %}
+
+	<!-- XXX:
+			{% if boa is not defined %}
+					<div class="col-md-12 animate-box" style="float:right">
+						<img class="img-responsive" src="{{ url_for('static', filename = 'images/personality-chart.jpg')}}" alt="work" style="width:100%;">
+						<em>Image Courtesy</em> : <a href='https://careerassessmentsite.com/infographic/16-personality-types' target="_blank"> Career Assessment Site </a>
+					</div>
+			{% endif %}
+	-->
+
+
+	</div>
+
+	{% include 'include/footer.html' %}
+		<script type="text/javascript">
+
+
+			$('.avatar_thumbnail').click(function() {
+				if(!$(this).hasClass('inactive'))
+					$('input[type=file]').trigger('click');
+			});
+
+			$('.data-age').hide();
+			$('.data-tenure').hide();
+			$('.data-avatar_name').hide();
+			$('.data-gender').hide();
+
+			{% if boa is defined and boa[10] == 'N' %}
+				$('.data-email').hide();
+			{% endif %}
+
+
+			$('#update_profile input').each(function(){
+				if ($(this).val().localeCompare('')==0)
+				$(this).parents('tr').hide();
+			});
+
+			$('#edit_profile').click(function(){
+				$('.edit-mode,.edit-mode-buttons').css('display','block');
+				$('.edit-mode').css('background','aliceblue');
+				$('.data-email').show();
+				$('.show_mail').css("display","revert");
+				$('#update_profile input').parents('tr').show();
+				$('#update_profile input').removeAttr("readonly");
+				//$('input[name="position"]').addAttr("readonly");
+				$('#update_profile select,#update_profile textarea').removeAttr("disabled");
+				$('#avatar_thumbnail').removeClass("inactive");
+				$('#update_profile input,#update_profile select').css("border-bottom","1px solid #EA9215");
+				$('#update_profile select').css("height","40px");
+				$('#update_profile textarea').css("border","1px solid #EA9215");
+				$('.data-tenure').show();
+
+				$(this).hide();
+			});
+
+			var image_changed = 0;
+			$('input[type="file"]').change(function(e){
+				image_changed = 1;
+			});
+
+			{% if session['email'] is defined and boa is defined and boa!='' and session['email'] == boa[7] %}
+			function save_profile(){
+
+					//alert('Account Updating... Please wait a sec');
+					my_alert('Account Updating... Please wait a sec');
+					var data = new FormData($('#update_profile')[0]);
+					data.append('type' , 'edit_advisor');
+					data.append('change' , image_changed);
+
+					$.ajax({
+						url: window.location.origin+'/sign_up',
+						type: "post",
+						data: data ,
+						processData: false,
+						contentType: false,
+						cache: false,
+						timeout: 600000,
+						enctype: 'multipart/form-data',
+						success: function(response) {
+							console.log(response);
+							//close_load_screen();
+							load_screen(response);
+							window.location.href = window.location.href;
+						},
+						error: function(xhr) {
+							//Do Something to handle error
+							console.log(xhr);
+						}
+					});
+					close_load_screen();
+
+
+				}
+			{% endif %}
+		</script>
+
+	</body>
+</html>

@@ -1,0 +1,300 @@
+<div class="lines-wrap">
+    <div class="lines-inner">
+        <div class="lines"></div>
+    </div>
+</div>
+<style>
+    .signIn {
+        font-size: 18px !important;
+        background-color: #0D6EFD;
+        color: #FFFFFF !important;
+        border-radius: 50px;
+        padding: 10px 20px !important;
+    }
+    
+    .signIn:hover {
+        background-color: white;
+        color: black !important;
+        border: solid #0D6EFD 2px;
+        border-radius: 50px;
+    }
+    
+    .choices {
+        font-size: 18px !important;
+        background-color: #04AA6D;
+        border-radius: 50px;
+        color: white !important;
+        padding: 10px 20px !important;
+        margin-right: 5px;
+        margin-bottom: 3px;
+    }
+    
+    .choices:hover {
+        background-color: white;
+        color: black !important;
+        border: solid #04AA6D 2px;
+        border-radius: 50px;
+    }
+
+    
+
+    .compatibility {
+        font-size: 18px !important;
+        background-color: #F08754; 
+        border-radius: 50px;
+        color: white !important;
+        padding: 10px 20px !important;
+        margin-right: 5px;
+        margin-bottom: 3px;
+    }
+    
+    .compatibility:hover {
+        background-color: white;
+        color: black !important;
+        border: solid #F08754  2px;
+        border-radius: 50px;
+    }
+
+
+     
+    
+    .events {
+        font-size: 18px !important;
+        background-color: #E0A800;
+        border-radius: 50px;
+        color: white !important;
+        padding: 10px 20px !important;
+        margin-right: 5px;
+        margin-bottom: 3px;
+    }
+    
+    .events:hover {
+        background-color: white;
+        color: black !important;
+        border: solid #E0A800 2px;
+        border-radius: 50px;
+    }
+    
+    .changing-futures {
+        font-size: 18px !important;
+        background-color: #FF6B6B;
+        border-radius: 50px;
+        color: white !important;
+        padding: 10px 20px !important;
+        margin-right: 5px;
+        margin-bottom: 3px;
+    }
+    
+    .changing-futures:hover {
+        background-color: white;
+        color: black !important;
+        border: solid #FF6B6B 2px;
+        border-radius: 50px;
+    }
+    
+    .donate-btn-nav {
+        font-size: 18px !important;
+        background: linear-gradient(135deg, #e91e63 0%, #c62828 100%);
+        border-radius: 50px;
+        color: white !important;
+        padding: 10px 20px !important;
+        margin-right: 5px;
+        margin-bottom: 3px;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .donate-btn-nav:hover {
+        background: linear-gradient(135deg, #c62828 0%, #e91e63 100%);
+        color: white !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+    }
+    
+    .village {
+        font-size: 18px !important;
+        background-color: #7E57C2;
+        border-radius: 50px;
+        color: white !important;
+        padding: 10px 20px !important;
+        margin-right: 5px;
+        margin-bottom: 3px;
+    }
+    
+    .village:hover {
+        background-color: white;
+        color: black !important;
+        border: solid #7E57C2 2px;
+        border-radius: 50px;
+    }
+</style>
+<div class="site-mobile-menu site-navbar-target">
+    <div class="site-mobile-menu-header">
+        <div class="site-mobile-menu-close">
+            <span class="icofont-close js-menu-toggle"></span>
+        </div>
+    </div>
+    <div class="site-mobile-menu-body"></div>
+</div>
+<nav class="site-nav dark js-site-navbar mb-5 site-navbar-target">
+    <div class="container">
+        <div class="site-navigation">
+            <a href="{{url_for('home.index')}}" class="logo m-0 float-start"><img class="big" src="{{url_for('static', filename='images/main_logo.webp')}}" alt="Makechoice logo" style="
+						object-fit: cover;
+						object-position: center;
+						height: 70px;
+						width: 223px;
+					" /></a>
+            <ul class="js-clone-nav d-none d-lg-inline-block site-menu float-start" style="margin-top:15px;">
+                
+                {% if current_user.is_authenticated %}
+                <li class="has-children">
+                    <a href="{{url_for('poll.index')}}" class="nav-link" style="font-size: 18px;">Choice's</a>
+                    <ul class="dropdown">
+                        <li>
+                            <a href="{{url_for('poll.my_poll')}}" class="nav-link">My Choice's</a>
+                        </li>
+                        <li>
+                            <a href="{{url_for('poll.index')}}" class="nav-link">All Choice's</a>
+                        </li>
+                    </ul>
+                </li>
+                {% if current_user.role_key == 'company'   %}
+                <!-- <li><a href="{{url_for('corporate.users')}}" class="nav-link" style="font-size: 18px;">Manager</a></li> -->
+                <li><a href="{{url_for('corporate.users')}}" class="nav-link" style="font-size: 18px;">Manager</a></li>
+
+                {% endif %} {% if current_user.role_key == 'admin' %}
+
+                <li class="has-children">
+                    <a href="{{url_for('admin.users')}}" style="font-size: 18px;">Manager</a>
+                    <ul class="dropdown">
+                        <li>
+                            <a href="{{url_for('admin.users')}}" class="nav-link">System Manager</a
+							>
+						</li>
+						<li>
+							<a href="{{url_for('company.index')}}" class="nav-link"
+								>Company Manager</a
+							>
+						</li>
+					</ul>
+				</li>
+				{% endif %}
+				{% else %}
+				<li><a href="{{ url_for('home.about') }}" class="nav-link" style="font-size: 17px;">MakeChoice</a></li>
+				<li><a href="{{ url_for('home.about_us') }}" class="nav-link" style="font-size: 17px;">About</a></li>
+				<li><a href="{{ url_for('home.compatibility_landing') }}" class="nav-link" style="font-size: 17px;">Compatibility</a></li>
+				<li><a href="{{ url_for('home.personality_test') }}" class="nav-link" style="font-size: 17px;">Personality Test</a></li>
+				<li><a href="/events" class="nav-link" style="font-size: 17px;">Events</a></li>
+				{% endif %}
+
+				<!-- {% if current_user.is_authenticated %}
+				<li>
+					<a href="{{url_for('test.index')}}" class="nav-link" style="font-size: 18px;"
+						>My Personality</a
+					>
+				</li>
+				{% endif %} -->
+
+                                 
+				{% if current_user.is_authenticated and current_user.has_test_results %}
+				<li>
+					<a href="{{url_for('forum.index')}}" class="nav-link" style="font-size: 18px;"
+						>Choice Rx</a
+					>
+				</li>
+				{% endif %}
+				{% if current_user.is_authenticated %}
+				<li>
+					<a href="{{url_for('home.events')}}" class="nav-link" style="font-size: 18px;"
+						>Events</a
+					>
+				</li>
+                <li>
+					<a href="/village.html" class="nav-link" style="font-size: 18px;">Village</a>
+				</li>
+                
+                <li class="has-children">
+                    <a href="{{url_for('home.interUserCompatibility' , user_id=current_user.id)}}" class="nav-link" style="font-size: 18px;">Compatibility</a>
+                    <ul class="dropdown" style="left: 0px;">
+                        <li>
+                            <a href="{{url_for('test.index')}}" class="nav-link" style="font-size: 18px;"
+                                >My Personality</a
+                            >
+                        </li>
+                        
+                        <li>
+                            <a href="{{url_for('home.interUserCompatibility' , user_id=current_user.id)}}" class="nav-link" style="font-size: 18px;">Friends & Family </a>
+                        </li>
+                        <li>
+                            <a href="{{url_for('home.careerCompatibility')}}" class="nav-link" style="font-size: 18px;">Career</a>
+                        </li>
+                         
+                    </ul>
+                </li>
+ 
+				{% endif %}
+			</ul>
+			<ul
+				class="js-clone-nav d-none mt-1 d-lg-inline-block site-menu float-end" style="padding-top:6px"
+			>
+				{% if current_user.is_authenticated %}
+				<li class="has-children">
+					<a
+						href="{{url_for('test.results', user_id=current_user.id)}}"
+						class="nav-link"
+						>Your Profile</a
+					>
+					<ul class="dropdown">
+						<li>
+							<a
+								class="nav-link"
+								href="{{url_for('profile.display_profile', user_id=current_user.id)}}"
+								>About me</a
+							>
+						</li>
+						<li>
+							<a
+								class="nav-link"
+								href="{{url_for('test.results', user_id=current_user.id)}}"
+								>My results</a
+							>
+						</li>
+						<li>
+							<a class="nav-link" href="{{url_for('auth.logout')}}">Log out</a>
+                        </li>
+                    </ul>
+                </li>
+                {% else %}
+                <li>
+                    <a href="{{ url_for('home.donate') }}" class="nav-link donate-btn-nav">Donate</a>
+                </li>
+                <li>
+                    <a href="{{url_for('auth.login')}}" class="nav-link signIn">Sign in</a>
+                </li>
+                <!-- <li class="has-children">
+					<a href="{{url_for('auth.register')}}">Register</a>
+					<ul class="dropdown">
+						<li>
+							<a href="{{url_for('auth.register')}}" class="nav-link"
+								>Individual Account</a
+							>
+						</li>
+						<li>
+							<a
+								href="{{url_for('auth.register', employee=True)}}"
+								class="nav-link"
+								>Team Account</a
+							>
+						</li>
+					</ul>
+				</li> -->
+                {% endif %}
+            </ul>
+            <a href="#" class="burger ms-auto float-end site-menu-toggle js-menu-toggle d-inline-block dark d-lg-none">
+                <span></span>
+            </a>
+        </div>
+    </div>
+</nav>

@@ -1,34 +1,48 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:make_choice/common%20widgets/custom_network_image.dart';
 import 'package:make_choice/screen/prsnlityResultScreen/result_screen.dart';
 import 'package:make_choice/screen/question_screen/question_controller.dart';
-import 'package:make_choice/utils/appFonts.dart';
+import 'package:make_choice/utils/appColors.dart';
 import 'package:make_choice/utils/strings.dart';
 
 class QuestionScreen extends StatelessWidget {
   final QuestionController controller = Get.put(QuestionController());
 
+  QuestionScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FA),
+      appBar: AppBar(
+        toolbarHeight: 60,
+        backgroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              color: Color(0xFF2D3748), size: 20),
+          onPressed: () => Get.back(),
+        ),
+        title: Image.asset(
+          'assets/images/main_logo.jpg',
+          height: 220,
+          width: 250,
+          fit: BoxFit.fill,
+        ),
+      ),
       body: Obx(() {
         if (controller.showBreak.value) {
-          print("BuildBreak screen");
           return buildBreakScreen();
         }
-        if (controller.showCompletionScreen.value) {
-          print("BuildCompletion screen");
+        if (controller.showCompletionScreen.value ||
+            controller.currentQuestionIndex.value >=
+                controller.questions.length) {
           return ResultScreen();
-          // Show completion screen when `showCompletionScreen` is true
         }
-        if (controller.currentQuestionIndex.value >=
-            controller.questions.length) {
-          print("currentIndex=====>${controller.currentQuestionIndex.value}");
-          print("Questions length====>${controller.questions.length}");
-          return ResultScreen();
-          // Optionally handle the completion screen here as well
-        }
-        print("buildQuestion screen");
         return buildQuestionScreen(
             controller.questions[controller.currentQuestionIndex.value]);
       }),
@@ -36,477 +50,269 @@ class QuestionScreen extends StatelessWidget {
   }
 
   Widget buildQuestionScreen(Question question) {
-    double progress = (controller.currentQuestionIndex.value + 1) /
-        controller.questions.length;
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        // Progress bar
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Stack(children: [
-            LinearProgressIndicator(
-              value: progress, // Value between 0.0 and 1.0
-              backgroundColor: Colors.grey.shade300,
-              color: Colors.blue, // Progress color
-              minHeight: 20, // Height of the progress bar
-            ),
-            Text(
-              '${controller.currentQuestionIndex.value + 1}/${controller.questions.length}', // Current question / Total questions
-              style: TextStyle(color: Colors.white, fontSize: 16),
-            ),
-          ]),
-        ),
-        SizedBox(height: 50),
+    final totalQuestions = controller.questions.length;
+    final currentIndex = controller.currentQuestionIndex.value + 1;
+    final progress = (currentIndex / (totalQuestions > 0 ? totalQuestions : 1))
+        .clamp(0.0, 1.0);
 
-        // Question text
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Center(
-              child: Text(question.text + " ?",
-                  textAlign: TextAlign.center,
-                  style: AppFonts.IBMPlexSans.copyWith(
-                      fontSize: 28, fontWeight: FontWeight.w800))),
-        ),
-        SizedBox(height: 40),
-
-        // Answers
-        Padding(
-          padding: const EdgeInsets.only(left: 20, right: 20),
-          child: Column(
-            children: [
-              GestureDetector(
-                onTap: () {
-                  controller.selectAnswer(controller.answerA.value);
-                  // controller.nextQuestion();
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: controller.answerAColor.value,
-                    borderRadius: BorderRadius.circular(10),
+    return SafeArea(
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // ── Modern Progress Indicator ──────────────────────────────────
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.03),
+                    blurRadius: 10,
+                    offset: const Offset(0, 3),
                   ),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 15,
-                  ),
-                  child: Column(
+                ],
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8.0),
-                        child: ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: Container(
-                              height: 150,
-                              width: double.infinity,
-                              child: Image.network(
-                                "https://api.makechoice.org/${controller.imageA.value}",
-                                fit: BoxFit.fitWidth,
-                              ),
-                            )),
+                      Text(
+                        "Question $currentIndex",
+                        style: GoogleFonts.nunito(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                          color: const Color(0xFF2D3748),
+                        ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: AppColors.PrimaryColor.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                         child: Text(
-                          // question.dynamicText1,
-                          controller.answerA.value,
-                          maxLines: 3,
-                          textAlign: TextAlign.center,
-                          style: AppFonts.IBMPlexSans.copyWith(
-                              color: Colors.white,
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold),
+                          "$currentIndex / $totalQuestions",
+                          style: GoogleFonts.nunito(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.PrimaryColor,
+                          ),
                         ),
                       ),
                     ],
                   ),
-                ),
-              ),
-              SizedBox(height: 30),
-              GestureDetector(
-                onTap: () {
-                  controller.selectAnswer(controller.answerB.value);
-                  //controller.nextQuestion();
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: controller.answerBColor.value,
+                  const SizedBox(height: 10),
+                  ClipRRect(
                     borderRadius: BorderRadius.circular(10),
+                    child: LinearProgressIndicator(
+                      value: progress,
+                      backgroundColor: Colors.grey.shade100,
+                      color: AppColors.PrimaryColor,
+                      minHeight: 8,
+                    ),
                   ),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 15,
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // ── Question Header Box ───────────────────────────────────────
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.grey.shade200),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.02),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
                   ),
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8.0),
-                        child: ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: Container(
-                              height: 150,
-                              width: double.infinity,
-                              child: Image.network(
-                                "https://api.makechoice.org//${controller.imageB.value}",
-                                fit: BoxFit.fitWidth,
-                              ),
-                            )),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          controller.answerB.value,
-                          maxLines: 2,
-                          textAlign: TextAlign.center,
-                          style: AppFonts.IBMPlexSans.copyWith(
-                              color: Colors.white,
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                    ],
-                  ),
+                ],
+              ),
+              child: Text(
+                "${question.text} ?",
+                textAlign: TextAlign.center,
+                style: GoogleFonts.nunito(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF2D3748),
+                  height: 1.3,
                 ),
               ),
-            ],
+            ),
+
+            const SizedBox(height: 24),
+
+            // ── Choice A ───────────────────────────────────────────────────
+            Obx(() => _buildOptionCard(
+                  title: controller.answerA.value,
+                  imagePath: controller.imageA.value,
+                  cardColor: controller.answerAColor.value,
+                  onTap: () {
+                    controller.selectAnswer(controller.answerA.value);
+                  },
+                )),
+
+            const SizedBox(height: 16),
+
+            // ── Choice B ───────────────────────────────────────────────────
+            Obx(() => _buildOptionCard(
+                  title: controller.answerB.value,
+                  imagePath: controller.imageB.value,
+                  cardColor: controller.answerBColor.value,
+                  onTap: () {
+                    controller.selectAnswer(controller.answerB.value);
+                  },
+                )),
+
+            const SizedBox(height: 24),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildOptionCard({
+    required String title,
+    required String imagePath,
+    required Color cardColor,
+    required VoidCallback onTap,
+  }) {
+    final isSelected = cardColor != AppColors.PrimaryColor &&
+        cardColor != Colors.teal &&
+        cardColor != Colors.blue;
+
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(
+            color: isSelected ? AppColors.PrimaryColor : Colors.grey.shade200,
+            width: isSelected ? 2.5 : 1.5,
           ),
+          boxShadow: [
+            BoxShadow(
+              color: isSelected
+                  ? AppColors.PrimaryColor.withOpacity(0.2)
+                  : Colors.black.withOpacity(0.04),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
-      ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Image Clip
+            ClipRRect(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(22),
+                topRight: Radius.circular(22),
+              ),
+              child: CustomNetworkImage(
+                imageUrl: "https://api.makechoice.org/$imagePath",
+                height: 155,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ),
+
+            // Banner Title Box
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? AppColors.PrimaryColor
+                    : const Color(0xFF00796B),
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(22),
+                  bottomRight: Radius.circular(22),
+                ),
+              ),
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                maxLines: 3,
+                style: GoogleFonts.nunito(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget buildBreakScreen() {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(18.0),
-            child: Text(
-              Strings.relax,
-              textAlign: TextAlign.center,
-              style: AppFonts.IBMPlexSans.copyWith(
-                fontSize: 26,
-                color: Colors.blue,
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: AppColors.PrimaryColor.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.spa_rounded,
+                size: 50,
+                color: AppColors.PrimaryColor,
               ),
             ),
-          ),
-          SizedBox(height: 20),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: LinearProgressIndicator(
-              value: controller
-                  .progress.value, // Progress value from the controller
-              backgroundColor:
-                  Colors.grey.shade300, // Background color of progress bar
-              color: Colors.blue, // Color for the progress bar
-              minHeight: 20, // Adjust height to match screenshot style
+            const SizedBox(height: 20),
+            Text(
+              Strings.relax,
+              textAlign: TextAlign.center,
+              style: GoogleFonts.nunito(
+                fontSize: 22,
+                fontWeight: FontWeight.w900,
+                color: const Color(0xFF2D3748),
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 8),
+            Text(
+              "Take a breath! Preparing next questions...",
+              style: GoogleFonts.nunito(
+                fontSize: 13,
+                color: const Color(0xFF718096),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 30),
+            Obx(() => Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 40),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: LinearProgressIndicator(
+                      value: controller.progress.value,
+                      backgroundColor: Colors.grey.shade200,
+                      color: AppColors.PrimaryColor,
+                      minHeight: 8,
+                    ),
+                  ),
+                )),
+          ],
+        ),
       ),
     );
   }
-
-  // Widget buildCompletionScreen() {
-  //   final QuestionController controller = Get.put(QuestionController());
-  //
-  //   return SafeArea(
-  //     child: Scaffold(
-  //       body: Container(
-  //         color: Colors.blue.withOpacity(0.1),
-  //         child: Column(
-  //           children: [
-  //             SizedBox(
-  //               height: 50,
-  //             ),
-  //             Text(
-  //               Strings.yurrslt,
-  //               style: AppFonts.IBMPlexSans.copyWith(fontSize: 40, color: Colors.teal),
-  //             ),
-  //             SizedBox(
-  //               height: 50,
-  //             ),
-  //             Padding(
-  //               padding: const EdgeInsets.symmetric(vertical: 18.0),
-  //               child: Image.asset(
-  //                 "assets/images/personality_icon.jpg",
-  //                 height: 250,
-  //                 width: 250,
-  //               ),
-  //             ),
-  //             SizedBox(
-  //               height: 30,
-  //             ),
-  //             Row(
-  //               mainAxisAlignment: MainAxisAlignment.center,
-  //               children: [
-  //                 Text(
-  //                   Strings.personality,
-  //                   style: AppFonts.IBMPlexSans.copyWith(color: Colors.grey),
-  //                 ),
-  //                 Text(
-  //                     controller.personalityName.toString(),
-  //                   style: AppFonts.IBMPlexSans.copyWith(fontSize: 15, color: Colors.teal),
-  //                 ),
-  //               ],
-  //             ),
-  //             Padding(
-  //               padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 18),
-  //               child: GestureDetector(
-  //                 onTap: () {
-  //                   showCustomDialog(Get.context!);
-  //                 },
-  //                 child: Container(
-  //                   color: Colors.blue,
-  //                   height: 35,
-  //                   width: double.infinity,
-  //                   child: Padding(
-  //                     padding: const EdgeInsets.symmetric(vertical: 8.0),
-  //                     child: Center(
-  //                       child: Text(
-  //                         "BACK",
-  //                         style: TextStyle(color: Colors.white, fontSize: 14),
-  //                       ),
-  //                     ),
-  //                   ),
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
 }
-
-// result widget
-
-/*
-Widget buildCompletionScreen() {
-  final QuestionController controller = Get.put(QuestionController());
-
-  return SafeArea(
-    child: Scaffold(
-      body: Container(
-        color: Colors.blue.withOpacity(0.1),
-        child: Column(
-          children: [
-            SizedBox(
-              height: 50,
-            ),
-            Text(
-              Strings.yurrslt,
-              style: AppFonts.IBMPlexSans.copyWith(fontSize: 40, color: Colors.teal),
-            ),
-            SizedBox(
-              height: 50,
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 18.0),
-              child: Image.asset(
-                "assets/images/personality_icon.jpg",
-                height: 250,
-                width: 250,
-              ),
-            ),
-            SizedBox(
-              height: 30,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  Strings.personality,
-                  style: AppFonts.IBMPlexSans.copyWith(color: Colors.grey),
-                ),
-                Text(
-                  controller.persnlityName.toString(),
-                  style: AppFonts.IBMPlexSans.copyWith(fontSize: 18, color: Colors.teal),
-                ),
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 18),
-              child: GestureDetector(
-                onTap: () {
-                  showCustomDialog(Get.context!);
-                },
-                child: Container(
-                  color: Colors.blue,
-                  height: 35,
-                  width: double.infinity,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8),
-                    child: Center(
-                      child: Text(
-                        Strings.concernedAbout,
-                        maxLines: 2,
-                        style: AppFonts.IBMPlexSans.copyWith(fontSize: 11.5, color: Colors.white),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  Strings.feelingGood,
-                  style: AppFonts.IBMPlexSans.copyWith(color: Colors.grey, fontSize: 17),
-                ),
-                Text(
-                  Strings.helpOthers,
-                  style: AppFonts.IBMPlexSans.copyWith(fontSize: 15, color: Colors.teal),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
-void showCustomDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return CommonDialog(
-        title: Strings.concernedAbout,
-        subtitle: '',
-        positiveButtonText: "YES",
-        negativeButtonText: "NO, I'M GOOD",
-        onPositivePressed: () {
-          // Handle YES button action
-          showConcernDialog(Get.context!);
-        },
-        onNegativePressed: () {
-          // Handle NO button action
-          Get.close(1); // Close dialog
-          showNoDialog(Get.context!);
-        },
-      );
-    },
-  );
-}
-
-void showNoDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return CommonDialog(
-        title: Strings.letUsHelp,
-        subtitle: Strings.mostPeople,
-        positiveButtonText: "SHOW ME ISSUE",
-        negativeButtonText: "I'M GOOD",
-        onPositivePressed: () {
-          // Close the current dialog and proceed to show the next one
-          Get.close(1); // Close this dialog
-          showConcernDialog(Get.context!);
-        },
-        onNegativePressed: () {
-          // Close the current dialog before navigating
-          Get.close(1); // Close this dialog
-          Get.toNamed(Routes.dashboard); // Navigate to the next screen
-        },
-      );
-    },
-  );
-}
-
-void showConcernDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        contentPadding: EdgeInsets.all(10),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(15),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(height: 10),
-            GestureDetector(
-              onTap: () {
-                Get.close(2); // Close both dialogs
-                Get.toNamed(Routes.chooseConcern); // Navigate to the next screen
-              },
-              child: Image.asset(
-                "assets/images/people.png",
-                height: 100,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10, bottom: 20),
-              child: Text(
-                Strings.cncrnPplSmlrTyhv,
-                style: AppFonts.IBMPlexSans.copyWith(fontSize: 15, color: Colors.teal),
-              ),
-            ),
-            GestureDetector(
-              onTap: () {
-                Get.close(2); // Close both dialogs
-                Get.toNamed(Routes.chooseConcern);
-              },
-              child: Image.asset(
-                "assets/images/concern.png",
-                height: 100,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10, bottom: 20),
-              child: Text(
-                Strings.GnrlCncrn,
-                style: AppFonts.IBMPlexSans.copyWith(fontSize: 15, color: Colors.teal),
-              ),
-            ),
-            GestureDetector(
-              onTap: () {
-                Get.close(2); // Close both dialogs
-                Get.toNamed(Routes.chooseSymptoms);
-              },
-              child: Image.asset(
-                "assets/images/diagnosis.png",
-                height: 100,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10, bottom: 20),
-              child: Text(
-                Strings.DgnIsu,
-                style: AppFonts.IBMPlexSans.copyWith(fontSize: 15, color: Colors.teal),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10, bottom: 20),
-              child: Text(
-                Strings.systmWdaskUfwQ,
-                style: AppFonts.IBMPlexSans.copyWith(fontSize: 15),
-              ),
-            ),
-            GestureDetector(
-              onTap: () {
-                Get.close(2); // Close both dialogs when user taps close
-              },
-              child: Container(
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), color: Colors.amber),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 35),
-                  child: Text(
-                    Strings.cls,
-                    style: AppFonts.IBMPlexSans.copyWith(fontSize: 15),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    },
-  );
-}
-*/

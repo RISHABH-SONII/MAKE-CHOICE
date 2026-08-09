@@ -1,0 +1,34 @@
+{% extends 'profile/layout.html' %} {% block title %} Review{% endblock %} {% block main %}
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<section class="untree_co-hero">
+    <div class="container mt-5">
+        <form style="min-width:300px ;" action="{{url_for('profile.review' )}}" method="post">
+            <div class="form-group">
+                <label for="isShown">
+                    <h4>
+                        Do you wish your review to be public ?
+                    </h4>
+                </label>
+                <select class="form-control" id="isShown" name="isShown">
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="review">
+                    <h4>
+                        Your review
+                    </h4>
+                </label>
+                <textarea class="form-control" id="review" rows="3" name="review"></textarea>
+            </div>
+            <button class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+</section>
+
+
+
+
+{% endblock %}

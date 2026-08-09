@@ -18,12 +18,12 @@ class UserProfile {
   // Factory method to create a UserProfile from JSON (for API)
   factory UserProfile.fromJson(Map<String, dynamic> json) {
     return UserProfile(
-      name: json['name'],
-      avatarName: json['avatarName'],
-      email: json['email'],
-      dob: json['dob'],
-      gender: json['gender'],
-      teamName: json['teamName'],
+      name: json['name'] ?? '',
+      avatarName: json['avatarName'] ?? '',
+      email: json['email'] ?? '',
+      dob: json['dob'] ?? '',
+      gender: json['gender'] ?? '',
+      teamName: json['teamName'] ?? '',
     );
   }
 }

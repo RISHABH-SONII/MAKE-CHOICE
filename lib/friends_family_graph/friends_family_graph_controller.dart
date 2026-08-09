@@ -35,8 +35,8 @@ class FriendsFamilyGraphController extends GetxController {
     if (!isConnected) return;
     var token = await SecureStorage().readSecureData("token");
     var userID = await SecureStorage().readSecureData("userID");
-    if (token == null || token.isEmpty) {
-      print("Login token is empty.");
+    if (token == null || token.isEmpty || userID == null) {
+      print("Login token or userID is empty.");
       return;
     }
 

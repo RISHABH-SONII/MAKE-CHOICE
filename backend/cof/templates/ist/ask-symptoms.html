@@ -1,0 +1,30 @@
+{% extends 'ist/layout.html' %} {% block title %}Find your issue{% endblock %}
+{% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 mb-5 text-center">
+				<h1 class="mb-4">Are you seeing any other symptom related to {{issue_name}}?</h1>
+			</div>
+			<div class="col-md-6 offset-md-3">
+				<div class="row text-center">
+					<div class="col-md-6">
+						<a
+							href="{{url_for('ist.add_symptoms', issue_id=issue_id)}}"
+							class="btn btn-primary w-100"
+							>Yes</a
+						>
+					</div>
+					<div class="col-md-6">
+						<a
+							href="{{url_for('ist.display_issue_treatment', issue_id=issue_id)}}"
+							class="btn btn-outline-primary w-100"
+							>No</a
+						>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}

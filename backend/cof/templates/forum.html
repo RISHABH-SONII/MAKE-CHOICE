@@ -1,0 +1,413 @@
+{% extends 'layout/base-layout.html' %}
+{% block title %}{% endblock %}
+{% block content %}
+<section class="untree_co-section">
+    <div class="wrapper" style="min-height: 100vh;padding-bottom: 50px;padding-top:170px;">
+      <!-- XXX:
+      post post--roast          post__badge--roast
+      post post--recent         post__badge--recent
+      post post--trending       post__badge--trending
+    -->
+
+    <section class="main">
+      <div class="headerBlock headerBlock--comments left" style="background-color:#FA9215;">
+        {% if question is defined %}
+            <div class="buttons buttons">
+              <a class='button button--black menu_redirect' id='link_forum/category=you'>For You</a>
+            </div>
+            <div class="buttons buttons">
+              <a class='button button--black menu_redirect' id='link_forum/category=all'>All Questions</a>
+            </div>
+            <div class="buttons buttons">
+              <a class='button button--black menu_redirect' id='link_forum/category=new'>New Questions</a>
+            </div>
+            <div class="buttons buttons">
+              <a class='button button--black menu_redirect' id='link_forum/category=pop'>Popular Questions</a>
+            </div>
+            <div class="buttons buttons">
+              <a class='button button--black menu_redirect' id='link_forum/category=un'>Unanswered Questions</a>
+            </div>
+        {% else %}
+            <p>All your questions answered.</p>
+            <div class="buttons buttons--shrinked">
+              <button name="button" type="button" class="button button--black" onclick="$('.blocker').css('display','block');">👉 Ask a Question</button>
+            </div>
+        {% endif %}
+      </div>
+
+      {% if question is defined %}
+
+        <div class="postHeader" style="box-shadow: 0.5rem 0.5rem 0 0 #FA9215;">
+          <div class="postHeader__meta">
+            Asked on {{ question[1] }}
+          </div>
+          <h1 class="postHeader__title">{{ (question[0]|title) }}</h1>
+          <!-- XXX:
+          <div class="postHeader__body">
+            <div class="trix-content">
+              <div></div>
+            </div>
+          </div>
+          -->
+          <br>
+
+          <div class="user">
+            <!-- XXX:
+            <a class="user__avatarLink">
+              <img srcset="https://wip.imgix.net/store/user/540/avatar/26c112815cf8928f4c6699c5cb41dd50.jpg?ixlib=rb-3.3.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;h=100&amp;dpr=1&amp;q=80&amp;s=1cf59eb94848c156cd4ada0cba976a06 1x, https://wip.imgix.net/store/user/540/avatar/26c112815cf8928f4c6699c5cb41dd50.jpg?ixlib=rb-3.3.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;h=100&amp;dpr=2&amp;q=40&amp;s=1ab7521bed206ec760f921defed25f0f 2x, https://wip.imgix.net/store/user/540/avatar/26c112815cf8928f4c6699c5cb41dd50.jpg?ixlib=rb-3.3.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;h=100&amp;dpr=3&amp;q=20&amp;s=24e0a05e995c6d022ab503dd2c736837 3x" class="avatar" src="https://wip.imgix.net/store/user/540/avatar/26c112815cf8928f4c6699c5cb41dd50.jpg?ixlib=rb-3.3.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;h=100&amp;dpr=1&amp;q=80&amp;s=1cf59eb94848c156cd4ada0cba976a06">
+            </a>
+            <span style="font-weight:bold;">Name</span>
+          -->
+            <div style="width: 100%;">
+              <a class="badge badge--streak" style="font-size: 0.8em;float:right;">🔥 {{ no }}</a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="commentPost" data-step="2" data-intro="Post your answer here ...">
+          <input type="button" id="{{ qno }}" value="POST" class="post_answer" style=" margin-top: 141px; position: absolute;"></input>
+          <textarea data-target="mentions.field comment-form.textarea autosize.input" placeholder="post your answer" rows="5" name="answer" id="answer" data-tribute="true" style="width: 100%;resize: none;    box-shadow: 0 0 0 2px var(--color-content-block-shadow),1px 1px 4px var(--color-content-block-shadow);border-radius: .3rem;padding-bottom: 36px;" ></textarea>
+        </div>
+
+        <div class="commentList" data-step="3" data-intro="View all answers here...">
+
+          {% if answers is defined %}
+            {% for i in range ((answers|length)) %}
+                <div class="comment" data-comment-id="6909" data-comment-username="Ashfame" data-controller="comment" data-creator-id="63" id="comment_6909">
+
+                  <!-- XXX:
+                  <div class="user">
+                    <a class="user__avatarLink" aria-expanded="false"><img src=""></a>
+                    <div class="user__details">
+                      <div class="user__details__fullName">
+                        <a class="user__details__fullName__name" aria-expanded="false">Ashish Kumar (Ashfame)</a>
+                      </div>
+                    </div>
+                  </div>
+                 -->
+
+                  <div class="comment__body">
+                    <p>{{ answers[i][1] }}</p>
+                    <div class="buttons buttons" style="display:block;"  id = "{{ answers[i][0] }}">
+                      {{ answers[i][2] }}
+                      {% set like = '' %}
+                      {% set dislike = '' %}
+
+                      {% if answers[i][3] == 'l' %}
+                        {% set like = 'active' %}
+                      {% elif answers[i][3] == 'd' %}
+                        {% set dislike = 'active' %}
+                      {% endif %}
+
+                      <div class="upvoteButton dislike {{ dislike }}" style="float:right;margin: 0 10px;">
+                        <a class="button upvoteButton__button"><i id="dislike" class="fas fa-thumbs-down"></i></a>
+                        <b>{{ answers[i][5] }}</b>
+                      </div>
+                      <div class="upvoteButton like {{ like }}" style="float:right;margin: 0 10px;">
+                        <a class="button upvoteButton__button"><i id="like" class="fas fa-thumbs-up"></i></a>
+                        <b>{{ answers[i][4] }}</b>
+                      </div>
+                    </div>
+                  </div>
+
+              </div>
+            {% endfor %}
+          {% else %}
+              Be the first to reply
+          {% endif %}
+
+        </div>
+
+      {% else %}
+
+            <div class="navBar" data-step="2" data-intro="Select the category to advance search the available questions">
+              <div>
+                <a href="#" class='menu_redirect' id='link_forum/category=you'>For you</a>
+                <a href="#" class='menu_redirect' id='link_forum/category=all'>All</a>
+                <a href="#" class='menu_redirect' id='link_forum/category=new'>Newest</a>
+                <a href="#" class='menu_redirect' id='link_forum/category=pop'>Popular</a>
+                <a href="#" class='menu_redirect' id='link_forum/category=un'>Unanswered</a>
+              </div>
+            </div>
+
+            {% if result is defined %}
+            <div data-controller="infinite-scroll"  data-step="3" data-intro="Click on any to find more details ...">
+
+              <div class="posts" data-target="infinite-scroll.entries" >
+                {% if (result|length) != 0 %}
+                    {% for i in range((result|length)) %}
+                      <div class="post post--recent">
+                        <div class="post__main">
+                          <div class="post__badge post__badge--recent">RECENT</div>
+                          <a href="#" id="link_forum/question={{ result[i][0] }}" class="post__title menu_redirect">{{ result[i][1] }}</a>
+                        </div>
+                        <div class="post__meta">
+                          <div class="post__participants">
+                            {% for j in range(1,result[i][3]+2) %}
+                              {% set path = 'img_avatars/avatars-' ~ (range(1, 30) | random) ~ '.png' %}
+                              <a data-controller="hovercard" aria-expanded="false"><img src="{{ url_for('static', filename = path ) }}" style="height: 25px;padding: 0;    border: 1.5px solid white;border-radius: 15px;vertical-align: top;"></a>
+                            {% endfor %}
+                          </div>
+                          <div class="posted_on" style="float:right;width:100%;">
+                            {% if result[i][3] == 0 %}
+                            <a href="#" class="post__comments menu_redirect" id="link_forum/question={{ result[i][0] }}"><i class="icon icon--comments"></i> Be the first to reply </a>
+                            {% else %}
+                            <a href="#" class="post__comments menu_redirect" id="link_forum/question={{ result[i][0] }}"><i class="icon icon--comments"></i>{{ result[i][3] }} reply</a>
+                            {% endif %}
+                          </div>
+                        </div>
+                      </div>
+                    {% endfor %}
+              {% endif %}
+
+              </div>
+
+            </div>
+
+          </section>
+        {% else %}
+        <div style="margin: 30px; font-weight: bold; font-size: large;">
+          Nothing found ..
+
+        </div>
+
+        {% endif %}
+        <script type="text/javascript">
+          document.getElementById('link_forum/category={{ category }}').classList.add("current");
+        </script>
+      {% endif %}
+    </section>
+
+      <section class="sidebar">
+
+          {% if question is defined %}
+            <div class="headerBlock headerBlock--comments right" style="background-color:#FA9215;" data-step="1" data-intro="Select the category to advance search the available questions">
+              <div class="buttons buttons">
+                <a href="#" class='button button--black menu_redirect' id='link_forum/category=you'>For You</a>
+              </div>
+              <div class="buttons buttons">
+                <a href="#" class='button button--black menu_redirect' id='link_forum/category=all'>All Questions</a>
+              </div>
+              <div class="buttons buttons">
+                <a href="#" class='button button--black menu_redirect' id='link_forum/category=new'>New Questions</a>
+              </div>
+              <div class="buttons buttons">
+                <a href="#" class='button button--black menu_redirect' id='link_forum/category=pop'>Popular Questions</a>
+              </div>
+              <div class="buttons buttons">
+                <a href="#" class='button button--black menu_redirect' id='link_forum/category=un'>Unanswered Questions</a>
+              </div>
+            </div>
+          {% else %}
+            <div class="headerBlock headerBlock--comments right" style="background-color:#FA9215;" data-step="1" data-intro="If you have any question, feel free to post it here...">
+              <p>All your questions answered.</p>
+              <div class="buttons buttons--shrinked">
+                <button name="button" type="button" class="button button--black" onclick="$('.blocker').css('display','block');">👉 Ask a Question</button>
+              </div>
+            </div>
+          {% endif %}
+
+        <div class="deck deck--padded" style="min-height:300px;"  data-step="4" data-intro="Search by using these related available tags...">
+          <div class="deck__content">
+            <div class="tags tags--inline">
+
+                {% for i in range(0,(tags|length)) %}
+                  {% if tags[i] != '' %}
+                    <a href="#" class='tag menu_redirect' id='link_forum/tag={{ tags[i] }}'>{{ tags[i] }}</a>
+                  {% endif %}
+                {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="jquery-modal blocker">
+      <div class="modal modal--wide" data-is-ajax-modal="false" style="display: inline-block; padding:0;top: 75px;">
+        <form class="modal-dialog modal-dialog-centered modal-notify modal-warning" role="document" method="post" autocomplete="off" style="margin:0;width: 100%;">
+          <div class="modal-content" style="top: 0 !important;">
+
+            <div class="modal-header text-center"  style="height:60px;background: #FBBC05;">
+              <div class="col-md-10">
+                <h4 class="modal-title white-text w-100 font-weight-bold py-2" style="font-weight:bold;">&nbsp;&nbsp;Post Question</h4>
+              </div>
+              <div class="col-md-2">
+                <button type="button" class="close" style="font-size: -webkit-xxx-large;margin-top: -10px;" onclick="$('.blocker').css('display','none');">
+                  <span aria-hidden="true" class="white-text">&times;</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="modal-body">
+              <div class="md-form mb-5">
+                <i class="fas fa-user prefix grey-text"></i>
+                <label data-error="wrong" data-success="right" for="form2">Post a question</label>
+                <textarea id="question" name="question" class="form-control validate" rows="5" placeholder="post a question" style="resize:none;"></textarea>
+              </div>
+
+              <div class="md-form">
+                <i class="fas fa-envelope prefix grey-text"></i>
+                <label data-error="wrong" data-success="right" for="form2" >Add Tags</label>
+                <select class="search-box col-md-10 col-xs-10" name="tags" id="tags" multiple>
+                  {% for i in range(0,(tags|length)) %}
+                    <option value="{{ tags[i] }}">{{ tags[i] }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+
+            <div class="modal-footer" style="text-align: center !important;">
+              <input type="button" class="btn btn-warning post_question" data-dismiss="modal" aria-label="Close" value="Post Question" onclick="$('.blocker').css('display','none');" style="margin:0;"/>
+            </div>
+
+            </form>
+          </div>
+        </div>
+    </div>
+</section>
+    <script type="text/javascript">
+
+    var stat = get_status();
+    if (stat!=2){
+      if (stat==-1)
+        load_screen('Please Login before proceeding');
+      else
+        load_screen('Since you are supposed to take test on {% if session["email"] is defined %} {{ session["next_test"] }} {% endif %}, please take the test first...<br>Redirecting to test');
+      window.location.href = window.location.origin;
+    }
+
+        $(document).ready(function() {
+          {% if session['help'] is defined and session['help'] == 0 %}
+            introJs().start();
+            {% endif %}
+            $('.search-box').select2({
+              tags: true,
+              width: '100%',
+              placeholder: "add tags" ,
+              tokenSeparators: [',', '\n','\t'],
+              insertTag: function (data, tag) {
+                // Insert the tag at the end of the results
+                data.push(tag);
+              }
+            });
+        });
+
+    $('.blocker').css('display','none');
+
+    $('.post_answer,.post_question').click(function()
+    {
+      var what = '';
+      var data = {};
+      if ($(this).hasClass('post_answer'))
+      {
+        what = 'post_answer';
+        var text = $('#answer').val();
+        if (text.localeCompare('')==0)
+        {
+          my_alert('Enter valid answer');
+          return;
+        }
+        var id = $(this).attr('id');
+        data = { what : 'answer', id : id  , entry: text };
+        load_screen('');
+      }
+      else
+      {
+        var text = $('#question').val();
+        var tags = $('#tags').val();
+        console.log(text);
+        console.log(tags);
+        if (text.localeCompare('')==0)
+        {
+          my_alert('Enter valid question');
+          return;
+        }
+        if (tags==null || tags.length < 2)
+        {
+          my_alert('Enter atleast 2 tags');
+          return;
+        }
+        tags = tags.map(function(v) {
+          return v.toLowerCase();
+        });
+        tags = tags.join(", ");
+        console.log(tags);
+        what = 'post_question';
+        data = { what : 'question' , entry: text , tags : tags };
+        load_screen('');
+      }
+
+      console.log(data);
+
+      $.ajax({
+        url: window.location.origin +'/forum_posted',
+        type: "post",
+        data: data,
+        success: function(response) {
+          console.log(response);
+          if ($(this).hasClass('post_answer'))
+            my_alert('Answer Posted');
+          else if ($(this).hasClass('post_question'))
+            my_alert('Question Posted');
+          location.reload();
+        },
+        error: function(xhr) {
+          //Do Something to handle error
+        }
+      });
+
+
+    });
+    $('.like,.dislike').click(function(){
+      var current_type = 'likes';
+      var other_type = 'dislikes';
+      var id = $(this).parents('div.buttons').attr('id');
+      var val = '-l';
+
+      if ($(this).hasClass('dislike'))
+      {
+        current_type = 'dislike';
+        other_type = 'like';
+        val = '-d';
+      }
+      console.log(current_type);
+      console.log(other_type);
+      console.log(id);
+
+      if ($(this).hasClass('active')) {
+        $(this).find('b').html(parseInt($(this).find('b').html())-1);
+        $(this).removeClass('active');
+      }
+      else
+      {
+        val = current_type[0];
+        if ($(this).siblings('div').hasClass('active')){
+          $(this).siblings('div').find('b').html(parseInt($(this).siblings().find('b').html())-1);
+          $(this).siblings('div').removeClass('active');
+        }
+        $(this).find('b').html(parseInt($(this).find('b').html())+1);
+        $(this).addClass('active');
+      }
+      console.log(val);
+
+      data = {  what : 'rate', id : id , val : val  };
+
+      console.log(data);
+
+      $.ajax({
+        url: window.location.origin +'/forum_posted',
+        type: "post",
+        data: data,
+        success: function(response) {
+          console.log(response);
+        },
+        error: function(xhr) {
+          //Do Something to handle error
+        }
+      });
+
+    });
+    </script>
+{% endblock %}

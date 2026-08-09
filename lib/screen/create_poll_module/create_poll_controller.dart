@@ -20,10 +20,22 @@ class CreatePollController extends GetxController {
   TextEditingController chsAController = TextEditingController();
   TextEditingController chsBController = TextEditingController();
   FocusNode titleFocusNode = FocusNode(); // Add FocusNode for title TextField
+
+  @override
+  void onClose() {
+    titleController.dispose();
+    descController.dispose();
+    chsAController.dispose();
+    chsBController.dispose();
+    titleFocusNode.dispose();
+    super.onClose();
+  }
+
   Rx<String?> selectedImagePath = Rx<String?>(null); // Track selected image path
   var selectedIndex = (-1).obs;
   var selectedName = ''.obs;
-  var isLoading = true.obs;
+  var isLoading = false.obs;
+  var isCategoryLoading = true.obs;
   var editPollId;
   var startPollSc;
   var editPollSC;
@@ -146,27 +158,20 @@ class CreatePollController extends GetxController {
 
   // poll option list get api
   void getCreatePollOptionList() async {
-    print("Category....1 ");
-    isLoading.value = true;
+    isCategoryLoading.value = true;
+    update();
     final isConnected = await ValidationUtils.checkInternetConnectivity();
-    print("Category....2 ");
     if (!isConnected) {
-      print("Category....3 ");
-      isLoading.value = false;
+      isCategoryLoading.value = false;
+      update();
       return;
     }
-    print("Category....4 ");
     var token = await SecureStorage().readSecureData("token");
-    print("Category....5 ");
     log(" == $token");
     var client = RestApiClient();
-    print("Category....6 ");
     await client.getPollCreateList("Bearer $token").then((value) {
       log("${value}");
-      print("Category....7 ");
       if (value.response.statusCode == 200) {
-        print("Category....8 ");
-        // bCareer.value = value.careers;
         if (value.data.categories != null && value.data.categories!.length == imageList.length) {
           for (int i = 0; i < imageList.length; i++) {
             pollResult.value.add(
@@ -176,25 +181,21 @@ class CreatePollController extends GetxController {
                 name: value.data.categories?[i].name,
               ),
             );
-
-            // pollResult.value.add(Categories(image: imageList[i], id: value.data.categories?[i].id, name: value.data.categories?[i].name));
           }
         }
-        print("Category....9 ");
         update();
         log("create poll list-----${value.data.categories?[0].name ?? []}");
       } else {
-
-        print("Category....10 ");
         print("else get career");
         update();
       }
-      isLoading.value = false;
+      isCategoryLoading.value = false;
       update();
     }).onError((error, stackTrace) {
       getCreatePollOptionList();
       print("Error: $error");
-      isLoading.value = false;
+      isCategoryLoading.value = false;
+      update();
     });
   }
 
@@ -272,7 +273,7 @@ class CreatePollController extends GetxController {
           MyUtils.showToast(message: "${value.data.message}");
           pollID.value = value.data.poll?.id ?? 0;
           await SecureStorage().writeSecureData("pollId", value.data.poll!.id.toString());
-          Get.toNamed(
+          Get.offNamed(
             Routes.aftCreatePoll, /*arguments: {"selectedOption" : "$selectedName", "pollid" : "$pollID"}*/
           );
         } else {
@@ -347,12 +348,12 @@ class CreatePollController extends GetxController {
   }
 
   //post edit api
-  void editPollApi() async {
+  Future<void> editPollApi() async {
     isLoading.value = true;
     final client = RestApiClient();
     String? loginToken = await SecureStorage().readSecureData("token");
     if (loginToken != null && loginToken.isNotEmpty) {
-      Map<String, dynamic> data = {"category": selectedName, "choice_a": chsAController.text.toString(), "choice_b": chsBController.text.toString(), "created_at": "2025-01-25 15:57:59", "description": descController.text.toString(), "id": 101, "image": selectedImagePath.value.toString(), "title": titleController.text.toString()};
+      Map<String, dynamic> data = {"category": selectedName, "choice_a": chsAController.text.toString(), "choice_b": chsBController.text.toString(), "description": descController.text.toString(), "image": selectedImagePath.value.toString(), "title": titleController.text.toString()};
       await client.editPollApi(editPollId, "Bearer $loginToken", data).then((value) async {
         isLoading.value = false;
         if (value.data.message == "Poll updated successfully") {

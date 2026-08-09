@@ -1,0 +1,10 @@
+{% extends 'layout.html' %} {% block style %}
+<!-- Font Awesome -->
+<link
+	rel="stylesheet"
+	href="{{url_for('static', filename='css/font-awesome.min.css')}}"
+/>
+
+{% endblock %} {% block content %} {% include 'include/navbar.html' %} {% block
+main %} {% endblock %} {% include 'include/footer.html' %} {% include
+'include/share-buttons.html' %} {% endblock %}

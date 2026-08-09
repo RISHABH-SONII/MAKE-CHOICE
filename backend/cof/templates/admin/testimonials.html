@@ -1,0 +1,88 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Testimonials Manager{% endblock %}
+{% block main_title %}<div  >Testimonials Manager</div>{% endblock %}
+{% block main %}
+
+<!-- modal -->
+<div class="modalPoll modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="exampleModalLongTitle">Are you sure you want to delete the testimonial</h3>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+	<button id="del" type="button" class="btn btn-secondary" data-dismiss="modal">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead class="thead-dark">
+            <tr>
+                <th>S.no</th>
+                <th>Feedback Date</th>
+                <th>User Email</th>
+                <th>User Avatar Name</th>
+                <th>Feedback</th>
+                <th>Is Displayed</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for testi in testimonials %}
+            <tr>
+                <td>{{loop.index}}</td>
+                <td>{{testi.created_at.strftime("%m-%d-%Y")}}</td>
+                <td>{{testi.member.email}}</td>
+                <td><a href="{{url_for('profile.display_profile', user_id=testi.member.id)}}">{{testi.member.avatar_name}}</a></td>
+                <td>{{testi.content}}</td>
+                <td><input type="checkbox" name="is_showed" {{'checked' if testi.is_shown}} data-id="{{testi.id}}"></td>
+                <td>
+                    <!-- <a href="{{url_for('admin.delete_testimony', testi_id=testi.id)}}" class="btn btn-danger">Delete</a> -->
+		    <a id = "testi-{{testi.id}}" type="button"   class="" data-toggle="modal" data-target="#exampleModalCenter"><span class="material-icons">delete</span></a>
+			<script>
+
+				document.querySelector("#testi-{{testi.id}}").addEventListener("click", function() {
+					let delbtn = document.createElement('a');
+					delbtn.setAttribute('href', "{{url_for('admin.delete_testimony', testi_id=testi.id)}}");
+					delbtn.setAttribute('class', 'btn btn-danger');
+					delbtn.setAttribute('id', 'del');
+					delbtn.innerText = 'Delete';
+					let ele = document.querySelector('.modal-footer');
+					console.log(ele.childNodes);
+					let del = document.querySelector('#del')
+					ele.removeChild(del);
+					ele.appendChild(delbtn);
+						
+				});
+				
+			</script>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+{% block script %}
+{{super()}}
+<script>
+    let checkboxes = document.querySelectorAll('[name="is_showed"]')
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', e => {
+            let testiId = checkbox.getAttribute('data-id')
+            let submitForm = document.createElement('form')
+            submitForm.setAttribute('method', 'POST')
+            submitForm.setAttribute('action', `/admin/testimonials/${testiId}/update`)
+            document.body.appendChild(submitForm)
+            submitForm.submit()
+        })
+    })
+</script>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'admin/layout.html' %} {% block title %}Edit {{category}}{% endblock %} {%
+block main_title %}Edit {{category}}{% endblock %} {% block style %} {{super()}}
+<link
+	href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+	rel="stylesheet"
+/>
+
+<style>
+.table td, .table th {
+    padding: 1rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+}
+
+</style>
+
+{% endblock %} {% block main %}
+<div class="row">
+	<div class="col-md-8 offset-md-2">
+		<form action="{{url_for('admin.edit_ist', category=category, id=data.id)}}" method="POST">
+            <div class="form-group">
+                <label for="id">ID</label>
+                <input type="text" name="id" id="data.id" class="form-control" value="{{data.id}}" readonly>
+            </div>
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" name="name" id="name" required class="form-control" value="{{data.name}}">
+            </div>
+			{% if category == 'issue' %} 
+            <div class="form-group">
+                <label for="personalities">Personalities</label>
+                <select name="personalities" id="personalities" multiple class="form-control">
+                    {% for personality in personalities %}
+                    <option value="{{personality.id}}">{{personality.name}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="symptoms">Symptoms</label>
+                <select name="symptoms" id="symptoms" multiple class="form-control">
+                    {% for symptom in symptoms %}
+                    <option value="{{symptom.id}}">{{symptom.name}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="treatments">Treatments</label>
+                <select name="treatments" id="treatments" multiple class="form-control">
+                    {% for treatment in treatments %}
+                    <option value="{{treatment.id}}">{{treatment.name}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% elif category == 'symptom' %}
+            <div class="form-group">
+                <label for="issues">Issues</label>
+                <select name="issues" id="issues" multiple class="form-control">
+                    {% for issue in issues %}
+                    <option value="{{issue.id}}">{{issue.name}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+             {% elif
+			category == 'treatment' %}
+            <div class="form-group">
+                <label for="detail">Detail</label>
+                <textarea name="detail" id="detail" cols="30" rows="10" class="form-control">{{data.detail}}</textarea>
+            </div>
+            <div class="form-group">
+                <label for="issues">Issues</label>
+                <select name="issues" id="issues" multiple class="form-control">
+                    {% for issue in issues %}
+                    <option value="{{issue.id}}">{{issue.name}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+             {% endif %}
+             <div class="d-flex justify-content-between">
+                 <button type="submit" class="btn btn-primary">Save</button>
+                 <a href="{{url_for('admin.delete_ist', category=category, id=data.id)}}" class="btn btn-danger">Delete</a>
+             </div>
+		</form>
+	</div>
+</div>
+{% endblock %} {% block script %} {{super()}}
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    {% if category == 'issue' %}
+    let currentPersonalities = {{data.personalities|map(attribute='personality_id')|list|safe}}
+    $('#personalities').select2({
+        placeholder: 'Select personalities',
+        allowClear: true
+    }).val(currentPersonalities).trigger('change')
+    let currentSymptoms = {{data.symptoms|map(attribute='symptom_id')|list|safe}}
+    $('#symptoms').select2({
+        placeholder: 'Select symptoms',
+        allowClear: true
+    }).val(currentSymptoms).trigger('change')
+    let currentTreatments = {{data.treatments|map(attribute='treatment_id')|list|safe}}
+    $('#treatments').select2({
+        placeholder: 'Select treatments',
+        allowClear: true
+    }).val(currentTreatments).trigger('change')
+    {% else %}
+    let currentIssues = {{data.issues|map(attribute='issue_id')|list|safe}}
+    $('#issues').select2({
+        placeholder: 'Select issues',
+        allowClear: true
+    }).val(currentIssues).trigger('change')
+    {% endif %}
+</script>
+{% endblock %}

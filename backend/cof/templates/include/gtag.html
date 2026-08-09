@@ -1,0 +1,12 @@
+{# Google tag: GA4 + Ads, with cross-domain measurement for www ↔ api #}
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXYV6L9V7T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('set', 'linker', {
+    domains: ['makechoice.org', 'www.makechoice.org', 'api.makechoice.org']
+  });
+  gtag('config', 'G-XXYV6L9V7T');
+  gtag('config', 'AW-10891608324');
+</script>

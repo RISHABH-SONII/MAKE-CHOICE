@@ -1,0 +1,519 @@
+{% extends 'admin/layout.html' %} 
+{% block title %}IST Manager{% endblock %} 
+{% block main_title %}
+<div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2><i class="fa fa-cogs"></i> IST Manager</h2>
+    <div>
+        <button class="btn btn-success" data-toggle="modal" data-target="#add-ist-dialog">
+            <i class="fa fa-plus"></i> Add New Item
+        </button>
+    </div>
+</div>
+{% endblock %} 
+
+{% block style %} 
+{{super()}}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<style>
+    .ist-container {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .ist-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .search-box {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 25px;
+        padding: 8px 15px;
+        width: 250px;
+        font-size: 14px;
+    }
+    
+    .search-box:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+    }
+    
+    .table-container {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .table {
+        margin-bottom: 0;
+    }
+    
+    .table thead th {
+        background: #343a40;
+        color: white;
+        border: none;
+        padding: 12px 8px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    
+    .table tbody tr {
+        transition: all 0.2s ease;
+    }
+    
+    .table tbody tr:hover {
+        background-color: #f8f9fa;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .table tbody td {
+        padding: 12px 8px;
+        border-top: 1px solid #dee2e6;
+        vertical-align: middle;
+    }
+    
+    .item-link {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+    
+    .item-link:hover {
+        color: #764ba2;
+        text-decoration: none;
+    }
+    
+    .approve-checkbox {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+    
+    .status-badge {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    
+    .status-approved {
+        background: #d4edda;
+        color: #155724;
+    }
+    
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+    
+    .stats-card {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    
+    .stats-number {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: #667eea;
+        margin-bottom: 5px;
+    }
+    
+    .stats-label {
+        color: #6c757d;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .modal-content {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    .modal-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px 15px 0 0;
+        border: none;
+    }
+    
+    .form-control {
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        padding: 12px 15px;
+        transition: all 0.2s ease;
+    }
+    
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .loading {
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    
+    .success-message {
+        background: #d4edda;
+        color: #155724;
+        padding: 10px 15px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        border-left: 4px solid #28a745;
+    }
+    
+    .error-message {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 10px 15px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        border-left: 4px solid #dc3545;
+    }
+</style>
+{% endblock %}
+
+{% block add_button %}
+<!-- Button moved to header -->
+{% endblock %}
+
+{% block main %}
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="stats-card">
+            <div class="stats-number">{{ issues|length }}</div>
+            <div class="stats-label">Total Issues</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stats-card">
+            <div class="stats-number">{{ symptoms|length }}</div>
+            <div class="stats-label">Total Symptoms</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stats-card">
+            <div class="stats-number">{{ treatments|length }}</div>
+            <div class="stats-label">Total Treatments</div>
+        </div>
+    </div>
+</div>
+
+<!-- Issues Section -->
+<div class="ist-container">
+    <div class="ist-header">
+        <h4><i class="fa fa-exclamation-triangle"></i> Issues</h4>
+        <input type="text" class="search-box" id="issueSearch" placeholder="Search issues...">
+    </div>
+    <div class="table-container">
+        <table class="table" id="issuesTable">
+            <thead>
+                <tr>
+                    <th width="15%">ID</th>
+                    <th width="85%">Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for issue in issues %}
+                <tr>
+                    <td><span class="badge badge-secondary">{{ issue.id }}</span></td>
+                    <td>
+                        <a class="item-link" href="{{ url_for('admin.edit_ist', category='issue', id=issue.id) }}">
+                            <i class="fa fa-edit"></i> {{ issue.name }}
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Symptoms Section -->
+<div class="ist-container">
+    <div class="ist-header">
+        <h4><i class="fa fa-heartbeat"></i> Symptoms</h4>
+        <input type="text" class="search-box" id="symptomSearch" placeholder="Search symptoms...">
+    </div>
+    <div class="table-container">
+        <table class="table" id="symptomsTable">
+            <thead>
+                <tr>
+                    <th width="15%">ID</th>
+                    <th width="65%">Name</th>
+                    <th width="20%">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for symptom in symptoms %}
+                <tr>
+                    <td><span class="badge badge-secondary">{{ symptom.id }}</span></td>
+                    <td>
+                        <a class="item-link" href="{{ url_for('admin.edit_ist', category='symptom', id=symptom.id) }}">
+                            <i class="fa fa-edit"></i> {{ symptom.name }}
+                        </a>
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" class="approve-checkbox approve" 
+                               {{ 'checked' if symptom.is_approved }} 
+                               data-id="{{ symptom.id }}">
+                        <span class="status-badge {{ 'status-approved' if symptom.is_approved else 'status-pending' }}">
+                            {{ 'Approved' if symptom.is_approved else 'Pending' }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Treatments Section -->
+<div class="ist-container">
+    <div class="ist-header">
+        <h4><i class="fa fa-medkit"></i> Treatments</h4>
+        <input type="text" class="search-box" id="treatmentSearch" placeholder="Search treatments...">
+    </div>
+    <div class="table-container">
+        <table class="table" id="treatmentsTable">
+            <thead>
+                <tr>
+                    <th width="15%">ID</th>
+                    <th width="85%">Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for treatment in treatments %}
+                <tr>
+                    <td><span class="badge badge-secondary">{{ treatment.id }}</span></td>
+                    <td>
+                        <a class="item-link" href="{{ url_for('admin.edit_ist', category='treatment', id=treatment.id) }}">
+                            <i class="fa fa-edit"></i> {{ treatment.name }}
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %} 
+{{super()}}
+<!-- Enhanced Modal -->
+<div class="modal fade" id="add-ist-dialog" tabindex="-1" role="dialog" aria-labelledby="addIstLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <i class="fa fa-plus-circle"></i> Add New Item
+                </h4>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form action="{{ url_for('admin.ist') }}" method="POST" id="addIstForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="category">
+                                    <i class="fa fa-tag"></i> Category
+                                </label>
+                                <select class="form-control" name="category" id="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="issue">Issue</option>
+                                    <option value="symptom">Symptom</option>
+                                    <option value="treatment">Treatment</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="id">
+                                    <i class="fa fa-hashtag"></i> ID
+                                </label>
+                                <input type="text" name="id" id="id" class="form-control" required 
+                                       placeholder="Enter unique ID">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="name">
+                            <i class="fa fa-font"></i> Name
+                        </label>
+                        <input type="text" name="name" id="name" class="form-control" required 
+                               placeholder="Enter name">
+                    </div>
+                    
+                    <div class="form-group d-none" id="treatment-detail">
+                        <label for="detail">
+                            <i class="fa fa-file-text"></i> Details
+                        </label>
+                        <textarea class="form-control" name="detail" id="detail" rows="6" 
+                                  placeholder="Enter treatment details..."></textarea>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button type="button" class="btn btn-secondary mr-2" data-dismiss="modal">
+                            <i class="fa fa-times"></i> Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa fa-save"></i> Add Item
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+{{super()}}
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+// Search functionality
+function setupSearch(tableId, searchId) {
+    const searchBox = document.getElementById(searchId);
+    const table = document.getElementById(tableId);
+    const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+    
+    searchBox.addEventListener('keyup', function() {
+        const searchTerm = this.value.toLowerCase();
+        
+        for (let row of rows) {
+            const text = row.textContent.toLowerCase();
+            if (text.includes(searchTerm)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        }
+    });
+}
+
+// Initialize search for all tables
+document.addEventListener('DOMContentLoaded', function() {
+    setupSearch('issuesTable', 'issueSearch');
+    setupSearch('symptomsTable', 'symptomSearch');
+    setupSearch('treatmentsTable', 'treatmentSearch');
+    
+    // Category change handler
+    const category = document.querySelector('#category');
+    const treatmentDetail = document.querySelector('#treatment-detail');
+    
+    category.addEventListener('change', function() {
+        if (this.value === 'treatment') {
+            treatmentDetail.classList.remove('d-none');
+        } else {
+            treatmentDetail.classList.add('d-none');
+        }
+    });
+    
+    // Form submission with loading state
+    const form = document.getElementById('addIstForm');
+    form.addEventListener('submit', function() {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Adding...';
+        submitBtn.disabled = true;
+        form.classList.add('loading');
+    });
+    
+    // Approve symptom checkboxes
+    const approveCheckboxes = document.querySelectorAll('.approve');
+    approveCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function(e) {
+            const symptomId = this.getAttribute('data-id');
+            const statusBadge = this.parentElement.querySelector('.status-badge');
+            
+            // Show loading state
+            this.disabled = true;
+            
+            $.ajax({
+                url: `{{ url_for('admin.approve_symptom') }}`,
+                method: "POST",
+                contentType: "application/json",
+                dataType: "json",
+                data: JSON.stringify({
+                    symptom: symptomId,
+                }),
+                success: (result) => {
+                    this.checked = result;
+                    if (result) {
+                        statusBadge.textContent = 'Approved';
+                        statusBadge.className = 'status-badge status-approved';
+                    } else {
+                        statusBadge.textContent = 'Pending';
+                        statusBadge.className = 'status-badge status-pending';
+                    }
+                    
+                    // Show success message
+                    showMessage('Symptom status updated successfully!', 'success');
+                },
+                error: () => {
+                    // Revert on error
+                    this.checked = !this.checked;
+                    showMessage('Failed to update symptom status. Please try again.', 'error');
+                },
+                complete: () => {
+                    this.disabled = false;
+                }
+            });
+        });
+    });
+});
+
+// Message display function
+function showMessage(message, type) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = type === 'success' ? 'success-message' : 'error-message';
+    messageDiv.innerHTML = `<i class="fa fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+    
+    const container = document.querySelector('.ist-container');
+    container.parentElement.insertBefore(messageDiv, container);
+    
+    setTimeout(() => {
+        messageDiv.remove();
+    }, 5000);
+}
+</script>
+{% endblock %}

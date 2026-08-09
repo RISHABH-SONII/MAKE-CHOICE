@@ -1,207 +1,406 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:make_choice/common%20widgets/commontextfiled.dart';
 import 'package:make_choice/networking/response/get_team_list_response/get_team_list_response.dart';
 import 'package:make_choice/routes/routes.dart';
 import 'package:make_choice/screen/profile_screen/profile_controller.dart';
 import 'package:make_choice/utils/appColors.dart';
-import 'package:make_choice/utils/appFonts.dart';
 import 'package:make_choice/utils/validations.dart';
 import 'package:random_avatar/random_avatar.dart';
 
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({Key? key}) : super(key: key);
 
-  ProfileController controller = Get.put(ProfileController());
-
+  final ProfileController controller = Get.put(ProfileController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
-        toolbarHeight: 80,
+        toolbarHeight: 60,
         backgroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              color: Color(0xFF2D3748), size: 20),
+          onPressed: () => Get.back(),
+        ),
         title: Image.asset(
           'assets/images/main_logo.jpg',
-          color: Colors.deepOrange,
           height: 220,
           width: 250,
           fit: BoxFit.fill,
         ),
-        leading: GestureDetector(
-            onTap: () {
-              Get.back();
-            },
-            child: const Icon(Icons.arrow_back)),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 12.0),
-            child:GestureDetector(
-              onTap: () {
-                _showDeleteAccountDialog();
-              },
-              child: const Icon(
-                Icons.delete_outline,
-                color: Colors.red,
-              ),
-            ),
+          IconButton(
+            icon: const Icon(Icons.delete_outline_rounded,
+                color: Color(0xFFE53E3E), size: 22),
+            onPressed: () => _showDeleteAccountDialog(),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.only(left: 26.0, right: 26),
-          child: Column(
-            children: [
-              const SizedBox(
-                height: 20,
-              ),
-              GestureDetector(
-                onTap: () {
-                  controller.generateRandomAvatars(); // Generate avatars on tap
-                  showAvatarSelection(context, controller); // Show avatar selection
-                },
-                child: GetBuilder<ProfileController>(
-                  builder: (controller) {
-                    return controller.selectedAvatarName.value.isEmpty
-                        ? CircleAvatar(
-                            radius: 50,
-                            backgroundColor: Colors.white,
-                            child: controller.avatarNAme!=null? ClipOval(
-                              child: RandomAvatar(
-                                // AppConstant.AVATAR_STRING,
-                                controller.avatarNAme??'',
-                                height: 100,
-                                width: 100,
-                              ),
-                            ): const Icon(
-                              Icons.add_a_photo,
-                              size: 50,
-                          ))
-                        : CircleAvatar(
-                            radius: 50,
-                            backgroundColor: Colors.white,
-                            child: ClipOval(
-                              child: RandomAvatar(
-                                controller.selectedAvatarName.value, // Use selected avatar name
-                                height: 100,
-                                width: 100,
-                              ),
-                            ),
-                          );
-                  },
+        physics: const BouncingScrollPhysics(),
+        child: Column(
+          children: [
+            // ── Top Header Banner ─────────────────────────────────────────
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(28),
+                  bottomRight: Radius.circular(28),
                 ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              CommonTextField(
-                controller: controller.emailController,
-                labelText: 'Email',
-                prefixIcon: const Icon(
-                  Icons.mail,
-                  color: AppColors.PrimaryColor,
-                ),
-                readOnly: controller.emailController.text.isNotEmpty,
-                style: const TextStyle(color: AppColors.PrimaryColor), // Text color
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              CommonTextField(
-                controller: controller.firstnameController,
-                labelText: 'Username',
-                prefixIcon: const Icon(
-                  Icons.person,
-                  color: AppColors.PrimaryColor,
-                ),
-                style: const TextStyle(color: AppColors.PrimaryColor), // Text color
-              ),
-              Padding(
-                padding: const EdgeInsets.all(18.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(12.0),
-                      child: Text(
-                        "Team Action",
-                        style: AppFonts.IBMPlexSans.copyWith(fontSize: 16, color: AppColors.PrimaryColor, fontWeight: FontWeight.w800),
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () {
-                        showJoinTeamDialog(context);
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.PrimaryColor),
-
-                          //color: AppColors.PrimaryColor
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          child: Text(
-                            "Join Team",
-                            style: AppFonts.IBMPlexSans.copyWith(fontSize: 15, color: AppColors.PrimaryColor),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              InkWell(
-                onTap: () async {
-                  final isConnected = await ValidationUtils.checkInternetConnectivity();
-                  if (!isConnected) return;
-                  controller.updateProfile();
-                },
-                child: Container(
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: AppColors.PrimaryColor),
-                  child: Obx(
-                    () => controller.showLoader.value
-                        ? const SizedBox(
-                            height: 35,
-                            width: 35,
-                            child: CupertinoActivityIndicator(
-                              color: Colors.white,
-                              radius: 14,
-                            ),
-                          )
-                        : Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 14),
-                            child: Text(
-                              'Submit',
-                              style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 18),
-                            ),
-                          ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0x0A000000),
+                    blurRadius: 10,
+                    offset: Offset(0, 4),
                   ),
-                ),
+                ],
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 18.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        Get.toNamed(Routes.chngePass);
-                      },
-                      child: Text(
-                        "Change Password",
-                        style: AppFonts.IBMPlexSans.copyWith(color: AppColors.PrimaryColor, fontSize: 14, fontWeight: FontWeight.w800),
+              child: Column(
+                children: [
+                  // Avatar with Tap to Change Badge
+                  GestureDetector(
+                    onTap: () {
+                      controller.generateRandomAvatars();
+                      showAvatarSelection(context, controller);
+                    },
+                    child: Stack(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFFFF6B35), Color(0xFFFF8C42)],
+                            ),
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.PrimaryColor.withOpacity(0.25),
+                                blurRadius: 12,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: GetBuilder<ProfileController>(
+                            builder: (ctrl) {
+                              final String seed =
+                                  ctrl.selectedAvatarName.value.isNotEmpty
+                                      ? ctrl.selectedAvatarName.value
+                                      : (ctrl.avatarNAme ?? "avatar");
+                              return CircleAvatar(
+                                radius: 46,
+                                backgroundColor: Colors.white,
+                                child: ClipOval(
+                                  child: RandomAvatar(
+                                    seed,
+                                    height: 92,
+                                    width: 92,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                        Positioned(
+                          right: 0,
+                          bottom: 0,
+                          child: Container(
+                            padding: const EdgeInsets.all(7),
+                            decoration: BoxDecoration(
+                              color: AppColors.PrimaryColor,
+                              shape: BoxShape.circle,
+                              border:
+                                  Border.all(color: Colors.white, width: 2.5),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.15),
+                                  blurRadius: 6,
+                                ),
+                              ],
+                            ),
+                            child: const Icon(
+                              Icons.edit_rounded,
+                              size: 14,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    "Edit Profile",
+                    style: GoogleFonts.nunito(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w900,
+                      color: const Color(0xFF2D3748),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    "Tap avatar to customize your look",
+                    style: GoogleFonts.nunito(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFFA0AEC0),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // ── Form Inputs ───────────────────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Email Field
+                  _buildLabel("Email Address", Icons.email_outlined),
+                  const SizedBox(height: 8),
+                  CommonTextField(
+                    controller: controller.emailController,
+                    hintText: "Email",
+                    prefixIcon: const Icon(
+                      Icons.mail_outline_rounded,
+                      color: AppColors.PrimaryColor,
+                    ),
+                    readOnly: controller.emailController.text.isNotEmpty,
+                    style: GoogleFonts.nunito(
+                      color: const Color(0xFF2D3748),
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                    ),
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  // Username Field
+                  _buildLabel("Username", Icons.person_outline_rounded),
+                  const SizedBox(height: 8),
+                  CommonTextField(
+                    controller: controller.firstnameController,
+                    hintText: "Username",
+                    prefixIcon: const Icon(
+                      Icons.person_outline_rounded,
+                      color: AppColors.PrimaryColor,
+                    ),
+                    style: GoogleFonts.nunito(
+                      color: const Color(0xFF2D3748),
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // ── Team Action Card ──────────────────────────────────────
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: Colors.grey.shade100),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.04),
+                          blurRadius: 10,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: AppColors.PrimaryColor.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(Icons.groups_outlined,
+                              color: AppColors.PrimaryColor, size: 22),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Team Action",
+                                style: GoogleFonts.nunito(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                  color: const Color(0xFF2D3748),
+                                ),
+                              ),
+                              Text(
+                                "Join or manage your team",
+                                style: GoogleFonts.nunito(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: const Color(0xFFA0AEC0),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () => showJoinTeamDialog(context),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 10),
+                            decoration: BoxDecoration(
+                              color: AppColors.PrimaryColor.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: AppColors.PrimaryColor.withOpacity(0.4),
+                              ),
+                            ),
+                            child: Text(
+                              "Join Team",
+                              style: GoogleFonts.nunito(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.PrimaryColor,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  // ── Submit Button ────────────────────────────────────────
+                  GestureDetector(
+                    onTap: () async {
+                      final isConnected =
+                          await ValidationUtils.checkInternetConnectivity();
+                      if (!isConnected) return;
+                      controller.updateProfile();
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFFFF6B35), Color(0xFFFF8C42)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(50),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.PrimaryColor.withOpacity(0.3),
+                            blurRadius: 12,
+                            offset: const Offset(0, 5),
+                          ),
+                        ],
                       ),
-                    )
-                  ],
-                ),
-              )
-            ],
-          ),
+                      child: Center(
+                        child: Obx(
+                          () => controller.showLoader.value
+                              ? const SizedBox(
+                                  height: 22,
+                                  width: 22,
+                                  child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                    strokeWidth: 2.5,
+                                  ),
+                                )
+                              : Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    const Icon(Icons.check_rounded,
+                                        color: Colors.white, size: 20),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      'Save Changes',
+                                      style: GoogleFonts.nunito(
+                                        color: Colors.white,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  // ── Change Password Link ─────────────────────────────────
+                  Center(
+                    child: GestureDetector(
+                      onTap: () => Get.toNamed(Routes.chngePass),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 10),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: Colors.grey.shade200),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.lock_reset_rounded,
+                                size: 18, color: AppColors.PrimaryColor),
+                            const SizedBox(width: 8),
+                            Text(
+                              "Change Password",
+                              style: GoogleFonts.nunito(
+                                color: AppColors.PrimaryColor,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 32),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _buildLabel(String label, IconData icon) {
+    return Row(
+      children: [
+        Icon(icon, size: 16, color: AppColors.PrimaryColor),
+        const SizedBox(width: 6),
+        Text(
+          label,
+          style: GoogleFonts.nunito(
+            fontSize: 14,
+            fontWeight: FontWeight.w800,
+            color: const Color(0xFF2D3748),
+          ),
+        ),
+      ],
     );
   }
 
@@ -209,66 +408,92 @@ class ProfileScreen extends StatelessWidget {
     Get.dialog(
       Dialog(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(24),
         ),
         child: Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.orange, width: 2),
+            borderRadius: BorderRadius.circular(24),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // App Name
-              const Text(
-                "Make Choice",
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.orange,
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF5F5),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.warning_amber_rounded,
+                  color: Color(0xFFE53E3E),
+                  size: 32,
                 ),
               ),
-
-              const SizedBox(height: 10),
-
-              const Text(
-                "Are you sure you want to delete your account?",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 15),
+              const SizedBox(height: 16),
+              Text(
+                "Delete Account?",
+                style: GoogleFonts.nunito(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w900,
+                  color: const Color(0xFF2D3748),
+                ),
               ),
-
-              const SizedBox(height: 20),
-
+              const SizedBox(height: 8),
+              Text(
+                "Are you sure you want to delete your account? This action cannot be undone.",
+                textAlign: TextAlign.center,
+                style: GoogleFonts.nunito(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: const Color(0xFF718096),
+                ),
+              ),
+              const SizedBox(height: 24),
               Row(
                 children: [
                   Expanded(
                     child: OutlinedButton(
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: Colors.orange),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        side: BorderSide(color: Colors.grey.shade300),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
-                      onPressed: () {
-                        Get.back(); // close dialog
-                      },
-                      child: const Text(
+                      onPressed: () => Get.back(),
+                      child: Text(
                         "Cancel",
-                        style: TextStyle(color: Colors.orange),
+                        style: GoogleFonts.nunito(
+                          fontWeight: FontWeight.w800,
+                          color: const Color(0xFF4A5568),
+                        ),
                       ),
                     ),
                   ),
-
-                  const SizedBox(width: 10),
-
+                  const SizedBox(width: 12),
                   Expanded(
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.orange,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        backgroundColor: const Color(0xFFE53E3E),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
                       onPressed: () {
+                        Get.back();
                         controller.deleteAccount();
                       },
-                      child: const Text("Delete"),
+                      child: Text(
+                        "Delete",
+                        style: GoogleFonts.nunito(
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -281,17 +506,28 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  void showAvatarSelection(BuildContext context, ProfileController controller) {
+  void showAvatarSelection(
+      BuildContext context, ProfileController controller) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text("Select an Avatar"),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          title: Text(
+            "Choose Avatar",
+            style: GoogleFonts.nunito(
+              fontWeight: FontWeight.w800,
+              fontSize: 18,
+            ),
+          ),
           content: Obx(() => SizedBox(
-                width: double.maxFinite, // Constrain the width
-                height: 300, // Constrain the height
+                width: double.maxFinite,
+                height: 300,
                 child: GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 3,
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 10,
@@ -302,12 +538,21 @@ class ProfileScreen extends StatelessWidget {
                     return GestureDetector(
                       onTap: () {
                         controller.selectAvatar(seed);
-                        Navigator.pop(context); // Close the dialog
+                        Navigator.pop(context);
                       },
-                      child: RandomAvatar(
-                        seed,
-                        height: 50,
-                        width: 50,
+                      child: Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.grey.shade200),
+                        ),
+                        child: ClipOval(
+                          child: RandomAvatar(
+                            seed,
+                            height: 50,
+                            width: 50,
+                          ),
+                        ),
                       ),
                     );
                   },
@@ -321,124 +566,140 @@ class ProfileScreen extends StatelessWidget {
   void showJoinTeamDialog(BuildContext context) {
     showDialog(
       context: context,
-      barrierColor: Colors.grey,
+      barrierColor: Colors.black26,
       builder: (BuildContext context) {
         return Dialog(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(24),
           ),
           child: Container(
-            width: MediaQuery.of(context).size.width * 0.8,
-            padding: const EdgeInsets.all(20),
+            width: MediaQuery.of(context).size.width * 0.85,
+            padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: Colors.orange.shade100,
-              borderRadius: BorderRadius.circular(20),
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(24),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 CircleAvatar(
-                  radius: 50,
-                  backgroundColor: Colors.grey,
+                  radius: 40,
+                  backgroundColor: AppColors.PrimaryColor.withOpacity(0.1),
                   child: ClipOval(
                     child: RandomAvatar(
-                      // AppConstant.AVATAR_STRING,
                       controller.avtPath,
-                      height: 100,
-                      width: 100,
+                      height: 80,
+                      width: 80,
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text("Name", style: AppFonts.IBMPlexSans.copyWith(fontSize: 16, fontWeight: FontWeight.bold)),
-                ),
-                TextField(
-                  readOnly: true,
-                  decoration: InputDecoration(
-                    hintText: controller.profileUserData?.value.name ?? "",
-                    hintStyle: AppFonts.IBMPlexSans.copyWith(fontSize: 14, fontWeight: FontWeight.w600),
-                    border: const UnderlineInputBorder(),
+                const SizedBox(height: 16),
+                Text(
+                  "Join a Team",
+                  style: GoogleFonts.nunito(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    color: const Color(0xFF2D3748),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: Text("Teams", style: AppFonts.IBMPlexSans.copyWith(fontSize: 16, fontWeight: FontWeight.bold)),
-                ),
-                Obx(
-                  () => DropdownButton<String>(
-                    //focusColor: Colors.green,
-                    dropdownColor: Colors.orange.shade100,
-                    menuWidth: 180.00,
-                    menuMaxHeight: 250.00,
-                    value: controller.choosedTeamId.value.isEmpty ? null : controller.choosedTeamId.value,
-                    hint: Text("Select team", style: AppFonts.IBMPlexSans.copyWith(fontSize: 14, fontWeight: FontWeight.w600)),
-                    isExpanded: true,
-                    underline: const SizedBox.shrink(),
-                    items: controller.teams.map<DropdownMenuItem<String>>((Companies coName) {
-                      return DropdownMenuItem<String>(
-                        value: coName.id.toString(), // Ensure this is consistent
-                        child: Text(coName.name ?? ""),
-                      );
-                    }).toList(),
-                    onChanged: (String? newId) {
-                      print(" newChooseId----${newId} "); // this id is team id
-                      if (newId != null) {
-                        // Update selected ID
-                        controller.updateSelectedTeamId(newId);
-
-                        // Find the selected team
-                        final selectedConcern = controller.teams.firstWhere(
-                          (concern) => concern.id.toString() == newId,
-                          orElse: () => Companies(id: 0, name: 'Unknown'),
-                        );
-
-                        // Store the name
-                        controller.updateSelectedTeamName(selectedConcern.name ?? "Unknown");
-
-                        // Show button
-                        controller.setButtonVisibility(true);
-
-                        // Print values
-                        print("Selected company ID: ${controller.choosedTeamId.value}");
-                        print("Selected company Name: ${controller.choosedTeamName.value}");
-                      }
-                    },
+                  child: Text(
+                    "Select Team",
+                    style: GoogleFonts.nunito(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF718096),
+                    ),
                   ),
-                  /* DropdownButton<String>(
-                      value: controller.selectedTeam.value,
+                ),
+                const SizedBox(height: 6),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF8F9FA),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: Colors.grey.shade200),
+                  ),
+                  child: Obx(
+                    () => DropdownButton<String>(
+                      dropdownColor: Colors.white,
+                      value: controller.choosedTeamId.value.isEmpty
+                          ? null
+                          : controller.choosedTeamId.value,
+                      hint: Text(
+                        "Select team",
+                        style: GoogleFonts.nunito(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFFA0AEC0),
+                        ),
+                      ),
                       isExpanded: true,
-                      items: controller.teams.map((String team) {
+                      underline: const SizedBox.shrink(),
+                      items: controller.teams
+                          .map<DropdownMenuItem<String>>((Companies coName) {
                         return DropdownMenuItem<String>(
-                          value: team,
-                          child: Text(team),
+                          value: coName.id.toString(),
+                          child: Text(
+                            coName.name ?? "",
+                            style: GoogleFonts.nunito(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         );
                       }).toList(),
-                      onChanged: (newValue) {
-                        controller.selectedTeam.value = newValue!;
+                      onChanged: (String? newId) {
+                        if (newId != null) {
+                          controller.updateSelectedTeamId(newId);
+                          final selectedConcern = controller.teams.firstWhere(
+                            (concern) => concern.id.toString() == newId,
+                            orElse: () => Companies(id: 0, name: 'Unknown'),
+                          );
+                          controller.updateSelectedTeamName(
+                              selectedConcern.name ?? "Unknown");
+                          controller.setButtonVisibility(true);
+                        }
                       },
-                    )*/
-                ),
-                const SizedBox(height: 20),
-                Obx(
-                  () => ElevatedButton(
-                    onPressed: controller.showLoader.value
-                        ? null // Disable button when loading
-                        : () {
-                            controller.sendJoinTeamReqApi();
-                          },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
                     ),
-                    child: controller.showLoader.value
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
-                          )
-                        : Text("JOIN", style: AppFonts.IBMPlexSans.copyWith(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Obx(
+                  () => SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: controller.showLoader.value
+                          ? null
+                          : () {
+                              controller.sendJoinTeamReqApi();
+                            },
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        backgroundColor: AppColors.PrimaryColor,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      child: controller.showLoader.value
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                  color: Colors.white, strokeWidth: 2),
+                            )
+                          : Text(
+                              "JOIN TEAM",
+                              style: GoogleFonts.nunito(
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                    ),
                   ),
                 ),
               ],
@@ -449,83 +710,3 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 }
-
-/* GestureDetector(
-                onTap: () {
-                  showModalBottomSheet(
-                    context: context,
-                    builder: (BuildContext context) {
-                      return Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          ListTile(
-                            leading: Icon(Icons.photo_library),
-                            title: Text('Pick from Gallery'),
-                            onTap: () {
-                              controller.pickImage(ImageSource.gallery);
-                              Navigator.of(context).pop();
-                            },
-                          ),
-                          ListTile(
-                            leading: Icon(Icons.camera_alt),
-                            title: Text('Take a Photo'),
-                            onTap: () {
-                              controller.pickImage(ImageSource.camera);
-                              Navigator.of(context).pop();
-                            },
-                          ),
-                          SizedBox(
-                            height: 20,
-                          ),
-                        ],
-                      );
-                    },
-                  );
-                },
-                child: GetBuilder<ProfileController>(builder: (context) {
-              if (controller.image != null) {
-                return CircleAvatar(
-                  radius: 50,
-                  backgroundImage: FileImage(controller.image!),
-                  child: controller.image == null
-                      ? Icon(
-                          Icons.add_a_photo,
-                          size: 50,
-                        )
-                      : null,
-                );
-              } else if (controller.profileUserData?.image != null) {
-                return CircleAvatar(
-                  radius: 50,
-                  backgroundImage: NetworkImage(controller.profileUserData!.image!),
-                );
-              } else {
-                return CircleAvatar(
-                  radius: 50,
-                  child: controller.image == null
-                      ? Icon(
-                          Icons.add_a_photo,
-                          size: 50,
-                        )
-                      : null,
-                );
-              }
-            })
-            ),*/
-/*   Obx(() => GestureDetector(
-                  onTap: () {
-                    controller.generateRandomAvatars(); // Generate avatars on tap
-                    showAvatarSelection(context, controller);
-                  },
-                  child: CircleAvatar(
-                    radius: 50,
-                    backgroundColor: Colors.transparent,
-                    child: ClipOval(
-                      child: RandomAvatar(
-                        AppConstant.AVATAR_STRING,
-                        height: 100,
-                        width: 100,
-                      ),
-                    ),
-                  ),
-                )),*/

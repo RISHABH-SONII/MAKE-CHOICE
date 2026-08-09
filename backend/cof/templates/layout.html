@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		{%- macro cof_absolute_url() -%}
+		{%- if poll -%}
+		{%- if request.blueprint == 'scholarpoll' -%}
+		https://www.makechoice.org{{- url_for('scholarpoll.display_poll', scholarpoll_underscore_title=poll.underscore_title) -}}
+		{%- elif request.blueprint == 'poll' -%}
+		https://www.makechoice.org{{- url_for('poll.display_poll', poll_underscore_title=poll.underscore_title) -}}
+		{%- else -%}
+		https://www.makechoice.org{{ request.path }}
+		{%- endif -%}
+		{%- else -%}
+		https://www.makechoice.org{{ request.path }}
+		{%- endif -%}
+		{%- endmacro %}
+		{% include 'include/gtag.html' %}
+
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<title>{% filter seo_title(47) %}{% block title %}{% endblock %}{% endfilter %} | MakeChoice</title>
+	<meta name="description" content="{% block meta_description %}Free personality test and decision-making framework to improve your life choices, mental health, relationships, and career. 100% confidential.{% endblock %}" />
+	<meta name="keywords" content="{% block meta_keywords %}free personality test, decision making, mental health, life choices, career guidance, relationship compatibility, personality assessment{% endblock %}" />
+	<meta name="author" content="MakeChoice.org - Changing Our Futures" />
+	<link rel="canonical" href="{% block canonical_url %}{{ cof_absolute_url() }}{% endblock %}" />
+
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+		<meta property="og:type" content="website" />
+		{% if poll %}
+		<meta property="og:title" content="{{poll.title}}" />
+		<meta property="og:url" content="{{ cof_absolute_url() }}" />
+		<meta property="og:image" content="{{url_for('static', filename='poll_images/' + poll.image,_external=True)}}" />
+		<meta property="og:site_name" content="makechoice.org" />
+		<meta
+			property="og:description"
+			content="{{poll.description}}"
+		/>
+		{% else %}
+	<meta property="og:title" content="{% block og_title %}Free Personality Test - Make Better Life Choices | MakeChoice.org{% endblock %}" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="{% block og_url %}{% if request.endpoint in ('poll.index', 'poll.my_poll', 'scholarpoll.index', 'scholarpoll.my_poll', 'forum.index') %}{% set _qs = (request.query_string.decode('utf-8') if request.query_string else '') %}https://www.makechoice.org{{ request.path }}{% if _qs %}?{{ _qs }}{% endif %}{% else %}https://www.makechoice.org{{ request.path }}{% endif %}{% endblock %}" />
+		<meta
+			property="og:image"
+			content="{% block og_image %}{{url_for('static', filename='images/main_logo.png',_external=True)}}{% endblock %}"
+		/>
+
+		<meta property="og:site_name" content="makechoice.org" />
+	<meta property="og:description" content="{% block og_description %}Free personality test to help you make better decisions in life, career, relationships, and health. Get personalized guidance. 100% confidential.{% endblock %}" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	
+	<!-- Twitter Card -->
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="{% block twitter_title %}Free Personality Test | MakeChoice.org{% endblock %}" />
+	<meta name="twitter:description" content="{% block twitter_description %}Take our free personality test for better life decisions. Get personalized guidance on career, relationships & mental health.{% endblock %}" />
+	<meta name="twitter:image" content="{% block twitter_image %}{{url_for('static', filename='images/main_logo.png',_external=True)}}{% endblock %}" />
+		{% endif %}
+		<!-- Favicon -->
+		<link rel="shortcut icon" type="image/png" href="{{url_for('static',filename='images/favicon.png')}}"/>
+		
+		<!-- Bootstrap -->
+		<link
+			rel="stylesheet"
+			href="{{url_for('static', filename = 'css/bootstrap.min.css')}}"
+		/>
+
+		<!-- Icomoon -->
+		<link
+			rel="stylesheet"
+			href="{{url_for('static', filename = 'fonts/icomoon/style.css')}}"
+		/>
+
+		<!-- AOS -->
+		<link
+			rel="stylesheet"
+			href="{{url_for('static', filename = 'css/aos.css')}}"
+		/>
+
+		{% block style %}{% endblock %}
+		<!-- Theme Style -->
+		<link
+			rel="stylesheet"
+			href="{{url_for('static', filename = 'css/style.css')}}"
+		/>
+
+		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	</head>
+
+	<body data-spy="scroll" data-target=".site-navbar-target" data-offset="100">
+		<div id="overlayer"></div>
+		<div class="loader text-center">
+			<div class="spinner-border" role="status">
+				<span class="sr-only">Loading...</span>
+			</div>
+		</div>
+
+		<!-- Content of the page -->
+		{% block content %}{% endblock %} {% if current_user.is_authenticated %}
+		<button
+			type="button"
+			data-target="#feedback"
+			{% if request.args.get('feedbackcof') %}
+			data-content="Thank you for your feedback!"
+			data-placement="right"
+			data-toggle="popover"
+			{% else %}
+			data-toggle="modal"
+			{% endif %}
+			class="btn btn-primary bg-primary rounded position-fixed"
+			id="feedback-button"
+			style="display: none; bottom: 15px; right: 15px"
+		>
+			Feedback
+		</button>
+		<!-- Modal -->
+		<div
+			class="modal fade"
+			id="feedback"
+			tabindex="-1"
+			role="dialog"
+			aria-labelledby="AvatarLabel"
+			aria-hidden="true"
+		>
+			<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+				<div class="modal-content">
+					<div class="modal-header text-center">
+						<div class="col-11">
+							<h4 class="modal-title font-weight-bold py-2">Feedback</h4>
+						</div>
+						<div class="col-1">
+							<button
+								type="button"
+								class="close"
+								data-dismiss="modal"
+								aria-label="Close"
+							>
+								<span aria-hidden="true">&times;</span>
+							</button>
+						</div>
+					</div>
+
+					<div class="modal-body">
+						<div class="row">
+							<div class="col-10 offset-1">
+								<form
+									action="{{url_for('home.add_testimony')}}"
+									method="POST"
+								>
+									<div class="form-group">
+										<label for="content">Does the platform help you? Please let us know your feeling.</label>
+										<textarea name="content" id="content" cols="30" rows="10" required class="form-control" placeholder="For me, the platform is..."></textarea>
+									</div>
+									<div class="text-center">
+										<button type="submit" class="btn btn-primary">
+											Post Feedback
+										</button>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		{% endif %}
+		<!-- Scripts -->
+
+		<!-- JQuery -->
+		<script src="{{url_for('static', filename = 'js/jquery-3.4.1.min.js')}}"></script>
+		<script src="{{url_for('static', filename = 'js/jquery-migrate-3.0.1.min.js')}}"></script>
+		<script src="{{url_for('static', filename = 'js/jquery.easing.1.3.js')}}"></script>
+		<script src="{{url_for('static', filename = 'js/jquery.animateNumber.min.js')}}"></script>
+		<script src="{{url_for('static', filename = 'js/jquery.waypoints.min.js')}}"></script>
+		<script src="{{url_for('static', filename = 'js/jquery.fancybox.min.js')}}"></script>
+		<script src="{{url_for('static', filename = 'js/popper.min.js')}}"></script>
+
+		<!-- Bootstrap -->
+		<script src="{{url_for('static', filename = 'js/bootstrap.min.js')}}"></script>
+
+		<!-- AOS -->
+		<script src="{{url_for('static', filename = 'js/aos.js')}}"></script>
+
+		{% block script %}{% endblock %}
+
+		{% if current_user.is_authenticated and request.args.get('feedbackcof') %}
+		<script>
+			$('#feedback-button').popover('show')
+		</script>
+		{% endif %}
+
+		<!-- Theme Script -->
+		<script src="{{url_for('static', filename = 'js/custom.js')}}"></script>
+	</body>
+</html>

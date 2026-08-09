@@ -1,0 +1,52 @@
+# robots.txt for makechoice.org
+# Optimized for SEO and AI crawling
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /user/
+Disallow: /api/
+# Allow static assets for better rendering and SEO
+Allow: /static/
+Disallow: /login
+Disallow: /signup
+Disallow: /*.json$
+Allow: /llm/platform-info.json
+Disallow: /*?*feedbackcof=*
+
+# Allow important pages
+Allow: /test
+Allow: /polls/
+Allow: /forum/
+Allow: /compatibility
+Allow: /contact
+
+# Sitemap location (seo + aeo; no bare sitemap.xml)
+Sitemap: https://www.makechoice.org/seo-sitemap.xml
+Sitemap: https://www.makechoice.org/aeo-sitemap.xml
+Sitemap: https://www.makechoice.org/llm/sitemap.xml
+
+# Crawl delay for respectful crawling
+Crawl-delay: 1
+
+# AI Crawlers (OpenAI, Google AI, Anthropic, etc.)
+User-agent: GPTBot
+Allow: /
+Crawl-delay: 2
+
+User-agent: ChatGPT-User
+Allow: /
+Crawl-delay: 2
+
+User-agent: CCBot
+Allow: /
+Crawl-delay: 2
+
+User-agent: anthropic-ai
+Allow: /
+Crawl-delay: 2
+
+User-agent: Claude-Web
+Allow: /
+Crawl-delay: 2
+

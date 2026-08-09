@@ -7,10 +7,9 @@ class DiagnosisModel {
 
 class DiagnosisModel2 {
   String problem;
+  String? id;
 
-  DiagnosisModel2(
-    this.problem,
-  );
+  DiagnosisModel2(this.problem, {this.id});
 }
 
 class PollData {

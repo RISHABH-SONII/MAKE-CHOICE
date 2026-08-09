@@ -1,0 +1,33 @@
+{% extends 'corporate-admin/layout.html' %}
+{% block title %}Corporate Users{% endblock %}
+{% block main_title %}User Manager{% endblock %}
+{% block main %}
+<div class="table-responsive">
+    <table class="table">
+        <thead class="thead-dark">
+            <tr>
+                <th>#</th>
+                <th>Email</th>
+                <th>Name</th>
+                <th>Avatar Name</th>
+                <th>Date of Birth</th>
+                <th>Position</th>
+            </tr>
+        </thead>
+        <tbody>
+		
+            {% for user in users %}
+		<script>console.log("{{user}}")</script>
+            <tr>
+                <td>{{loop.index}}</td>
+                <td><a href="{{url_for('profile.display_profile', user_id=user.id)}}">{{user.email}}</a></td>
+                <td>{{user.name}}</td>
+                <td>{{user.avatar_name}}</td>
+		<td>{{user.date_of_birth.strftime("%m-%d-%Y")}}</td>
+                <!-- <td></td> -->
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

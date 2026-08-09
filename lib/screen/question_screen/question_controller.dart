@@ -185,7 +185,6 @@ class QuestionController extends GetxController {
   Rx<Color> answerAColor = Rx<Color>(Colors.blue.shade100);
   Rx<Color> answerBColor = Rx<Color>(Colors.pinkAccent.shade100);
   Timer? _progressTimer;
-  final String sessionCookie = "session=eyJtb29kIjoiaGFwIn0.ZzLoSA.O5RvwEXQ5qXvQ7HWcu-4_nAp35w";
 
   @override
   void onInit() {

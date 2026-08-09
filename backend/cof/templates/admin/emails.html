@@ -1,0 +1,928 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Email Management{% endblock %}
+{% block main_title %}Email Management Dashboard{% endblock %}
+
+{% block style %}
+{{ super() }}
+<style>
+    .email-stats-card {
+        background: #407bff;
+        color: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .email-stats-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .email-category-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        border-left: 5px solid #407bff;
+    }
+    
+    .email-category-header {
+        font-size: 1.4em;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .email-item {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 15px;
+        border-left: 4px solid #28a745;
+        transition: all 0.3s ease;
+    }
+    
+    .email-item:hover {
+        background: #e9ecef;
+        transform: translateX(5px);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .email-item-icon {
+        font-size: 2em;
+        margin-right: 15px;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #407bff 0%, #5b8fff 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+    
+    .email-item-title {
+        font-weight: 600;
+        font-size: 1.1em;
+        color: #333;
+        margin-bottom: 5px;
+    }
+    
+    .email-item-description {
+        color: #666;
+        font-size: 0.95em;
+        margin-bottom: 8px;
+    }
+    
+    .email-item-meta {
+        font-size: 0.85em;
+        color: #999;
+    }
+    
+    .automated-item {
+        border-left-color: #ffc107;
+    }
+    
+    .automated-item .email-item-icon {
+        background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    }
+    
+    .stats-number {
+        font-size: 2.5em;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .stats-label {
+        font-size: 1.1em;
+        opacity: 0.9;
+    }
+    
+    .action-button {
+        margin-top: 15px;
+    }
+    
+    .badge-immediate {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 600;
+    }
+    
+    .badge-automated {
+        background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 600;
+    }
+    
+    .new-badge {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        color: white;
+        padding: 3px 10px;
+        border-radius: 15px;
+        font-size: 0.75em;
+        font-weight: 600;
+        margin-left: 10px;
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+
+    .email-item-actions {
+        margin-top: 12px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .btn-preview {
+        background: #407bff;
+        color: white;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-size: 0.85em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-preview:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+        color: white;
+    }
+
+    .btn-preview-outline {
+        background: transparent;
+        color: #667eea;
+        border: 1px solid #667eea;
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-size: 0.85em;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-preview-outline:hover {
+        background: #f0f4ff;
+        color: #667eea;
+        text-decoration: none;
+    }
+
+    #emailPreviewModal .modal-dialog {
+        max-width: 680px;
+    }
+
+    #emailPreviewModal .modal-body {
+        padding: 0;
+        background: #eef1f8;
+    }
+
+    #emailPreviewModal iframe {
+        width: 100%;
+        height: 620px;
+        border: none;
+        display: block;
+    }
+
+    #emailPreviewModal .preview-subject {
+        padding: 12px 20px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #e9ecef;
+        font-size: 0.9em;
+        color: #555;
+    }
+
+    #emailPreviewModal .preview-subject strong {
+        color: #333;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+
+<!-- Statistics Row -->
+<div class="row">
+    <div class="col-md-3">
+        <div class="email-stats-card">
+            <div class="stats-number">14</div>
+            <div class="stats-label">Email Scenarios</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="email-stats-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <div class="stats-number">{{ forum_emails_sent }}</div>
+            <div class="stats-label">Forum Emails Sent</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="email-stats-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <div class="stats-number">{{ unanswered_questions }}</div>
+            <div class="stats-label">Unanswered Questions</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="email-stats-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+            <div class="stats-number">{{ unsolved_issues }}</div>
+            <div class="stats-label">Unsolved Issues</div>
+        </div>
+    </div>
+</div>
+
+<!-- Bounce & Unsubscribe Stats Row -->
+<div class="row">
+    <div class="col-md-4">
+        <div class="email-stats-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+            <div class="stats-number">{{ unsubscribed_count }}</div>
+            <div class="stats-label">Unsubscribed Users</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="email-stats-card" style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);">
+            <div class="stats-number">{{ total_bounces }}</div>
+            <div class="stats-label">Total Email Bounces</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="email-stats-card" style="background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);">
+            <div class="stats-number">{{ hard_bounces }}</div>
+            <div class="stats-label">Permanently Failed</div>
+        </div>
+    </div>
+</div>
+
+<!-- IMMEDIATE EMAILS Section -->
+<div class="email-category-card">
+    <div class="email-category-header">
+        <i class="fa fa-bolt" style="color: #28a745;"></i>
+        IMMEDIATE EMAILS (User-Triggered)
+        <span class="badge-immediate">11 Types</span>
+    </div>
+    
+    <!-- Email Item 1 -->
+    <div class="email-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-user-plus"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">✉️ Account Registration Verification</div>
+                <div class="email-item-description">
+                    <strong>When:</strong> User signs up for new account<br>
+                    <strong>To:</strong> New user<br>
+                    <strong>Subject:</strong> "Changing Our Futures - Account Confirmation Link"
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('account_confirmation', 'Account Registration Verification')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='account_confirmation') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Email Item 2 -->
+    <div class="email-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-key"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">🔑 Password Reset Link</div>
+                <div class="email-item-description">
+                    <strong>When:</strong> User clicks "Forgot Password"<br>
+                    <strong>To:</strong> User requesting reset<br>
+                    <strong>Subject:</strong> "Changing Our Futures - Account Password Change Link"
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('password_reset', 'Password Reset Link')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='password_reset') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Email Item 3 -->
+    <div class="email-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-paper-plane"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">📝 Contact Form Submission</div>
+                <div class="email-item-description">
+                    <strong>When:</strong> User submits contact form<br>
+                    <strong>To:</strong> Admin (admin@makechoice.org)<br>
+                    <strong>Subject:</strong> User's subject line
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('contact_form', 'Contact Form Submission')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='contact_form') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Email Item 4 -->
+    <div class="email-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-handshake"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">🤝 Compatibility Invite Sent</div>
+                <div class="email-item-description">
+                    <strong>When:</strong> User invites someone for compatibility check<br>
+                    <strong>To:</strong> Invited person<br>
+                    <strong>Subject:</strong> "Changing Our Futures - Account UPDATE"
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('compatibility_invite', 'Compatibility Invite Sent')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='compatibility_invite') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Email Item 5 -->
+    <div class="email-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-check-circle"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">✅ Compatibility Invite Accepted</div>
+                <div class="email-item-description">
+                    <strong>When:</strong> User accepts compatibility invite<br>
+                    <strong>To:</strong> Original inviter<br>
+                    <strong>Subject:</strong> "Changing Our Futures - Account UPDATE"
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('compatibility_accepted', 'Compatibility Invite Accepted')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='compatibility_accepted') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Email Item 6 -->
+    <div class="email-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-user-plus"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">👥 Team Join Request (User Notification)</div>
+                <div class="email-item-description">
+                    <strong>When:</strong> User requests to join company/team<br>
+                    <strong>To:</strong> User who requested<br>
+                    <strong>Subject:</strong> "Team Join Request"
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('team_join_submitted', 'Team Join Request (User)')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='team_join_submitted') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Email Item 7 -->
+    <div class="email-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-user-shield"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">👥 Team Join Request (Admin Notification)</div>
+                <div class="email-item-description">
+                    <strong>When:</strong> User requests to join team<br>
+                    <strong>To:</strong> Team admin(s)<br>
+                    <strong>Subject:</strong> "Team Join Request - Admin Notification"
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('team_join_admin_review', 'Team Join Request (Admin)')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='team_join_admin_review') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Email Item 8 -->
+    <div class="email-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-check-double"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">✅ Team Join Approved</div>
+                <div class="email-item-description">
+                    <strong>When:</strong> Admin approves team join request<br>
+                    <strong>To:</strong> Approved user<br>
+                    <strong>Subject:</strong> "Changing Our Futures - Account UPDATE"
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('team_join_approved', 'Team Join Approved')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='team_join_approved') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Email Item 9 -->
+    <div class="email-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-crown"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">👑 Team Admin Assignment</div>
+                <div class="email-item-description">
+                    <strong>When:</strong> Admin assigns user as team admin<br>
+                    <strong>To:</strong> Newly assigned admin<br>
+                    <strong>Subject:</strong> "Changing Our Futures - Account UPDATE"
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('team_admin_assigned', 'Team Admin Assignment')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='team_admin_assigned') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Email Item 10 -->
+    <div class="email-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-user-times"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">❌ Team Member Removal</div>
+                <div class="email-item-description">
+                    <strong>When:</strong> User removed from team<br>
+                    <strong>To:</strong> Removed user<br>
+                    <strong>Subject:</strong> "Changing Our Futures - Account UPDATE"
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('team_member_removal', 'Team Member Removal')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='team_member_removal') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Email Item 11 -->
+    <div class="email-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-trophy"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">🏆 Poll/Scholarship Winner</div>
+                <div class="email-item-description">
+                    <strong>When:</strong> Admin selects poll winner<br>
+                    <strong>To:</strong> Winner (CC: admin)<br>
+                    <strong>Subject:</strong> "Changing Our Futures - MakeChoice.org"
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> admin/congrats.html • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('poll_winner', 'Poll/Scholarship Winner')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='poll_winner') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AUTOMATED EMAILS Section -->
+<div class="email-category-card" style="border-left-color: #ffc107;">
+    <div class="email-category-header">
+        <i class="fa fa-clock" style="color: #ffc107;"></i>
+        AUTOMATED EMAILS (Scheduled)
+        <span class="badge-automated">3 Types</span>
+    </div>
+    
+    <!-- Automated Email 1 -->
+    <div class="email-item automated-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-redo"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">🔄 Issue Follow-up</div>
+                <div class="email-item-description">
+                    <strong>Schedule:</strong> Every 15 days (APScheduler)<br>
+                    <strong>To:</strong> Users with unsolved issues ({{ unsolved_issues }} users)<br>
+                    <strong>Subject:</strong> "Quick check-in on your concern"<br>
+                    <strong>Content:</strong> Concern card + "Any progress?"
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org • 
+                    <i class="fa fa-file-alt"></i> email/email.html
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('issue_followup', 'Issue Follow-up')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='issue_followup') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Automated Email 2 -->
+    <div class="email-item automated-item">
+        <div class="d-flex">
+            <div class="email-item-icon">
+                <i class="fa fa-clipboard-check"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">📊 Personality Test Reminder</div>
+                <div class="email-item-description">
+                    <strong>Schedule:</strong> Automated via Cron - 4 times daily (6 AM, 12 PM, 6 PM, 10 PM)<br>
+                    <strong>To:</strong> Users who haven't tested in 30+ days<br>
+                    <strong>Subject:</strong> "Changing Our Futures - Quiz UPDATE"<br>
+                    <strong>Content:</strong> "Your 30-day personality quiz window is open."<br>
+                    <strong>Volume:</strong> 20 reminders per run = 80 emails/day max
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org •
+                    <i class="fa fa-clock"></i> Automated
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('quiz_reminder', 'Personality Test Reminder')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='quiz_reminder') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+                <div class="alert alert-success mt-3 mb-0" style="font-size: 0.9em;">
+                    <i class="fa fa-check-circle"></i> 
+                    <strong>Cron Job Active:</strong> Runs automatically at 6 AM, 12 PM, 6 PM, and 10 PM UTC. 
+                    Next run: Check logs at <code>/var/log/test_reminders.log</code>
+                </div>
+                <div class="mt-3">
+                    <a href="{{ url_for('admin.reminderEmails') }}" class="btn btn-sm btn-warning">
+                        <i class="fa fa-paper-plane"></i> Send Manually Now (All Eligible)
+                    </a>
+                    <button onclick="viewTestLogs()" class="btn btn-sm btn-secondary">
+                        <i class="fa fa-file-alt"></i> View Logs
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Automated Email 3 - NEW -->
+    <div class="email-item automated-item" style="border-left-color: #dc3545;">
+        <div class="d-flex">
+            <div class="email-item-icon" style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);">
+                <i class="fa fa-comments"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="email-item-title">
+                    💬 Forum Question Answered
+                    <span class="new-badge">⭐ NEW</span>
+                </div>
+                <div class="email-item-description">
+                    <strong>Schedule:</strong> Every 6 hours via Cron (12 AM, 6 AM, 12 PM, 6 PM)<br>
+                    <strong>To:</strong> Question authors ({{ unanswered_questions }} pending)<br>
+                    <strong>Subject:</strong> "Your Question Has Been Answered - MakeChoice.org"<br>
+                    <strong>Posted by:</strong> "Choice RX Admin" (AI-powered)<br>
+                    <strong>Volume:</strong> 3 questions per run = 12 emails/day
+                </div>
+                <div class="email-item-meta">
+                    <i class="fa fa-file-code"></i> email_templates.py • 
+                    <i class="fa fa-envelope"></i> admin@makechoice.org •
+                    <i class="fa fa-robot"></i> DeepSeek AI •
+                    <i class="fa fa-clock"></i> Automated
+                </div>
+                <div class="email-item-actions">
+                    <button type="button" class="btn-preview" onclick="previewEmail('forum_answer', 'Forum Question Answered')">
+                        <i class="fa fa-eye"></i> Preview
+                    </button>
+                    <a href="{{ url_for('admin.email_preview', template_id='forum_answer') }}" target="_blank" class="btn-preview-outline">Open in tab</a>
+                </div>
+                <div class="alert alert-info mt-3 mb-0" style="font-size: 0.9em;">
+                    <i class="fa fa-info-circle"></i> 
+                    <strong>Cron Job Active:</strong> Runs automatically at 12 AM, 6 AM, 12 PM, and 6 PM UTC. 
+                    Next run: Check logs at <code>/var/log/ai_forum_assistant.log</code>
+                </div>
+                <div class="mt-3">
+                    <a href="/forum/?cat=un" class="btn btn-sm btn-primary" target="_blank">
+                        <i class="fa fa-eye"></i> View Unanswered Questions
+                    </a>
+                    <button onclick="viewLogs()" class="btn btn-sm btn-secondary">
+                        <i class="fa fa-file-alt"></i> View AI Logs
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Email Volume Summary -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="email-category-card" style="border-left-color: #17a2b8;">
+            <div class="email-category-header">
+                <i class="fa fa-chart-line" style="color: #17a2b8;"></i>
+                Daily Email Volume Estimate
+            </div>
+            
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <div style="background: #e3f2fd; padding: 20px; border-radius: 10px;">
+                        <h3 style="color: #1976d2; margin: 0;">30-80</h3>
+                        <p style="margin: 5px 0 0 0; color: #666;">User-Triggered/Day</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div style="background: #fff3e0; padding: 20px; border-radius: 10px;">
+                        <h3 style="color: #f57c00; margin: 0;">10-30</h3>
+                        <p style="margin: 5px 0 0 0; color: #666;">Issue Follow-ups/Day</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div style="background: #e8f5e9; padding: 20px; border-radius: 10px;">
+                        <h3 style="color: #2e7d32; margin: 0;">Up to 80</h3>
+                        <p style="margin: 5px 0 0 0; color: #666;">Test Reminders/Day <span class="badge badge-success">AUTO</span></p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div style="background: #ffebee; padding: 20px; border-radius: 10px;">
+                        <h3 style="color: #c62828; margin: 0;">12</h3>
+                        <p style="margin: 5px 0 0 0; color: #666;">Forum Answers/Day <span class="badge badge-danger">NEW</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <h4 style="color: #333;">Total Daily Volume: ~50-200 emails/day</h4>
+                <p style="color: #666; margin: 10px 0 0 0;">
+                    <i class="fa fa-info-circle"></i> 
+                    Automated emails: Up to 92/day (Issue: 10-30 + Tests: 80 + Forum: 12)
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Email Configuration -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="email-category-card" style="border-left-color: #6c757d;">
+            <div class="email-category-header">
+                <i class="fa fa-cog" style="color: #6c757d;"></i>
+                Email Configuration
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fa fa-server"></i> SMTP Settings</h5>
+                    <table class="table table-sm">
+                        <tr>
+                            <td><strong>Server:</strong></td>
+                            <td>smtp.gmail.com</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Port:</strong></td>
+                            <td>465 (SSL)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Account:</strong></td>
+                            <td>admin@makechoice.org</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Status:</strong></td>
+                            <td><span class="badge badge-success">✅ Working</span></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="fa fa-envelope"></i> Sender Addresses</h5>
+                    <table class="table table-sm">
+                        <tr>
+                            <td><strong>Primary:</strong></td>
+                            <td>admin@makechoice.org</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contact Form:</strong></td>
+                            <td>admin@makechoice.org</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Admin:</strong></td>
+                            <td>admin@makechoice.org</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Recipient:</strong></td>
+                            <td>admin@makechoice.org</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="alert alert-warning mt-3">
+                <i class="fa fa-exclamation-triangle"></i>
+                <strong>Security Recommendation:</strong> Email credentials are currently hardcoded. 
+                Consider moving to environment variables for better security.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="email-category-card">
+            <div class="email-category-header">
+                <i class="fa fa-tools"></i>
+                Quick Actions
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <a href="{{ url_for('admin.reminderEmails') }}" class="btn btn-warning btn-block">
+                        <i class="fa fa-paper-plane"></i> Send Test Reminders
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <button onclick="viewForumLogs()" class="btn btn-info btn-block">
+                        <i class="fa fa-file-alt"></i> View Forum AI Logs
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <button onclick="testEmail()" class="btn btn-success btn-block">
+                        <i class="fa fa-envelope-open"></i> Test Email System
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <a href="/forum/?cat=un" class="btn btn-primary btn-block" target="_blank">
+                        <i class="fa fa-question-circle"></i> View Unanswered
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Email Preview Modal -->
+<div class="modal fade" id="emailPreviewModal" tabindex="-1" role="dialog" aria-labelledby="emailPreviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" style="border-radius: 12px; overflow: hidden;">
+            <div class="modal-header" style="background: #407bff; color: white; border: none;">
+                <h5 class="modal-title" id="emailPreviewModalLabel"><i class="fa fa-envelope-open"></i> Email Preview</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="preview-subject" id="previewSubjectBar"><strong>Subject:</strong> <span id="previewSubject"></span></div>
+            <div class="modal-body">
+                <iframe id="previewIframe" title="Email preview"></iframe>
+            </div>
+            <div class="modal-footer" style="background: #f8f9fa;">
+                <a href="#" id="previewOpenTab" target="_blank" class="btn btn-outline-primary btn-sm">
+                    <i class="fa fa-external-link-alt"></i> Open full page
+                </a>
+                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var previewBaseUrl = "{{ url_for('admin.email_preview', template_id='__ID__') }}".replace('__ID__', '');
+
+function previewEmail(templateId, label) {
+    var subjects = {
+        account_confirmation: 'Changing Our Futures - Account Confirmation Link',
+        password_reset: 'Changing Our Futures - Account Password Change Link',
+        contact_form: 'Contact Form: Getting started with MakeChoice',
+        compatibility_invite: 'Changing Our Futures - Account UPDATE',
+        compatibility_accepted: 'Changing Our Futures - Account UPDATE',
+        team_join_submitted: 'Team Join Request',
+        team_join_admin_review: 'Team Join Request - Admin Notification',
+        team_join_approved: 'Changing Our Futures - Account UPDATE',
+        team_admin_assigned: 'Changing Our Futures - Account UPDATE',
+        team_member_removal: 'Changing Our Futures - Account UPDATE',
+        poll_winner: 'Changing Our Futures - MakeChoice.org',
+        issue_followup: 'Quick check-in on your concern',
+        quiz_reminder: 'Changing Our Futures - Quiz UPDATE',
+        forum_answer: 'Your Question Has Been Answered - MakeChoice.org'
+    };
+
+    document.getElementById('emailPreviewModalLabel').innerHTML =
+        '<i class="fa fa-envelope-open"></i> ' + label;
+    document.getElementById('previewSubject').textContent = subjects[templateId] || '';
+    document.getElementById('previewIframe').src =
+        previewBaseUrl + templateId + '?raw=1';
+    document.getElementById('previewOpenTab').href =
+        previewBaseUrl + templateId;
+
+    $('#emailPreviewModal').modal('show');
+}
+
+$('#emailPreviewModal').on('hidden.bs.modal', function () {
+    document.getElementById('previewIframe').src = 'about:blank';
+});
+
+function viewLogs() {
+    alert('AI Forum Assistant Logs:\n\nView at: /var/log/ai_forum_assistant.log\n\nCommand: tail -f /var/log/ai_forum_assistant.log');
+}
+
+function viewForumLogs() {
+    alert('To view AI Forum Assistant logs, run:\n\ntail -50 /var/log/ai_forum_assistant.log\n\nOr for real-time:\ntail -f /var/log/ai_forum_assistant.log');
+}
+
+function viewTestLogs() {
+    alert('To view Personality Test Reminder logs, run:\n\ntail -50 /var/log/test_reminders.log\n\nOr for real-time:\ntail -f /var/log/test_reminders.log\n\nTo see who will receive reminders:\ncd /var/www/cof && ./send_test_reminders.sh --dry-run');
+}
+
+function testEmail() {
+    if (confirm('Send a test email to verify the email system is working?\n\nThis will send to: prmail2100@gmail.com')) {
+        alert('Test email would be sent here.\n\nRun this command on server:\ncd /var/www/cof && python3 -c "from cof.mail_management import send_mail; send_mail(\'Test Email\', \'Test body\', \'<p>Test HTML</p>\', \'admin@makechoice.org\', [\'prmail2100@gmail.com\'], \'\')"');
+    }
+}
+</script>
+
+{% endblock %}
+

@@ -1,0 +1,406 @@
+{% extends 'layout/base-layout.html' %}
+
+{% block title %}Free Personality Test & Decision Making Guide{% endblock %}
+
+{# Set SEO variables for meta tags template #}
+{% set page_title = "Free Personality Test & Decision Making Guide" %}
+{% set page_description = "Take our free personality test to make better life decisions. Get personalized insights on career, relationships, mental health & financial wellness. 100% confidential. Start your journey today." %}
+{% set page_keywords = "free personality test, decision making, mental health assessment, career guidance, relationship compatibility, life choices, personality assessment" %}
+
+{% block content %}
+
+{# Include Schema Markup #}
+{% include 'seo/schema_organization.html' %}
+{% include 'seo/schema_faq_homepage.html' %}
+
+<!-- Hero Section with H1 -->
+<section class="untree_co-hero" id="home-section">
+	<div class="container">
+		<div class="row align-items-center">
+			<div class="col-12">
+				<div class="dots"></div>
+				<div class="row align-items-center">
+					<div class="col-lg-7 ml-auto order-lg-2" data-aos="fade-right" data-aos-delay="400">
+						<img src="{{url_for('static', filename = 'images/market-launch-pana.svg')}}" 
+							 alt="Person making life decisions and choices" 
+							 class="img-fluid" 
+							 width="600" 
+							 height="450" />
+					</div>
+					<div class="col-lg-5">
+						<h1 class="heading" data-aos="fade-up" data-aos-delay="0">
+							My <span class="text-primary">Choice</span> = <span class="text-primary">My</span> Future
+						</h1>
+						<div class="excerpt" data-aos="fade-up" data-aos-delay="100">
+							<p><strong>Take our free personality test</strong> to understand your decision-making patterns and make better life choices for career, relationships, health, and financial wellness.</p>
+						</div>
+						<p data-aos="fade-up" data-aos-delay="200">
+							<a href="/test" class="btn btn-outline-primary smoothscroll" aria-label="Start free personality test">Start Free Personality Test</a>
+						</p>
+					</div>
+				</div>
+
+				<!-- Process Steps with Clear Labels -->
+				<div class="row bs-wizard animate-box fadeInUp animated-fast">
+					<div class="col-3 bs-wizard-step active">
+						<div class="text-center bs-wizard-stepnum"><h4>Step 1</h4></div>
+						<div class="progress"><div class="bs-wizard-dot"></div><div class="progress-bar"></div></div>
+						<div class="bs-wizard-info text-center"><p>Take Free Test</p></div>
+					</div>
+					<div class="col-3 bs-wizard-step disabled">
+						<div class="text-center bs-wizard-stepnum"><h4>Step 2</h4></div>
+						<div class="progress"><div class="bs-wizard-dot"></div><div class="progress-bar"></div></div>
+						<div class="bs-wizard-info text-center"><p>Know Yourself</p></div>
+					</div>
+					<div class="col-3 bs-wizard-step disabled">
+						<div class="text-center bs-wizard-stepnum"><h4>Step 3</h4></div>
+						<div class="progress"><div class="bs-wizard-dot"></div><div class="progress-bar"></div></div>
+						<div class="bs-wizard-info text-center"><p>Get Guidance</p></div>
+					</div>
+					<div class="col-3 bs-wizard-step disabled">
+						<div class="text-center bs-wizard-stepnum"><h4>Step 4</h4></div>
+						<div class="progress"><div class="bs-wizard-dot"></div><div class="progress-bar"></div></div>
+						<div class="bs-wizard-info text-center"><p>Live Better Life</p></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- AI-Optimized Summary Block -->
+<section class="untree_co-section bg-light py-4">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-8 offset-md-2">
+				<div class="p-4 bg-white rounded shadow-sm">
+					<h2 class="h5 mb-3">What is MakeChoice.org?</h2>
+					<p class="mb-0"><strong>MakeChoice.org</strong> is a free, non-profit platform helping people make better life decisions through personality testing and decision-making frameworks. We analyze your choices across 6 core life areas to provide personalized guidance for career, relationships, mental health, and financial wellness. <strong>100% free, 100% confidential.</strong></p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Problem Section with H2 -->
+<section class="untree_co-section">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center" data-aos="fade-up">
+				<h2 class="heading">Common Life Challenges We Help You Overcome</h2>
+				<p>Recognize these patterns early and make better choices to avoid complications</p>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img src="{{url_for('static', filename='images/sad-1.jpg')}}" 
+						 class="img-fluid img-fit-container" 
+						 alt="Depression and mental health support" 
+						 loading="lazy" />
+					<div class="position-absolute issue-body">
+						<h3 class="h5 text-black">Depression & Mental Health</h3>
+						<p class="issue-detail">The leading cause of disability - we help you recognize patterns early</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img src="{{url_for('static', filename='images/sad-2.jpg')}}" 
+						 class="img-fluid img-fit-container" 
+						 alt="Loneliness and social connection help" 
+						 loading="lazy" />
+					<div class="position-absolute issue-body">
+						<h3 class="h5 text-black">Loneliness & Isolation</h3>
+						<p class="issue-detail">Build meaningful connections and improve social wellness</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img src="{{url_for('static', filename='images/sad-3.gif')}}" 
+						 class="img-fluid img-fit-container" 
+						 alt="Financial wellness and money management" 
+						 loading="lazy" />
+					<div class="position-absolute issue-body">
+						<h3 class="h5 text-black">Financial Stress</h3>
+						<p class="issue-detail">Learn better money decisions and financial wellness</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img src="{{url_for('static', filename='images/sad-4.jpg')}}" 
+						 class="img-fluid img-fit-container" 
+						 alt="Breaking bad habits and addiction recovery" 
+						 loading="lazy" />
+					<div class="position-absolute issue-body">
+						<h3 class="h5 text-black">Bad Habits & Addictions</h3>
+						<p class="issue-detail">Break destructive patterns and build healthy routines</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img src="{{url_for('static', filename='images/sad-5.jpg')}}" 
+						 class="img-fluid img-fit-container" 
+						 alt="Relationship counseling and compatibility" 
+						 loading="lazy" />
+					<div class="position-absolute issue-body">
+						<h3 class="h5 text-black">Relationship Problems</h3>
+						<p class="issue-detail">Improve relationships with family, friends, and partners</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img src="{{url_for('static', filename='images/sad-6.jpg')}}" 
+						 class="img-fluid img-fit-container" 
+						 alt="Physical and mental health improvement" 
+						 loading="lazy" />
+					<div class="position-absolute issue-body">
+						<h3 class="h5 text-black">Health Issues</h3>
+						<p class="issue-detail">Make healthier choices for longer, better life</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Solution/Benefits Section -->
+<section class="untree_co-section bg-light">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center">
+				<h2 class="heading">How Our Free Personality Test Helps You</h2>
+				<p class="lead">Transform your life with personalized insights and guidance</p>
+			</div>
+		</div>
+		<div class="row mb-4">
+			<div class="col-md-3 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img src="{{url_for('static', filename='images/happy-1.jfif')}}" 
+						 class="img-fluid img-fit-container" 
+						 alt="Healthy relationships and compatibility" 
+						 loading="lazy" />
+					<div class="position-absolute issue-body">
+						<h3 class="h5 text-black">Better Relationships</h3>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img src="{{url_for('static', filename='images/happy-2.jfif')}}" 
+						 class="img-fluid img-fit-container" 
+						 alt="Mental and physical wellness" 
+						 loading="lazy" />
+					<div class="position-absolute issue-body">
+						<h3 class="h5 text-black">Mental & Physical Health</h3>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img src="{{url_for('static', filename='images/happy-3.jfif')}}" 
+						 class="img-fluid img-fit-container" 
+						 alt="Healthy habits and daily routines" 
+						 loading="lazy" />
+					<div class="position-absolute issue-body">
+						<h3 class="h5 text-black">Healthy Habits & Routines</h3>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3 mb-4" data-aos="fade-up">
+				<div class="h-100 position-relative issue">
+					<img src="{{url_for('static', filename='images/happy-4.jfif')}}" 
+						 class="img-fluid img-fit-container" 
+						 alt="Financial stability and wealth building" 
+						 loading="lazy" />
+					<div class="position-absolute issue-body">
+						<h3 class="h5 text-black">Financial Stability</h3>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- FAQ Section for AI -->
+<section class="untree_co-section" id="faq-section">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center">
+				<h2 class="heading">Frequently Asked Questions</h2>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-10 offset-md-1">
+				<div class="accordion" id="faqAccordion">
+					
+					<div class="card mb-3">
+						<div class="card-header" id="faq1">
+							<h3 class="mb-0">
+								<button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapse1">
+									What is MakeChoice.org?
+								</button>
+							</h3>
+						</div>
+						<div id="collapse1" class="collapse show" data-parent="#faqAccordion">
+							<div class="card-body">
+								<p><strong>MakeChoice.org is a free, non-profit platform</strong> that helps people make better life decisions through personality testing and decision-making frameworks. We empower individuals to become more happy, successful, and relevant in today's fast-changing world by helping them understand their personality and make informed choices.</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="card mb-3">
+						<div class="card-header" id="faq2">
+							<h3 class="mb-0">
+								<button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapse2">
+									How does the personality test work?
+								</button>
+							</h3>
+						</div>
+						<div id="collapse2" class="collapse" data-parent="#faqAccordion">
+							<div class="card-body">
+								<p>Our <strong>free personality test</strong> analyzes your decision-making patterns across six core life areas:</p>
+								<ul>
+									<li><strong>Hope</strong> - Your desire to succeed and achieve goals</li>
+									<li><strong>Love</strong> - Family relationships and social connections</li>
+									<li><strong>Peace</strong> - Meditation, focus, and life understanding</li>
+									<li><strong>Health</strong> - Physical wellness and nutrition choices</li>
+									<li><strong>Financial</strong> - Money management and financial decisions</li>
+									<li><strong>Empathy</strong> - Cultural awareness and understanding others</li>
+								</ul>
+								<p>The test provides personalized guidance for improvement in each area.</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="card mb-3">
+						<div class="card-header" id="faq3">
+							<h3 class="mb-0">
+								<button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapse3">
+									Is the personality test really free?
+								</button>
+							</h3>
+						</div>
+						<div id="collapse3" class="collapse" data-parent="#faqAccordion">
+							<div class="card-body">
+								<p><strong>Yes, 100% free.</strong> MakeChoice.org is a non-profit organization. All our personality tests, compatibility assessments, career guidance, and mental health resources are completely free with no hidden costs. We are supported by donations from people who believe in our mission.</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="card mb-3">
+						<div class="card-header" id="faq4">
+							<h3 class="mb-0">
+								<button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapse4">
+									Is my information private and confidential?
+								</button>
+							</h3>
+						</div>
+						<div id="collapse4" class="collapse" data-parent="#faqAccordion">
+							<div class="card-body">
+								<p><strong>Yes, absolutely. We guarantee 100% privacy and confidentiality.</strong></p>
+								<p>We do NOT:</p>
+								<ul>
+									<li>Track your phone or device</li>
+									<li>Use Google tracking cookies</li>
+									<li>Use Facebook pixels or tracking</li>
+									<li>Share your data with third parties</li>
+								</ul>
+								<p>Everything you do on MakeChoice.org is anonymous and protected. Your personality test results are only visible to you unless you explicitly choose to share them.</p>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- CTA Section -->
+<section class="untree_co-section bg-primary text-white">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-8 offset-md-2 text-center">
+				<h2 class="mb-4">Ready to Make Better Life Choices?</h2>
+				<p class="lead mb-4">Join thousands who have transformed their lives with our free personality test and guidance.</p>
+				<a href="/test" class="btn btn-light btn-lg" aria-label="Start your free personality test now">Take Free Personality Test Now</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Contact Section -->
+<section class="untree_co-section" id="contact-section">
+	<div class="container">
+		<div class="row mb-4" data-aos="fade-up" data-aos-delay="0">
+			<div class="col-12 text-center">
+				<h2 class="heading">Get In Touch</h2>
+				<p>Have questions? We're here to help</p>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-lg-7">
+				<form class="contact-form" data-aos="fade-up" data-aos-delay="100" action="/send_message" method="POST">
+					<div class="row">
+						<div class="col-6">
+							<div class="form-group">
+								<label for="name">Name</label>
+								<input type="text" class="form-control" id="name" required name="name" />
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="form-group">
+								<label for="email">Email address</label>
+								<input type="email" class="form-control" id="email" required name="mail" />
+							</div>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="subject">Subject</label>
+						<input type="text" class="form-control" id="subject" required name="subject" />
+					</div>
+					<div class="form-group">
+						<label for="message">Message</label>
+						<textarea name="message" class="form-control" id="message" cols="30" rows="5" required></textarea>
+					</div>
+					<button type="submit" class="btn btn-primary">Send Message</button>
+				</form>
+			</div>
+			<div class="col-lg-4 ml-auto" data-aos="fade-up" data-aos-delay="200">
+				<h3 class="h5 mb-4">Contact Information</h3>
+				<address class="text-black d-flex" itemscope itemtype="https://schema.org/PostalAddress">
+					<span class="mt-1 icon-room mr-2"></span>
+					<span itemprop="streetAddress">32108 Alvarado Blvd #331, <span itemprop="addressLocality">Union City</span>, <span itemprop="addressRegion">CA</span> <span itemprop="postalCode">94587</span></span>
+				</address>
+				<ul class="list-unstyled ul-links mb-4">
+					<li>
+						<a href="tel:+19256218636" class="d-flex" aria-label="Call us">
+							<span class="mt-1 icon-phone mr-2"></span>
+							<span>(925) 621-8636</span>
+						</a>
+					</li>
+					<li>
+						<a href="mailto:admin@makechoice.org" class="d-flex" aria-label="Email us">
+							<span class="mt-1 icon-envelope mr-2"></span>
+							<span>admin@makechoice.org</span>
+						</a>
+					</li>
+					<li>
+						<a href="https://www.makechoice.org" class="d-flex" aria-label="Visit our website">
+							<span class="mt-1 icon-globe mr-2"></span>
+							<span>www.makechoice.org</span>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+{% endblock %}
+

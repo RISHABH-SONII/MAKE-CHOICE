@@ -1,0 +1,427 @@
+{% extends 'profile/layout.html' %}{% block title %}Edit{% endblock %} {% block
+main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12">
+				<div class="row mb-4">
+					<div class="col-12 text-center">
+						<h2>Edit Your Profile</h2>
+					</div>
+				</div>
+				<div class="row" style="    background: blanchedalmond;
+    border: 1px solid;
+    border-radius: 50px;
+    padding-top: 10px;
+    padding-bottom: 10px;">
+					<form
+						action="{{url_for('profile.edit_profile', user_id=user.id)}}"
+						method="post"
+						class="form-section"
+						data-aos="fade-up"
+						enctype="multipart/form-data"
+					>
+						<div class="col-12 text-center">
+								<img
+									data-toggle="modal"
+									data-target="#image_dialog"
+									src="{{ url_for('static', filename = 'img_avatars/' + (user.avatar_image|avatar_filename|string))}}"
+									width="160"
+									height="160"
+									id="avatar_thumbnail"
+									class="rounded-circle"
+								/>
+						</div>
+						{% if user.role.name == 'advisor' %}
+						<div class="form-group">
+							<input type="file" name="avatar_image" accept="image/*" id="avatar_image" onchange="document.querySelector('#avatar_thumbnail').src = window.URL.createObjectURL(this.files[0]);">
+						</div>
+						{% else %}
+						<h4 class="text-center">Pick an avatar</h4>
+						<input
+							type="hidden"
+							name="avatar_image"
+							value="{{user.avatar_image}}"
+							id="avatar"
+						/>
+						{% endif %}
+						<div class="form-group">
+							<label for="name">Name</label>
+							<input
+								class="form-control"
+								type="text"
+								name="name"
+								value="{{user.name}}"
+								id="name"
+								required
+							/>
+						</div>
+						<div class="form-group">
+							<label for="avatar-name">Avatar Name</label>
+							<input
+								class="form-control"
+								type="text"
+								name="avatar_name"
+								id="avatar-name"
+								value="{{user.avatar_name}}"
+								required
+							/>
+						</div>
+						<div class="form-group row">
+							<div class="col-12 col-md-6">
+								<label for="date_of_birth">Date of Birth</label>
+								<input
+									class="form-control"
+									type="date"
+									name="date_of_birth"
+									id="date_of_birth"
+									value="{{user.date_of_birth}}"
+								/>
+							</div>
+							<div class="col-12 col-md-6">
+								<label for="gender">Gender</label>
+								<select class="form-control" name="gender" id="gender" required>
+									<option value="male" {{'selected' if user.gender.name == 'male'}}>Male</option>
+									<option value="female" {{'selected' if user.gender.name == 'female'}}>Female</option>
+									<option value="other" {{'selected' if user.gender.name == 'other'}}>Other</option>
+								</select>
+							</div>
+						</div>
+						{% if current_user.role == admin_role %}
+						<div class="col-12 col-md-6">
+							<label for="gender">Role</label>
+							<select class="form-control" name="role" id="role" required>
+								<option value="customer" {{'selected' if user.role.name == 'customer'}}>Customer</option>
+								<option value="advisor" {{'selected' if user.role.name == 'advisor'}}>Advisor</option>
+								<option value="admin" {{'selected' if user.role.name == 'admin'}}>Admin</option>
+								<option value="company" {{'selected' if user.role.name == 'company'}}>Company</option>
+							</select>
+						</div>
+						
+						<div id="advisor-info" class="d-none">
+							<div class="form-group">
+								<label for="advisor_position">Advisor Position</label>
+								<input
+									type="text"
+									name="advisor_position"
+									id="advisor_position"
+									class="form-control required"
+									value="{{user.advisor_position}}"
+								/>
+							</div>
+							<div class="form-group">
+								<label for="description">Description</label>
+								<textarea
+									name="description"
+									id="description"
+									class="form-control"
+									cols="30"
+									rows="10"
+								>{{user.description}}</textarea>
+							</div>
+							<div class="form-group">
+								<label for="phone">Phone Number</label>
+								<input type="tel" name="phone" id="phone" class="form-control" value="{{user.phone}}" required>
+							</div>
+							<div class="form-group">
+								<label for="address">Address</label>
+								<input type="text" name="address" id="address" class="form-control" value="{{user.address}}" required>
+							</div>
+							<div class="form-group">
+								<label for="tenure_till">Tenure Till</label>
+								<input
+									type="date"
+									name="tenure_till"
+									id="tenure_till"
+									class="form-control"
+									{% if user.tenure_till %}
+									value="{{user.tenure_till.strftime('%Y-%m-%d')}}"
+									{% endif %}
+								/>
+							</div>
+							<div class="form-group">
+								<label for="linkedin_link">Linkedin Link</label>
+								<input
+									type="url"
+									name="linkedin_link"
+									id="linkedin_link"
+									class="form-control"
+									value="{{user.linkedin_link}}"
+								/>
+							</div>
+							<div class="form-group">
+								<label for="facebook_link">Facebook Link</label>
+								<input
+									type="url"
+									name="facebook_link"
+									id="facebook_link"
+									class="form-control"
+									value="{{user.facebook_link}}"
+								/>
+							</div>
+							<div class="form-group">
+								<label for="twitter_link">Twitter Link</label>
+								<input
+									type="url"
+									name="twitter_link"
+									id="twitter_link"
+									class="form-control"
+									value="{{user.twitter_link}}"
+								/>
+							</div>
+							<div class="form-group">
+								<label for="show_contact">Show Contact?</label>
+								<input
+									type="checkbox"
+									name="show_contact"
+									id="show_contact"
+									class="required"
+									{{'checked' if user.show_contact}}
+								/>
+							</div>
+						</div>
+						<div id="corporate-admin-info" class="d-none">
+							<div class="form-group">
+								<label for="company">Company</label>
+								<select name="company" id="company" class="form-control">
+									{% for company in companies %}
+									<option value="{{company.id}}">{{company.name}}</option>
+									{% endfor %}
+								</select>
+							</div>
+						</div>
+						{% endif %}
+						{% if user.role.name == 'advisor' %}
+						<div class="form-group">
+							<label for="advisor_position">Advisor Position</label>
+							<input
+								type="text"
+								name="advisor_position"
+								id="advisor_position"
+								class="form-control required"
+								value="{{user.advisor_position}}"
+							/>
+						</div>
+						<div class="form-group">
+							<label for="description">Description</label>
+							<textarea
+								name="description"
+								id="description"
+								class="form-control"
+								cols="30"
+								rows="10"
+							>{{user.description}}</textarea>
+						</div>
+						<div class="form-group">
+							<label for="phone">Phone Number</label>
+							<input type="tel" name="phone" id="phone" class="form-control" value="{{user.phone}}" required>
+						</div>
+						<div class="form-group">
+							<label for="address">Address</label>
+							<input type="text" name="address" id="address" class="form-control" value="{{user.address}}" required>
+						</div>
+						<div class="form-group">
+							<label for="tenure_till">Tenure Till</label>
+							<input
+								type="date"
+								name="tenure_till"
+								id="tenure_till"
+								class="form-control"
+								{% if user.tenure_till %}
+								value="{{user.tenure_till.strftime('%Y-%m-%d')}}"
+								{% endif %}
+							/>
+						</div>
+						<div class="form-group">
+							<label for="linkedin_link">Linkedin Link</label>
+							<input
+								type="url"
+								name="linkedin_link"
+								id="linkedin_link"
+								class="form-control"
+								value="{{user.linkedin_link}}"
+							/>
+						</div>
+						<div class="form-group">
+							<label for="facebook_link">Facebook Link</label>
+							<input
+								type="url"
+								name="facebook_link"
+								id="facebook_link"
+								class="form-control"
+								value="{{user.facebook_link}}"
+							/>
+						</div>
+						<div class="form-group">
+							<label for="twitter_link">Twitter Link</label>
+							<input
+								type="url"
+								name="twitter_link"
+								id="twitter_link"
+								class="form-control"
+								value="{{user.twitter_link}}"
+							/>
+						</div>
+						<div class="form-group">
+							<label for="show_contact">Show email and phone?</label>
+							<input
+								type="checkbox"
+								name="show_contact"
+								id="show_contact"
+								class="required"
+								{{'checked' if user.show_contact}}
+							/>
+						</div>
+						{% endif %}
+						
+						<div class="form-group">
+							<label for="password">Password</label>
+							<input
+								class="form-control"
+								type="password"
+								name="password"
+								id="password"
+							/>
+						</div>
+						<div class="form-group">
+							<label for="confirm-password">Confirm Password</label>
+							<input
+								class="form-control"
+								type="password"
+								name="confirm_password"
+								id="confirm-password"
+							/>
+						</div>
+						<button type="submit" class="btn btn-primary form-button">
+							Save
+						</button>
+						{% if current_user.role == admin_role %}
+						<a href="{{url_for('admin.role_select', user_id=user.id)}}" class="btn btn-primary">Change role</a>
+						{% endif %}
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+{% if user.role.name != 'advisor' %}
+<!-- Modal -->
+<div
+	class="modal fade"
+	id="image_dialog"
+	tabindex="-1"
+	role="dialog"
+	aria-labelledby="AvatarLabel"
+	aria-hidden="true"
+>
+	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header text-center">
+				<div class="col-10">
+					<h4 class="modal-title font-weight-bold py-2">Choose Your Avatar</h4>
+				</div>
+				<div class="col-2">
+					<button
+						type="button"
+						class="close"
+						data-dismiss="modal"
+						aria-label="Close"
+					>
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="modal-body avatar-body">
+				<div class="row">
+					{% for i in range(30) %} {% set path = 'img_avatars/avatars-'+
+					(i|string) +'.png'%}
+					<img
+						src="{{ url_for('static', filename = path )}}"
+						data-dismiss="modal"
+						aria-label="Close"
+						class="avatars col-md-2 col-6 rounded-circle"
+						id="avatar-{{i}}"
+						onclick="chooseImage('{{i}}');"
+						width="100"
+						height="100"
+					/>
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endif %}
+{% endblock %}{% block script %} {{super()}}
+<script>
+	function validatePassword() {
+		let password = document.querySelector("#password");
+		let confirmPassword = document.querySelector("#confirm-password");
+		if (password.value && password.value != confirmPassword.value) {
+			confirmPassword.setCustomValidity("Passwords don't match");
+		} else {
+			confirmPassword.setCustomValidity("");
+		}
+	}
+	document.querySelector("#confirm-password").onkeyup = validatePassword;
+
+	let roleSelect = document.querySelector('select[name="role"]');
+	roleSelect.addEventListener("change", (e) => {
+		let advisorInfoInput = document.querySelector("#advisor-info");
+		let companyInfoInput = document.querySelector("#corporate-admin-info");
+		let uploadAvatar = document.querySelector("#upload-avatar");
+		let systemAvatar = document.querySelector("#system-avatar");
+		let contactInfo = document.querySelector('#contact-info')
+		if (roleSelect.value == "advisor") {
+			advisorInfoInput.classList.remove("d-none");
+			companyInfoInput.classList.add("d-none");
+			uploadAvatar.classList.remove("d-none");
+			systemAvatar.classList.add("d-none");
+			contactInfo.classList.remove('d-none')
+			document.querySelectorAll('#contact-info input').forEach(inp => {
+				inp.setAttribute('required', true)
+			})
+			document.querySelectorAll("#advisor-info .required").forEach((inp) => {
+				inp.setAttribute("required", true);
+			});
+		} else if (roleSelect.value == "company") {
+			advisorInfoInput.classList.add("d-none");
+			companyInfoInput.classList.remove("d-none");
+			uploadAvatar.classList.add("d-none");
+			systemAvatar.classList.remove("d-none");
+			contactInfo.classList.add('d-none')
+			document.querySelectorAll('#contact-info input').forEach(inp => {
+				inp.removeAttribute('required')
+			})
+			document.querySelectorAll("#advisor-info .required").forEach((inp) => {
+				inp.removeAttribute("required");
+			});
+		} else {
+			advisorInfoInput.classList.add("d-none");
+			companyInfoInput.classList.add("d-none");
+			uploadAvatar.classList.add("d-none");
+			systemAvatar.classList.remove("d-none");
+			contactInfo.classList.remove('d-none')
+			document.querySelectorAll('#contact-info input').forEach(inp => {
+				inp.setAttribute('required', true)
+			})
+			document.querySelectorAll("#advisor-info .required").forEach((inp) => {
+				inp.removeAttribute("required");
+			});
+		}
+	});
+
+	function chooseImage(selectedImageIndex) {
+		let avatar = document.querySelector("#avatar");
+		avatar.value = "avatars-" + selectedImageIndex + ".png";
+		let avatarThumbnail = document.querySelector("#avatar_thumbnail");
+
+		// Set new image thumbnail
+		let newImgSource = avatarThumbnail
+			.getAttribute("src")
+			.replace(/avatars-[0-9]+\.png/, "avatars-" + selectedImageIndex + ".png");
+		avatarThumbnail.setAttribute("src", newImgSource);
+	}
+</script>
+{% endblock %}

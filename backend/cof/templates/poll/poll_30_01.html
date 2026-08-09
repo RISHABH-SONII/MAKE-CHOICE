@@ -1,0 +1,212 @@
+{% extends 'poll/layout.html' %} {% block title %}{{poll.title}}{% endblock %}
+{% block style %} {{super()}}
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+
+<style>
+	.reaction.active i {
+		background-color: var(--primary);
+		color: var(--white);
+	}
+</style>
+{% endblock %} {% block main %}
+{% set like_counter = poll.member_reactions|selectattr('reaction.name', 'equalto', "like")|list|length %}
+{% set dislike_counter = poll.member_reactions|selectattr('reaction.name', 'equalto', "dislike")|list|length %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-8 offset-md-2 text-center">
+				{% if not poll.is_live %}
+				<h3 class="text-danger"><b>This poll is not live yet </b></h3> 
+				<p>
+					Share this link to your friends to make it live.
+					<b
+						>({{10 - like_counter}} more likes to go live)</b
+					>
+				</p>
+				<p>
+                                         <input id="linkcopy" type="text" value="{{url_for('poll.display_poll', poll_id=poll.id, poll_title=title,
+						_external=True)}}" ></input>
+
+                                        <button id="btncopy" class="btn btn-primary">Copy</button>
+				{% endif %}
+				<h1 class="mb-4" style="text-decoration-line: underline;color:#ff003d; font-family: 'Righteous', cursive; text-transform:capitalize">{{poll.title}}</h1>
+                                <h2 style="color:#28a745">{{poll.reward}}</h3>
+				<img
+					src="{{url_for('static', filename='poll_images/' + poll.image)}}"
+					class="img-fluid mb-4"
+					style="border-radius: 10px; width: 60%;"
+					alt="{{poll.title}}"
+				/>
+				{% if not poll.is_live %}
+				<div class="reactions mb-4 text-left">
+					<strong class="mr-2">Like the poll?</strong>
+					<button
+						class="text-black border-0 bg-transparent p-0 reaction {{'active' if poll.member_reactions|selectattr('member_id', 'equalto', current_user.id)|selectattr('reaction.name', 'equalto', 'like')|list|length > 0}}"
+						data-reaction="like"
+					>
+						<i class="border rounded fas fa-thumbs-up p-2 hover-primary"></i>
+					</button>
+					<b
+						>{{like_counter}}</b
+					>
+					<button
+						class="text-black border-0 bg-transparent p-0 reaction {{'active' if poll.member_reactions|selectattr('member_id', 'equalto', current_user.id)|selectattr('reaction.name', 'equalto', 'dislike')|list|length > 0}}"
+						data-reaction="dislike"
+					>
+						<i class="border rounded fas fa-thumbs-down p-2 hover-primary"></i>
+					</button>
+					<b>{{dislike_counter}}</b>
+				</div>
+				{% endif %}
+				<p style="white-space: pre-line;background-color: #80808014;padding: 30px;margin-bottom: 60px;border-radius: 10px;box-shadow: 1px 1px 8px 1px #dcd7d7;" class="text-justify" id="description">{{poll.description}}</p>
+				{% if current_user.is_authenticated %}
+				{% if current_user.test_results|length == 0 %}
+				<div class="text-center">
+					<p>Kindly login to vote or see poll results</p>
+					<a href="{{url_for('test.index')}}" class="btn btn-primary">Take a test</a>
+				</div>
+				{% else %}
+				<div class="row">
+					<div class="col-md-6">
+						<button
+							class="choice btn {{'btn-outline-primary' if like_counter >= 10 else 'btn-primary'}} w-100"
+							data-choice="a"
+							{{'disabled' if not poll.is_live}}
+						>
+							{{poll.choice_a}}
+						</button>
+					</div>
+					<div class="col-md-6">
+						<button
+							class="choice btn {{'btn-outline-primary' if like_counter >= 10 else 'btn-primary'}} w-100"
+							data-choice="b"
+							{{'disabled' if not poll.is_live}}
+						>
+							{{poll.choice_b}}
+						</button>
+					</div>
+				</div>
+				{% endif %}
+				{% if not poll.is_live %}
+				<p class="my-3"><strong class="text-success">Like what you see?</strong> Like the poll to make it live</p>
+				{% if current_user.id == poll.member_id or current_user.role.name == 'admin' %}
+				<a class="btn btn-info" href="{{url_for('poll.edit_poll', poll_id=poll.id)}}">Edit</a>
+				{% endif %}
+				{% endif %}
+				{% else %}
+				<div class="text-center" style="background: #c3e3ff61;margin: 30px;padding: 20px;border-radius: 10px;border: 1px solid #0065ff4f;">
+					<p style="font-size: 20px;color: blue;">Kindly login to vote or see poll results</p>
+					<a href="{{url_for('auth.login')}}" class="btn btn-primary">Login</a>
+				</div>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</section>
+{% include 'include/share-buttons.html' %} {% endblock %} {% block script %}
+{{super()}}
+
+<script>
+const convertLinks = ( input ) => {
+
+  let text = input;
+  const linksFound = text.match( /(?:www|https?)[^\s]+/g );
+  const aLink = [];
+
+  if ( linksFound != null ) {
+
+    for ( let i=0; i<linksFound.length; i++ ) {
+      let replace = linksFound[i];
+      if ( !( linksFound[i].match( /(http(s?)):\/\// ) ) ) { replace = 'http://' + linksFound[i] }
+      let linkText = replace.split( '/' )[2];
+      if ( linkText.substring( 0, 3 ) == 'www' ) { linkText = linkText.replace( 'www.', '' ) }
+      if ( linkText.match( /vimeo/ ) ) {
+        let vimeoID = replace.split( '/' ).slice(-1)[0];
+        aLink.push( '<div class="video-wrapper"><iframe src="https://player.vimeo.com/video/' + vimeoID + '" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>' )
+      }
+      else {
+        aLink.push( '<a href="' + replace + '" target="_blank">' + linkText + '</a>' );
+      }
+      text = text.split( linksFound[i] ).map(item => { return aLink[i].includes('iframe') ? item.trim() : item } ).join( aLink[i] );
+    }
+    return text;
+
+  }
+  else {
+    return input;
+  }
+}
+
+ const x = document.getElementById('description');
+x.innerHTML = convertLinks(x.innerHTML);
+
+
+</script>
+
+
+
+{% if poll.is_live %}
+<script>
+
+
+
+	let choices = document.querySelectorAll(".choice");
+	choices.forEach((choice) => {
+		choice.addEventListener("click", (e) => {
+			choiceContent = e.target.getAttribute("data-choice");
+			let form = document.createElement("form");
+			form.setAttribute("action", `{{url_for('poll.vote', poll_id=poll.id)}}`);
+			form.setAttribute("method", "POST");
+			let choiceInput = document.createElement("input");
+			choiceInput.setAttribute("type", "text");
+			choiceInput.setAttribute("name", "choice");
+			choiceInput.setAttribute("value", choiceContent);
+			form.appendChild(choiceInput);
+			document.body.appendChild(form);
+			form.submit();
+		});
+	});
+</script>
+{% else %}
+<script>
+
+
+        let linkcop = document.getElementById('linkcopy')
+        let butcop = document.getElementById('btncopy')
+        butcop.onclick = function(){
+         linkcop.select();
+         document.execCommand('Copy');
+        }
+
+	let reactionButtons = document.querySelectorAll("button.reaction");
+	reactionButtons.forEach((reactionButton) => {
+		reactionButton.addEventListener("click", (e) => {
+			let reaction = reactionButton.getAttribute("data-reaction");
+			$.ajax({
+				url: `{{url_for("poll.reaction")}}`,
+				method: "POST",
+				contentType: "application/json",
+				dataType: "json",
+				data: JSON.stringify({
+					reaction: reaction,
+					poll: `{{poll.id}}`,
+				}),
+				success: (result) => {
+					if (result) {
+						window.location.reload()
+					}
+				},
+			});
+		});
+	});
+</script>
+
+
+{% endif %}
+
+
+{% endblock %}
+
+
+

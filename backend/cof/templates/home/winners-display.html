@@ -1,0 +1,200 @@
+{% extends 'home/layout.html' %} {% block title %}Scholarship Winners{% endblock %} {% block
+main %}
+<br><br><br>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<section class="untree_co-hero">
+
+<center>
+<canvas id="confetti" style="position: relative;width: 80%;height: 150px;"></canvas>
+<div style="position: absolute;width: 80%;top: 24%;left: 10%">
+<h1 style="font-size: 80px;background-color: #f0f8ffb0;border-radius: 100px;">Winners</h1>
+</div>
+<br>
+<div class="container" style="    background: blanchedalmond;
+    padding-bottom: 20px;
+    padding-top: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    border-radius: 20px;
+    margin-top: 5%;
+    background-image: linear-gradient( 
+    109.6deg
+    , rgb(156 226 252 / 74%) 11.2%, rgb(110 137 251 / 41%) 91.1% );">
+{% if scholarpoll_id > 0 %}
+<div class="table-responsive">
+    <table class="table">
+        <thead class="table-dark">
+            <tr>
+                <th style="cursor:pointer;" data-column="date" data-order="desc">Date</th>
+                <th  style="cursor:pointer;" data-column="name" data-order="desc">Winner</th>
+                <th  style="cursor:pointer;" data-column="poll" data-order="desc">Poll</th>
+                
+            </tr>
+        </thead>
+        <tbody id='mytable'>
+
+        </tbody>
+    </table>
+</div>
+<script>
+window.onload=function(){
+  document.getElementById("myLink").click();
+};
+
+</script>
+{% else %}
+
+<div class="table-responsive">	
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th style="cursor:pointer;" data-column="date" data-order="desc">Date</th>
+                <th  style="cursor:pointer;" data-column="name" data-order="desc">Winner</th>
+                <th  style="cursor:pointer;" data-column="poll" data-order="desc">Poll</th>
+                <th  style="cursor:pointer;" data-column="poll" data-order="desc">Reward</th>
+                <th  style="cursor:pointer;" data-column="poll" data-order="desc">Sponsor</th>
+                
+
+
+            </tr>
+        </thead>
+        <tbody id='mytable'>
+ 
+        </tbody>
+    </table>
+</div>
+{% endif %}
+</div>
+</center>
+
+</section>
+
+
+<script>
+let l = JSON.parse('{{ l | tojson }}');
+
+$('th').on('click',function(){
+
+let column = $(this).data('column')
+let order = $(this).data('order')
+
+if(order=='desc'){
+  $(this).data('order','asc')
+  l = l.sort((a,b)=> a[column] > b[column] ? 1: -1 )
+}
+else{
+$(this).data('order','desc')
+
+l = l.sort((a,b)=> a[column] < b[column] ? 1: -1 )
+}
+
+buildtable(l);
+})
+buildtable(l);
+
+function buildtable(data){
+
+let table = document.getElementById('mytable');
+table.innerHTML = ''
+for(let i=0;i<data.length;i++){
+
+let row = `<tr>
+          <td>${data[i].date}</td>
+          <td>${data[i].name}</td>
+          <td><a href="${data[i].url}">${data[i].poll}</a></td>
+          <td>${data[i].reward}</a></td>
+          <td>${data[i].sponsored_by}</td>
+   </tr>`
+
+table.innerHTML += row;
+}
+
+  }
+
+
+</script>
+
+<!-- confetti -->
+
+<script>
+let canvas = document.getElementById('confetti');
+
+canvas.width = 640;
+canvas.height = 480;
+
+let ctx = canvas.getContext('2d');
+let pieces = [];
+let numberOfPieces = 50;
+let lastUpdateTime = Date.now();
+
+function randomColor () {
+    let colors = ['#f00', '#0f0', '#00f', '#0ff', '#f0f', '#ff0'];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+function update () {
+    let now = Date.now(),
+        dt = now - lastUpdateTime;
+
+    for (let i = pieces.length - 1; i >= 0; i--) {
+        let p = pieces[i];
+
+        if (p.y > canvas.height) {
+            pieces.splice(i, 1);
+            continue;
+        }
+
+        p.y += p.gravity * dt;
+        p.rotation += p.rotationSpeed * dt;
+    }
+
+
+    while (pieces.length < numberOfPieces) {
+        pieces.push(new Piece(Math.random() * canvas.width, -20));
+    }
+
+    lastUpdateTime = now;
+
+    setTimeout(update, 1);
+}
+
+function draw () {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    pieces.forEach(function (p) {
+        ctx.save();
+
+        ctx.fillStyle = p.color;
+
+        ctx.translate(p.x + p.size / 2, p.y + p.size / 2);
+        ctx.rotate(p.rotation);
+
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+
+        ctx.restore();
+    });
+
+    requestAnimationFrame(draw);
+}
+
+function Piece (x, y) {
+    this.x = x;
+    this.y = y;
+    this.size = (Math.random() * 0.5 + 0.75) * 15;
+    this.gravity = (Math.random() * 0.5 + 0.75) * 0.1;
+    this.rotation = (Math.PI * 2) * Math.random();
+    this.rotationSpeed = (Math.PI * 2) * (Math.random() - 0.5) * 0.001;
+    this.color = randomColor();
+}
+
+while (pieces.length < numberOfPieces) {
+    pieces.push(new Piece(Math.random() * canvas.width, Math.random() * canvas.height));
+}
+
+update();
+draw();
+</script>
+
+
+{% endblock %}

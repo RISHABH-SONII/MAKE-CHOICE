@@ -1,0 +1,268 @@
+{% extends 'auth/layout.html' %} {% block title %}Login{% endblock %} {% block style %} {{super()}}
+<style>
+    .login-shell {
+        width: 100%;
+        max-width: 760px;
+        margin: 2rem auto;
+    }
+
+    .login-card {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(23, 74, 106, 0.12);
+        border-radius: 24px;
+        box-shadow: 0 16px 40px rgba(23, 74, 106, 0.12);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        padding: 2.3rem 2.2rem 1.8rem;
+    }
+
+    .login-title {
+        font-size: clamp(1.7rem, 2.4vw, 2.1rem);
+        line-height: 1.2;
+        margin-bottom: 0.5rem;
+        color: #12334d;
+        font-weight: 700;
+    }
+
+    .login-subtitle {
+        color: #576c80;
+        margin-bottom: 1.35rem;
+        font-size: 1rem;
+    }
+
+    .login-header-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #1d6b85;
+        background: #ebf7fb;
+        border: 1px solid #cce9f3;
+        padding: 0.34rem 0.66rem;
+        border-radius: 999px;
+        margin-bottom: 0.9rem;
+        font-weight: 700;
+    }
+
+    .support-note {
+        background: linear-gradient(130deg, #f2f8fb 0%, #eef6fd 100%);
+        border: 1px solid #d5e6f1;
+        border-radius: 14px;
+        padding: 0.82rem 0.95rem;
+        margin-bottom: 1.1rem;
+        color: #36576d;
+        font-size: 0.95rem;
+    }
+
+    label {
+        color: #314e66;
+        font-weight: 600;
+        font-size: 0.93rem;
+        margin-bottom: 0.42rem;
+    }
+
+    .form-control {
+        min-height: 50px;
+        border: 1px solid #cedde9;
+        border-radius: 12px;
+        background: #fbfdff;
+        color: #133b57;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-control:focus {
+        border-color: #5f9fc0;
+        background: #ffffff;
+        box-shadow: 0 0 0 0.22rem rgba(95, 159, 192, 0.18);
+    }
+
+    .login-submit {
+        min-width: 150px;
+        border-radius: 999px;
+        min-height: 46px;
+        font-weight: 600;
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+        background: linear-gradient(140deg, #1d6b85 0%, #257fa0 100%);
+        border: none;
+        box-shadow: 0 8px 20px rgba(29, 107, 133, 0.32);
+    }
+
+    .login-submit:hover,
+    .login-submit:focus {
+        background: linear-gradient(140deg, #195f77 0%, #216f8b 100%);
+    }
+
+    .helper-text {
+        color: #6f8094;
+        font-size: 0.88rem;
+    }
+
+    .password-wrap {
+        position: relative;
+    }
+
+    .password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 0.65rem;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: #4f6e86;
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 0.3rem 0.5rem;
+        border-radius: 999px;
+    }
+
+    .password-toggle:hover,
+    .password-toggle:focus {
+        background: #edf4fa;
+        color: #1d6b85;
+        outline: none;
+    }
+
+    .caps-warning {
+        display: none;
+        color: #a25909;
+        font-size: 0.82rem;
+        margin-top: 0.4rem;
+    }
+
+    .caps-warning.visible {
+        display: block;
+    }
+
+    .secondary-link {
+        color: #1d6b85;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .secondary-link:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        .login-shell {
+            margin-top: 1.1rem;
+        }
+
+        .login-card {
+            border-radius: 18px;
+            padding: 1.3rem;
+        }
+
+        .login-title {
+            font-size: 1.55rem;
+        }
+    }
+</style>
+{% endblock %} {% block main %}
+<section class="untree_co-section py-4 py-lg-0">
+    <div class="d-flex justify-content-between justify-content-md-end align-items-center">
+        <p class="d-md-none mb-0">
+            <a href="{{url_for('home.index')}}" class="logo text-black">MakeChoice</a>
+        </p>
+    </div>
+
+    <div class="login-shell" data-aos="fade-up">
+        <div class="login-card">
+            <span class="login-header-tag">MakeChoice Secure Login</span>
+            <h1 class="login-title">Welcome, we are glad you are here</h1>
+            <p class="login-subtitle">Sign in to continue at your own pace. Your information stays private and protected.</p>
+
+            <div class="support-note">
+                Need an account first? <a href="{{url_for('auth.register')}}" class="secondary-link">Create one here</a> - it only takes a minute.
+            </div>
+
+            {% if request.args.get('next') %}
+            <div class="alert alert-light border mb-3" role="alert">
+                Log in to continue to your requested page.
+            </div>
+            {% endif %}
+
+            {% include 'include/notification.html' %}
+
+            <form action="{{ url_for('auth.login', next=request.args.get('next')) if request.args.get('next') else url_for('auth.login') }}" method="post" id="login-form" novalidate>
+                <div class="form-group mb-3">
+                    <label for="email">Email</label>
+                    <input class="form-control" type="email" name="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email" autofocus required />
+                </div>
+
+                <div class="form-group mb-2">
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input class="form-control" type="password" name="password" id="password" placeholder="Enter your password" autocomplete="current-password" required />
+                        <button class="password-toggle" type="button" id="password-toggle" aria-label="Show password" aria-controls="password" aria-pressed="false">Show</button>
+                    </div>
+                    <p id="caps-warning" class="caps-warning mb-0" aria-live="polite">Caps Lock is on.</p>
+                </div>
+
+                <div class="d-flex justify-content-end mb-3">
+                    <a href="{{url_for('auth.forgot_password')}}" class="secondary-link">Forgot your password?</a>
+                </div>
+
+                <div class="g-recaptcha mb-3" data-sitekey="6Le3Jm0aAAAAAPm9fKc1xDFhc7vQJUF00YRHn6r7"></div>
+
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center" style="gap: 0.75rem;">
+                    <p class="helper-text mb-0">Protected with reCAPTCHA for account safety.</p>
+                    <button type="submit" class="btn btn-primary login-submit" id="login-submit-btn">Log in</button>
+                </div>
+            </form>
+        </div>
+
+        {% include 'include/auth-sister-sites.html' %}
+    </div>
+</section>
+{% endblock %}
+{% block script %}
+{{super()}}
+<script src="https://www.google.com/recaptcha/api.js"></script>
+<script>
+	function onSubmit(token) {
+		document.getElementById("login-form").submit();
+	}
+
+    (function () {
+        const form = document.getElementById("login-form");
+        const passwordInput = document.getElementById("password");
+        const passwordToggle = document.getElementById("password-toggle");
+        const capsWarning = document.getElementById("caps-warning");
+        const submitButton = document.getElementById("login-submit-btn");
+
+        if (passwordToggle && passwordInput) {
+            passwordToggle.addEventListener("click", function () {
+                const isHidden = passwordInput.type === "password";
+                passwordInput.type = isHidden ? "text" : "password";
+                passwordToggle.textContent = isHidden ? "Hide" : "Show";
+                passwordToggle.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+                passwordToggle.setAttribute("aria-pressed", isHidden ? "true" : "false");
+            });
+        }
+
+        if (passwordInput && capsWarning) {
+            const updateCapsState = function (event) {
+                const isCapsOn = event.getModifierState && event.getModifierState("CapsLock");
+                capsWarning.classList.toggle("visible", Boolean(isCapsOn));
+            };
+
+            passwordInput.addEventListener("keyup", updateCapsState);
+            passwordInput.addEventListener("keydown", updateCapsState);
+            passwordInput.addEventListener("blur", function () {
+                capsWarning.classList.remove("visible");
+            });
+        }
+
+        if (form && submitButton) {
+            form.addEventListener("submit", function () {
+                submitButton.disabled = true;
+                submitButton.textContent = "Logging in...";
+            });
+        }
+    })();
+</script>
+{% endblock %}

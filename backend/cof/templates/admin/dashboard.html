@@ -1,0 +1,237 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block main_title %}Admin Dashboard{% endblock %}
+
+{% block style %}
+{{ super() }}
+<style>
+    .stats-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .stats-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .stats-number {
+        font-size: 2.5em;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .stats-label {
+        font-size: 1.1em;
+        opacity: 0.9;
+    }
+    
+    .activity-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .activity-header {
+        border-bottom: 2px solid #f8f9fa;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+        font-weight: bold;
+        color: #333;
+    }
+    
+    .activity-item {
+        padding: 10px 0;
+        border-bottom: 1px solid #f8f9fa;
+    }
+    
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+    
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 10px;
+    }
+    
+    .welcome-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .welcome-title {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+    
+    .welcome-subtitle {
+        font-size: 1.2em;
+        opacity: 0.9;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<!-- Welcome Section -->
+<div class="welcome-section">
+    <h1 class="welcome-title">Welcome to Admin Dashboard</h1>
+    <p class="welcome-subtitle">Manage your MakeChoice platform with ease</p>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row">
+    <div class="col-md-4">
+        <div class="stats-card">
+            <div class="stats-number">{{ total_users }}</div>
+            <div class="stats-label">Total Users</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stats-card">
+            <div class="stats-number">{{ total_issues }}</div>
+            <div class="stats-label">Total Issues</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stats-card">
+            <div class="stats-number">{{ total_symptoms }}</div>
+            <div class="stats-label">Total Symptoms</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="stats-card">
+            <div class="stats-number">{{ total_treatments }}</div>
+            <div class="stats-label">Total Treatments</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stats-card">
+            <div class="stats-number">{{ total_polls }}</div>
+            <div class="stats-label">Total Polls</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stats-card">
+            <div class="stats-number">{{ total_testimonials }}</div>
+            <div class="stats-label">Total Reviews</div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row">
+    <div class="col-md-6">
+        <div class="activity-card">
+            <div class="activity-header">
+                <i class="fa fa-users"></i> Recent Users
+            </div>
+            {% for user in recent_users %}
+            <div class="activity-item">
+                <div class="d-flex align-items-center">
+                    {% if user.avatar_image %}
+                    {% set avatar_file = user.avatar_image|avatar_filename %}
+                    <img src="{{ url_for('serve_avatar', filename=avatar_file) }}"
+                         class="user-avatar" alt="{{ user.name or user.avatar_name or 'User' }}"
+                         onerror="this.onerror=null; this.src='{{ url_for('serve_avatar', filename='avatars-1.png') }}';">
+                    {% else %}
+                    <div class="user-avatar bg-secondary d-flex align-items-center justify-content-center">
+                        <i class="fa fa-user text-white"></i>
+                    </div>
+                    {% endif %}
+                    <div>
+                        <strong>{{ user.name }}</strong><br>
+                        <small class="text-muted">{{ user.email }} • {{ user.created_at.strftime('%Y-%m-%d') }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="activity-card">
+            <div class="activity-header">
+                <i class="fa fa-clipboard-list"></i> Recent Test Results
+            </div>
+            {% for result in recent_test_results %}
+            <div class="activity-item">
+                <div class="d-flex align-items-center">
+                    {% if result.member and result.member.avatar_image %}
+                    {% set member_avatar = result.member.avatar_image|avatar_filename %}
+                    <img src="{{ url_for('serve_avatar', filename=member_avatar) }}"
+                         class="user-avatar" alt="{{ result.member.name or result.member.avatar_name or 'User' }}"
+                         onerror="this.onerror=null; this.src='{{ url_for('serve_avatar', filename='avatars-1.png') }}';">
+                    {% else %}
+                    <div class="user-avatar bg-secondary d-flex align-items-center justify-content-center">
+                        <i class="fa fa-clipboard text-white"></i>
+                    </div>
+                    {% endif %}
+                    <div>
+                        <strong>Test Result #{{ result.id }}</strong><br>
+                        <small class="text-muted">
+                            {% if result.personality %}
+                            {{ result.personality.name }}
+                            {% else %}
+                            Unknown Personality
+                            {% endif %}
+                            {% if result.member %}({{ result.member.name or result.member.avatar_name or result.member.email }}){% endif %}
+                            • {{ result.date_test_taken.strftime('%Y-%m-%d') }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="activity-card">
+            <div class="activity-header">
+                <i class="fa fa-bolt"></i> Quick Actions
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <a href="{{ url_for('admin.users') }}" class="btn btn-primary btn-block">
+                        <i class="fa fa-users"></i> Manage Users
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{{ url_for('admin.reports') }}" class="btn btn-success btn-block">
+                        <i class="fa fa-chart-bar"></i> View Reports
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{{ url_for('admin.ist') }}" class="btn btn-info btn-block">
+                        <i class="fa fa-cogs"></i> Manage IST
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{{ url_for('admin.polls') }}" class="btn btn-warning btn-block">
+                        <i class="fa fa-poll"></i> Manage Polls
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

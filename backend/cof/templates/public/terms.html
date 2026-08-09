@@ -1,0 +1,40 @@
+{% extends 'layout/base-layout.html' %}
+{% block title %}Terms of Service{% endblock %}
+
+{% block content %}
+<section class="untree_co-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h1 class="mb-4">Terms of Service</h1>
+                <p>Last updated: {{ (request.date if request and request.date) or '' }}</p>
+
+                <p>Welcome to makechoice.org. By accessing or using our website and services, you agree to be bound by these Terms of Service. If you do not agree, please do not use the site.</p>
+
+                <h3>Use of the Service</h3>
+                <p>You must use the service in compliance with applicable laws. You are responsible for any content you submit and for safeguarding your account credentials.</p>
+
+                <h3>User Content</h3>
+                <p>You retain ownership of content you post. By posting, you grant us a non-exclusive license to display such content for the operation of the service.</p>
+
+                <h3>Disclaimer</h3>
+                <p>Content provided is for informational and educational purposes only and is not a substitute for professional advice.</p>
+
+                <h3>Limitation of Liability</h3>
+                <p>To the maximum extent permitted by law, makechoice.org and its affiliates will not be liable for any indirect or consequential damages arising from your use of the service.</p>
+
+                <h3>Termination</h3>
+                <p>We may suspend or terminate access if you breach these Terms.</p>
+
+                <h3>Changes</h3>
+                <p>We may modify these Terms at any time by posting an updated version on this page.</p>
+
+                <h3>Contact</h3>
+                <p>If you have questions about these Terms, contact us at <a href="mailto:admin@makechoice.org">admin@makechoice.org</a>.</p>
+            </div>
+        </div>
+    </div>
+    {% include 'include/footer.html' %}
+{% endblock %}
+
+

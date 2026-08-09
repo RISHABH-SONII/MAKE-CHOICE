@@ -1,0 +1,129 @@
+{# Compact sister-site traffic strip for auth pages (login / register). #}
+<style>
+	.auth-sister-strip {
+		margin-top: 1.15rem;
+		padding: 1rem 1.1rem 1.05rem;
+		border-radius: 18px;
+		border: 1px solid rgba(23, 74, 106, 0.12);
+		background: rgba(255, 255, 255, 0.78);
+		box-shadow: 0 8px 22px rgba(23, 74, 106, 0.08);
+	}
+
+	.auth-sister-strip__label {
+		margin: 0 0 0.75rem;
+		font-size: 0.82rem;
+		line-height: 1.4;
+		color: #4a6276;
+		text-align: center;
+	}
+
+	.auth-sister-strip__label strong {
+		color: #12334d;
+		font-weight: 700;
+	}
+
+	.auth-sister-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.65rem;
+	}
+
+	.auth-sister-link {
+		display: block;
+		text-decoration: none !important;
+		color: inherit;
+		border-radius: 14px;
+		border: 1px solid rgba(23, 74, 106, 0.14);
+		padding: 0.85rem 0.9rem;
+		background: #fff;
+		transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+	}
+
+	.auth-sister-link:hover,
+	.auth-sister-link:focus-visible {
+		transform: translateY(-2px);
+		box-shadow: 0 8px 18px rgba(23, 74, 106, 0.12);
+		outline: none;
+	}
+
+	.auth-sister-link--kfn {
+		border-color: rgba(52, 168, 83, 0.35);
+		background: linear-gradient(165deg, #eef8f1 0%, #ffffff 70%);
+	}
+
+	.auth-sister-link--kfn:hover,
+	.auth-sister-link--kfn:focus-visible {
+		border-color: rgba(52, 168, 83, 0.6);
+	}
+
+	.auth-sister-link--wpulse {
+		border-color: rgba(66, 133, 244, 0.35);
+		background: linear-gradient(165deg, #eef4fe 0%, #ffffff 70%);
+	}
+
+	.auth-sister-link--wpulse:hover,
+	.auth-sister-link--wpulse:focus-visible {
+		border-color: rgba(66, 133, 244, 0.6);
+	}
+
+	.auth-sister-link__name {
+		display: block;
+		font-size: 0.98rem;
+		font-weight: 700;
+		color: #12334d;
+		margin-bottom: 0.2rem;
+	}
+
+	.auth-sister-link__desc {
+		display: block;
+		font-size: 0.8rem;
+		line-height: 1.35;
+		color: #5a7185;
+		margin-bottom: 0.45rem;
+	}
+
+	.auth-sister-link__cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: #1d6b85;
+	}
+
+	@media (max-width: 520px) {
+		.auth-sister-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<aside class="auth-sister-strip" aria-labelledby="auth-sister-heading">
+	<p class="auth-sister-strip__label" id="auth-sister-heading">
+		Also from <strong>Changing Our Futures</strong> — our 501(c)(3) nonprofit
+	</p>
+	<div class="auth-sister-grid">
+		<a
+			class="auth-sister-link auth-sister-link--kfn"
+			href="https://kfn.one/"
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label="Visit KFN Key Future Network, opens in a new tab"
+		>
+			<span class="auth-sister-link__name">KFN</span>
+			<span class="auth-sister-link__desc">Journalism and future-focused reporting from Key Future Network.</span>
+			<span class="auth-sister-link__cta">Visit kfn.one <span aria-hidden="true">→</span></span>
+		</a>
+		<a
+			class="auth-sister-link auth-sister-link--wpulse"
+			href="https://wpulse.org/"
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label="Visit Wellness Pulse, opens in a new tab"
+		>
+			<span class="auth-sister-link__name">Wellness Pulse</span>
+			<span class="auth-sister-link__desc">Anonymous feedback and wellness tools for clearer choices.</span>
+			<span class="auth-sister-link__cta">Visit wpulse.org <span aria-hidden="true">→</span></span>
+		</a>
+	</div>
+</aside>

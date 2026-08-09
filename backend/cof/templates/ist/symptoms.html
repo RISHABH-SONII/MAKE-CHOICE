@@ -1,0 +1,79 @@
+{% extends 'ist/layout.html' %} {% block title %}Find your issue{% endblock %}
+{% block style %} {{super()}}
+<style>
+	.symptom {
+		cursor: pointer;
+		height: 100%;
+		min-height: 150px;
+		font-size: 1.5rem;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		padding: 0.75rem;
+		background-color: var(--white);
+		color: var(--primary);
+        border: 1px solid var(--primary);
+		transition: 0.3s ease-in-out;
+	}
+
+	.symptom.active {
+		background-color: var(--primary);
+		color: var(--white);
+	}
+
+	.symptom:hover {
+        background-color: var(--primary);
+        color: var(--white);
+	}
+</style>
+{% endblock %} {% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 mb-5 text-center">
+				<h1 class="mb-4">What are your symptoms?</h1>
+				<p></p>
+				<p class="text-success font-weight-bold">
+					Please select all of your symptoms.
+				</p>
+			</div>
+			<div class="col-12">
+				<div class="row" id="symptoms-container">
+					{% for symptom in symptoms %}
+					<div class="col-md-4 col-6 mb-4">
+						<div
+							class="text-center symptom rounded"
+							data-aos="zoom-in"
+							data-id="{{symptom.id}}"
+						>
+							<!--<p>{{symptom.issue}}</p> -->	
+							<p>{{symptom.name}}</p>
+						</div>
+					</div>
+					{% endfor %}
+				</div>
+			</div>
+			<div class="col-12 text-center">
+				<button id="submit" class="btn btn-primary">Submit</button>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %} {% block script %} {{super()}}
+<script>
+	document.querySelectorAll(".symptom").forEach((symptom) => {
+		symptom.addEventListener("click", (e) => {
+            symptom.classList.toggle('active');
+		});
+	});
+    document.querySelector('#submit').addEventListener('click', e => {
+        let symptoms = document.querySelectorAll('.symptom.active');
+        let submitForm = $(`<form action="{{url_for('ist.choose_symptoms', issue_id=issue_id)}}" method="POST"></form>`)
+        symptoms.forEach(symptom => {
+            submitForm.append(`<input name='symptoms' type='text' value='${symptom.getAttribute('data-id')}' />`)
+        })
+        $('body').append(submitForm)
+        submitForm.submit()
+    })
+</script>
+{% endblock %}

@@ -1,0 +1,1599 @@
+{% extends 'layout.html' %}
+
+{% block title %}Donate - Save Young Lives Through Prevention{% endblock %}
+
+{% block meta_description %}Support youth before crisis through free tools that build hope, confidence, emotional wellbeing, and better life choices. Your tax-deductible donation helps create happier futures.{% endblock %}
+
+{% block meta_keywords %}youth donation, crisis prevention, emotional wellbeing, confidence building, happier futures, tax deductible donation, nonprofit support{% endblock %}
+
+{% block og_title %}Donate to Build Hope and Happier Futures | MakeChoice{% endblock %}
+
+{% block og_description %}Your donation helps youth and families gain hope, emotional resilience, and practical guidance before crisis strikes.{% endblock %}
+
+{% set social_img = social_img|default('1') %}
+{% if social_img not in ['1', '2', '3', '4', '5'] %}
+    {% set social_img = '1' %}
+{% endif %}
+{% block og_url %}{{ request.url }}{% endblock %}
+
+{% block og_image %}{{url_for('static', filename='images/donate-social-' ~ social_img ~ '.jpg',_external=True)}}{% endblock %}
+
+{% block twitter_title %}Donate to Build Hope and Happier Futures | MakeChoice{% endblock %}
+
+{% block twitter_description %}Support free youth guidance and wellbeing resources that prevent crisis and create stronger, happier futures.{% endblock %}
+
+{% block twitter_image %}{{url_for('static', filename='images/donate-social-' ~ social_img ~ '.jpg',_external=True)}}{% endblock %}
+
+{% block content %}
+{% include 'include/navbar.html' %}
+
+<style>
+    /* Smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    /* Hero Section - Professional & Clean */
+    .donate-hero {
+        background: #ffffff;
+        color: #333;
+        padding: 100px 0 60px 0;
+        text-align: center;
+        margin-top: 70px;
+        position: relative;
+        border-bottom: 1px solid #e8e8e8;
+    }
+    .donate-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #c62828 0%, #e65100 25%, #fbc02d 50%, #43a047 75%, #1976d2 100%);
+    }
+    .donate-hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: #1a1a1a;
+        animation: fadeInDown 0.8s ease-out;
+    }
+    .donate-hero h1 .hero-emoji {
+        display: inline-block;
+        animation: pulse 2s ease-in-out infinite;
+    }
+    .donate-hero p {
+        font-size: 1.3rem;
+        max-width: 800px;
+        margin: 0 auto;
+        color: #555;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+        line-height: 1.8;
+    }
+    .donate-hero p strong {
+        color: #c62828;
+        font-weight: 700;
+    }
+    .donate-hero .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+    .donate-hero .hero-stat {
+        text-align: center;
+        padding: 15px 25px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        border: 2px solid #e8e8e8;
+        transition: all 0.3s;
+    }
+    .donate-hero .hero-stat:hover {
+        border-color: #c62828;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 20px rgba(198, 40, 40, 0.15);
+    }
+    .donate-hero .hero-stat-number {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #c62828;
+        display: block;
+    }
+    .donate-hero .hero-stat-label {
+        font-size: 0.9rem;
+        color: #666;
+        margin-top: 5px;
+    }
+    
+    /* Animations */
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+    @keyframes shimmer {
+        0% {
+            background-position: -1000px 0;
+        }
+        100% {
+            background-position: 1000px 0;
+        }
+    }
+    
+    /* Donation Card - Enhanced */
+    .donation-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+        padding: 50px;
+        margin: 30px 0;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid rgba(102, 126, 234, 0.1);
+    }
+    .donation-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.25);
+    }
+    
+    /* Donation Options - Improved Layout */
+    .donation-option {
+        text-align: center;
+        padding: 40px 30px;
+        border: 3px solid #e8e8e8;
+        border-radius: 15px;
+        margin: 15px 0;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: linear-gradient(to bottom, #ffffff 0%, #fafbff 100%);
+        position: relative;
+        overflow: hidden;
+    }
+    .donation-option::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+        transition: left 0.5s;
+    }
+    .donation-option:hover::before {
+        left: 100%;
+    }
+    .donation-option:hover {
+        border-color: #667eea;
+        background: linear-gradient(to bottom, #f8f9ff 0%, #ffffff 100%);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+    }
+    .donation-option h3 {
+        color: #667eea;
+        font-size: 1.9rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+    
+    /* Amount Buttons - Enhanced */
+    .donation-amount-btn {
+        background: white;
+        color: #667eea;
+        border: 3px solid #667eea;
+        padding: 15px 30px;
+        border-radius: 30px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin: 8px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+    }
+    .donation-amount-btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(102, 126, 234, 0.1);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+    .donation-amount-btn:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+    .donation-amount-btn:hover {
+        background: #667eea;
+        color: white;
+        transform: translateY(-3px) scale(1.08);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+    .donation-amount-btn:active {
+        transform: translateY(-1px) scale(1.05);
+    }
+    .donation-amount-btn.selected {
+        background: #667eea;
+        color: white;
+        animation: pulse 1.5s infinite;
+    }
+    
+    /* Custom Amount Input - Enhanced */
+    #customAmount {
+        text-align: center;
+        font-size: 1.3rem;
+        border: 3px solid #667eea;
+        border-radius: 15px;
+        padding: 15px;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+    }
+    #customAmount:focus {
+        outline: none;
+        border-color: #764ba2;
+        box-shadow: 0 6px 25px rgba(102, 126, 234, 0.3);
+        transform: scale(1.05);
+    }
+    
+    /* Primary Donation Button - Enhanced */
+    .donation-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 18px 45px;
+        border-radius: 50px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 20px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+        border: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    .donation-btn::after {
+        content: '→';
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0;
+        transition: all 0.3s;
+    }
+    .donation-btn:hover::after {
+        opacity: 1;
+        right: 15px;
+    }
+    .donation-btn:hover {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        color: white;
+        text-decoration: none;
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 10px 35px rgba(102, 126, 234, 0.5);
+        padding-right: 60px;
+    }
+    .donation-btn:active {
+        transform: translateY(-1px) scale(1.02);
+    }
+    
+    /* Loading State - Enhanced */
+    .loading {
+        position: relative;
+    }
+    .loading::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.9);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .loading::before {
+        content: '💝 Processing your donation...';
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10000;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #667eea;
+        background: white;
+        padding: 30px 50px;
+        border-radius: 20px;
+        box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+        animation: pulse 1.5s infinite;
+    }
+    
+    /* Impact Section - Enhanced */
+    .impact-section {
+        background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+        padding: 80px 0;
+    }
+    .impact-box {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 15px;
+        text-align: center;
+        margin: 15px 0;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+    .impact-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        transform: scaleX(0);
+        transition: transform 0.4s;
+    }
+    .impact-box:hover::before {
+        transform: scaleX(1);
+    }
+    .impact-box:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.25);
+        border-color: #667eea;
+    }
+    .impact-number {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 15px;
+    }
+    .impact-label {
+        font-size: 1.15rem;
+        color: #555;
+        margin-top: 10px;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+    
+    /* Tax Info - Enhanced */
+    .tax-info {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffe8a1 100%);
+        border-left: 6px solid #ffc107;
+        padding: 30px;
+        margin: 40px 0;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(255, 193, 7, 0.2);
+        transition: all 0.3s;
+    }
+    .tax-info:hover {
+        transform: translateX(5px);
+        box-shadow: 0 8px 30px rgba(255, 193, 7, 0.3);
+    }
+    .tax-info h4 {
+        color: #856404;
+        margin-bottom: 15px;
+    }
+    .tax-info p {
+        margin-bottom: 10px;
+        color: #856404;
+    }
+    
+    /* Other Ways Section - Enhanced */
+    .other-ways {
+        background: linear-gradient(135deg, #e7f3ff 0%, #d4e9ff 100%);
+        padding: 50px;
+        border-radius: 20px;
+        margin: 40px 0;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.15);
+    }
+    .other-ways .col-md-4 {
+        transition: all 0.3s;
+        padding: 20px;
+        border-radius: 15px;
+    }
+    .other-ways .col-md-4:hover {
+        background: rgba(255, 255, 255, 0.7);
+        transform: translateY(-5px);
+    }
+    
+    /* Icon Large - Enhanced */
+    .icon-large {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        display: inline-block;
+        transition: all 0.3s;
+    }
+    .donation-option:hover .icon-large {
+        transform: scale(1.2) rotate(5deg);
+    }
+    
+    /* Prevention Story - Enhanced */
+    .prevention-story {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+        color: white;
+        padding: 80px 0;
+        margin: 60px 0;
+        position: relative;
+        overflow: hidden;
+    }
+    .prevention-story::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+        background-size: cover;
+        opacity: 0.3;
+    }
+    .prevention-story .container {
+        position: relative;
+        z-index: 1;
+    }
+    .story-comparison {
+        background: white;
+        border-radius: 20px;
+        padding: 50px;
+        margin: 40px 0;
+        box-shadow: 0 15px 60px rgba(0,0,0,0.25);
+    }
+    .story-side {
+        padding: 35px;
+        border-radius: 15px;
+        margin: 15px 0;
+        min-height: 320px;
+        transition: all 0.4s;
+    }
+    .story-side:hover {
+        transform: scale(1.02);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .story-side.reactive {
+        background: linear-gradient(to bottom, #fff5f5 0%, #ffe8e8 100%);
+        border-left: 6px solid #ff6b6b;
+    }
+    .story-side.proactive {
+        background: linear-gradient(to bottom, #e8f5e9 0%, #d4edda 100%);
+        border-left: 6px solid #4caf50;
+    }
+    .story-side h3 {
+        font-size: 1.9rem;
+        margin-bottom: 25px;
+        font-weight: 700;
+    }
+    .story-side.reactive h3 {
+        color: #d32f2f;
+    }
+    .story-side.proactive h3 {
+        color: #2e7d32;
+    }
+    .story-text {
+        font-size: 1.15rem;
+        line-height: 2;
+        color: #333;
+        font-style: italic;
+    }
+    .story-text p {
+        margin-bottom: 15px;
+    }
+    .story-outcome {
+        margin-top: 25px;
+        padding: 25px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.15rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .story-side.reactive .story-outcome {
+        background: #ffebee;
+        color: #c62828;
+        border: 2px solid #ff6b6b;
+    }
+    .story-side.proactive .story-outcome {
+        background: #c8e6c9;
+        color: #1b5e20;
+        border: 2px solid #4caf50;
+    }
+    .emotional-header {
+        font-size: 2.8rem;
+        font-weight: 800;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+    .emotional-tagline {
+        font-size: 1.5rem;
+        margin-bottom: 40px;
+        font-weight: 400;
+        line-height: 1.8;
+    }
+    
+    /* Sticky Donate Button */
+    .sticky-donate-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1000;
+        opacity: 0;
+        transform: translateY(100px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .sticky-donate-btn.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .sticky-donate-btn .donation-btn {
+        box-shadow: 0 10px 40px rgba(102, 126, 234, 0.6);
+        animation: pulse 2s infinite;
+    }
+    
+    /* Donor Benefits Section */
+    .donor-benefits-section {
+        background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        padding: 80px 0;
+        margin: 60px 0;
+    }
+    
+    /* Year-End Urgency Banner */
+    .year-end-urgency {
+        background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 20px;
+        margin-bottom: 50px;
+        box-shadow: 0 10px 40px rgba(211, 47, 47, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        position: relative;
+        overflow: hidden;
+        border: 3px solid #fff;
+        animation: urgencyPulse 2s ease-in-out infinite;
+    }
+    @keyframes urgencyPulse {
+        0%, 100% {
+            box-shadow: 0 10px 40px rgba(211, 47, 47, 0.3);
+        }
+        50% {
+            box-shadow: 0 10px 50px rgba(211, 47, 47, 0.5), 0 0 30px rgba(255, 193, 7, 0.3);
+        }
+    }
+    .year-end-urgency::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(255, 255, 255, 0.05) 10px,
+            rgba(255, 255, 255, 0.05) 20px
+        );
+        animation: urgencyStripes 20s linear infinite;
+    }
+    @keyframes urgencyStripes {
+        0% {
+            transform: translate(0, 0);
+        }
+        100% {
+            transform: translate(50px, 50px);
+        }
+    }
+    .urgency-icon {
+        font-size: 5rem;
+        animation: urgencyBounce 1s ease-in-out infinite;
+        position: relative;
+        z-index: 1;
+        flex-shrink: 0;
+    }
+    @keyframes urgencyBounce {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.1);
+        }
+    }
+    .urgency-content {
+        flex: 1;
+        position: relative;
+        z-index: 1;
+    }
+    .urgency-content h3 {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    .urgency-content p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        line-height: 1.6;
+    }
+    .urgency-countdown {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin: 25px 0;
+        flex-wrap: wrap;
+    }
+    .countdown-item {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 15px;
+        padding: 20px 25px;
+        min-width: 100px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .countdown-number {
+        display: block;
+        font-size: 3rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 8px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .countdown-label {
+        display: block;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.9;
+    }
+    .countdown-separator {
+        font-size: 3rem;
+        font-weight: 700;
+        opacity: 0.7;
+        animation: blink 1s ease-in-out infinite;
+    }
+    @keyframes blink {
+        0%, 100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.3;
+        }
+    }
+    .urgency-note {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+        font-size: 1.1rem;
+        border-left: 4px solid #ffc107;
+    }
+    .benefit-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        margin: 20px 0;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid transparent;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+    .benefit-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+        background-size: 200% 100%;
+        animation: shimmer 3s linear infinite;
+        opacity: 0;
+        transition: opacity 0.4s;
+    }
+    .benefit-card:hover::before {
+        opacity: 1;
+    }
+    .benefit-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 50px rgba(102, 126, 234, 0.25);
+        border-color: #667eea;
+    }
+    .benefit-card.special-benefit {
+        background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+        border: 2px solid #e8e8ff;
+    }
+    .benefit-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        display: inline-block;
+        transition: all 0.3s;
+    }
+    .benefit-card:hover .benefit-icon {
+        transform: scale(1.2) rotate(10deg);
+    }
+    .benefit-card h3 {
+        color: #333;
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .benefit-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 25px 0;
+        text-align: left;
+    }
+    .benefit-list li {
+        padding: 12px 0;
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: #555;
+        border-bottom: 1px solid #f0f0f0;
+        position: relative;
+        padding-left: 25px;
+    }
+    .benefit-list li:last-child {
+        border-bottom: none;
+    }
+    .benefit-list li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: #667eea;
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+    .benefit-list li strong {
+        color: #333;
+        font-weight: 700;
+    }
+    .benefit-example {
+        background: linear-gradient(135deg, #fff3e0 0%, #ffe8cc 100%);
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 20px;
+        font-size: 1rem;
+        color: #e65100;
+        border-left: 4px solid #ff9800;
+        box-shadow: 0 4px 15px rgba(255, 152, 0, 0.15);
+    }
+    .benefit-example strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+    }
+    .benefit-example small {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+    .benefit-example a {
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+    .benefit-example a:hover {
+        text-decoration: underline;
+        color: #764ba2;
+    }
+    .cta-box {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 50px;
+        border-radius: 20px;
+        text-align: center;
+        margin-top: 50px;
+        box-shadow: 0 15px 50px rgba(102, 126, 234, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+    .cta-box::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        animation: pulse 3s ease-in-out infinite;
+    }
+    .cta-box h3 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: white;
+        position: relative;
+        z-index: 1;
+    }
+    .cta-box p {
+        position: relative;
+        z-index: 1;
+        color: white;
+    }
+    .cta-box a {
+        color: white;
+        text-decoration: underline;
+        font-weight: 600;
+    }
+    .cta-box a:hover {
+        color: #ffe8a1;
+    }
+    .cta-box .donation-btn {
+        background: white;
+        color: #667eea;
+        margin-top: 20px;
+        position: relative;
+        z-index: 1;
+    }
+    .cta-box .donation-btn:hover {
+        background: #f8f9ff;
+        color: #764ba2;
+        transform: translateY(-3px) scale(1.08);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        /* Hero Section */
+        .donate-hero {
+            padding: 80px 0 40px 0;
+        }
+        .donate-hero h1 {
+            font-size: 1.8rem;
+            line-height: 1.3;
+            padding: 0 15px;
+        }
+        .donate-hero p {
+            font-size: 1rem;
+            padding: 0 15px;
+        }
+        .donate-hero .hero-stats {
+            gap: 10px;
+            padding: 0 10px;
+        }
+        .donate-hero .hero-stat {
+            padding: 12px 10px;
+            flex: 1 1 calc(50% - 10px);
+            min-width: 130px;
+        }
+        .donate-hero .hero-stat-number {
+            font-size: 1.4rem;
+        }
+        .donate-hero .hero-stat-label {
+            font-size: 0.75rem;
+        }
+        
+        /* Donation Cards */
+        .donation-card {
+            padding: 25px 15px;
+            margin: 20px 0;
+        }
+        .donation-option {
+            padding: 25px 15px;
+            margin: 10px 0;
+        }
+        .donation-option h3 {
+            font-size: 1.5rem;
+        }
+        .donation-amount-btn {
+            font-size: 1rem;
+            padding: 12px 18px;
+            margin: 5px 3px;
+            display: inline-block;
+            width: calc(50% - 10px);
+        }
+        #customAmount {
+            font-size: 1rem;
+            width: 100% !important;
+            max-width: 100%;
+        }
+        .donation-btn {
+            font-size: 1.1rem;
+            padding: 15px 30px;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        /* Impact Section */
+        .impact-section {
+            padding: 40px 0;
+        }
+        .impact-box {
+            padding: 25px 15px;
+            margin: 10px 0;
+        }
+        .impact-number {
+            font-size: 2.2rem;
+        }
+        .impact-label {
+            font-size: 1rem;
+        }
+        
+        /* Story Comparison */
+        .emotional-header {
+            font-size: 1.8rem;
+            padding: 0 15px;
+        }
+        .emotional-tagline {
+            font-size: 1.1rem;
+            padding: 0 15px;
+        }
+        .story-comparison {
+            padding: 25px 15px;
+            margin: 20px 0;
+        }
+        .story-side {
+            padding: 20px 15px;
+            margin: 10px 0;
+            min-height: auto;
+        }
+        .story-side h3 {
+            font-size: 1.5rem;
+        }
+        .story-text {
+            font-size: 1rem;
+        }
+        .story-outcome {
+            font-size: 1rem;
+            padding: 15px;
+        }
+        
+        /* Benefits Section */
+        .donor-benefits-section {
+            padding: 40px 0;
+        }
+        .benefit-card {
+            padding: 25px 15px;
+            margin: 15px 0;
+        }
+        .benefit-card h3 {
+            font-size: 1.4rem;
+        }
+        .benefit-icon {
+            font-size: 2.5rem;
+        }
+        .benefit-list li {
+            font-size: 0.95rem;
+            padding: 10px 0;
+        }
+        .benefit-example {
+            font-size: 0.9rem;
+            padding: 15px;
+        }
+        
+        /* Year-End Urgency */
+        .year-end-urgency {
+            flex-direction: column;
+            padding: 25px 15px;
+            text-align: center;
+            margin: 0 10px 30px 10px;
+        }
+        .urgency-icon {
+            font-size: 3rem;
+        }
+        .urgency-content h3 {
+            font-size: 1.4rem;
+        }
+        .urgency-content p {
+            font-size: 0.95rem;
+        }
+        .urgency-countdown {
+            gap: 8px;
+            margin: 20px 0;
+        }
+        .countdown-item {
+            padding: 12px 15px;
+            min-width: 70px;
+        }
+        .countdown-number {
+            font-size: 1.8rem;
+        }
+        .countdown-label {
+            font-size: 0.75rem;
+        }
+        .countdown-separator {
+            font-size: 1.8rem;
+        }
+        .urgency-note {
+            font-size: 0.95rem;
+            padding: 12px 15px;
+        }
+        
+        /* Tax Info */
+        .tax-info {
+            padding: 20px 15px;
+            margin: 20px 0;
+        }
+        .tax-info h4 {
+            font-size: 1.2rem;
+        }
+        .tax-info p {
+            font-size: 0.95rem;
+        }
+        
+        /* Other Ways Section */
+        .other-ways {
+            padding: 30px 15px;
+            margin: 20px 0;
+        }
+        .other-ways h2 {
+            font-size: 1.6rem;
+        }
+        .other-ways h4 {
+            font-size: 1.2rem;
+        }
+        
+        /* Sticky Button */
+        .sticky-donate-btn {
+            bottom: 15px;
+            right: 15px;
+        }
+        .sticky-donate-btn .donation-btn {
+            font-size: 1rem;
+            padding: 12px 25px;
+        }
+        
+        /* General Text */
+        h2 {
+            font-size: 1.8rem !important;
+        }
+        h3 {
+            font-size: 1.4rem !important;
+        }
+        .lead {
+            font-size: 1.1rem !important;
+        }
+    }
+    
+    /* Extra small devices (phones in portrait, less than 576px) */
+    @media (max-width: 576px) {
+        .donate-hero h1 {
+            font-size: 1.6rem;
+        }
+        .donate-hero .hero-stat {
+            flex: 1 1 100%;
+            max-width: 100%;
+        }
+        .donation-amount-btn {
+            width: calc(50% - 8px);
+            font-size: 0.95rem;
+            padding: 10px 12px;
+        }
+        .countdown-item {
+            padding: 10px 12px;
+            min-width: 60px;
+        }
+        .countdown-number {
+            font-size: 1.5rem;
+        }
+        .countdown-separator {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<script>
+    // Year-End Countdown Timer
+    function updateCountdown() {
+        const now = new Date();
+        const endOfYear = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
+        const timeDiff = endOfYear - now;
+        
+        if (timeDiff > 0) {
+            const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+            
+            document.getElementById('days-left').textContent = days;
+            document.getElementById('hours-left').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes-left').textContent = minutes.toString().padStart(2, '0');
+        } else {
+            // After Dec 31, show next year
+            document.getElementById('days-left').textContent = '0';
+            document.getElementById('hours-left').textContent = '00';
+            document.getElementById('minutes-left').textContent = '00';
+        }
+    }
+    
+    // Stripe donation handling
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize countdown
+        updateCountdown();
+        setInterval(updateCountdown, 60000); // Update every minute
+        
+        // Handle preset amount buttons
+        const amountButtons = document.querySelectorAll('.donation-amount-btn');
+        amountButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const amount = this.getAttribute('data-amount');
+                const type = this.getAttribute('data-type');
+                processDonation(amount, type);
+            });
+        });
+        
+        // Handle custom one-time donation button
+        const customOnceBtn = document.getElementById('customDonateOnceBtn');
+        if (customOnceBtn) {
+            customOnceBtn.addEventListener('click', function() {
+                const amount = document.getElementById('customAmountOnce').value;
+                if (amount && amount > 0) {
+                    processDonation(amount, 'one-time');
+                } else {
+                    alert('Please enter a valid donation amount');
+                }
+            });
+        }
+        
+        // Handle custom monthly donation button
+        const customMonthlyBtn = document.getElementById('customDonateMonthlyBtn');
+        if (customMonthlyBtn) {
+            customMonthlyBtn.addEventListener('click', function() {
+                const amount = document.getElementById('customAmountMonthly').value;
+                if (amount && amount >= 50) {
+                    processDonation(amount, 'monthly');
+                } else if (amount && amount > 0 && amount < 50) {
+                    alert('Monthly donations have a minimum of $50. Please enter at least $50 or choose a one-time donation for smaller amounts.');
+                } else {
+                    alert('Please enter a valid donation amount');
+                }
+            });
+        }
+        
+        function processDonation(amount, type) {
+            // Show loading state
+            document.body.classList.add('loading');
+            
+            const donationType = type === 'monthly' ? 'monthly recurring' : 'one-time';
+            
+            // Call backend to create Stripe checkout session
+            fetch('/donate/stripe-checkout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ 
+                    amount: amount,
+                    type: type
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.body.classList.remove('loading');
+                
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                } else if (data.url) {
+                    // Redirect to Stripe checkout
+                    window.location.href = data.url;
+                } else {
+                    alert('Unable to process donation. Please try again.');
+                }
+            })
+            .catch(error => {
+                document.body.classList.remove('loading');
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            });
+        }
+    });
+</script>
+
+<div class="donate-hero">
+    <div class="container">
+        <h1><span class="hero-emoji">💝</span> Save a Life Before It's Too Late</h1>
+        <p style="font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; color: #c62828;">Every 11 minutes, a young person attempts suicide in America.</p>
+        <p style="font-size: 1.25rem;">We provide FREE resources they find BEFORE the crisis. Your donation doesn't just change lives—it saves them.</p>
+        <p style="font-size: 1.2rem; margin-top: 15px;"><strong>Prevention is the cure. Early intervention is the answer.</strong></p>
+        
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="hero-stat-number">15,000+</span>
+                <span class="hero-stat-label">Youth Helped Monthly</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-number">97%</span>
+                <span class="hero-stat-label">Goes to Programs</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-number">10+</span>
+                <span class="hero-stat-label">Years of Impact</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-number">100%</span>
+                <span class="hero-stat-label">Tax Deductible</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" style="margin-top: -50px; position: relative; z-index: 10;" id="donate-now">
+    <div class="donation-card">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="donation-option">
+                    <i class="icon-large">💳</i>
+                    <h3>One-Time Donation</h3>
+                    <p>Make a secure one-time donation with your credit or debit card.</p>
+                    <div style="margin-top: 20px;">
+                        <button class="donation-amount-btn" data-amount="50" data-type="one-time">$50</button>
+                        <button class="donation-amount-btn" data-amount="100" data-type="one-time">$100</button>
+                        <button class="donation-amount-btn" data-amount="250" data-type="one-time">$250</button>
+                        <button class="donation-amount-btn" data-amount="500" data-type="one-time">$500</button>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <input type="number" id="customAmountOnce" class="form-control" placeholder="Custom amount" min="1" style="display: inline-block; width: 150px;">
+                        <button class="donation-btn" id="customDonateOnceBtn" style="margin-top: 10px;">Donate Once</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="donation-option">
+                    <i class="icon-large">📅</i>
+                    <h3>Monthly Recurring</h3>
+                    <p>Set up automatic monthly donations for sustained impact throughout the year.</p>
+                    <div style="margin-top: 20px;">
+                        <button class="donation-amount-btn" data-amount="50" data-type="monthly">$50/mo</button>
+                        <button class="donation-amount-btn" data-amount="100" data-type="monthly">$100/mo</button>
+                        <button class="donation-amount-btn" data-amount="250" data-type="monthly">$250/mo</button>
+                        <button class="donation-amount-btn" data-amount="500" data-type="monthly">$500/mo</button>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <input type="number" id="customAmountMonthly" class="form-control" placeholder="Custom amount (min $50)" min="50" style="display: inline-block; width: 200px;">
+                        <button class="donation-btn" id="customDonateMonthlyBtn" style="margin-top: 10px;">Donate Monthly</button>
+                    </div>
+                    <p style="font-size: 0.9rem; color: #666; margin-top: 15px;">💡 Cancel anytime from your Stripe customer portal</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tax-info">
+            <h4><strong>💰 Tax-Deductible Donation</strong></h4>
+            <p><strong>Changing Our Futures is a 501(c)(3) nonprofit organization.</strong></p>
+            <p>Your donation is 100% tax-deductible. <strong>EIN: 47-1878490</strong></p>
+            <p>You will receive a receipt for your tax records.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Donor Benefits Section -->
+<div class="donor-benefits-section">
+    <div class="container">
+        <!-- Year-End Urgency Banner -->
+        <div class="year-end-urgency">
+            <div class="urgency-icon">⏰</div>
+            <div class="urgency-content">
+                <h3>Year-End Tax Deadline Approaching!</h3>
+                <p><strong>Donate by December 31, 2025 to claim your tax deduction for this year.</strong></p>
+                <div class="urgency-countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days-left">--</span>
+                        <span class="countdown-label">Days Left</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours-left">--</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes-left">--</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                </div>
+                <p class="urgency-note">💡 <strong>Don't miss out!</strong> Your 2025 tax deduction expires at midnight on December 31st. Donate now to maximize your savings.</p>
+            </div>
+        </div>
+        
+        <div class="text-center mb-5 mt-5">
+            <h2 style="font-size: 2.5rem; font-weight: 700; color: #333;">🎁 Your Benefits as a Donor</h2>
+            <p class="lead" style="font-size: 1.3rem; color: #666;">Making a difference comes with meaningful advantages</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💵</div>
+                    <h3>Maximize Tax Savings</h3>
+                    <ul class="benefit-list">
+                        <li><strong>100% tax-deductible</strong> - Reduce your taxable income</li>
+                        <li><strong>Itemize deductions</strong> - Include in Schedule A</li>
+                        <li><strong>Instant receipt</strong> - IRS-compliant documentation</li>
+                        <li><strong>Year-end giving</strong> - Donate by Dec 31 for current tax year</li>
+                    </ul>
+                    <div class="benefit-example">
+                        <strong>Example:</strong> $500 donation = $120-$185 tax savings<br>
+                        <small>(depending on your tax bracket)</small><br><br>
+                        <strong style="color: #d84315;">⏰ ACT NOW:</strong> Donate by Dec 31 to claim deduction on your 2025 taxes!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏢</div>
+                    <h3>Double or Triple Your Impact</h3>
+                    <ul class="benefit-list">
+                        <li><strong>Corporate matching</strong> - Many employers match donations 1:1, 2:1, or even 3:1</li>
+                        <li><strong>Free money</strong> - Your $100 becomes $200-$300</li>
+                        <li><strong>Easy process</strong> - We provide all documentation needed</li>
+                        <li><strong>Major companies</strong> - Google, Microsoft, Apple, Amazon, and 18,000+ others</li>
+                    </ul>
+                    <div class="benefit-example">
+                        <strong>Check if your employer matches:</strong><br>
+                        <a href="https://doublethedonation.com/matching-gifts" target="_blank" style="color: #667eea; font-weight: 600;">Search 18,000+ Companies →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon">⭐</div>
+                    <h3>Trust & Credibility</h3>
+                    <ul class="benefit-list">
+                        <li><strong>10+ years of impact</strong> - Proven track record since 2014</li>
+                        <li><strong>97% to programs</strong> - Your money goes directly to youth programs</li>
+                        <li><strong>GuideStar verified</strong> - Highest transparency rating</li>
+                        <li><strong>15,000+ lives monthly</strong> - Measurable, documented impact</li>
+                    </ul>
+                    <div class="benefit-example">
+                        <strong>You're supporting:</strong> An established nonprofit with verified impact, not a new startup
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-5">
+            <div class="col-md-6">
+                <div class="benefit-card special-benefit">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Strategic Giving Benefits</h3>
+                    <ul class="benefit-list">
+                        <li><strong>Donor-Advised Funds (DAF)</strong> - We accept DAF transfers from Fidelity, Schwab, Vanguard</li>
+                        <li><strong>Stock donations</strong> - Avoid capital gains tax while getting full deduction</li>
+                        <li><strong>IRA Qualified Charitable Distribution (QCD)</strong> - Tax-free donation for 70½+</li>
+                        <li><strong>Monthly giving</strong> - Spread impact and budget throughout the year</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="benefit-card special-benefit">
+                    <div class="benefit-icon">💝</div>
+                    <h3>Personal & Professional Benefits</h3>
+                    <ul class="benefit-list">
+                        <li><strong>Recognition</strong> - Optional listing in our Donors Hall of Fame</li>
+                        <li><strong>Updates</strong> - Quarterly impact reports showing your difference</li>
+                        <li><strong>Community</strong> - Join a network of changemakers</li>
+                        <li><strong>Peace of mind</strong> - Know you're preventing crises, not just reacting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<div class="impact-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>Your Impact</h2>
+            <p class="lead">See how your donation makes a difference</p>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="impact-box">
+                    <div class="impact-number">$50</div>
+                    <div class="impact-label">Help a struggling teen find hope when depression feels overwhelming</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="impact-box">
+                    <div class="impact-number">$100</div>
+                    <div class="impact-label">Guide a lost youth to discover their true purpose and potential</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="impact-box">
+                    <div class="impact-number">$250</div>
+                    <div class="impact-label">Transform 25 young lives from confusion to clarity and confidence</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="impact-box">
+                    <div class="impact-number">$500</div>
+                    <div class="impact-label">Prevent suicide and save lives by reaching youth before crisis hits</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Prevention Story Section -->
+<div class="prevention-story">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="emotional-header">💔 We Don't Wait for Tragedy to Strike</h2>
+            <p class="emotional-tagline">
+                Most organizations arrive after the damage is done. We provide resources youth find BEFORE the crisis.<br>
+                Your donation doesn't just heal wounds—it prevents them from happening.
+            </p>
+        </div>
+        
+        <div class="story-comparison">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="story-side reactive">
+                        <h3>😢 The Traditional Way (After the Crisis)</h3>
+                        <div class="story-text">
+                            <p><strong>Meet Sarah, 16:</strong></p>
+                            <p>She felt lost and alone. Depression crept in slowly. Her grades dropped. She withdrew from friends. One night, she tried to end her life.</p>
+                            <p>Her parents rushed her to the ER. Therapy began. Medications started. The hospital bills piled up. The trauma scarred the family.</p>
+                            <p>After months of intensive treatment and $50,000 in costs, Sarah is slowly recovering. But the suicide attempt will haunt her forever.</p>
+                        </div>
+                        <div class="story-outcome">
+                            ⚠️ Crisis intervention: Expensive, traumatic, and leaves lasting scars
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="story-side proactive">
+                        <h3>💚 The MakeChoice Way (Before the Crisis)</h3>
+                        <div class="story-text">
+                            <p><strong>Meet Emma, 16:</strong></p>
+                            <p>She felt lost and alone. But she found MakeChoice.org. She took our free personality assessment and discovered she wasn't broken—just misunderstood.</p>
+                            <p>She learned her strengths. Found her purpose. Connected with resources. Made better choices about friends, school, and her future.</p>
+                            <p>Today, Emma is thriving. She's a peer mentor helping other teens. The crisis never happened. The tragedy was prevented.</p>
+                        </div>
+                        <div class="story-outcome">
+                            ✅ Early intervention: Free, empowering, and changes life trajectories
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5" style="padding: 30px; background: #fff3cd; border-radius: 10px;">
+                <h3 style="color: #856404; font-size: 2rem; margin-bottom: 20px;">
+                    🎯 This Is Why Your Donation Matters
+                </h3>
+                <p style="font-size: 1.3rem; color: #856404; line-height: 1.8; margin: 0;">
+                    <strong>15,000+ youth EVERY MONTH find and use our FREE resources before they become statistics.</strong><br>
+                    Before the suicide attempt. Before the addiction. Before the dropout.<br>
+                    Before the crisis that destroys families and costs society millions.<br><br>
+                    <span style="font-size: 1.5rem; font-weight: 700;">Prevention isn't just cheaper—it's priceless.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-6">
+            <h2>💪 Why We're Different</h2>
+            <ul style="font-size: 1.1rem; line-height: 2;">
+                <li>🛡️ <strong>We prevent crises, not just respond to them</strong> - Free resources youth find before tragedy strikes</li>
+                <li>💰 <strong>$50 prevents what costs $50,000 to fix</strong> - Early intervention saves lives and money</li>
+                <li>🎯 <strong>15,000+ youth use our resources monthly</strong> - Before they become statistics</li>
+                <li>🆓 <strong>100% free for all families</strong> - No barriers, no cost, just help</li>
+                <li>📊 <strong>97% goes to programs</strong> - Your money directly saves lives</li>
+                <li>🔬 <strong>Evidence-based solutions</strong> - 152 issues, 500+ proven treatments</li>
+                <li>⏰ <strong>10+ years preventing crises</strong> - Thousands of tragedies averted</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h2>What We Do</h2>
+            <p style="font-size: 1.2rem; line-height: 1.8; font-weight: 600; color: #007bff; margin-bottom: 20px;">
+                <strong>Our mission:</strong> Help people become <span style="color: #28a745;">Happy</span>, <span style="color: #ffc107;">Successful</span>, and <span style="color: #dc3545;">Relevant</span> in the fast-changing AI age.
+            </p>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 25px;">
+                <strong>How we achieve this:</strong>
+            </p>
+            <ul style="font-size: 1.1rem; line-height: 2;">
+                <li>🔬 <strong>Research-driven insights</strong> - We study what triggers certain behaviors and identify the root causes behind decisions, helping people understand their own patterns</li>
+                <li>🎯 <strong>AI-powered personality assessments</strong> - Discover your true self and make choices in career, relationships, and life that make you <span style="color: #28a745; font-weight: 600;">happy</span></li>
+                <li>💼 <strong>Finding your path in the AI age</strong> - Helping people discover careers that fulfill their potential and pivot confidently when the world changes around them, ensuring they remain <span style="color: #ffc107; font-weight: 600;">successful</span> and <span style="color: #dc3545; font-weight: 600;">relevant</span></li>
+                <li>🧠 <strong>Mental health support</strong> - 152 issues covered, preventing crises before they escalate</li>
+                <li>🤝 <strong>Relationship compatibility tools</strong> - Build stronger connections that keep you <span style="color: #dc3545; font-weight: 600;">relevant</span> with family, friends, and community</li>
+                <li>📚 <strong>Life skills training</strong> - Practical tools for navigating modern challenges</li>
+                <li>🎓 <strong>Educational workshops</strong> - Empowering informed decision-making</li>
+                <li>🍽️ <strong>Community support programs</strong> - Building connections that matter</li>
+            </ul>
+            <p style="font-size: 1.15rem; line-height: 1.8; margin-top: 20px; padding: 15px; background: #f8f9fa; border-left: 4px solid #007bff; font-style: italic;">
+                <strong>In the AI age,</strong> we help people of all ages stay ahead—finding fulfillment, building skills that matter, and maintaining meaningful connections. <strong>My Choice = My Future.</strong>
+            </p>
+        </div>
+    </div>
+
+    <div class="other-ways">
+        <h2 class="text-center mb-4">Other Ways to Support</h2>
+        <div class="row">
+            <div class="col-md-4 text-center">
+                <i class="icon-large">🏢</i>
+                <h4>Corporate Matching</h4>
+                <p>Check if your employer matches donations. Many companies will double or triple your impact!</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <i class="icon-large">📅</i>
+                <h4>Monthly Giving</h4>
+                <p>Set up a recurring monthly donation for sustained impact throughout the year.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <i class="icon-large">🎁</i>
+                <h4>Honor/Memorial Gifts</h4>
+                <p>Make a donation in honor or memory of a loved one.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="donation-card text-center">
+        <h2>Questions About Donating?</h2>
+        <p style="font-size: 1.1rem;">Contact us at <a href="mailto:admin@makechoice.org">admin@makechoice.org</a> or call <strong>(925) 621-8636</strong></p>
+        <p style="font-size: 1.1rem;">We're here to help and answer any questions you may have.</p>
+    </div>
+
+    <div class="text-center my-5">
+        <h3>Our Impact in Numbers</h3>
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <div class="impact-number">15,000+</div>
+                <div class="impact-label">Youth Served Monthly</div>
+            </div>
+            <div class="col-md-3">
+                <div class="impact-number">152</div>
+                <div class="impact-label">Issues Addressed</div>
+            </div>
+            <div class="col-md-3">
+                <div class="impact-number">500+</div>
+                <div class="impact-label">Treatment Options</div>
+            </div>
+            <div class="col-md-3">
+                <div class="impact-number">10+</div>
+                <div class="impact-label">Years of Service</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'include/footer.html' %}
+{% endblock %}

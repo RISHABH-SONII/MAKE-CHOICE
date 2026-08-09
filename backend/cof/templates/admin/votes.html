@@ -1,0 +1,44 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Poll Manager{% endblock %}
+{% block main_title %}Poll Manager{% endblock %}
+{% block main %}
+<style>
+.table td, .table th {
+    padding: 1rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+}
+
+</style>
+<div class="table-responsive">
+    <table class="table">
+        <thead class="thead-dark">
+            <tr>
+                <th>S.no</th>
+                <th>name</th>
+                <th>email</th>
+                <th>Choice </th>
+                <th>Reason</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for vote in votes %}
+            <tr>
+                <td>{{loop.index}}</td>
+                {% for x in member %}
+                      {% if x.id == vote.member_id %}
+                       <td>{{x.name}}</td>
+                       <td  class="font-weight-bold hover-underline" ><a href="{{url_for('admin.confirm_win', email= x.email,member_id = x.id,scholarpoll_id = scholarpoll_id)}}">{{x.email}}</a></td> 
+                       {% endif %} 
+                       
+                {% endfor %}  
+                <td>{{vote.choice}}</td>
+                <td>{{vote.reason}}</td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+</div>
+{% endblock %}

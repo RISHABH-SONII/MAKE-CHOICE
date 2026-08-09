@@ -1,0 +1,106 @@
+{% extends 'ist/layout.html' %} {% block title %}Choose Issue{% endblock %} {%
+block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 text-center mb-4">
+				{% if request.args.get('cat') == 'me' %}
+				<h1 id="simlar_issues">Here are some of the issues people similar to you are facing</h1>
+				{% elif request.args.get('cat') == 'all' %}
+				<h1 id="diagnosis_complete">Your diagnosis is complete, do you have any other concerns?</h1>
+				{% endif %}
+				<h1 class="d-none" id="choose_concern">Please choose your concern</h1>
+			</div>
+			<div class="col-md-8 offset-md-2 mb-4">
+				{% if issues == None %}
+				<div class="text-center">
+					<p>You have to take the test before using this feature.</p>
+					<a href="{{url_for('test.index')}}" class="btn btn-primary">Take the test</a>
+				</div>
+				{% else %}
+				<form action="{{url_for('ist.add_issue')}}" method="post">
+					<div class="form-group">
+						<select name="issue" class="form-control d-none" id="issue">
+							{% for issue in issues %}
+							<option value="{{issue.id}}">{{issue.name}}</option>
+							{% endfor %}
+						</select>
+						{% with messages = get_flashed_messages() %} {% if messages %} {%
+						for message in messages %}
+						<small><i class="text-danger">{{message}}</i></small>
+						{% endfor %} {% endif %} {% endwith %}
+					</div>
+					<div
+						class="form-group d-flex flex-column flex-lg-row justify-content-lg-between justify-content-center">
+						<button type="submit" class="w-25 h-25 btn btn-primary d-none" id="Add">Add</button>
+						<p>
+							<a href="{{url_for('ist.guess_issue')}}"
+								class="btn btn-outline-primary d-none padding-left: 0px; padding-right: 0px;"
+								id="diagnose_issue">Diagnose issues based on symptoms</a>
+						</p>
+					</div>
+				</form>
+				<div class="d-flex flex-column flex-lg-row justify-content-lg-between justify-content-center ml-3">
+
+					<p onclick="yesplease()" class="w-50 btn btn-primary" id="yes_please"
+						style="padding-left: 3px; padding-right: 3px;">Yes, please show me more</p>
+					<p>
+						<a href="{{url_for('ist.display_issue_treatment', issue_id=issue_id)}}" class="btn btn-warning"
+							id="no_other_issues">No other issues</a>
+					</p>
+
+				</div>
+				<div class="d-flex flex-column flex-lg-row justify-content-lg-between justify-content-center">
+					{% if request.args.get('cat') == 'me' %}
+					<h3 id="generic_issues_heading" class="d-none">
+						Would you like to view some generic concerns?
+					</h3>
+					<p>
+						<a href="{{url_for('ist.add_issue', cat='all')}}" class="btn btn-outline-primary d-none"
+							id="generic_issues">Yes, I would</a>
+					</p>
+					{% elif request.args.get('cat') == 'all' %}
+					<h3 class="d-none" id="issues_similar_heading">
+						Would you like to view concerns people similar to you have?
+					</h3>
+					<p>
+						<a href="{{url_for('ist.add_issue', cat='me')}}" class="btn btn-outline-primary d-none"
+							id="issues_similar">Yes, I would</a>
+					</p>
+					{% endif %}
+				</div>
+
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</section>
+<script>
+	function yesplease() {
+		let yespleaseManeuver = document.querySelector("#yes_please");
+		let issue = document.querySelector("#issue");
+		let add = document.querySelector("#Add");
+		let generic_issues = document.querySelector("#generic_issues");
+		let issues_similar = document.querySelector("#issues_similar");
+		let no_other_issues = document.querySelector("#no_other_issues");
+		let diagnose_issue = document.querySelector("#diagnose_issue");
+		let generic_issues_heading = document.querySelector("#generic_issues_heading");
+		let issues_similar_heading = document.querySelector("#issues_similar_heading");
+		let choose_concern = document.querySelector("#choose_concern");
+		let diagnosis_complete = document.querySelector("#diagnosis_complete");
+		let simlar_issues = document.querySelector("#simlar_issues");
+		yespleaseManeuver.classList.add("d-none");
+		issue.classList.remove("d-none");
+		add.classList.remove("d-none");
+		no_other_issues.classList.add("d-none");
+		generic_issues.classList.remove("d-none");
+		issues_similar.classList.remove("d-none");
+		diagnose_issue.classList.remove("d-none");
+		generic_issues_heading.classList.remove("d-none");
+		issues_similar_heading.classList.remove("d-none");
+		choose_concern.classList.remove("d-none");
+		diagnosis_complete.classList.add("d-none");
+		simlar_issues.classList.add("d-none");
+	}
+</script>
+{% endblock %}

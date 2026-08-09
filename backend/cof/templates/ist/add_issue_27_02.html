@@ -1,0 +1,77 @@
+{% extends 'ist/layout.html' %} {% block title %}Choose Issue{% endblock %} {%
+block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 text-center mb-4">
+				{% if request.args.get('cat') == 'me' %}
+				<h1>Here are some of the issues people similar to you are facing</h1>
+				{% elif request.args.get('cat') == 'all' %}
+				<h1>Your diagnosis is complete, any other issues ?</h1>
+				{% endif %}
+			</div>
+			<div class="col-md-8 offset-md-2 mb-4">
+				{% if issues == None %}
+				<div class="text-center">
+					<p>You have to take the test before using this feature.</p>
+					<a href="{{url_for('test.index')}}" class="btn btn-primary"
+						>Take the test</a
+					>
+				</div>
+				{% else %}
+				<form action="{{url_for('ist.add_issue')}}" method="post">
+					<div class="form-group">
+						<select name="issue" class="form-control" id="issue">
+							{% for issue in issues %}
+							<option value="{{issue.id}}">{{issue.name}}</option>
+							{% endfor %}
+						</select>
+						{% with messages = get_flashed_messages() %} {% if messages %} {%
+						for message in messages %}
+						<small><i class="text-danger">{{message}}</i></small>
+						{% endfor %} {% endif %} {% endwith %}
+					</div>
+					<div class="form-group">
+						<button type="submit" class="w-100 btn btn-primary">Add</button>
+					</div>
+				</form>
+				<div
+					class="d-flex flex-column flex-lg-row justify-content-lg-between justify-content-center"
+				>
+					{% if request.args.get('cat') == 'me' %}
+					<p>
+						<a
+							href="{{url_for('ist.add_issue', cat='all')}}"
+							class="btn btn-outline-primary"
+							>See generic issues</a
+						>
+					</p>
+					{% elif request.args.get('cat') == 'all' %}
+					<p>
+						<a
+							href="{{url_for('ist.add_issue', cat='me')}}"
+							class="btn btn-outline-primary"
+							>Issues faced by people similar to you</a
+						>
+					</p>
+					{% endif %}
+					<p>
+						<a href="{{url_for('ist.guess_issue')}}" class="btn btn-outline-primary"
+							>Diagnose issues based on symptoms</a
+						>
+					</p>
+					
+				</div>
+				<div class="d-flex flex-column flex-lg-row justify-content-center">
+					<p>
+						<a href="{{url_for('ist.display_issue_treatment', issue_id=issue_id)}}" class="btn btn-warning"
+							>No other issues</a
+						>
+					</p>
+				</div>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}

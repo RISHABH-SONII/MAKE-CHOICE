@@ -69,15 +69,17 @@ class ChoiceController extends GetxController {
           dataPostList.clear(); // Clear previous data if it's the first page
         }
 
-        dataPostList.addAll(value.data.posts!); // Add new posts to the list
+        dataPostList.addAll(value.data.posts ?? []); // Add new posts to the list
 
-        if (value.data.posts!.length < 10) {
+        if ((value.data.posts?.length ?? 0) < 10) {
           pageCount.value = -1; // Disable further pagination
         } else {
           pageCount.value++;
         }
 
-        answerList.value = value.data.posts![0].answers!; // Set answers for the first post (example)
+        if (dataPostList.isNotEmpty && dataPostList[0].answers != null) {
+          answerList.value = dataPostList[0].answers!; // Set answers for the first post (example)
+        }
 
         print("Fetched posts: ${dataPostList.length}");
       } else {
@@ -90,6 +92,34 @@ class ChoiceController extends GetxController {
       showLoader.value = false;
       isLoadingAtBottom.value = false;
     });
+  }
+
+  Future<void> refreshData() async {
+    pageCount.value = 1;
+    final isConnected = await ValidationUtils.checkInternetConnectivity();
+    if (!isConnected) return;
+
+    var token = await SecureStorage().readSecureData("token");
+    String status = getType();
+    if (status.isEmpty) return;
+
+    var client = RestApiClient();
+    try {
+      var value = await client.getPostData(status, "Bearer $token", 1);
+      if (value.response.statusCode == 200) {
+        dataPostList.value = value.data.posts ?? [];
+        if ((value.data.posts?.length ?? 0) < 10) {
+          pageCount.value = -1;
+        } else {
+          pageCount.value = 2;
+        }
+        if (dataPostList.isNotEmpty && dataPostList[0].answers != null) {
+          answerList.value = dataPostList[0].answers!;
+        }
+      }
+    } catch (e) {
+      print("Refresh error: $e");
+    }
   }
 }
 

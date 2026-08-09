@@ -1,0 +1,489 @@
+{% extends 'home/layout.html' %}
+{% block title %}Donors Hall of Fame{% endblock %}
+
+{% block style %}
+<style>
+    .donors-hero {
+        background: #f8f9fa;
+        color: #333;
+        padding: 80px 0 40px;
+        padding-top: 140px;
+        margin-top: 0;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .donors-hero h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #333;
+    }
+    
+    .donors-hero p {
+        font-size: 1.1rem;
+        color: #666;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .donors-container {
+        padding: 40px 0 80px;
+    }
+    
+    .search-filter-section {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 40px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .search-box {
+        position: relative;
+        margin-bottom: 20px;
+    }
+    
+    .search-box input {
+        width: 100%;
+        padding: 15px 50px 15px 20px;
+        border: 2px solid #e0e0e0;
+        border-radius: 50px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .search-box input:focus {
+        outline: none;
+        border-color: #333;
+        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .search-box i {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+        font-size: 1.2rem;
+    }
+    
+    .filter-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+    
+    .filter-btn {
+        padding: 10px 20px;
+        border: 2px solid #333;
+        background: white;
+        color: #333;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 500;
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: #333;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .donors-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+    
+    .donor-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #f0f0f0;
+    }
+    
+    .donor-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: #333;
+    }
+    
+    .donor-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .donor-card.premium {
+        border: 2px solid #ffd700;
+        background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+    }
+    
+    .donor-card.premium::before {
+        background: linear-gradient(90deg, #ffd700, #ffed4e);
+        height: 6px;
+    }
+    
+    .donor-rank {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #333;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .donor-card.premium .donor-rank {
+        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        color: #333;
+        box-shadow: 0 4px 10px rgba(255, 215, 0, 0.4);
+    }
+    
+    .donor-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 15px;
+        padding-right: 60px;
+    }
+    
+    .donor-amount {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #333;
+        margin: 20px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .donor-amount i {
+        font-size: 1.5rem;
+        color: #28a745;
+    }
+    
+    .donor-card.premium .donor-amount {
+        color: #d4af37;
+    }
+    
+    .donor-about {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        min-height: 60px;
+    }
+    
+    .donor-about a {
+        color: #0066cc;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+    
+    .donor-about a:hover {
+        color: #004499;
+        text-decoration: underline;
+    }
+    
+    .donor-date {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #999;
+        font-size: 0.9rem;
+        padding-top: 15px;
+        border-top: 1px solid #f0f0f0;
+    }
+    
+    .donor-date i {
+        color: #666;
+    }
+    
+    .stats-section {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin-bottom: 40px;
+        text-align: center;
+    }
+    
+    .stat-item {
+        padding: 20px;
+    }
+    
+    
+    .stat-label {
+        color: #666;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .no-results {
+        text-align: center;
+        padding: 60px 20px;
+        color: #999;
+    }
+    
+    .no-results i {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        color: #ddd;
+    }
+    
+    @media (max-width: 768px) {
+        .donors-hero {
+            padding-top: 120px;
+        }
+        
+        .donors-hero h1 {
+            font-size: 2rem;
+        }
+        
+        .donors-hero p {
+            font-size: 1rem;
+        }
+        
+        .donors-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .filter-buttons {
+            justify-content: flex-start;
+        }
+        
+        .search-filter-section {
+            padding: 20px;
+        }
+    }
+    
+    .fade-in {
+        animation: fadeIn 0.5s ease-in;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<section class="donors-hero text-center">
+    <div class="container">
+        <h1>Donors Hall of Fame</h1>
+        <p>Recognizing the generous contributions of our supporters who help us make a difference in people's lives.</p>
+        <p style="margin-top: 20px; font-weight: bold; color: #333; font-size: 1rem;"><strong>Please note: Not all donors are visible here as most donors choose to remain anonymous.</strong></p>
+    </div>
+</section>
+
+<section class="donors-container">
+    <div class="container">
+        <!-- Search and Filter Section -->
+        <div class="search-filter-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search donors by name or description...">
+                <i class="fa fa-search"></i>
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Donors</button>
+                <button class="filter-btn" data-filter="premium">Premium ($10k+)</button>
+                <button class="filter-btn" data-filter="major">Major ($5k+)</button>
+                <button class="filter-btn" data-filter="recent">Recent (Last Year)</button>
+            </div>
+        </div>
+        
+        <!-- Donors Grid -->
+        <div class="donors-grid" id="donorsGrid">
+            {% for donor in donors %}
+            <div class="donor-card {% if donor.donation >= 10000 %}premium{% endif %}" 
+                 data-name="{{ donor.name_of_donor|lower }}" 
+                 data-about="{{ donor.about_me|lower }}"
+                 data-amount="{{ donor.donation }}"
+                 data-date="{{ donor.donated_on.strftime('%Y-%m-%d') }}">
+                <div class="donor-rank">#{{ loop.index }}</div>
+                <div class="donor-name">{{ donor.name_of_donor }}</div>
+                <div class="donor-amount">
+                    <i class="fa fa-heart"></i>
+                    ${{ "{:,}".format(donor.donation) }}
+                </div>
+                <div class="donor-about" id="description-{{ loop.index }}">
+                    {{ donor.about_me }}
+                </div>
+                <div class="donor-date">
+                    <i class="fa fa-calendar"></i>
+                    {{ donor.donated_on.strftime('%d %B %Y') }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- No Results Message -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <i class="fa fa-search"></i>
+            <h3>No donors found</h3>
+            <p>Try adjusting your search or filter criteria</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Convert links in descriptions
+    const convertLinks = (input) => {
+        let text = input;
+        if(!text) return input;
+        const linksFound = text.match(/(?:www|https?)[^\s]+/g);
+        const aLink = [];
+
+        if (linksFound != null) {
+            for (let i = 0; i < linksFound.length; i++) {
+                let replace = linksFound[i];
+                if (!(linksFound[i].match(/(http(s?)):\/\//))) { 
+                    replace = 'http://' + linksFound[i];
+                }
+                let linkText = replace.split('/')[2];
+                if (linkText && linkText.substring(0, 3) == 'www') { 
+                    linkText = linkText.replace('www.', ''); 
+                }
+                if (linkText && linkText.match(/youtu/)) {
+                    let youtubeID = replace.split('/').slice(-1)[0];
+                    aLink.push('<div class="video-wrapper"><iframe src="https://www.youtube.com/embed/' + youtubeID + '" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>');
+                }
+                else if (linkText && linkText.match(/vimeo/)) {
+                    let vimeoID = replace.split('/').slice(-1)[0];
+                    aLink.push('<div class="video-wrapper"><iframe src="https://player.vimeo.com/video/' + vimeoID + '" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>');
+                }
+                else {
+                    aLink.push('<a href="' + replace + '" target="_blank" rel="noopener noreferrer">' + (linkText || replace) + '</a>');
+                }
+                text = text.split(linksFound[i]).map(item => { 
+                    return aLink[i].includes('iframe') ? item.trim() : item; 
+                }).join(aLink[i]);
+            }
+            return text;
+        }
+        else {
+            return input;
+        }
+    };
+
+    // Convert all links on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const allDescriptions = document.querySelectorAll('[id^="description-"]');
+        allDescriptions.forEach(function(desc) {
+            desc.innerHTML = convertLinks(desc.innerHTML);
+        });
+        
+        // Add fade-in animation to cards
+        const cards = document.querySelectorAll('.donor-card');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.classList.add('fade-in');
+        });
+    });
+
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const donorCards = document.querySelectorAll('.donor-card');
+    const noResults = document.getElementById('noResults');
+    
+    function filterDonors() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+        const currentDate = new Date();
+        const oneYearAgo = new Date(currentDate.getFullYear() - 1, currentDate.getMonth(), currentDate.getDate());
+        
+        let visibleCount = 0;
+        
+        donorCards.forEach(card => {
+            const name = card.dataset.name;
+            const about = card.dataset.about;
+            const amount = parseInt(card.dataset.amount);
+            const dateStr = card.dataset.date;
+            const donationDate = new Date(dateStr);
+            
+            // Search filter
+            const matchesSearch = searchTerm === '' || 
+                                 name.includes(searchTerm) || 
+                                 about.includes(searchTerm);
+            
+            // Category filter
+            let matchesFilter = false;
+            switch(activeFilter) {
+                case 'all':
+                    matchesFilter = true;
+                    break;
+                case 'premium':
+                    matchesFilter = amount >= 10000;
+                    break;
+                case 'major':
+                    matchesFilter = amount >= 5000;
+                    break;
+                case 'recent':
+                    matchesFilter = donationDate >= oneYearAgo;
+                    break;
+                default:
+                    matchesFilter = true;
+            }
+            
+            if (matchesSearch && matchesFilter) {
+                card.style.display = 'block';
+                card.classList.add('fade-in');
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        
+        // Show/hide no results message
+        if (visibleCount === 0) {
+            noResults.style.display = 'block';
+        } else {
+            noResults.style.display = 'none';
+        }
+    }
+    
+    // Search input event
+    searchInput.addEventListener('input', filterDonors);
+    
+    // Filter button events
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            filterDonors();
+        });
+    });
+</script>
+
+{% endblock %}

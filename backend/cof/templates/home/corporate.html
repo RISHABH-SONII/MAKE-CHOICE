@@ -1,0 +1,176 @@
+{% extends 'home/layout.html' %}
+{% block title %}Team Compatibility{% endblock %}
+{% block meta_description %}Improve team performance, communication, and workplace wellbeing with team compatibility insights. Help your team become more resilient, successful, and connected.{% endblock %}
+{% block meta_keywords %}team compatibility, workplace personality, team performance, collaboration, team wellbeing, leadership communication{% endblock %}
+{% block og_title %}Team Compatibility for Better Performance | MakeChoice{% endblock %}
+{% block og_description %}Help teams collaborate better, reduce conflict, and improve morale with practical personality-based compatibility guidance.{% endblock %}
+{% block twitter_title %}Team Compatibility for Better Performance | MakeChoice{% endblock %}
+{% block twitter_description %}Use team compatibility insights to improve communication, resilience, and workplace success.{% endblock %}
+{% block main %}
+
+<style>
+    .team-page {
+        padding: 6.5rem 0 4rem;
+        background: linear-gradient(180deg, #f4f9ff 0%, #ffffff 38%);
+    }
+
+    .team-hero {
+        border-radius: 1.2rem;
+        padding: 2.1rem;
+        background: radial-gradient(circle at top right, #4d89df 0%, #2c5db3 46%, #13326d 100%);
+        color: #ffffff;
+        box-shadow: 0 20px 38px rgba(19, 50, 109, 0.25);
+    }
+
+    .team-badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 0.35rem 0.78rem;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        font-size: 0.78rem;
+        font-weight: 600;
+    }
+
+    .team-hero h1 {
+        margin-top: 0.9rem;
+        margin-bottom: 0.6rem;
+        font-weight: 700;
+    }
+
+    .team-hero p {
+        margin-bottom: 0.35rem;
+        color: rgba(255, 255, 255, 0.93);
+    }
+
+    .team-note {
+        margin-top: 1rem;
+        padding: 0.85rem 0.95rem;
+        border-radius: 0.8rem;
+        background: rgba(255, 255, 255, 0.14);
+        font-size: 0.95rem;
+    }
+
+    .team-step-card {
+        border: 0;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 10px 24px rgba(13, 31, 74, 0.12);
+        background: #ffffff;
+        height: 100%;
+    }
+
+    .team-step-image {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+    }
+
+    .team-step-number {
+        margin-bottom: 0.35rem;
+        font-size: 0.76rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #2b5fd8;
+        font-weight: 700;
+    }
+
+    .team-step-title {
+        margin: 0;
+        color: #122653;
+        font-weight: 600;
+    }
+
+    .explore-block {
+        margin-top: 2.2rem;
+        border-radius: 1.1rem;
+        background: #ffffff;
+        box-shadow: 0 10px 24px rgba(14, 32, 77, 0.12);
+        padding: 1.25rem;
+    }
+
+    .video-frame {
+        width: 100%;
+        min-height: 220px;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        border-radius: 0.9rem;
+    }
+
+    @media (min-width: 992px) {
+        .team-page {
+            padding-top: 7rem;
+        }
+    }
+</style>
+
+<section class="team-page">
+    <div class="container">
+        <div class="team-hero">
+            <span class="team-badge">Team Compatibility</span>
+            <h1>Understand who works best with whom</h1>
+            <p>Improve team performance, collaboration quality, and resilience through personality insights.</p>
+            <div class="team-note">
+                Personality results are visible only to you and your team admin. You can join or leave a team from "About me".
+            </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-md-6 col-lg-3">
+                <article class="team-step-card">
+                    <img class="team-step-image" src="{{url_for('static', filename='images/corpo_img1.jpg')}}" alt="Who works best with who">
+                    <div class="p-3">
+                        <p class="team-step-number">Step 01</p>
+                        <p class="team-step-title">Who works best with whom</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <article class="team-step-card">
+                    <img class="team-step-image" src="{{url_for('static', filename='images/corpo_img2.jpg')}}" alt="Improve team performance">
+                    <div class="p-3">
+                        <p class="team-step-number">Step 02</p>
+                        <p class="team-step-title">Improve team performance</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <article class="team-step-card">
+                    <img class="team-step-image" src="{{url_for('static', filename='images/corpo_img3.jpg')}}" alt="Support team mental health">
+                    <div class="p-3">
+                        <p class="team-step-number">Step 03</p>
+                        <p class="team-step-title">Support team mental health</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <article class="team-step-card">
+                    <img class="team-step-image" src="{{url_for('static', filename='images/corpo_img4.jpg')}}" alt="Navigate your team through challenges">
+                    <div class="p-3">
+                        <p class="team-step-number">Step 04</p>
+                        <p class="team-step-title">Navigate challenges together</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div class="explore-block">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between mb-3">
+                <h2 class="h3 mb-1 mb-lg-0">Explore More</h2>
+                <p class="text-muted mb-0">Watch how team compatibility helps managers and teams succeed.</p>
+            </div>
+            <iframe
+                class="video-frame"
+                src="https://www.youtube.com/embed/d3e2_XaPoho"
+                title="Team compatibility journey"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

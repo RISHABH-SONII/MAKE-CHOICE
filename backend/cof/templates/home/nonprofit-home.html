@@ -1,0 +1,1220 @@
+{% extends 'home/layout.html' %}
+{% block title %}Changing Our Futures — Community Good{% endblock %}
+{% block meta_description %}Changing Our Futures (MakeChoice.org) is a 501(c)(3) nonprofit helping communities through mentorship, education, food security, and free tools that help people make the right choices.{% endblock %}
+{% block meta_keywords %}501c3 nonprofit, mentorship programs, food bank support, community education, Changing Our Futures, MakeChoice, volunteer, donate{% endblock %}
+{% block og_title %}Changing Our Futures | 501(c)(3) Community Nonprofit{% endblock %}
+{% block og_description %}Mentorship, education, food banks, and free life-choice tools — doing good for our communities since 2014. EIN 47-1878490.{% endblock %}
+{% block twitter_title %}Changing Our Futures | 501(c)(3) Nonprofit{% endblock %}
+{% block twitter_description %}We strengthen communities through mentorship, education, food security, and principles that help people make the right choice.{% endblock %}
+
+{% block main %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "Changing Our Futures",
+  "alternateName": "MakeChoice.org",
+  "url": "https://www.makechoice.org",
+  "logo": "https://www.makechoice.org/static/images/main_logo.png",
+  "description": "A 501(c)(3) nonprofit focused on mentorship, education, food security, and community wellbeing.",
+  "nonprofitStatus": "Nonprofit501c3",
+  "taxID": "47-1878490",
+  "foundingDate": "2014",
+  "email": "admin@makechoice.org",
+  "telephone": "+1-925-621-8636",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "32108 Alvarado Blvd #331",
+    "addressLocality": "Union City",
+    "addressRegion": "CA",
+    "postalCode": "94587",
+    "addressCountry": "US"
+  }
+}
+</script>
+
+<style>
+    .np-home {
+        --np-navy: #0f2847;
+        --np-blue: #1a5fb4;
+        --np-teal: #0d9488;
+        --np-warm: #c45c26;
+        --np-gold: #b8860b;
+        --np-text: #1a2332;
+        --np-muted: #5c6b7a;
+        --np-bg: #f6f8fb;
+        --np-radius: 18px;
+        --np-shadow: 0 4px 24px rgba(15, 40, 71, 0.08);
+        --np-font: 'Poppins', system-ui, sans-serif;
+        font-family: var(--np-font);
+        color: var(--np-text);
+    }
+
+    .np-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 1030;
+        background: rgba(15, 40, 71, 0.06);
+        pointer-events: none;
+    }
+
+    .np-progress__bar {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--np-blue), var(--np-teal));
+        transition: width 0.12s ease-out;
+    }
+
+    /* Hero */
+    .np-hero {
+        position: relative;
+        min-height: min(88vh, 720px);
+        display: flex;
+        align-items: center;
+        padding: 7rem 0 4rem;
+        overflow: hidden;
+    }
+
+    .np-hero__bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+    }
+
+    .np-hero__bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 30%;
+    }
+
+    .np-hero__overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, rgba(15, 40, 71, 0.92) 0%, rgba(15, 40, 71, 0.75) 45%, rgba(13, 148, 136, 0.55) 100%);
+        z-index: 1;
+    }
+
+    .np-hero .container {
+        position: relative;
+        z-index: 2;
+    }
+
+    .np-hero__eyebrow {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .np-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #fff;
+        backdrop-filter: blur(8px);
+    }
+
+    .np-hero h1 {
+        font-size: clamp(2rem, 5vw, 3.15rem);
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.03em;
+        line-height: 1.12;
+        max-width: 14ch;
+        margin-bottom: 1.1rem;
+    }
+
+    .np-hero__lead {
+        font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+        color: rgba(255, 255, 255, 0.92);
+        max-width: 36rem;
+        line-height: 1.65;
+        margin-bottom: 1.75rem;
+    }
+
+    .np-hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .np-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.85rem 1.5rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .np-btn--primary {
+        background: #fff;
+        color: var(--np-navy) !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .np-btn--primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .np-btn--outline {
+        background: transparent;
+        color: #fff !important;
+        border: 2px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .np-btn--outline:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff !important;
+    }
+
+    .np-hero__trust {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.78);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1.25rem;
+    }
+
+    .np-hero__trust span::before {
+        content: '✓ ';
+        color: #7ee8d8;
+    }
+
+    /* Impact strip */
+    .np-impact-strip {
+        background: #fff;
+        border-bottom: 1px solid rgba(15, 40, 71, 0.08);
+        margin-top: -2rem;
+        position: relative;
+        z-index: 3;
+    }
+
+    .np-impact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 0;
+        border-radius: var(--np-radius);
+        box-shadow: var(--np-shadow);
+        overflow: hidden;
+        border: 1px solid rgba(15, 40, 71, 0.08);
+    }
+
+    .np-impact-item {
+        padding: 1.35rem 1rem;
+        text-align: center;
+        background: #fff;
+        border-right: 1px solid rgba(15, 40, 71, 0.06);
+    }
+
+    .np-impact-item:last-child {
+        border-right: none;
+    }
+
+    .np-impact-item strong {
+        display: block;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        color: var(--np-blue);
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .np-impact-item span {
+        font-size: 0.8rem;
+        color: var(--np-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-weight: 600;
+    }
+
+    /* Sections */
+    .np-section {
+        padding: 4.5rem 0;
+    }
+
+    .np-section--alt {
+        background: var(--np-bg);
+    }
+
+    .np-section-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--np-teal);
+        margin-bottom: 0.5rem;
+    }
+
+    .np-section h2 {
+        font-size: clamp(1.65rem, 3.5vw, 2.25rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--np-navy);
+        margin-bottom: 0.75rem;
+    }
+
+    .np-section .lead {
+        color: var(--np-muted);
+        max-width: 40rem;
+        margin: 0 auto 2.5rem;
+        line-height: 1.65;
+    }
+
+    /* Problem cards */
+    .np-problem-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.25rem;
+    }
+
+    .np-stat-card {
+        background: #fff;
+        border-radius: var(--np-radius);
+        padding: 1.75rem;
+        border: 1px solid rgba(15, 40, 71, 0.08);
+        box-shadow: var(--np-shadow);
+        text-align: center;
+    }
+
+    .np-stat-card .num {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--np-warm);
+        line-height: 1;
+        margin-bottom: 0.5rem;
+    }
+
+    .np-stat-card p {
+        margin: 0;
+        color: var(--np-muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    /* Program cards with images */
+    .np-program-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .np-program-card {
+        border-radius: var(--np-radius);
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid rgba(15, 40, 71, 0.08);
+        box-shadow: var(--np-shadow);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .np-program-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 40px rgba(15, 40, 71, 0.14);
+    }
+
+    .np-program-card__img {
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .np-program-card__img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .np-program-card:hover .np-program-card__img img {
+        transform: scale(1.05);
+    }
+
+    .np-program-card__body {
+        padding: 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .np-program-card__icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .np-program-card--mentor .np-program-card__icon { background: #e8f0fe; }
+    .np-program-card--edu .np-program-card__icon { background: #e6f4ea; }
+    .np-program-card--food .np-program-card__icon { background: #fce8e6; }
+
+    .np-program-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--np-navy);
+        margin-bottom: 0.5rem;
+    }
+
+    .np-program-card p {
+        color: var(--np-muted);
+        font-size: 0.92rem;
+        line-height: 1.55;
+        margin-bottom: 1rem;
+        flex: 1;
+    }
+
+    .np-program-card a {
+        font-weight: 600;
+        color: var(--np-blue);
+        text-decoration: none;
+    }
+
+    .np-program-card a:hover {
+        text-decoration: underline;
+    }
+
+    /* How it works */
+    .np-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 2rem;
+        counter-reset: npstep;
+    }
+
+    .np-step {
+        text-align: center;
+        position: relative;
+    }
+
+    .np-step::before {
+        counter-increment: npstep;
+        content: counter(npstep, decimal-leading-zero);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--np-blue), var(--np-teal));
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.95rem;
+    }
+
+    .np-step h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--np-navy);
+    }
+
+    .np-step p {
+        color: var(--np-muted);
+        font-size: 0.9rem;
+        line-height: 1.55;
+        margin: 0;
+    }
+
+    /* Principles */
+    .np-principles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+        align-items: center;
+    }
+
+    @media (max-width: 991px) {
+        .np-principles {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .np-principles__visual {
+        border-radius: var(--np-radius);
+        overflow: hidden;
+        box-shadow: var(--np-shadow);
+        min-height: 320px;
+    }
+
+    .np-principles__visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        min-height: 320px;
+    }
+
+    .np-principle-list {
+        list-style: none;
+        padding: 0;
+        margin: 1.5rem 0 0;
+    }
+
+    .np-principle-list li {
+        display: flex;
+        gap: 0.85rem;
+        padding: 0.85rem 0;
+        border-bottom: 1px solid rgba(15, 40, 71, 0.08);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .np-principle-list li:last-child {
+        border-bottom: none;
+    }
+
+    .np-principle-list strong {
+        color: var(--np-navy);
+        min-width: 5.5rem;
+    }
+
+    /* Voices */
+    .np-voices-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.25rem;
+    }
+
+    .np-voice-card {
+        background: #fff;
+        border-radius: var(--np-radius);
+        padding: 1.5rem;
+        border-left: 4px solid var(--np-teal);
+        box-shadow: var(--np-shadow);
+    }
+
+    .np-voice-card--hope { border-left-color: var(--np-teal); }
+    .np-voice-card--need { border-left-color: var(--np-warm); }
+    .np-voice-card--action { border-left-color: var(--np-blue); }
+
+    .np-voice-card .role {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--np-muted);
+        margin-bottom: 0.5rem;
+    }
+
+    .np-voice-card blockquote {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--np-text);
+        line-height: 1.55;
+        font-style: italic;
+    }
+
+    /* Tools row */
+    .np-tools-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .np-tool-tile {
+        background: #fff;
+        border-radius: 14px;
+        padding: 1.15rem;
+        border: 1px solid rgba(15, 40, 71, 0.08);
+        text-decoration: none !important;
+        color: inherit;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .np-tool-tile:hover {
+        border-color: var(--np-blue);
+        box-shadow: var(--np-shadow);
+        color: inherit;
+    }
+
+    .np-tool-tile h4 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--np-navy);
+        margin: 0 0 0.35rem;
+    }
+
+    .np-tool-tile p {
+        font-size: 0.8rem;
+        color: var(--np-muted);
+        margin: 0;
+    }
+
+    /* Donate CTA band */
+    .np-cta-band {
+        background: linear-gradient(135deg, var(--np-navy) 0%, #1a4a7a 50%, var(--np-teal) 100%);
+        border-radius: var(--np-radius);
+        padding: 3rem 2rem;
+        text-align: center;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .np-cta-band::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('{{ url_for('static', filename='images/donate-social-5.jpg') }}') center/cover;
+        opacity: 0.15;
+    }
+
+    .np-cta-band .inner {
+        position: relative;
+        z-index: 1;
+        max-width: 36rem;
+        margin: 0 auto;
+    }
+
+    .np-cta-band h2 {
+        color: #fff;
+        margin-bottom: 0.75rem;
+    }
+
+    .np-cta-band p {
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 1.5rem;
+    }
+
+    .np-cta-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+    }
+
+    /* Testimonials reuse */
+    .np-home .owl-2-slider .item {
+        background: #fff;
+        border-radius: var(--np-radius);
+        padding: 1.25rem;
+        border: 1px solid rgba(15, 40, 71, 0.08);
+    }
+
+    /* Contact compact */
+    .np-contact-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 2rem;
+    }
+
+    @media (max-width: 991px) {
+        .np-contact-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .np-contact-info {
+        background: var(--np-bg);
+        border-radius: var(--np-radius);
+        padding: 1.75rem;
+    }
+
+    .np-contact-info h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .np-contact-info ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .np-contact-info li {
+        margin-bottom: 0.75rem;
+        font-size: 0.92rem;
+    }
+
+    .np-contact-info a {
+        color: var(--np-blue);
+    }
+
+    .np-ein-note {
+        font-size: 0.8rem;
+        color: var(--np-muted);
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(15, 40, 71, 0.1);
+    }
+
+    .np-gift-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .np-gift-card {
+        background: #fff;
+        border: 1px solid rgba(15, 40, 71, 0.08);
+        border-radius: 14px;
+        padding: 1.25rem 1.15rem;
+        text-align: center;
+        box-shadow: var(--np-shadow);
+    }
+
+    .np-gift-card strong {
+        display: block;
+        font-size: 1.65rem;
+        color: var(--np-teal);
+        margin-bottom: 0.35rem;
+    }
+
+    .np-gift-card p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--np-muted);
+        line-height: 1.45;
+    }
+
+    .np-leadership-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        max-width: 820px;
+        margin: 0 auto;
+    }
+
+    .np-leader {
+        text-align: center;
+        text-decoration: none !important;
+        color: inherit;
+        background: #fff;
+        border: 1px solid rgba(15, 40, 71, 0.08);
+        border-radius: 14px;
+        padding: 1.1rem 0.75rem;
+        box-shadow: var(--np-shadow);
+        transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .np-leader:hover {
+        border-color: var(--np-blue);
+        transform: translateY(-2px);
+    }
+
+    .np-leader img {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 0.6rem;
+        border: 2px solid #e8f0fe;
+    }
+
+    .np-leader strong {
+        display: block;
+        font-size: 0.88rem;
+        color: var(--np-navy);
+    }
+
+    .np-leader span {
+        font-size: 0.75rem;
+        color: var(--np-muted);
+    }
+</style>
+
+<div class="np-home" id="main-content">
+    <div class="np-progress" aria-hidden="true"><span class="np-progress__bar" id="np-progress-bar"></span></div>
+
+    <!-- Hero -->
+    <section class="np-hero" id="home-section" aria-label="Welcome">
+        <div class="np-hero__bg" aria-hidden="true">
+            <img src="{{ url_for('static', filename='images/donate-social.jpg') }}"
+                alt="" loading="eager" width="1600" height="900" />
+        </div>
+        <div class="np-hero__overlay" aria-hidden="true"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-xl-7">
+                    <div class="np-hero__eyebrow" data-aos="fade-up">
+                        <span class="np-badge">501(c)(3) nonprofit</span>
+                        <span class="np-badge">EIN 47-1878490</span>
+                        <span class="np-badge">Since 2014</span>
+                    </div>
+                    <h1 data-aos="fade-up" data-aos-delay="50">Doing good for our communities, together.</h1>
+                    <p class="np-hero__lead" data-aos="fade-up" data-aos-delay="100">
+                        <strong>Changing Our Futures</strong> shares principles that help people make the
+                        <em>right choice</em> when life gets hard — through mentorship, education, food security, and free tools anyone can use.
+                    </p>
+                    <div class="np-hero__actions" data-aos="fade-up" data-aos-delay="150">
+                        <a href="{{ url_for('home.donate') }}" class="np-btn np-btn--primary">Donate — tax deductible</a>
+                        <a href="#programs" class="np-btn np-btn--outline">Our programs</a>
+                        <a href="{{ url_for('test.index') }}" class="np-btn np-btn--outline">Free personality tools</a>
+                    </div>
+                    <p class="np-hero__trust" data-aos="fade-up" data-aos-delay="200">
+                        <span>GuideStar / Candid listed</span>
+                        <span>100% free tools — no paywall</span>
+                        <span>Volunteer &amp; partner friendly</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="np-impact-strip">
+        <div class="container py-4">
+            <div class="np-impact-grid" data-aos="fade-up">
+                <div class="np-impact-item">
+                    <strong class="stat-count">1,240,389</strong>
+                    <span>Lives touched (past year)</span>
+                </div>
+                <div class="np-impact-item">
+                    <strong>152+</strong>
+                    <span>Life issues with guidance</span>
+                </div>
+                <div class="np-impact-item">
+                    <strong>500+</strong>
+                    <span>Choice pathways offered</span>
+                </div>
+                <div class="np-impact-item">
+                    <strong>100%</strong>
+                    <span>Free &amp; confidential</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'include/partner-initiatives.html' %}
+
+    <!-- Community need -->
+    <section class="np-section" id="community-need" aria-labelledby="np-need-heading">
+        <div class="container text-center">
+            <p class="np-section-label">The challenge</p>
+            <h2 id="np-need-heading">When basic needs go unmet, choices get harder</h2>
+            <p class="lead">
+                Hunger, isolation, and lack of mentorship widen the gap between where people are and where they want to be. We meet people with dignity — food, learning, and someone in their corner.
+            </p>
+            <div class="np-problem-grid text-start">
+                <div class="np-stat-card" data-aos="fade-up">
+                    <div class="num">1 in 8</div>
+                    <p>U.S. households face food insecurity — neighbors who may skip meals so children can eat.</p>
+                </div>
+                <div class="np-stat-card" data-aos="fade-up" data-aos-delay="50">
+                    <div class="num">1 in 3</div>
+                    <p>Young adults report lacking a mentor — guidance that shapes school, work, and confidence.</p>
+                </div>
+                <div class="np-stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="num">60%</div>
+                    <p>Of people who struggle never tell anyone on campus or at work — silence hides real need.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs -->
+    <section class="np-section np-section--alt" id="programs" aria-labelledby="np-programs-heading">
+        <div class="container">
+            <div class="text-center mb-5">
+                <p class="np-section-label">What we do</p>
+                <h2 id="np-programs-heading">Programs rooted in community good</h2>
+                <p class="lead">Mentorship, education, and food security — plus free digital tools that help people stay happy, successful, and relevant.</p>
+            </div>
+            <div class="np-program-grid">
+                <article class="np-program-card np-program-card--mentor" data-aos="fade-up">
+                    <div class="np-program-card__img">
+                        <img src="{{ url_for('static', filename='images/frnds.jpg') }}"
+                            alt="Mentors and students collaborating" loading="lazy" width="800" height="500" />
+                    </div>
+                    <div class="np-program-card__body">
+                        <div class="np-program-card__icon" aria-hidden="true">🤝</div>
+                        <h3>Mentorship &amp; guidance</h3>
+                        <p>Pairing caring adults with youth and adults who need a steady voice — career paths, life choices, and emotional resilience through our advisor network and community events.</p>
+                        <a href="{{ url_for('home.board') }}">Meet our advisors →</a>
+                    </div>
+                </article>
+                <article class="np-program-card np-program-card--edu" data-aos="fade-up" data-aos-delay="75">
+                    <div class="np-program-card__img">
+                        <img src="{{ url_for('static', filename='images/family1.jpg') }}"
+                            alt="Students learning in a classroom setting" loading="lazy" width="800" height="500" />
+                    </div>
+                    <div class="np-program-card__body">
+                        <div class="np-program-card__icon" aria-hidden="true">📚</div>
+                        <h3>Education &amp; life skills</h3>
+                        <p>Workshops, scholarships, and free personality-based learning so people understand themselves — and make choices aligned with hope, health, and financial stability.</p>
+                        <a href="{{ url_for('home.events') }}">See events →</a>
+                    </div>
+                </article>
+                <article class="np-program-card np-program-card--food" data-aos="fade-up" data-aos-delay="150">
+                    <div class="np-program-card__img">
+                        <img src="{{ url_for('static', filename='images/donate-social-2.jpg') }}"
+                            alt="Volunteers organizing food at a community pantry" loading="lazy" width="800" height="500" />
+                    </div>
+                    <div class="np-program-card__body">
+                        <div class="np-program-card__icon" aria-hidden="true">🥫</div>
+                        <h3>Food banks &amp; relief</h3>
+                        <p>Supporting pantries and drives so families do not have to choose between groceries and rent — because hunger blocks every other good decision.</p>
+                        <a href="{{ url_for('home.donate') }}">Support our relief fund →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="np-section np-section--alt" id="how-it-works" aria-labelledby="np-steps-heading">
+        <div class="container text-center">
+            <p class="np-section-label">How it works</p>
+            <h2 id="np-steps-heading">Three steps. Lasting community impact.</h2>
+            <p class="lead">Simple to join — meaningful for the people we serve.</p>
+            <div class="np-steps mt-4">
+                <div class="np-step" data-aos="fade-up">
+                    <h3>Connect with need</h3>
+                    <p>Through events, partners, and our free platform we hear what families and students actually face — not survey noise.</p>
+                </div>
+                <div class="np-step" data-aos="fade-up" data-aos-delay="75">
+                    <h3>Share the right principles</h3>
+                    <p>Our framework — hope, love, peace, health, empathy — turns real-life issues into clear, actionable choices.</p>
+                </div>
+                <div class="np-step" data-aos="fade-up" data-aos-delay="150">
+                    <h3>Act before crisis</h3>
+                    <p>Mentorship hours, pantry support, and education so problems are addressed early — not after they become emergencies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Principles -->
+    <section class="np-section" id="principles" aria-labelledby="np-principles-heading">
+        <div class="container">
+            <div class="np-principles">
+                <div class="np-principles__visual" data-aos="fade-right">
+                    <img src="{{ url_for('static', filename='images/family2.jpg') }}"
+                        alt="Diverse group supporting one another" loading="lazy" width="900" height="600" />
+                </div>
+                <div data-aos="fade-left">
+                    <p class="np-section-label">Our principles</p>
+                    <h2 id="np-principles-heading">My Choice = My Future</h2>
+                    <p class="text-muted mb-0">
+                        The choices we make today shape tomorrow. Changing Our Futures exists so people can make the <strong>right choice</strong> when confronted with real-life issues — and stay <strong>Happy</strong>, <strong>Successful</strong>, and <strong>Relevant</strong> in a fast-changing world.
+                    </p>
+                    <ul class="np-principle-list">
+                        <li><strong>Hope</strong> Desire to succeed and believe change is possible</li>
+                        <li><strong>Love</strong> Family, community, and belonging that ground us</li>
+                        <li><strong>Peace</strong> Focus, reflection, and understanding life’s purpose</li>
+                        <li><strong>Health</strong> Body and mind — needs before wants</li>
+                        <li><strong>Empathy</strong> Culture, listening, and walking with others</li>
+                        <li><strong>Service</strong> Mentorship, education, and food security in action</li>
+                    </ul>
+                    <a href="{{ url_for('home.about') }}" class="np-btn np-btn--primary mt-3" style="background: var(--np-blue); color: #fff !important;">Full mission &amp; story</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community voices -->
+    <section class="np-section np-section--alt" aria-labelledby="np-voices-heading">
+        <div class="container">
+            <div class="text-center mb-4">
+                <p class="np-section-label">Community voices</p>
+                <h2 id="np-voices-heading">Real needs. Real hope.</h2>
+            </div>
+            <div class="np-voices-grid mb-4">
+                <div class="np-voice-card np-voice-card--need" data-aos="fade-up">
+                    <div class="role">Neighbor</div>
+                    <blockquote>&ldquo;I didn’t know where the next meal was coming from — a pantry run by people who care changed our week.&rdquo;</blockquote>
+                </div>
+                <div class="np-voice-card np-voice-card--need" data-aos="fade-up" data-aos-delay="50">
+                    <div class="role">Student</div>
+                    <blockquote>&ldquo;Nobody at school knew I was struggling until a mentor actually listened — not another form to fill out.&rdquo;</blockquote>
+                </div>
+                <div class="np-voice-card np-voice-card--hope" data-aos="fade-up" data-aos-delay="100">
+                    <div class="role">Parent</div>
+                    <blockquote>&ldquo;Free tools helped us talk about choices as a family — we finally felt equipped, not judged.&rdquo;</blockquote>
+                </div>
+                <div class="np-voice-card np-voice-card--action" data-aos="fade-up" data-aos-delay="150">
+                    <div class="role">Volunteer</div>
+                    <blockquote>&ldquo;This nonprofit puts principles into practice — food drives, tutoring, and honesty about what communities need.&rdquo;</blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if testimonials is defined and testimonials|length > 0 %}
+    <section class="np-section" id="testimonials-section" aria-labelledby="np-testi-heading">
+        <div class="container">
+            <h2 id="np-testi-heading" class="text-center mb-4">Stories from our community</h2>
+            <div class="owl-2-slider owl-carousel">
+                {% for testi in testimonials[:12] %}
+                <div class="item">
+                    <div class="untree_co-testimonial d-flex">
+                        <div class="text">
+                            <blockquote>&ldquo;{{ testi.content }}&rdquo;</blockquote>
+                            <div class="author d-flex mt-3">
+                                <div class="pic me-3">
+                                    <img src="{{ url_for('static', filename='img_avatars/' + (testi.member.avatar_image|avatar_filename)) }}"
+                                        alt="{{ testi.member.avatar_name }}" class="img-fluid rounded-circle" style="width:48px;height:48px;object-fit:cover" />
+                                </div>
+                                <div>
+                                    <strong class="d-block">{{ testi.member.avatar_name }}</strong>
+                                    <span class="text-muted small">{{ testi.created_at.strftime('%b %Y') }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Free tools -->
+    <section class="np-section np-section--alt" id="free-tools" aria-labelledby="np-tools-heading">
+        <div class="container">
+            <div class="text-center mb-4">
+                <p class="np-section-label">Free for everyone</p>
+                <h2 id="np-tools-heading">Digital tools that strengthen every program</h2>
+                <p class="lead">No credit card. No ads. Built by our nonprofit to help you choose well.</p>
+            </div>
+            <div class="np-tools-grid">
+                <a href="{{ url_for('test.index') }}" class="np-tool-tile" data-aos="fade-up">
+                    <h4>Personality insights</h4>
+                    <p>Advanced, confidential quiz — know yourself to choose better.</p>
+                </a>
+                <a href="{% if current_user.is_authenticated and current_user.test_results %}{{ url_for('forum.index') }}{% else %}{{ url_for('auth.login') }}{% endif %}" class="np-tool-tile" data-aos="fade-up" data-aos-delay="50">
+                    <h4>Choice Rx</h4>
+                    <p>152 issues, 500+ pathways — practical help when life hurts.</p>
+                </a>
+                <a href="{{ url_for('home.compatibility_landing') }}" class="np-tool-tile" data-aos="fade-up" data-aos-delay="100">
+                    <h4>Compatibility</h4>
+                    <p>Healthier relationships with family, friends, and teams.</p>
+                </a>
+                <a href="{{ url_for('poll.index') }}" class="np-tool-tile" data-aos="fade-up" data-aos-delay="150">
+                    <h4>Choice polls</h4>
+                    <p>Learn how you grow when circumstances change.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro video -->
+    <section class="np-section pt-0" id="intro-video" aria-labelledby="np-video-heading">
+        <div class="container text-center">
+            <h2 id="np-video-heading" class="h4 mb-3">See Changing Our Futures in action</h2>
+            <div class="ratio ratio-16x9 mx-auto" style="max-width: 760px; border-radius: var(--np-radius); overflow: hidden; box-shadow: var(--np-shadow);">
+                <iframe src="https://www.youtube.com/embed/Isl8FjCuEi8"
+                    title="MakeChoice.org — introduction"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    {% if board_preview is defined and board_preview|length > 0 %}
+    <section class="np-section np-section--alt" id="leadership" aria-labelledby="np-leadership-heading">
+        <div class="container text-center">
+            <p class="np-section-label">Governance</p>
+            <h2 id="np-leadership-heading">Leadership you can verify</h2>
+            <p class="lead">Volunteer advisors who guide our mission publicly. <a href="{{ url_for('home.board') }}">See full board →</a></p>
+            <div class="np-leadership-grid">
+                {% for leader in board_preview %}
+                <a class="np-leader" href="{{ url_for('home.advisor', advisor_name=leader.slug) }}">
+                    <img src="{{ url_for('static', filename='img_avatars/' + (leader.avatar|avatar_filename)) }}"
+                        alt="{% if leader.name %}Photo of {{ leader.name }}{% else %}Board advisor{% endif %}"
+                        onerror="this.onerror=null; this.src='{{ url_for('static', filename='img_avatars/avatars-1.png') }}'" />
+                    {% if leader.name %}<strong>{{ leader.name }}</strong>{% endif %}
+                    <span>{{ leader.title }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Donate CTA -->
+    <section class="np-section" id="donate-section" aria-labelledby="np-donate-heading">
+        <div class="container">
+            <div class="text-center mb-4">
+                <p class="np-section-label">Your gift at work</p>
+                <h2 class="h4" style="color: var(--np-navy); font-weight: 700;">Every dollar reaches real neighbors</h2>
+                <p class="lead mb-0">We prevent crises before they happen — your support keeps programs free for families who need them.</p>
+            </div>
+            <div class="np-gift-grid mb-4" data-aos="fade-up">
+                <div class="np-gift-card">
+                    <strong>$50</strong>
+                    <p>Helps a struggling teen find hope when depression feels overwhelming.</p>
+                </div>
+                <div class="np-gift-card">
+                    <strong>$100</strong>
+                    <p>Guides a youth toward purpose with mentorship and life-skills workshops.</p>
+                </div>
+                <div class="np-gift-card">
+                    <strong>$250</strong>
+                    <p>Stock a pantry shelf so families are not forced to skip meals.</p>
+                </div>
+                <div class="np-gift-card">
+                    <strong>$500</strong>
+                    <p>Reaches youth before crisis hits — funding tools, advisors, and relief.</p>
+                </div>
+            </div>
+            <div class="np-cta-band" data-aos="fade-up">
+                <div class="inner">
+                    <p class="np-section-label" style="color: #7ee8d8;">Give with confidence</p>
+                    <h2 id="np-donate-heading">Help us keep community programs alive</h2>
+                    <p>Your gift funds mentorship, education, food relief, and the free platform families rely on — U.S. tax-deductible where allowed.</p>
+                    <div class="np-cta-links">
+                        <a href="{{ url_for('home.donate') }}" class="np-btn np-btn--primary">Donate now</a>
+                        <a href="{{ url_for('home.donors') }}" class="np-btn np-btn--outline">See donor recognition</a>
+                        <a href="https://www.guidestar.org/profile/47-1878490" class="np-btn np-btn--outline" target="_blank" rel="noopener noreferrer">GuideStar ↗</a>
+                    </div>
+                    <p class="small mt-3 mb-0" style="opacity: 0.85;">EIN 47-1878490 · 501(c)(3) · Monthly giving welcome · Cannot give? You are still welcome here.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="np-section np-section--alt" id="contact-section" aria-labelledby="np-contact-heading">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 id="np-contact-heading">Partner, volunteer, or reach out</h2>
+                <p class="lead">We reply within a few business days.</p>
+            </div>
+            <div class="np-contact-grid">
+                <form class="contact-form bg-white p-4 rounded-3 shadow-sm" action="{{ url_for('home.contact') }}" method="POST" id="contact-form">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" name="name" required autocomplete="name" />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="mail" required autocomplete="email" />
+                        </div>
+                        <div class="col-12">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="subject" name="subject" required />
+                        </div>
+                        <div class="col-12">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea name="message" class="form-control" id="message" rows="4" required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <div class="g-recaptcha" data-sitekey="6Le3Jm0aAAAAAPm9fKc1xDFhc7vQJUF00YRHn6r7"></div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-lg px-4">Send message</button>
+                        </div>
+                    </div>
+                </form>
+                <div class="np-contact-info">
+                    <h3>Changing Our Futures</h3>
+                    <ul>
+                        <li><span class="icon-location_on me-2"></span>32108 Alvarado Blvd #331, Union City, CA 94587</li>
+                        <li><a href="tel:+19256218636"><span class="icon-call me-2"></span>(925) 621-8636</a></li>
+                        <li><a href="mailto:admin@makechoice.org"><span class="icon-envelope me-2"></span>admin@makechoice.org</a></li>
+                    </ul>
+                    <p class="np-ein-note mb-0">
+                        MakeChoice.org · Changing Our Futures · Registered 501(c)(3) · EIN 47-1878490
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if good_links is defined and good_links|length > 0 %}
+    <section class="np-section" id="resources" aria-labelledby="np-resources-heading">
+        <div class="container">
+            <h2 id="np-resources-heading" class="text-center mb-4">Trusted community resources</h2>
+            <div class="owl-carousel owl-theme good_link_owl">
+                {% for good_link in good_links %}
+                <div class="item text-center">
+                    <a href="{{ good_link.url }}" target="_blank" rel="noopener noreferrer">
+                        <img src="{{ url_for('static', filename='img_good_link/' + good_link.thumbnail) }}"
+                            alt="{{ good_link.caption }}" class="img-fluid rounded-3 mb-2" style="height: 120px; object-fit: cover; width: 100%;" />
+                        <small class="fw-bold d-block text-dark">{{ good_link.caption }}</small>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+<script src="https://www.google.com/recaptcha/api.js?render=explicit"></script>
+<script>
+    $(function () {
+        var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function count($this) {
+            var current = parseInt($this.html().replace(/,/g, ''), 10) || 0;
+            var target = $this.data('count');
+            if (current >= target) {
+                $this.html(target.toLocaleString());
+                return;
+            }
+            $this.html((current + Math.ceil((target - current) / 40)).toLocaleString());
+            setTimeout(function () { count($this); }, 8);
+        }
+
+        $('.stat-count').each(function () {
+            var target = parseInt($(this).text().replace(/,/g, ''), 10);
+            $(this).data('count', target);
+            if (prefersReducedMotion) {
+                $(this).text(target.toLocaleString());
+            } else {
+                $(this).html('0');
+                count($(this));
+            }
+        });
+
+        var bar = document.getElementById('np-progress-bar');
+        function onScroll() {
+            if (!bar) return;
+            var doc = document.documentElement;
+            var h = doc.scrollHeight - doc.clientHeight;
+            bar.style.width = (h > 0 ? (doc.scrollTop / h) * 100 : 0) + '%';
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        if ($('.owl-2-slider').length) {
+            $('.owl-2-slider').owlCarousel({
+                loop: true,
+                margin: 16,
+                nav: false,
+                dots: true,
+                responsive: { 0: { items: 1 }, 768: { items: 2 } }
+            });
+        }
+        if ($('.good_link_owl').length) {
+            $('.good_link_owl').owlCarousel({
+                loop: true,
+                margin: 12,
+                nav: true,
+                responsive: { 0: { items: 2 }, 600: { items: 4 }, 1000: { items: 5 } }
+            });
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,615 @@
+{% extends 'admin/layout.html' %} {% block title %}User Manager{% endblock %} {%
+block style %} {{super()}}
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<link
+	href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+	rel="stylesheet"
+/>
+<style>
+	.select2.select2-container {
+		width: 100%!important;
+	}
+
+
+
+.table td, .table th {
+    padding: 1rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+}
+
+.modalUser {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* Modal Content/Box */
+.modal_content {
+  background-color: #fefefe;
+  margin: 15% auto; /* 15% from the top and centered */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%; /* Could be more or less, depending on screen size */
+}
+
+</style>
+{% endblock %} {% block add_button %}
+ 
+ {% endblock %} {% block main_title %}
+     <div  >User Manager</div>
+     <a class="btn btn-primary" style="font-size: 11px;margin-top: 20px;" href="{{url_for('admin.reminderEmails')}}" >SEND EMAILS</a>
+ {% endblock %} {% block main %}
+ 
+
+
+<form action="{{url_for('admin.users')}}" method="get">
+	<div class="form-row">
+	  <div class="col">
+		<input type="text" class="form-control" placeholder="Find user by name" name="search">
+	  </div>
+	  <div class="col text-center"   >
+		<label for="role">Choose role:</label>
+		<select name="role" id="role" style="display: block;" class="mx-auto" >
+			<option value="Any" selected>Any</option>
+			<option value="customer">Customer</option>
+			<option value="teamAdmin">Team Admin</option>
+			<option value="advisor">Advisor</option>
+		</select> 
+	</div>
+	<div class="col text-center">
+		<label for="date">Joined after:</label>
+		<input type="date" class="form-control mx-auto" id="date"  style="width: auto;" name="date">
+	  </div>
+	  <button type="submit" class="input-group-append btn btn-primary rounded-0 my-auto">
+		Search
+	</button>
+	</div>
+  </form>
+
+
+
+
+
+<!-- modal -->
+<!-- <div style="display:none;" class="modalUser">
+  <div class="modalOuter">
+    <div class="modal_content">
+      <div class="modal_header">
+        <h3 class="modal_title" id="exampleModalLongTitle">Are you sure you want to delete the User</h3>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal_footer">
+        <button type="button" class="close2 btn btn-secondary" data-dismiss="modal">Close</button>
+	<button id="del" type="button" class="btn btn-secondary" data-dismiss="modal">Delete</button>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<script>
+
+//  document.querySelector(".close2").addEventListener("click", function() {
+// 	document.querySelector(".modalUser").style.display = "none";	
+		
+// })
+
+// document.querySelector(".close").addEventListener("click", function() {
+// 	document.querySelector(".modalUser").style.display = "none";	
+		
+// }) 
+
+</script>
+
+
+<div class="table-responsive text-center">
+	<table class="table">
+		<thead class="thead-dark">
+			<tr>
+				<th>S.no</th>
+				<th>Email</th>
+				<th>Name</th>
+				<th>Avatar Name</th>
+				<th>Date of Birth</th>
+				<th>Role</th>
+				<th>Edit Info</th>
+				<th>Remove User</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for user in users %}
+			
+			<tr>
+				<td>{{loop.index}}</td>
+				<td>
+					{{user.email}}
+				</td>
+
+				<td>
+					{% if user.email in company_customer_email_ids %}
+					<a href="{{url_for('profile.display_profile', user_id=user.id)}}"
+						style="color: #04AA6D;">{{user.name}}</a
+					>
+					{% else %}
+					<a href="{{url_for('profile.display_profile', user_id=user.id)}}"
+						>{{user.name}}</a
+					>
+					{% endif %}
+				</td>
+
+				 
+				<td>{{user.avatar_name}}</td>
+				<td>{{user.date_of_birth.strftime("%m-%d-%Y")}}</td>
+				<td>
+					{% if user.role.name == "company" %}
+					Team
+					{% else %}
+					{{user.role.name}}
+					{% endif %}
+				</td>
+				<td>
+					<a
+						href="{{url_for('profile.edit_profile', user_id=user.id)}}"
+						 
+						class=""
+						 
+						><span class="material-icons">edit_note</span></a
+					>
+					
+
+		    <!-- <a id = "user-{{user.id}}" type="button" style="width: 100%;background-color: darkgray;" class="btn btn-primary" data-target="#exampleModalCenter">Delete</a> -->
+			<script>
+
+				/*document.querySelector("#user-{{user.id}}").addEventListener("click", function() {
+					document.querySelector(".modalUser").style.display = "block";
+					let delbtn = document.createElement('a');
+					delbtn.setAttribute('href', "{{url_for('admin.delete_user', user_id=user.id)}}");
+					delbtn.setAttribute('class', 'btn btn-danger');
+					delbtn.setAttribute('id', 'del');
+					delbtn.innerText = 'Delete';
+					let ele = document.querySelector('.modal_footer');
+					console.log(ele.childNodes);
+					let del = document.querySelector('#del')
+					ele.removeChild(del);
+					ele.appendChild(delbtn);
+						
+				});*/
+
+				
+
+				
+			</script>
+				</td>
+				
+				<td>
+					<a
+						href="{{url_for('admin.delete_user', user_id=user.id)}}"
+						 
+						onclick="confirmation(event)"
+						><span class="material-icons">delete</span></a
+					>
+				</td>
+				 
+			</tr>
+			{% endfor %}
+			
+		</tbody>
+	</table>
+</div>
+{% endblock %} {% block content %} {{super()}}
+<!-- Modal -->
+<div
+	class="modal fade"
+	id="add-user-dialog"
+	tabindex="-1"
+	role="dialog"
+	aria-labelledby="AvatarLabel"
+	aria-hidden="true"
+>
+	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header text-center">
+				<div class="col-11">
+					<h4 class="modal-title font-weight-bold py-2">Add New User</h4>
+				</div>
+				<div class="col-1">
+					<button
+						type="button"
+						class="close"
+						data-dismiss="modal"
+						aria-label="Close"
+					>
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-10 offset-1">
+						<form
+							action="{{url_for('admin.users')}}"
+							method="POST"
+							enctype="multipart/form-data"
+						>
+							<div class="form-group d-none" id="upload-avatar">
+								<label for="avatar_image">Avatar Image</label>
+								<img src="" alt="" class="img-fluid" />
+								<input
+								 
+									type="file"
+									name="avatar_image"
+									id="avatar_image"
+									class="form-control"
+									onchange="this.previousElementSibling.src = window.URL.createObjectURL(this.files[0]);"
+								/>
+							</div>
+							<div class="form-group" id="system-avatar">
+								<img
+									data-toggle="modal"
+									data-target="#image_dialog"
+									src="{{ url_for('static', filename = 'img_avatars/avatars-1.png')}}"
+									width="160"
+									height="160"
+									id="avatar_thumbnail"
+									style="border-radius: 100px; cursor: pointer"
+								/><input
+									required
+									type="hidden"
+									name="avatar_image"
+									value="avatars-1.png"
+									id="avatar"
+								/>
+							</div>
+							<div class="form-group">
+								<label for="name">Name</label>
+								<input
+									type="text"
+									id="name"
+									name="name"
+									class="form-control"
+									required
+								/>
+							</div>
+							<div class="form-group">
+								<label for="email">Email</label>
+								<input
+									type="email"
+									name="email"
+									id="email"
+									class="form-control"
+									required
+								/>
+							</div>
+							<div class="row">
+								<div class="form-group col-md-6">
+									<label for="date_of_birth">Date of Birth</label>
+									<input
+										class="form-control"
+										type="date"
+										name="date_of_birth"
+										id="date_of_birth"
+										required
+									/>
+								</div>
+								<div class="form-group col-md-6">
+									<label for="gender">Gender</label>
+									<select
+										name="gender"
+										id="gender"
+										class="form-control"
+										required
+									>
+										<option value="male">Male</option>
+										<option value="female">Female</option>
+										<option value="others">Others</option>
+									</select>
+								</div>
+							</div>
+							<div id="contact-info">
+								<div class="form-group">
+									<label for="phone">Phone Number</label>
+									<input
+										type="tel"
+										name="phone"
+										id="phone"
+										class="form-control"
+										required
+									/>
+								</div>
+								<div class="form-group">
+									<label for="address">Address</label>
+									<input
+										type="text"
+										name="address"
+										id="address"
+										class="form-control"
+										required
+									/>
+								</div>
+							</div>
+							<div class="form-group">
+								<label for="password">Password</label>
+								<input
+									type="password"
+									name="password"
+									id="password"
+									class="form-control"
+									required
+								/>
+							</div>
+							<div class="form-group">
+								<label for="confirm-password">Confirm Password</label>
+								<input
+									type="password"
+									name="confirm-password"
+									id="confirm-password"
+									class="form-control"
+									required
+								/>
+							</div>
+						<div class="form-group">
+							<label for="role_new_user">Role</label>
+							<select name="role" id="role_new_user" class="form-control"  >
+								<option selected>SELECT</option>
+								<option value="admin">Super Admin</option>
+									<option value="advisor">Advisor</option>
+									<option value="company">Team Admin</option>
+								</select>
+							</div>
+							<div id="advisor-info" class="d-none">
+								<div class="form-group">
+									<label for="advisor_position">Advisor Position</label>
+									<input
+										value="NA"
+										placeholder="Please fill if applicable"
+										type="text"
+										name="advisor_position"
+										id="advisor_position"
+										class="form-control required"
+									/>
+								</div>
+								<div class="form-group">
+									<label for="description">Description</label>
+									<textarea
+									value="NA"
+									placeholder="Please fill if applicable"
+										name="description"
+										id="description"
+										class="form-control"
+										cols="30"
+										rows="10"
+									></textarea>
+								</div>
+
+								<div class="form-group">
+									<label for="tenure_till">Tenure Till</label>
+									<input
+										type="date"
+										name="tenure_till"
+										id="tenure_till"
+										class="form-control"
+									/>
+								</div>
+								<div class="form-group">
+									<label for="linkedin_link">Linkedin Link</label>
+									<input
+									value="https://www.linkedin.com "
+										placeholder="Please fill if applicable"
+										type="url"
+										name="linkedin_link"
+										id="linkedin_link"
+										class="form-control"
+									/>
+								</div>
+								<div class="form-group">
+									<label for="facebook_link">Facebook Link</label>
+									<input
+									value="https://www.facebook.com/"
+										placeholder="Please fill if applicable"
+										type="url"
+										name="facebook_link"
+										id="facebook_link"
+										class="form-control"
+									/>
+								</div>
+								<div class="form-group">
+									<label for="twitter_link">Twitter Link</label>
+									<input
+									value="https://twitter.com/"
+										placeholder="Please fill if applicable"
+										type="url"
+										name="twitter_link"
+										id="twitter_link"
+										class="form-control"
+									/>
+								</div>
+								<div class="form-group">
+									<label for="show_contact">Show Contact?</label>
+									<input
+										type="checkbox"
+										name="show_contact"
+										id="show_contact"
+										class="required"
+									/>
+								</div>
+							</div>
+							<div id="corporate-admin-info" class="d-none">
+								<div class="form-group">
+									<label for="company">Company</label>
+									<select name="company" id="company" class="form-control">
+										{% for company in companies %}
+										<option value="{{company.id}}">{{company.name}}</option>
+										{% endfor %}
+									</select>
+								</div>
+							</div>
+							<div class="text-center">
+								<button class="btn btn-primary" type="submit">Add User</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal -->
+<div
+	class="modal fade"
+	id="image_dialog"
+	tabindex="-1"
+	role="dialog"
+	aria-labelledby="AvatarLabel"
+	aria-hidden="true"
+>
+	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header text-center">
+				<div class="col-10">
+					<h4 class="modal-title font-weight-bold py-2">Choose Your Avatar</h4>
+				</div>
+				<div class="col-2">
+					<button
+						type="button"
+						class="close"
+						data-dismiss="modal"
+						aria-label="Close"
+					>
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="modal-body avatar-body">
+				<div class="row">
+					{% for i in range(30) %} {% set path = 'img_avatars/avatars-'+
+					(i|string) +'.png'%}
+					<img
+						src="{{ url_for('static', filename = path )}}"
+						data-dismiss="modal"
+						aria-label="Close"
+						class="avatars col-md-2 col-6 rounded-circle"
+						id="avatar-{{i}}"
+						onclick="chooseImage('{{i}}');"
+						width="100"
+						height="100"
+					/>
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %} {% block script %} {{super()}}
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+	$("#company").select2();
+	function validatePassword() {
+		let password = document.querySelector("#password");
+		let confirmPassword = document.querySelector("#confirm-password");
+		if (password.value != confirmPassword.value) {
+			confirmPassword.setCustomValidity("Passwords don't match");
+		} else {
+			confirmPassword.setCustomValidity("");
+		}
+	}
+	document.querySelector("#confirm-password").onkeyup = validatePassword;
+
+	let roleSelect = document.querySelector('#role_new_user');
+	roleSelect.addEventListener("change", (e) => {
+		let advisorInfoInput = document.querySelector("#advisor-info");
+		let companyInfoInput = document.querySelector("#corporate-admin-info");
+		let uploadAvatar = document.querySelector("#upload-avatar");
+		let systemAvatar = document.querySelector("#system-avatar");
+		let contactInfo = document.querySelector('#contact-info')
+		if (roleSelect.value == "advisor") {
+			advisorInfoInput.classList.remove("d-none");
+			companyInfoInput.classList.add("d-none");
+			uploadAvatar.classList.remove("d-none");
+			systemAvatar.classList.add("d-none");
+			contactInfo.classList.remove('d-none')
+			document.querySelectorAll('#contact-info input').forEach(inp => {
+				inp.setAttribute('required', true)
+			})
+			document.querySelectorAll("#advisor-info .required").forEach((inp) => {
+				inp.setAttribute("required", true);
+			});
+		} else if (roleSelect.value == "company") {
+			advisorInfoInput.classList.add("d-none");
+			companyInfoInput.classList.remove("d-none");
+			uploadAvatar.classList.add("d-none");
+			systemAvatar.classList.remove("d-none");
+			contactInfo.classList.add('d-none')
+			document.querySelectorAll('#contact-info input').forEach(inp => {
+				inp.removeAttribute('required')
+			})
+			document.querySelectorAll("#advisor-info .required").forEach((inp) => {
+				inp.removeAttribute("required");
+			});
+		} else {
+			advisorInfoInput.classList.add("d-none");
+			companyInfoInput.classList.add("d-none");
+			uploadAvatar.classList.add("d-none");
+			systemAvatar.classList.remove("d-none");
+			contactInfo.classList.remove('d-none')
+			document.querySelectorAll('#contact-info input').forEach(inp => {
+				inp.setAttribute('required', true)
+			})
+			document.querySelectorAll("#advisor-info .required").forEach((inp) => {
+				inp.removeAttribute("required");
+			});
+		}
+	});
+	function chooseImage(selectedImageIndex) {
+		let avatar = document.querySelector("#avatar");
+		avatar.value = "avatars-" + selectedImageIndex + ".png";
+		let avatarThumbnail = document.querySelector("#avatar_thumbnail");
+
+		// Set new image thumbnail
+		let newImgSource = avatarThumbnail
+			.getAttribute("src")
+			.replace(/avatars-[0-9]+\.png/, "avatars-" + selectedImageIndex + ".png");
+		avatarThumbnail.setAttribute("src", newImgSource);
+	}
+
+	function confirmation(ev  ) {
+ 
+ var urlToRedirect = ev.currentTarget.getAttribute('href'); //use currentTarget because the click may be on the nested i tag and not a tag causing the href to be empty
+    
+   ev.preventDefault()
+ console.log(urlToRedirect); // verify if this is the right URL
+ swal({
+   title: "Are you sure to delete?",
+   text: "Once deleted, user will be permanently deleted!",
+   icon: "warning",
+   buttons: true,
+   dangerMode: true,
+ })
+ .then((willDelete) => {
+   // redirect with javascript here as per your logic after showing the alert using the urlToRedirect value
+   if (willDelete) {
+	   
+	 swal("Deleted !", {
+	   icon: "success",
+	 }); 
+      
+	 location.replace(urlToRedirect)
+   }  
+    
+ });
+ }
+	
+	
+</script>
+{% endblock %}

@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:make_choice/networking/response/pending_req_response/pending_req_response.dart';
 import 'package:make_choice/networking/response/sendByMe_req_response/sendByMe_req_response.dart';
 import 'package:make_choice/networking/rest_api_client.dart';
@@ -23,7 +24,15 @@ class FriendsFamilyController extends GetxController {
   // Reactive variable to store selected type
   Rx<InviteType> selectedType = InviteType.approved.obs;
   TextEditingController emailController = TextEditingController();
+
+  @override
+  void onClose() {
+    emailController.dispose();
+    super.onClose();
+  }
+
   var isLoading = true.obs;
+  var isSendingInvite = false.obs;
   RxString useName = "".obs;
   // var incomingInviteDataL = <PendingIncomingResponse>[].obs;
   // List<PendingIncomingResponse>? incomingInviteDataL = [];
@@ -99,204 +108,408 @@ class FriendsFamilyController extends GetxController {
 
   // Method to get the correct widget based on the selected invite type
   Widget getSelectedTypeText(BuildContext context) {
-    // Choose the dataset based on selected invite type
     List<dynamic> dataToShow;
+    String emptyTitle = "";
+    String emptySub = "";
+    IconData emptyIcon = Icons.inbox_outlined;
+
     switch (selectedType.value) {
       case InviteType.approved:
         dataToShow = approveRequest ?? [];
+        emptyTitle = "No Approved Connections";
+        emptySub = "Send an invite above or accept incoming requests to start comparing compatibility.";
+        emptyIcon = Icons.people_outline_rounded;
         break;
       case InviteType.incomingInvite:
         dataToShow = pendingResponses ?? [];
+        emptyTitle = "No Incoming Invites";
+        emptySub = "You don't have any pending invites at the moment.";
+        emptyIcon = Icons.mark_email_unread_outlined;
         break;
       case InviteType.sentByMe:
         dataToShow = sendByMeResponses ?? [];
+        emptyTitle = "No Sent Invites";
+        emptySub = "Invitations you send to friends and family will appear here.";
+        emptyIcon = Icons.send_outlined;
         break;
       default:
-        return Container();
+        return const SizedBox.shrink();
     }
 
-    // Return a DataTable with the relevant data
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: DataTable(
-        headingRowColor: MaterialStateProperty.all(AppColors.PrimaryColor),
-        headingTextStyle: const TextStyle(color: Colors.white),
-        columns: _getColumns(),
-        rows: List<DataRow>.generate(
-          dataToShow.length,
-          (index) {
-            final item = dataToShow[index];
-
-            // Differentiate rows based on the selected type
-            if (selectedType.value == InviteType.incomingInvite) {
-              return DataRow(cells: _incomingInviteCells(item, index));
-            } else if (selectedType.value == InviteType.sentByMe) {
-              return DataRow(cells: _sentByMeCells(item));
-            } else {
-              return DataRow(cells: _approvedCells(item, context));
-            }
-          },
+    if (isLoading.value) {
+      return const Padding(
+        padding: EdgeInsets.all(40),
+        child: Center(
+          child: CupertinoActivityIndicator(
+            radius: 18,
+            color: AppColors.PrimaryColor,
+          ),
         ),
+      );
+    }
+
+    if (dataToShow.isEmpty) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 20),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.grey.shade200),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.03),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.PrimaryColor.withOpacity(0.08),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(emptyIcon, size: 36, color: AppColors.PrimaryColor),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              emptyTitle,
+              style: GoogleFonts.nunito(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFF2D3748),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              emptySub,
+              textAlign: TextAlign.center,
+              style: GoogleFonts.nunito(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFF718096),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Column(
+      children: List.generate(dataToShow.length, (index) {
+        final item = dataToShow[index];
+        if (selectedType.value == InviteType.incomingInvite) {
+          return _buildIncomingInviteCard(item, index);
+        } else if (selectedType.value == InviteType.sentByMe) {
+          return _buildSentByMeCard(item);
+        } else {
+          return _buildApprovedCard(item, context);
+        }
+      }),
+    );
+  }
+
+  Widget _buildIncomingInviteCard(dynamic item, int index) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColors.PrimaryColor.withOpacity(0.08),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.person_outline_rounded, color: AppColors.PrimaryColor, size: 22),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.sendByName ?? "Unknown Sender",
+                      style: GoogleFonts.nunito(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0xFF2D3748),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      item.sendByEmail ?? 'No email',
+                      style: GoogleFonts.nunito(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF718096),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              OutlinedButton(
+                onPressed: () {
+                  rejectInvite(index);
+                },
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(color: Colors.red.shade300),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                ),
+                child: Text(
+                  "REJECT",
+                  style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w800, color: Colors.red),
+                ),
+              ),
+              const SizedBox(width: 10),
+              ElevatedButton(
+                onPressed: () {
+                  approveInvite(index);
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF22C55E),
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+                ),
+                child: Text(
+                  "APPROVE",
+                  style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w800, color: Colors.white),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
 
-  // Define columns for the DataTable
-  List<DataColumn> _getColumns() {
-    if (selectedType.value == InviteType.incomingInvite) {
-      return [
-        const DataColumn(label: Text("Send By")),
-        const DataColumn(label: Text("Email")),
-        const DataColumn(label: Text("Action")),
-      ];
-    } else if (selectedType.value == InviteType.sentByMe) {
-      return [
-        const DataColumn(label: Text("Send By")),
-        const DataColumn(label: Text("Send on")),
-        const DataColumn(label: SizedBox.shrink()),
-      ];
-    } else {
-      return [
-        const DataColumn(label: Text("Send By")),
-        const DataColumn(label: Text("Send To")),
-        const DataColumn(label: Text("Approved On")),
-        const DataColumn(label: Text("Action")),
-      ];
+  Widget _buildSentByMeCard(dynamic item) {
+    String formattedDate = "";
+    if (item.sendOn != null) {
+      try {
+        DateTime parsedDate = DateTime.parse(item.sendOn.toString());
+        formattedDate = DateFormat('dd-MM-yyyy').format(parsedDate);
+      } catch (e) {
+        formattedDate = item.sendOn.toString();
+      }
     }
-  }
-
-  // Define cells for incoming invite rows
-  List<DataCell> _incomingInviteCells(dynamic item, int index) {
-    return [
-      DataCell(Text(item.sendByName ?? "")),
-      DataCell(Text(item.sendByEmail ?? 'N/A')),
-      DataCell(Obx(
-        () => Row(
-          children: [
-            TextButton(
-                onPressed: () {
-                  approveInvite(index);
-                  print(index);
-                },
-                child: isLoading.value
-                    ? const CupertinoActivityIndicator()
-                    : const Text(
-                        "APPROVE",
-                        style: TextStyle(
-                            color: AppColors.PrimaryColor, fontSize: 12),
-                      )),
-            TextButton(
-              onPressed: () {
-                rejectInvite(index);
-              },
-              child: const Text(
-                "REJECT",
-                style: TextStyle(color: AppColors.PrimaryColor, fontSize: 12),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF59E0B).withOpacity(0.12),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.mark_email_read_outlined, color: Color(0xFFF59E0B), size: 22),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.sendTo?.toString() ?? "",
+                  style: GoogleFonts.nunito(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF2D3748),
+                  ),
+                ),
+                if (formattedDate.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    "Sent on: $formattedDate",
+                    style: GoogleFonts.nunito(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF718096),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF59E0B).withOpacity(0.12),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFFF59E0B).withOpacity(0.3)),
+            ),
+            child: Text(
+              "Pending",
+              style: GoogleFonts.nunito(
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFFD97706),
               ),
             ),
-          ],
-        ),
-      )),
-    ];
+          ),
+        ],
+      ),
+    );
   }
 
-  // Define cells for "Sent By Me" rows
-  List<DataCell> _sentByMeCells(dynamic item) {
+  Widget _buildApprovedCard(dynamic item, BuildContext context) {
     String formattedDate = "";
     if (item.sendOn != null) {
       try {
         DateTime parsedDate = DateTime.parse(item.sendOn.toString());
         formattedDate = DateFormat('dd-MM-yyyy').format(parsedDate);
       } catch (e) {
-        formattedDate = item.sendOn.toString(); // fallback if parse fails
+        formattedDate = item.sendOn.toString();
       }
     }
-    return [
-      DataCell(Text(formattedDate)),
-      DataCell(Text(item.sendTo.toString())),
-      const DataCell(SizedBox.shrink())
-      // DataCell(Text(
-      //   "N/A",
-      //   style: TextStyle(color: AppColors.PrimaryColor),
-      // )),
-    ];
-  }
-
-  // Define cells for "Approved" rows
-  List<DataCell> _approvedCells(dynamic item, context) {
-    String formattedDate = "";
-    if (item.sendOn != null) {
-      try {
-        DateTime parsedDate = DateTime.parse(item.sendOn.toString());
-        formattedDate = DateFormat('dd-MM-yyyy').format(parsedDate);
-        print('display NAME : ${item.sendTo.toString()}');
-      } catch (e) {
-        formattedDate = item.sendOn.toString(); // fallback if parse fails
-      }
-    }
-    return [
-      DataCell(Text(item.sendBy?.toString() ?? '')),
-      DataCell(Text(item.sendTo.toString())),
-      DataCell(Text(formattedDate)),
-      DataCell(
-        Row(
-          children: [
-            TextButton(
-              onPressed: () {
-                SecureStorage().readSecureData("userID").then((myId) {
-                  final int myIdInt = int.parse(myId);
-
-                  // other person's member_id
-                  final int otherMemberId = item.member_1_id == myIdInt
-                      ? item.member_2_id
-                      : item.member_1_id;
-
-                  final String personName = item.member_1_id == myIdInt
-                      ? item.sendTo ??
-                          '' // I am member_1, other person is sendTo
-                      : item.sendBy ??
-                          ''; // I am member_2, other person is sendBy
-
-                  // filter compatibilities for this person only
-                  final filtered = allCompatibilities
-                      .where((c) => c.memberId == otherMemberId)
-                      .toList();
-
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => FriendsFamilyGraphScreen(
-                        personName: personName,
-                        compatibilities: filtered,
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColors.PrimaryColor.withOpacity(0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.people_alt_rounded, color: AppColors.PrimaryColor, size: 22),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "${item.sendBy ?? ''} & ${item.sendTo ?? ''}",
+                      style: GoogleFonts.nunito(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0xFF2D3748),
                       ),
                     ),
-                  );
-                });
-                // MyUtils.showToast(message: "No Data Available");
-                /*Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => FriendsFamilyGraphScreen(),
-                    ));*/
-              },
-              child: const Text(
-                "VIEW",
-                style: TextStyle(color: AppColors.PrimaryColor, fontSize: 12),
+                    if (formattedDate.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        "Approved on: $formattedDate",
+                        style: GoogleFonts.nunito(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF718096),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
               ),
-            ),
-            TextButton(
-              onPressed: () {
-                showDeleteConfirmDialog(Get.context!, item);
-              },
-              child: const Text(
-                "DELETE",
-                style: TextStyle(color: AppColors.PrimaryColor, fontSize: 12),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              IconButton(
+                onPressed: () {
+                  showDeleteConfirmDialog(Get.context!, item);
+                },
+                icon: const Icon(Icons.delete_outline_rounded, color: Colors.red, size: 20),
+                tooltip: "Remove Connection",
               ),
-            ),
-          ],
-        ),
+              const SizedBox(width: 8),
+              ElevatedButton.icon(
+                onPressed: () {
+                  SecureStorage().readSecureData("userID").then((myId) {
+                    final int myIdInt = int.parse(myId);
+                    final int otherMemberId = item.member_1_id == myIdInt ? item.member_2_id : item.member_1_id;
+                    final String personName = item.member_1_id == myIdInt
+                        ? item.sendTo ?? ''
+                        : item.sendBy ?? '';
+
+                    final filtered = allCompatibilities.where((c) => c.memberId == otherMemberId).toList();
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => FriendsFamilyGraphScreen(
+                          personName: personName,
+                          compatibilities: filtered,
+                        ),
+                      ),
+                    );
+                  });
+                },
+                icon: const Icon(Icons.bar_chart_rounded, color: Colors.white, size: 16),
+                label: Text(
+                  "VIEW CHART",
+                  style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w800, color: Colors.white),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.PrimaryColor,
+                  elevation: 2,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
-    ];
+    );
   }
 
   // Approve invite
@@ -312,31 +525,29 @@ class FriendsFamilyController extends GetxController {
   ) async {
     var invite =
         pendingResponses![index]; // Use `pendingResponses` to get the data
-    approvedData.add({
-      //"id": invite.id.toString(),
-      "sendBy": invite.sendByName ?? "",
-      "sendTo": invite.sendByEmail ??
-          "", // Assuming the "sendTo" is the invite's email
-      "approvedOn": DateTime.now().toString().split(' ')[0],
-    });
     print("AproveInvite call...");
-    var token = await SecureStorage().readSecureData("token");
-    var userID = await SecureStorage().readSecureData("userID");
-    var client = RestApiClient();
     Map<String, String> data = {
       "id": invite.id.toString(),
       "action": "APPROVE"
     };
     print("Invite Approve request : ${data}");
-    inviteAproveActionApi(data);
-    // pendingResponses!.removeAt(index); // Remove from pendingResponses after approval
-    // update(); // Trigger UI update
+    await inviteAproveActionApi(data);
+    pendingResponses!.removeAt(index); // Remove from pendingResponses after approval
+    await getApprovedData(); // Refresh the Approved list to reflect the change
+    update(); // Trigger UI update
   }
 
-  // Reject invite (just an example)
-  void rejectInvite(int index) {
-    var invite = incomingInviteData[index];
-    print("Invite rejected: ${invite["id"]}");
+  // Reject invite
+  Future<void> rejectInvite(int index) async {
+    var invite = pendingResponses![index];
+    Map<String, String> data = {
+      "id": invite.id.toString(),
+      "action": "REJECT"
+    };
+    print("Invite Reject request : ${data}");
+    await inviteAproveActionApi(data);
+    pendingResponses!.removeAt(index);
+    update();
   }
 
   // Delete item
@@ -405,7 +616,7 @@ class FriendsFamilyController extends GetxController {
     }
   }
 
-  void getApprovedData() async {
+  Future<void> getApprovedData() async {
     isLoading.value = true;
     final isConnected = await ValidationUtils.checkInternetConnectivity();
     if (!isConnected) {
@@ -415,6 +626,10 @@ class FriendsFamilyController extends GetxController {
 
     var token = await SecureStorage().readSecureData("token");
     var userID = await SecureStorage().readSecureData("userID");
+    if (userID == null) {
+      isLoading.value = false;
+      return;
+    }
     var client = RestApiClient();
     await client
         .getApprovedData(
@@ -451,6 +666,10 @@ class FriendsFamilyController extends GetxController {
 
     var token = await SecureStorage().readSecureData("token");
     var userID = await SecureStorage().readSecureData("userID");
+    if (userID == null) {
+      isLoading.value = false;
+      return;
+    }
     var client = RestApiClient();
     await client
         .getPendingRequestApi(
@@ -489,6 +708,10 @@ class FriendsFamilyController extends GetxController {
     var userID = await SecureStorage().readSecureData("userID");
     print(" == $token");
     print(" == $userID");
+    if (userID == null) {
+      isLoading.value = false;
+      return;
+    }
     var client = RestApiClient();
     await client
         .getSendbyMe(
@@ -509,47 +732,62 @@ class FriendsFamilyController extends GetxController {
 
   //invite send api
   void inviteSendApi() async {
-    isLoading.value = true;
+    if (isSendingInvite.value) return;
+
+    final emailText = emailController.text.trim();
+    if (emailText.isEmpty) {
+      MyUtils.showToast(message: "Please enter an email address");
+      return;
+    }
+
+    if (!GetUtils.isEmail(emailText)) {
+      MyUtils.showToast(message: "Please enter a valid email address");
+      return;
+    }
+
+    isSendingInvite.value = true;
     final isConnected = await ValidationUtils.checkInternetConnectivity();
-    if (!isConnected) return;
+    if (!isConnected) {
+      isSendingInvite.value = false;
+      MyUtils.showToast(message: "No internet connection");
+      return;
+    }
+
     final client = RestApiClient();
     String? loginToken = await SecureStorage().readSecureData("token");
     var userID = await SecureStorage().readSecureData("userID");
-    if (loginToken != null && loginToken.isNotEmpty) {
-      Map<String, String> data = {"userID": emailController.text};
-      print("data ======>>> $data");
-      print("userID ======>>> $userID");
-      print("data ======>>> ${int.parse(userID!).runtimeType}");
+    if (loginToken != null && loginToken.isNotEmpty && userID != null) {
+      Map<String, String> data = {"userID": emailText};
 
       await client
-          .sendMailInvite(int.parse(userID!), "Bearer $loginToken", data)
+          .sendMailInvite(int.parse(userID), "Bearer $loginToken", data)
           .then((value) async {
-        isLoading.value = false;
+        isSendingInvite.value = false;
         if (value.response.statusCode == 200) {
-          print("Message==== ${value.data.message}");
-          MyUtils.showToast(message: "${value.data.message}");
+          MyUtils.showToast(message: value.data.message ?? "Invite sent successfully!");
           emailController.clear();
+          getSendByMeReqApi();
         } else {
-          print("API response else: ${value.data.message}");
+          MyUtils.showToast(message: value.data.message ?? "Failed to send invite.");
         }
       }).onError((error, stackTrace) {
-        isLoading.value = false;
+        isSendingInvite.value = false;
         if (error is DioException) {
           var err = error as DioException;
-          emailController.clear();
-          print('error value : - ${err.message}');
+          String msg = err.response?.data?['message'] ?? err.response?.data?['error'] ?? "Failed to send invite.";
+          MyUtils.showToast(message: msg);
+        } else {
+          MyUtils.showToast(message: "An error occurred while sending invite.");
         }
-        print("In Catch error $stackTrace");
-        print("In Catch error $error");
       });
     } else {
-      isLoading.value = false;
-      print("Invalid or missing token, or no answers selected.");
+      isSendingInvite.value = false;
+      MyUtils.showToast(message: "User session expired. Please login again.");
     }
   }
 
   //invite aprove action api
-  void inviteAproveActionApi(Map<String, String> data) async {
+  Future<void> inviteAproveActionApi(Map<String, String> data) async {
     isLoading.value = true;
     final isConnected = await ValidationUtils.checkInternetConnectivity();
     if (!isConnected) return;
@@ -662,6 +900,7 @@ class FriendsFamilyController extends GetxController {
   void getFamilyCompatibilityData() async {
     var token = await SecureStorage().readSecureData("token");
     var userID = await SecureStorage().readSecureData("userID");
+    if (userID == null) return;
     var client = RestApiClient();
     await client
         .getfriendsFamilyGraphScreenGraph("Bearer $token", int.parse(userID))

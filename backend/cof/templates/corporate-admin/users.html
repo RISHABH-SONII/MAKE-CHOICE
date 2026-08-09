@@ -1,0 +1,253 @@
+{% extends 'corporate-admin/layout.html' %} {% block title %}Team Users{% endblock %} {% block main_title %}Team
+{{companyName}} Compatibility
+
+<div class="container h4 mt-4">
+
+    <p>
+        Receive team update mails ?
+    </p>
+    <form action="" method="post">
+        <span>No</span>
+
+        <label class="switch mx-1" for="mailUpdates">
+
+            <input type="checkbox" id="mailUpdates" onclick='handleClick(this);' {{'checked' if receiveMails}}>
+
+            <span class="slider round"></span>
+        </label>
+
+        <span>Yes</span>
+ 
+    </form>
+</div>
+
+
+{% endblock %} {% block main %}
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<style>
+    .btn {
+        color: #000000;
+        background-color: #B5FFD9;
+    }
+
+    .hovertext {
+        position: relative;
+        border-bottom: 1px dotted black;
+    }
+
+    .hovertext:before {
+        content: attr(data-hover);
+        visibility: hidden;
+        opacity: 0;
+        width: 140px;
+        background-color: black;
+        color: #fff;
+        text-align: center;
+        border-radius: 5px;
+        padding: 7px 3px;
+        transition: opacity 1s ease-in-out;
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        top: 110%;
+    }
+
+    .hovertext:hover:before {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    @media screen and (min-width: 992px) {
+        .overf {
+            overflow: hidden;
+        }
+    }
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    input:checked+.slider {
+        background-color: #2196F3;
+    }
+
+    input:focus+.slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    input:checked+.slider:before {
+        -webkit-transform: translateX(26px);
+        -ms-transform: translateX(26px);
+        transform: translateX(26px);
+    }
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+    .slider.round:before {
+        border-radius: 50%;
+    }
+</style>
+
+
+
+
+<form action="{{request.path}}" method="get">
+    <div class="input-group my-3">
+        <input type="text" class="form-control" placeholder="Find user by Name" name="search" />
+        <button type="submit" class="input-group-append btn btn-primary text-white">
+            Search
+        </button>
+    </div>
+</form>
+<div class="table-responsive overf">
+    <table class="table text-center">
+        <thead class="thead-dark">
+            <tr>
+                <th>#</th>
+
+
+                <th> </th>
+                <th>Name</th>
+                <th>Company Position</th>
+                <th>Quiz Taken</th>
+                <th>Compatibility</th>
+                <th>Remove from Team</th>
+                <!-- <th>Position</th> -->
+            </tr>
+        </thead>
+        <tbody>
+
+            {% for user in users_list %}
+
+            <tr>
+                <td>{{loop.index}}</td>
+
+                <td>
+                    <img data-toggle="modal" data-target="#image_dialog"
+                        src="{{ url_for('serve_avatar', filename=user.avatar_image|string) }}" width="40"
+                        height="40" id="avatar_thumbnail" class="rounded-circle" />
+                </td>
+
+                <td><a href="{{url_for('profile.display_profile', user_id=user['id'])}}">{{user['name']}}</a></td>
+                <td class="text-capitalize">{{user['position'] }}</a>
+                </td>
+                <td>
+                    <!-- <a href="{{url_for('corporate.tests' , user_id=user['id'] , user_name=user['name'])}}" class="{{'active' if url_for('corporate.tests') == request.path}}  btn p-2 h3 px-3  r"> -->
+                    <a href="{{url_for('test.results', user_id=user['id'] )}}"
+                        class="{{'active' if url_for('corporate.tests') == request.path}}  btn p-2 h3 px-3  r">
+                        Personality
+                    </a>
+                </td>
+                <td>
+                    <a href="{{url_for('corporate.compatibility', user_id=user['id'])}}" class="btn   p-2 h3 px-3  ">
+                        Compatibility
+                    </a>
+                </td>
+
+
+
+
+                <!-- <td>{{user['pos']}}</td> -->
+
+
+                <td>
+                    <a href="{{url_for('admin.leave_team', user_id=user.id)}}" onclick="confirmation(event  )"
+                        class="text-center">
+
+                        <span class="hovertext" data-hover="Delete User"><span class="material-icons">
+                                delete</span></span>
+                    </a>
+                </td>
+
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function confirmation(ev) {
+
+        var urlToRedirect = ev.currentTarget.getAttribute('href'); //use currentTarget because the click may be on the nested i tag and not a tag causing the href to be empty
+        flag = false;
+        ev.preventDefault()
+        console.log(urlToRedirect); // verify if this is the right URL
+        swal({
+            title: "Are you sure to delete?",
+            text: "Once deleted, user will receive confirmation mail!",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        })
+            .then((willDelete) => {
+                // redirect with javascript here as per your logic after showing the alert using the urlToRedirect value
+                if (willDelete) {
+
+                    swal("Team Left !", {
+                        icon: "success",
+                    });
+
+                    location.replace(urlToRedirect)
+                }
+
+            });
+    }
+ 
+    async function handleClick(cb) {
+
+        let flag = cb.checked ? 1 : 0 ;  
+        console.log(flag)
+        let response ; 
+        if(flag) {
+            response = await fetch(`{{url_for('corporate.receiveMails', user_id=user_id , flag=1)}}`);
+        }else {
+            response = await fetch(`{{url_for('corporate.receiveMails', user_id=user_id , flag=0)}}`);
+        }
+         
+        const data = await response.json();
+         
+    }
+
+</script>
+{% endblock %}
+
+ 

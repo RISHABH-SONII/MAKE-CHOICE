@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:make_choice/routes/routes.dart';
@@ -9,49 +10,115 @@ class MyUtils {
   static void showLoginRequiredDialog(BuildContext context) {
     showDialog(
       context: context,
+      barrierColor: Colors.black45,
       builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text(
-            "Login Required",
-            style: AppFonts.IBMPlexSans.copyWith(fontSize: 22, color: AppColors.PrimaryColor),
-          ),
-          content: Text(
-            "Please login first to proceed.",
-            style: TextStyle(color: AppColors.PrimaryColor),
-          ),
+        return Dialog(
           shape: RoundedRectangleBorder(
-            side: BorderSide(
-              color: AppColors.PrimaryColor, // Set the border color here
-              width: 2.0, // Set the border width here
-            ),
-            borderRadius: BorderRadius.circular(12), // Optional: rounded corners
+            borderRadius: BorderRadius.circular(24),
           ),
-          actions: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+          elevation: 8,
+          backgroundColor: Colors.white,
+          child: Container(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                InkWell(
-                  onTap: () {
-                    Get.close(1);
-                    Get.toNamed(Routes.login); // Close the dialog
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      color: AppColors.PrimaryColor,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 8),
-                      child: Text(
-                        "OK",
-                        style: TextStyle(color: Colors.white),
+                // Icon Badge
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: AppColors.PrimaryColor.withOpacity(0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.lock_person_rounded,
+                    size: 38,
+                    color: AppColors.PrimaryColor,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Text(
+                  "Login Required",
+                  style: GoogleFonts.nunito(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                    color: const Color(0xFF2D3748),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  "Please log in to your account to access this feature and proceed.",
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.nunito(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF718096),
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () => Navigator.pop(context),
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          side: BorderSide(color: Colors.grey.shade300),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        child: Text(
+                          "Cancel",
+                          style: GoogleFonts.nunito(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                            color: const Color(0xFF718096),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          Navigator.pop(context);
+                          Get.toNamed(Routes.login);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFFFF6B35), Color(0xFFFF8C42)],
+                            ),
+                            borderRadius: BorderRadius.circular(14),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.PrimaryColor.withOpacity(0.3),
+                                blurRadius: 8,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                          child: Center(
+                            child: Text(
+                              "Login Now",
+                              style: GoogleFonts.nunito(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-          ],
+          ),
         );
       },
     );

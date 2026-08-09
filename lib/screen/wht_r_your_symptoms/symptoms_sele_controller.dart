@@ -16,6 +16,7 @@ class SymptomSelectionController extends GetxController {
   RxList<String> selectedSymptomIds = <String>[].obs; // to store new selected ids
   var isLoading = true.obs;
   var isSelectedB = false.obs;
+  var isSubmitting = false.obs;
 
   // Method to toggle selection
   void selectedButton(bool selection) {
@@ -24,15 +25,20 @@ class SymptomSelectionController extends GetxController {
 
   @override
   void onInit() {
-    // TODO: implement onInit
     super.onInit();
-    issueID = Get.arguments["issueId"];
-    selectedIssueName = Get.arguments["issueName"];
-    concernSc = Get.arguments["screenName"];
+    if (Get.arguments != null) {
+      issueID = Get.arguments["issueId"];
+      selectedIssueName = Get.arguments["issueName"];
+      concernSc = Get.arguments["screenName"];
+    }
     print("selectedIssueName----${selectedIssueName}");
     print("selectedIssueID----${issueID}");
     print("selectedIssueID----${concernSc}");
-    whtRYourSymptoms();
+    if (issueID != null) {
+      whtRYourSymptoms();
+    } else {
+      isLoading.value = false;
+    }
   }
 
 /*  void toggleSelection(int index) {
@@ -94,10 +100,27 @@ class SymptomSelectionController extends GetxController {
   // sending selected symptom list
 
   void submitSymptomsID() async {
-    isLoading.value = true;
+    if (symptomsList.isEmpty || issueID == null) {
+      MyUtils.showToast(message: "No symptoms available. Please select a concern first.");
+      return;
+    }
+
+    if (selectedSymptomIds.isEmpty) {
+      MyUtils.showToast(message: "Please select at least one symptom.");
+      return;
+    }
+
+    if (isSubmitting.value) return;
+    isSubmitting.value = true;
+
+    final isConnected = await ValidationUtils.checkInternetConnectivity();
+    if (!isConnected) {
+      isSubmitting.value = false;
+      return;
+    }
+
     final client = RestApiClient();
     String? loginToken = await SecureStorage().readSecureData("token");
-    String? issueId = await SecureStorage().readSecureData("issueID");
     if (loginToken != null && loginToken.isNotEmpty) {
       Map<String, dynamic> data = {"issue_id": selectedSymptomIds};
       print("ISSUEID------$issueID");
@@ -105,22 +128,24 @@ class SymptomSelectionController extends GetxController {
       await client.sendSelectedSymptoms(issueID.toString(), "Bearer $loginToken", data).then((value) async {
         print("value of sendConcrn------$value");
         print("ISSUEID------$issueID");
-        isLoading.value = false;
+        isSubmitting.value = false;
         if (value.data.message == "Symptoms updated successfully") {
           print("Message==== ${value.data.message}");
           MyUtils.showToast(message: "${value.data.message}");
           Get.toNamed(Routes.treatmentSc, arguments: {"issueId": issueID.toString(), "issueName": selectedIssueName.toString(), "symptomSc": "symptomsSc"});
         } else {
+          MyUtils.showToast(message: "${value.data.message}");
           print("API response: ${value.data.message}");
         }
       }).onError((error, stackTrace) {
-        isLoading.value = false;
+        isSubmitting.value = false;
+        MyUtils.showToast(message: "Failed to submit symptoms. Please try again.");
         print("In Catch error $stackTrace");
         print("In Catch error $error");
       });
     } else {
-      isLoading.value = false;
-      print("Invalid or missing token, or no answers selected.");
+      isSubmitting.value = false;
+      MyUtils.showToast(message: "Session expired. Please login again.");
     }
   }
 }

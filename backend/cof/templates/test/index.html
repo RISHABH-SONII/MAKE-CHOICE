@@ -1,0 +1,163 @@
+{% extends 'test/layout.html' %}{% block title %}Welcome to the test{% endblock %}{% block main %}
+<head>
+{% include 'include/gtag.html' %}
+<!-- Event snippet for Sign-up (1) conversion page -->
+<script>
+  gtag('event', 'conversion', {'send_to': 'AW-10891608324/TfhDCM6_3dEDEISCw8ko'});
+</script>
+</head>
+
+<style>
+    .btn {
+        color: #3E00FF;
+        background-color: #B5FFD9;
+    }
+</style>
+<section class="untree_co-hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="row mb-4">
+                    <div class="col-12 text-center">
+                        {% if is_available %}
+                        <h1 class="d-none">Let's find your personality</h1>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        {% if is_available %}
+                        <form action="{{url_for('test.take')}}" method="post">
+                            <div class="row" style="padding-top: 10px; padding: 20px;box-shadow: 1px 1px 10px 5px #80808054;width: 50%;margin-left: auto;margin-right: auto; min-width: 200px;">
+                                <div class="emotion-set col-md-6 offset-md-3 text-center mb-4" id="select-mood">
+                                    <p class="font-weight-bold" style="color: blue;font-family: cursive;font-size: x-large;width: 100%;padding-top: 20px;">
+                                        Let's start with your personality evaluation
+                                    </p>
+                                    <picture>
+                                        <img class="emotions-img img-fluid rounded-circle" src="{{ url_for('static', filename ='images/user.jpeg')}}" alt="emotion" id="mood" style="max-width: 150px; max-height: 200px" />
+                                    </picture>
+
+                                    <p class="text-black font-weight-bold" style="padding-top: 20px;">
+                                        How are you feeling today?
+                                    </p>
+
+                                    <p id="emotion-name" class="text-black text-capitalize"></p>
+                                    <div class="text-center">
+                                        <button type="button" class="btn btn-primary text-white" data-toggle="modal" data-target="#mood_dialog" style="min-width: 160px;">
+											Choose your mood
+										</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 offset-md-3 d-flex flex-column justify-content-center align-items-center" id="start-test-box" style="padding:20px">
+                                    <input type="hidden" name="mood" id="emotion" required />
+                                    <label for="submit" class="text-success font-weight-bold text-center">
+										You can take test only once in 30 days</label
+									>
+									<button type="submit" class="btn btn-primary" id="start_test">
+										Start Test &gt;
+									</button>
+								</div>
+							</div>
+						</form>
+					</div>
+					{% else %}
+					<div class="text-center">
+						<a
+							class="btn  mb-4"
+							href="{{url_for('test.results', user_id=current_user.id)}}"
+						>
+							Results
+						</a>
+						{% if next_test_date %}
+						<p>
+							You can take Quiz again on
+							<b class="text-success"
+								>{{next_test_date.strftime("%m-%d-%Y")}}</b
+							>
+						</p>
+						{% endif %}
+					</div>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+{% if is_available %}
+<!-- Mood Modal -->
+<div
+	class="modal fade"
+	id="mood_dialog"
+	tabindex="-1"
+	role="dialog"
+	aria-labelledby="MoodLabel"
+	aria-hidden="true"
+>
+	<div
+		class="modal-dialog modal-dialog-centered modal-notify modal-warning"
+		role="document"
+	>
+		<div class="modal-content">
+			<div class="modal-header text-center">
+				<div class="col-10">
+					<h4 class="modal-title w-100 font-weight-bold py-2">
+						How are you feeling today ?
+					</h4>
+				</div>
+				<div class="col-2">
+					<button
+						type="button"
+						class="close"
+						data-dismiss="modal"
+						aria-label="Close"
+					>
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="modal-body avatar-body">
+				<div class="row" id="mood_container">
+					{% for emotion in emotions %}
+					<img
+						src="{{url_for('static', filename='img_emotions/emotion-' + emotion + '.jpg')}}"
+						alt="{{emotion}}"
+						onClick="chooseImage('{{emotion}}')"
+						data-dismiss="modal"
+						data-label="{{emotion}}"
+						aria-label="Close"
+						class="col-md-2 col-4"
+						id="{{emotion}}"
+					/>
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endif %} {% endblock %} {% block script %} {{super()}} {% if is_available %}
+<script>
+	window.onload = () => {
+		document.querySelector("#start_test").setAttribute("disabled", "true");
+		document.querySelector("#start-test-box").style.cssText = 'display: none!important'
+	};
+	function chooseImage(selectedEmotion) {
+		let mood = document.querySelector("#emotion");
+		console.log(selectedEmotion);
+		mood.value = selectedEmotion;
+		let moodThumbnail = document.querySelector("#mood");
+		let newImgSource = document
+			.querySelector("#" + selectedEmotion)
+			.getAttribute("src");
+		moodThumbnail.setAttribute("src", newImgSource);
+		document.querySelector("#emotion-name").innerHTML = selectedEmotion;
+		document
+			.querySelector("#start_test")
+			.attributes.removeNamedItem("disabled");
+		document.querySelector("#start-test-box").style.display = "flex";
+		document.querySelector('#select-mood').classList.add('d-none')
+		document.querySelector('h1').classList.remove('d-none')
+	}
+</script>
+{% endif %} {% endblock %}

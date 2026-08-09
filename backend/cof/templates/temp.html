@@ -1,0 +1,434 @@
+<!DOCTYPE HTML>
+<html>
+	{% include 'include/head.html' %}
+	<script type="text/javascript">
+		{% if session['email'] is not defined %}
+			window.location.href = window.location.origin;
+		{% endif %}
+	</script>
+
+<style media="screen">
+	.animate-box a h3{
+		font-weight: bolder;
+		color: crimson;
+	}
+	.animate-box a span{
+		font-weight: bolder;
+		    color: papayawhip;
+	}
+
+	.bs-wizard-step .bs-wizard-stepnum h4{
+		color:azure;
+		font-weight: bold;
+	}
+
+	.test-box{
+		border: 1px solid darkorange;
+    width: 100%;
+		margin-bottom:30px;
+		padding-bottom: 20px;
+    background: rgba(0, 0, 0, 0.5);
+	}
+	#fh5co-header	{
+		background-image: url("{{ url_for('static', filename ='images/img_bg_1.jpg') }}") ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+		height: fit-content;
+	}
+	.options {
+		border: 1px solid beige;
+		padding: 10px;
+		border-radius: 15px;
+	}
+	.mt .list-nav li{
+		    color: limegreen;
+	}
+
+	.animate-box a span{
+		font-weight: bolder;
+		color: crimson;
+		background-color: goldenrod;
+	}
+
+	img:hover, a:hover{
+	  cursor: pointer;
+	}
+
+	.modal-notify .modal-header {
+    border-radius: 3px 3px 0 0;
+}
+.modal-notify .modal-content {
+    border-radius: 3px;
+}
+#blog .blog-head div.active{
+	background-color: #828282 !important;
+}
+
+.blog_post{
+	position: absolute;
+	margin-top: -51px;
+	float: right;
+	font-weight: bold;
+	border-radius: 0 0 8px 0;
+}
+span.newblog, span.new-question{
+	width:100%;
+}
+.divider{
+	    border-top: 5px solid #EA9215;
+}
+.blog-text{
+	border : 3px solid #828282;
+}
+#blog .blog-head div{
+	    border-radius: 30px;
+	    padding: 10px;
+	    background-color: #e3e3e3;
+	    font-weight: bold;
+	    background-clip: content-box;
+	    line-height: 30px;
+}
+#blog .blog-head span.current{
+	background-color: #6a6a6a;
+}
+.fh5co-blog .blog-text{
+	padding: 10px;
+	margin-bottom: 10px;
+}
+.fh5co-blog .blog-text span {
+    margin-bottom: 1px;
+}
+.blog-tag{
+	color : black;
+	background-color: red;
+	padding: 1px 9px;
+	font-weight: bolder;
+	background-color: red;
+	animation-name: tag;
+	animation-duration: 4s;
+	animation-iteration-count: infinite;
+}
+@keyframes tag {
+	0%   {background-color: orange;}
+	25%  {background-color: yellow;}
+	50%  {background-color: orange;}
+	100% {background-color: red;}
+}
+body{
+		color : black !important;
+}
+.select2-container--default.select2-container--focus .select2-selection--multiple,.select2-container--default .select2-selection--multiple {
+	background: #EA9215;
+	color: #fff;
+	border : 0;
+}
+.tags-div:hover,.tags-div:focus{
+	background: #EA9215 !important;
+	border-color: #EA9215 !important;
+}
+.select2-selection__choice__display,.select2-selection__choice__remove span,.select2-selection__choice {
+    color: #EA9215;
+}
+.select2-search__field{
+	width : 100%;
+}
+
+.select2-container .select2-selection--multiple {
+    height: 75px !important;
+}
+.tags span.tags.active{
+	background: #828282;
+	padding: 2px 10px;
+}
+@media screen and (max-width: 768px)
+{
+	.tags span.tags{
+		background: #fff;
+		font-weight: bolder;
+		border-radius: 80px;
+		background-clip: content-box;
+		text-align: center;
+		padding: 20px;
+	}
+
+}
+.tags h2{
+	font-weight: bolder;
+    color: white;
+    text-decoration: underline;
+}
+.tags span.tags a{
+	text-decoration:underline;
+	padding:2px 10px;
+	font-weight:bold;
+}
+</style>
+
+	<body>
+
+	<div class="fh5co-loader"></div>
+
+
+
+	<div id="page">
+		{% include 'include/header.html' %}
+
+	<div id="fh5co-blog" style="padding-top: 80px;">
+			<div class="container">
+				<div class="row">
+
+						<style media="screen">
+								#vid {
+									position: fixed;
+									right: 0;
+									bottom: 0;
+									min-width: 100%;
+									min-height: 100%;
+            			z-index: -20;
+								}
+								.bg-img{
+									background-size: cover;
+							    background-position: top center;
+							    background-repeat: no-repeat;
+							    position: fixed;
+									right: 0;
+									bottom: 0;
+									min-width: 100%;
+									min-height: 100%;
+            			z-index: -20;
+								}
+						</style>
+						<!-- XXX: BACKGROUND VIDEO :
+						<video id="vid" loop autoplay muted>
+						    <source src="{{ url_for('static', filename ='image/bg.webm')}}" type="video/webm">
+						</video>
+						<script>
+					    document.getElementById('vid').play();
+						</script>
+						ENDS -->
+						<div class="bg-img" style="background-image:url({{ url_for('static', filename ='images/img_bg_2.jpg')}});" ></div>
+
+
+					<div class="col-lg-9 fh5co-bg-section" id="blog-section">
+
+						{% if question is defined %}
+							<script type="text/javascript">
+								console.log('{{ question }}');
+							</script>
+								<div class="fh5co-blog animate-box fadeInUp animated-fast">
+									<div class="blog-text">
+										<h3><a>{{ (question[0]|title) }}</a></h3>
+										<span class="posted_on">{{question[1]}}</span>
+										<span class="comment"><a> <b> {{ no }} </b> <i class="icon-speech-bubble"></i></a></span>
+
+										<div class="blog-entry" style="border-top: 10px double #EA9215;">
+											<textarea class="btn-primary btn-lg btn-learn" name="entry" id="entry" rows="5" placeholder="post answer" style="width:100%;text-align:left;margin:30px 0 10px 0;resize:none;"></textarea><br>
+											<input type="button" id="{{ qno }}" value="POST" class="blog_post post_answer" style="right: 10px;"></input>
+										</div>
+
+										{% if answers is defined %}
+											{% for i in range ((answers|length)) %}
+												<div class="blog-body">
+													<p class="divider"><p>
+													<p>{{ answers[i][2] }}</p>
+													<span class="posted_on">{{ answers[i][5] }}</span>
+													<span class="comment">
+														<a id = "{{ answers[i][0] }}"><b>{{ answers[i][3] }}</b><i id="like" class="fas fa-thumbs-up"></i></a>
+														<a id = "{{ answers[i][0] }}"><b>{{ answers[i][4] }}</b><i id="dislike" class="fas fa-thumbs-down"></i></a>
+													</span>
+												</div>
+											{% endfor %}
+										{% else %}
+											<div class="blog-body">
+												<p class="divider"><p>
+												<p>Be first to answer</p>
+											</div>
+										{% endif %}
+
+								</div>
+							</div>
+						{% elif message is defined %}
+							<div class="fh5co-blog animate-box fadeInUp animated-fast">
+								{{ (message|title )}}
+							</div>
+						{% else %}
+								<div id="blog" clas="col-md-12 text-center fh5co-nav">
+									<div class="blog-head text-center">
+											<div class="col-xs-2 col-md-3"><a id='link_forum.html/category=all' class='menu_redirect'>All</a></div>
+											<div class="col-xs-3 col-md-3"><a id='link_forum.html/category=new' class='menu_redirect'>Newest</a></div>
+											<div class="col-xs-3 col-md-3"><a id='link_forum.html/category=pop' class='menu_redirect'>Popular</a></div>
+											<div class="col-xs-4 col-md-3"><a id='link_forum.html/category=un' class='menu_redirect'>Unanswered</a></div>
+									</div>
+								</div>
+								<div class="question-entry">
+									<textarea class="btn-primary btn-lg btn-learn" name="question"  placeholder="post question"  id="question" rows="5" value="" style="width:100%;text-align:left;margin:30px 0 0 0;resize:none;"></textarea>
+									<select class="search-box col-md-10 col-xs-10" name="tags" id="tags" multiple>
+										{% for i in range(0,(tags|length)) %}
+											<option value="{{ tags[i] }}">{{ tags[i][0] }}</option>
+										{% endfor %}
+									</select>
+									<input type="button" id="post_question" value="POST" class="blog_post post_question" style="right: 13px;margin-top:43px;"></input>
+								</div>
+
+								<div class="fh5co-blog animate-box fadeInUp animated-fast" id="blog-list" style="margin-top: 25px;">
+
+									{% if result is defined %}
+										{% for i in range((result|length)) %}
+											<div class="blog-text">
+												<h3>
+													<a id="link_forum.html/question={{ result[i][0] }}" class="menu_redirect"><span class="blog-tag  progress-bar-striped progress-bar-animated">RECENT</span></a>
+													<a id="link_forum.html/question={{ result[i][0] }}" class="menu_redirect">{{ result[i][1] }}</a>
+												</h3>
+												<span class="posted_on">{{ result[i][2] }}</span>
+												<span class="comment"><a id="link_forum.html/question={{ result[i][0] }}" class="menu_redirect">{{ result[i][3] }}<i class="icon-speech-bubble"></i></a></span>
+												<br>
+											</div>
+										{% endfor %}
+									{% else %}
+										<div class="blog-text">
+											<h3>
+												Be the First to post a question
+											</h3>
+											<br>
+										</div>
+									{% endif %}
+							</div>
+							<script type="text/javascript">
+								document.getElementById('link_forum.html/category={{ category }}').parentElement.classList.add("active");
+							</script>
+						{% endif %}
+
+
+					</div>
+
+					<div class="col-lg-3 tags">
+						{% if question is defined %}
+						&nbsp;
+							{% if (tags|length) != 0 %}
+								<h2>Tags</h2>
+								{% for i in range(0,(tags|length)) %}
+								<span class='tags' style="background:unset;"><a style='text-decoration:underline;padding:2px 10px;'>{{ tags[i] }}</a></span>
+								{% endfor %}
+							{% endif %}
+							&nbsp;
+							<br>
+							<h2>Categories</h2>
+							<span class='tags col-md-12 col-xs-3'><a class='menu_redirect' id='link_forum.html/category=all'>All</a></span>
+							<span class='tags col-md-12 col-xs-3'><a class='menu_redirect' id='link_forum.html/category=new'>Newest</a></span>
+							<span class='tags col-md-12 col-xs-3'><a class='menu_redirect' id='link_forum.html/category=pop'>Popular</a></span>
+							<span class='tags col-md-12 col-xs-3'><a class='menu_redirect' id='link_forum.html/category=un'>Unanswered</a></span>
+						{% else %}
+						&nbsp;
+						<br><br><br>
+							{% for i in range(0,(tags|length)) %}
+								<span class='tags'><a class='menu_redirect' id='link_forum.html/tag={{ tags[i][0] }}/category={{ category }}'>{{ tags[i][0] }}</a></span>
+								{% endfor %}
+							{% endif %}
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		</div>
+		{% include 'include/footer.html' %}
+
+<script type="text/javascript">
+	{% if tag is defined %}
+		$('.span#link_forum.html/tag={{ tag }}').addClass('active');
+	{% endif %}
+</script>
+<script type="text/javascript">
+
+
+	$(document).ready(function() {
+			$('.search-box').select2({
+				tags: true,
+				width: '100%',
+				placeholder: "add tags" ,
+				tokenSeparators: [',', ' '],
+				insertTag: function (data, tag) {
+					// Insert the tag at the end of the results
+					data.push(tag);
+				}
+			});
+	});
+
+
+
+	$('.fa-thumbs-up,.fa-thumbs-down,.post_answer,.post_question').click(function()
+	{
+		var what = '';
+		var data = {};
+		if ($(this).hasClass('post_answer'))
+		{
+			what = 'post_answer';
+			var text = $('#answer').val();
+			if (text.localeCompare('')==0)
+			{
+				my_alert('Enter valid answer');
+				return;
+			}
+			var id = $(this).attr('id');
+			data = { what : 'new', id : id  , entry: text };
+			load_screen('');
+		}
+		else if ($(this).hasClass('post_question'))
+		{
+			var text = $('#question').val();
+			var tags = $('#tags').val();
+			if (text.localeCompare('')==0)
+			{
+				my_alert('Enter valid question');
+				return;
+			}
+			if (tags==null || tags.length < 2)
+			{
+				my_alert('Enter atleast 2 tags');
+				return;
+			}
+			tags = tags.map(function(v) {
+				return v.toLowerCase();
+			});
+			tags = tags.join(", ");
+			console.log(tags);
+			what = 'post_question';
+			data = { what : 'question' , entry: text , tags : tags };
+			load_screen('');
+		}
+		else
+		{
+			$(this).parents('a').next().html(parseInt($(this).parents('a').next().html())+1);
+			var id = $(this).parents('a').attr('id');
+			what = $(this).attr('id');
+			data = { what : what , id : id };
+		}
+
+		console.log(data);
+/*
+		$.ajax({
+			url: window.location.origin +'/forum_posted',
+			type: "post",
+			data: data,
+			success: function(response) {
+				console.log(response);
+				if ($(this).hasClass('post_answer'))
+					my_alert('Answer Posted');
+				else if ($(this).hasClass('post_question'))
+					my_alert('Question Posted');
+				else
+					$(this).prev().html(parseInt($(this).prev().html())+1);
+				location.reload();
+			},
+			error: function(xhr) {
+				//Do Something to handle error
+			}
+		});
+		*/
+
+	});
+
+</script>
+	</body>
+</html>

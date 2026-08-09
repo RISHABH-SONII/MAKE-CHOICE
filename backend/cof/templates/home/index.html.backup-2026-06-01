@@ -1,0 +1,2168 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <title>MakeChoice</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10891608324"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'AW-10891608324');
+    </script>
+    
+</head>
+<style>
+    .img-slider {
+        position: relative;
+        width: 800px;
+        height: 500px;
+        margin: 10px;
+        background-color: #2696E9;
+        border-radius: 4%;
+    }
+
+    .img-slider .slid {
+        z-index: 1;
+        position: absolute;
+        width: 100%;
+        clip-path: circle(0% at 0 50%);
+    }
+
+    .img-slider .slid.active {
+        clip-path: circle(150% at 0 50%);
+        transition: 2s;
+        transition-property: clip-path;
+    }
+
+    .img-slider .slid img {
+        z-index: 1;
+        width: 100%;
+        border-radius: 5px;
+    }
+
+    .img-slider .slid .info {
+        position: absolute;
+        top: 0;
+        padding: 15px 30px;
+    }
+
+    .img-slider .slid .info h2 {
+        color: rgb(236, 241, 241);
+        font-size: 45px;
+        text-transform: uppercase;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .img-slider .slid .info p {
+        color: #fff;
+        background: rgba(0, 0, 0, 0.1);
+        font-size: 22px;
+        width: 60%;
+        padding: 10px;
+        border-radius: 4px;
+    }
+
+    .img-slider .navigation {
+        z-index: 2;
+        position: absolute;
+        display: flex;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .img-slider .navigation .bton {
+        background: #d8d9e2;
+        width: 12px;
+        height: 12px;
+        margin: 10px;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    .img-slider .navigation .bton.active {
+        background: #24e2bf;
+        box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 820px) {
+        .img-slider {
+            width: 600px;
+            height: 375px;
+        }
+
+        .img-slider .slid .info {
+            padding: 10px 25px;
+        }
+
+        .img-slider .slid .info h2 {
+            font-size: 35px;
+        }
+
+        .img-slider .slid .info p {
+            width: 70%;
+            font-size: 15px;
+        }
+
+        .img-slider .navigation {
+            bottom: 25px;
+        }
+
+        .img-slider .navigation .bton {
+            width: 10px;
+            height: 10px;
+            margin: 8px;
+        }
+    }
+
+    @media (max-width: 620px) {
+        .img-slider {
+            width: 370px;
+            height: 250px;
+        }
+
+        .img-slider .slid .info {
+            padding: 10px 20px;
+        }
+
+        .img-slider .slid .info h2 {
+            font-size: 30px;
+        }
+
+        .img-slider .slid .info p {
+            width: 80%;
+            font-size: 13px;
+        }
+
+        .img-slider .navigation {
+            bottom: 15px;
+        }
+
+        .img-slider .navigation .bton {
+            width: 8px;
+            height: 8px;
+            margin: 6px;
+        }
+    }
+
+    @media (max-width: 420px) {
+        .img-slider {
+            width: 270px;
+            height: 200px;
+        }
+
+        .img-slider .slid .info {
+            padding: 5px 10px;
+        }
+
+        .img-slider .slid .info h2 {
+            font-size: 25px;
+        }
+
+        .img-slider .slid .info p {
+            width: 90%;
+            font-size: 11px;
+        }
+
+        .img-slider .navigation {
+            bottom: 10px;
+        }
+
+        .home-page-mc .issue-body {
+            background-color: rgba(255, 235, 59, 0.55);
+        }
+    }
+
+    .home-page-mc .life-cards > [class*='col-'] {
+        background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+        border-radius: 16px;
+        border: 1px solid rgba(32, 33, 36, 0.1);
+        box-shadow: 0 1px 3px rgba(60, 64, 67, 0.12), 0 4px 14px rgba(60, 64, 67, 0.08);
+        padding: 1.25rem 1.35rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .home-page-mc .life-cards > [class*='col-']:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(60, 64, 67, 0.12);
+    }
+
+    .home-page-mc .life-cards > [class*='col-'] h4 {
+        text-align: center;
+        font-size: 1.25rem;
+        margin-top: 0;
+        color: #202124;
+    }
+
+    .rotate:hover {
+        transform: rotate(360deg);
+    }
+
+    /* Centered 16:9 embed in a retro TV frame so thumbnails stay fully visible */
+    .home-main-video-wrap {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .container-iframe {
+        position: relative;
+        width: 100%;
+        max-width: 760px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 1.15rem 1.35rem 2.35rem;
+        border-radius: 34px;
+        background: linear-gradient(160deg, #8f6b4e 0%, #6e4f38 54%, #5f4431 100%);
+        border: 3px solid rgba(56, 36, 24, 0.48);
+        box-shadow:
+            0 8px 18px rgba(0, 0, 0, 0.25),
+            0 30px 54px rgba(0, 0, 0, 0.24),
+            inset 0 2px 1px rgba(255, 255, 255, 0.16),
+            inset 0 -3px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .container-iframe::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 0.7rem;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 10px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #4b3425 0%, #3f2a1c 50%, #4b3425 100%);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.32);
+    }
+
+    .container-iframe::before {
+        content: '';
+        position: absolute;
+        right: 0.75rem;
+        top: 1.8rem;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #d6c3a9;
+        border: 2px solid #4b3425;
+        box-shadow:
+            0 30px 0 0 #d6c3a9,
+            0 30px 0 2px #4b3425;
+    }
+
+    .container-iframe .tv-screen {
+        position: relative;
+        width: 100%;
+        padding-top: 56.25%;
+        overflow: hidden;
+        border-radius: 22px;
+        background: #000;
+        border: 7px solid #2f2219;
+        box-shadow:
+            inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+            inset 0 -16px 35px rgba(0, 0, 0, 0.22);
+    }
+
+    .responsive-iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 14px;
+    }
+
+    @media (max-width: 575.98px) {
+        .container-iframe {
+            padding: 0.75rem 0.9rem 1.5rem;
+            border-radius: 22px;
+            max-width: 100%;
+        }
+
+        .container-iframe::before {
+            right: 0.45rem;
+            top: 1.2rem;
+            width: 14px;
+            height: 14px;
+            box-shadow:
+                0 24px 0 0 #d6c3a9,
+                0 24px 0 2px #4b3425;
+        }
+
+        .container-iframe::after {
+            width: 90px;
+            height: 8px;
+        }
+
+        .container-iframe .tv-screen {
+            border-radius: 16px;
+            border-width: 5px;
+        }
+
+        .responsive-iframe {
+            border-radius: 11px;
+        }
+    }
+
+    /* -------------------------------------------------------------------------
+       Home page UX — aligned with initiative cards (Google-inspired, soft cards)
+       Scoped under .home-page-mc so global .issue / layout CSS elsewhere is unchanged.
+       ------------------------------------------------------------------------- */
+    .home-page-mc {
+        --mc-blue: #4285f4;
+        --mc-red: #ea4335;
+        --mc-yellow: #fbbc04;
+        --mc-green: #34a853;
+        --mc-text: #202124;
+        --mc-muted: #5f6368;
+        --mc-radius: 16px;
+        --mc-shadow: 0 1px 3px rgba(60, 64, 67, 0.12), 0 4px 14px rgba(60, 64, 67, 0.08);
+        --mc-shadow-hover: 0 8px 28px rgba(60, 64, 67, 0.14);
+    }
+
+    .home-page-mc .heading,
+    .home-page-mc h1.heading,
+    .home-page-mc h2.heading,
+    .home-page-mc h3.heading {
+        color: var(--mc-text);
+        letter-spacing: -0.02em;
+    }
+
+    .home-page-mc .untree_co-section .text-muted {
+        color: var(--mc-muted) !important;
+    }
+
+    .home-page-mc .untree_co-section.bg-light {
+        background: linear-gradient(180deg, #f4f8ff 0%, #fafbfc 55%, #ffffff 100%) !important;
+    }
+
+    /* Stat under hero — compact “card” */
+    .home-page-mc .home-mc-stat {
+        max-width: 720px;
+        margin-left: auto;
+        margin-right: auto;
+        background: linear-gradient(135deg, #e8f0fe 0%, #ffffff 70%);
+        border: 1px solid rgba(66, 133, 244, 0.22);
+        border-radius: 999px;
+        box-shadow: var(--mc-shadow);
+        font-size: 1.15rem;
+        color: var(--mc-text);
+    }
+
+    .home-page-mc .home-mc-stat .stat-count {
+        color: #1967d2;
+    }
+
+    .home-page-mc .home-trust-line {
+        max-width: 840px;
+        margin: 0.85rem auto 0;
+        text-align: center;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #15367f;
+    }
+
+    /* Thin accent bar above major section titles */
+    .home-page-mc .untree_co-section .row.mb-4 .col-12.text-center .heading::before {
+        content: '';
+        display: block;
+        width: min(200px, 55%);
+        height: 4px;
+        margin: 0 auto 0.75rem;
+        border-radius: 4px;
+        background: linear-gradient(
+            90deg,
+            var(--mc-blue) 0%,
+            var(--mc-blue) 25%,
+            var(--mc-red) 25%,
+            var(--mc-red) 50%,
+            var(--mc-yellow) 50%,
+            var(--mc-yellow) 75%,
+            var(--mc-green) 75%,
+            var(--mc-green) 100%
+        );
+    }
+
+    .home-page-mc .untree_co-hero#home-section {
+        padding-bottom: 1.5rem;
+    }
+
+    .home-page-mc .home-hero-lead {
+        font-size: clamp(1rem, 2.4vw, 1.15rem);
+        line-height: 1.6;
+        color: var(--mc-muted);
+        max-width: 28rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .home-page-mc .home-hero-tagline {
+        font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--mc-text);
+        min-height: 1.5em;
+    }
+
+    .home-page-mc .home-hero-tagline .wrap {
+        border-right: 0.08em solid #5f6368;
+    }
+
+    .home-page-mc .home-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .home-page-mc .home-hero-actions .btn {
+        border-radius: 999px;
+        font-weight: 600;
+        padding: 0.65rem 1.35rem;
+    }
+
+    .home-page-mc .home-hero-actions .btn-primary {
+        background: #1967d2;
+        border-color: #1967d2;
+        box-shadow: 0 2px 8px rgba(25, 103, 210, 0.35);
+    }
+
+    .home-page-mc .home-hero-actions .btn-primary:hover,
+    .home-page-mc .home-hero-actions .btn-primary:focus-visible {
+        background: #1557b0;
+        border-color: #1557b0;
+    }
+
+    .home-page-mc .home-hero-note {
+        font-size: 0.8125rem;
+        color: var(--mc-muted);
+        margin: 0.35rem 0 0;
+        max-width: 32rem;
+        line-height: 1.5;
+    }
+
+    /* Scroll-active sections — highlights the area you are reading */
+    .home-page-mc .home-scroll-section {
+        position: relative;
+        transition: background-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .home-page-mc .home-scroll-section::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+        border-radius: 0 4px 4px 0;
+        background: linear-gradient(
+            180deg,
+            #4285f4 0%,
+            #ea4335 40%,
+            #fbbc04 70%,
+            #34a853 100%
+        );
+        opacity: 0;
+        transform: scaleY(0.6);
+        transform-origin: center;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .home-page-mc .home-scroll-section.is-active::before {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+
+    .home-page-mc .home-scroll-section.is-active {
+        box-shadow: inset 0 0 0 1px rgba(66, 133, 244, 0.12);
+    }
+
+    .home-page-mc .home-scroll-section.is-active:not(.bg-light):not(.home-about-mission):not(.home-donate-section):not(.partner-init-wrap) {
+        background-color: #f8fbff;
+    }
+
+    .home-page-mc .home-scroll-section.bg-light.is-active,
+    .home-page-mc .home-scroll-section.partner-init-wrap.is-active {
+        background: linear-gradient(180deg, #eef4ff 0%, #f4f8ff 50%, #fafbfc 100%) !important;
+    }
+
+    .home-page-mc .home-scroll-section.home-about-mission.is-active {
+        background: linear-gradient(180deg, #e0effc 0%, #eef6fc 55%, #fafdff 100%) !important;
+        border-color: rgba(25, 103, 210, 0.28);
+    }
+
+    .home-page-mc .home-scroll-section.is-active > .container > .row:first-child .heading,
+    .home-page-mc .home-scroll-section.is-active > .container .row.mb-4:first-child .heading {
+        color: #1967d2;
+        transition: color 0.35s ease;
+    }
+
+    .home-page-mc .home-scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 1030;
+        background: rgba(32, 33, 36, 0.06);
+        pointer-events: none;
+    }
+
+    .home-page-mc .home-scroll-progress__bar {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(
+            90deg,
+            #4285f4 0%,
+            #ea4335 50%,
+            #34a853 100%
+        );
+        transition: width 0.12s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .home-page-mc .home-scroll-section,
+        .home-page-mc .home-scroll-section::before,
+        .home-page-mc .home-scroll-progress__bar {
+            transition: none;
+        }
+    }
+
+    /* Free tools list (mission) — always left-aligned */
+    .home-page-mc .home-offer-wrap {
+        width: 100%;
+        max-width: 52rem;
+        margin: 0;
+        padding: 0;
+        text-align: left !important;
+    }
+
+    .home-page-mc .home-offer-grid {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        text-align: left !important;
+    }
+
+    .home-page-mc .home-offer-item {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+        justify-content: flex-start;
+        text-align: left !important;
+        padding: 0.85rem 1rem;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid rgba(32, 33, 36, 0.08);
+        box-shadow: 0 1px 2px rgba(60, 64, 67, 0.06);
+    }
+
+    .home-page-mc .home-offer-item__text {
+        flex: 1;
+        text-align: left !important;
+        line-height: 1.55;
+    }
+
+    .home-page-mc .home-offer-item__num {
+        flex-shrink: 0;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        background: #e8f0fe;
+        color: #1967d2;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .home-page-mc .home-offer-item a {
+        font-weight: 600;
+        color: #1967d2;
+        text-decoration: none;
+    }
+
+    .home-page-mc .home-offer-item a:hover {
+        text-decoration: underline;
+    }
+
+    .home-page-mc .home-back-to-top {
+        position: fixed;
+        right: 1rem;
+        bottom: 1.25rem;
+        z-index: 1010;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        border: none;
+        background: #202124;
+        color: #fff;
+        font-size: 1.25rem;
+        line-height: 1;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px);
+        transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+    }
+
+    .home-page-mc .home-back-to-top.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .home-page-mc .home-back-to-top:hover,
+    .home-page-mc .home-back-to-top:focus-visible {
+        background: #1967d2;
+        outline: 3px solid #4285f4;
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .home-page-mc .issue,
+        .home-page-mc .life-cards > [class*='col-'],
+        .home-page-mc .home-donate-card,
+        .home-page-mc .owl-2-slider .item.mb-4 {
+            transition: none;
+        }
+
+        .home-page-mc .issue:hover,
+        .home-page-mc .life-cards > [class*='col-']:hover {
+            transform: none;
+        }
+    }
+
+    /* Skip link — keyboard / screen reader entry to main story */
+    .home-page-mc .skip-to-main {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .home-page-mc .skip-to-main:focus {
+        position: fixed;
+        left: 1rem;
+        top: 1rem;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0.75rem 1.25rem;
+        clip: auto;
+        overflow: visible;
+        white-space: normal;
+        z-index: 100000;
+        background: #202124;
+        color: #fff;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+        outline: 3px solid #4285f4;
+        outline-offset: 2px;
+    }
+
+    .home-page-mc .home-intro-video .home-intro-video-title {
+        color: var(--mc-text);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+
+    /* About mission — calmer than inline rainbow styles */
+    .home-page-mc .home-about-mission {
+        background: linear-gradient(180deg, #e8f4fc 0%, #fafdff 55%, #ffffff 100%);
+        border: 1px solid rgba(25, 103, 210, 0.18);
+        border-radius: var(--mc-radius);
+        box-shadow: var(--mc-shadow);
+    }
+
+    .home-page-mc .home-about-mission .home-about-lead {
+        font-size: clamp(1rem, 2.2vw, 1.2rem);
+        line-height: 1.65;
+        color: var(--mc-text);
+    }
+
+    .home-page-mc .home-about-accent {
+        font-weight: 700;
+        color: #1967d2;
+    }
+
+    .home-page-mc .home-about-accent--emph {
+        color: #c5221f;
+    }
+
+    .home-page-mc .home-about-accent--happy {
+        color: #137333;
+    }
+
+    /* Issue / outcome image tiles */
+    .home-page-mc .issue {
+        border-radius: var(--mc-radius) !important;
+        overflow: hidden;
+        border: 1px solid rgba(32, 33, 36, 0.1) !important;
+        box-shadow: var(--mc-shadow);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .home-page-mc .issue:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--mc-shadow-hover);
+    }
+
+    .home-page-mc .issue .img-fit-container {
+        display: block;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .home-page-mc .issue-body {
+        background: rgba(255, 255, 255, 0.94) !important;
+        backdrop-filter: blur(6px);
+        border-top: 1px solid rgba(32, 33, 36, 0.06);
+    }
+
+    .home-page-mc .issue-body h5 {
+        color: var(--mc-text);
+        font-weight: 700;
+    }
+
+    /* Quote carousel — card-like slides */
+    .home-page-mc .owl-2-slider .item.mb-4 {
+        background: #fff;
+        border-radius: var(--mc-radius);
+        border: 1px solid rgba(32, 33, 36, 0.08);
+        box-shadow: var(--mc-shadow);
+        padding: 1.25rem 1.35rem 1.5rem;
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .home-page-mc .owl-2-slider .item.mb-4:hover {
+        box-shadow: var(--mc-shadow-hover);
+        transform: translateY(-2px);
+    }
+
+    .home-page-mc .owl-2-slider .item.mb-4 > h5 {
+        color: var(--mc-text);
+        font-weight: 700;
+    }
+
+    /* “How can we change our future” — video & image */
+    .home-page-mc section#features-section .row.mb-5 .col-md-6 video,
+    .home-page-mc section#features-section .row.mb-5 .col-md-6 picture img {
+        border-radius: var(--mc-radius);
+        box-shadow: var(--mc-shadow);
+        border: 1px solid rgba(32, 33, 36, 0.08);
+    }
+
+    .home-page-mc section#features-section .row.mb-5 .col-md-6 h4 {
+        color: var(--mc-text);
+        margin-bottom: 0.75rem;
+    }
+
+    /* Inline images that read as “content cards” */
+    .home-page-mc .home-mc-wide-diagram {
+        display: block;
+        width: min(100%, 780px);
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0.55rem;
+        background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
+        border: 1px solid rgba(66, 133, 244, 0.2);
+        border-radius: var(--mc-radius);
+        box-shadow: var(--mc-shadow);
+    }
+
+    .home-page-mc .untree_co-section .col-md-4 .img-fluid,
+    .home-page-mc .untree_co-section .col-md-7 .img-fluid {
+        border-radius: var(--mc-radius);
+        box-shadow: var(--mc-shadow);
+        border: 1px solid rgba(32, 33, 36, 0.06);
+    }
+
+    /* Good links carousel thumbnails */
+    .home-page-mc .good_link_owl .item img.img-fluid {
+        border-radius: 12px;
+        border: 1px solid rgba(32, 33, 36, 0.08);
+        box-shadow: var(--mc-shadow);
+    }
+
+    /* Donation — same “Google box” language as initiative cards (stripe, lift, pill) */
+    .home-page-mc .home-donate-section {
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 50%);
+        border-top: 1px solid rgba(32, 33, 36, 0.08);
+        border-bottom: 1px solid rgba(32, 33, 36, 0.08);
+    }
+
+    .home-page-mc .home-donate-heading-bar {
+        height: 4px;
+        width: min(280px, 70%);
+        margin: 0 auto 1rem;
+        border-radius: 4px;
+        background: linear-gradient(
+            90deg,
+            #4285f4 0%,
+            #4285f4 25%,
+            #ea4335 25%,
+            #ea4335 50%,
+            #fbbc04 50%,
+            #fbbc04 75%,
+            #34a853 75%,
+            #34a853 100%
+        );
+    }
+
+    .home-page-mc .home-donate-card {
+        display: block;
+        height: 100%;
+        border-radius: 16px;
+        border: 1px solid rgba(32, 33, 36, 0.1);
+        text-decoration: none !important;
+        color: inherit;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(60, 64, 67, 0.12), 0 4px 12px rgba(60, 64, 67, 0.08);
+        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        padding: 0;
+    }
+
+    .home-page-mc .home-donate-card:hover,
+    .home-page-mc .home-donate-card:focus-visible {
+        transform: translateY(-5px);
+        color: inherit;
+    }
+
+    .home-page-mc .home-donate-card:focus-visible {
+        outline: 3px solid #4285f4;
+        outline-offset: 3px;
+    }
+
+    .home-page-mc .home-donate-card__stripe {
+        display: block;
+        height: 5px;
+        width: 100%;
+        background: linear-gradient(
+            90deg,
+            #4285f4 0%,
+            #4285f4 25%,
+            #ea4335 25%,
+            #ea4335 50%,
+            #fbbc04 50%,
+            #fbbc04 75%,
+            #34a853 75%,
+            #34a853 100%
+        );
+    }
+
+    .home-page-mc .home-donate-card__inner {
+        padding: 1.25rem 1.35rem 1.35rem;
+    }
+
+    .home-page-mc .home-donate-card--give {
+        background: linear-gradient(160deg, #fce8e6 0%, #ffffff 55%, #fffdfb 100%);
+        border-color: rgba(234, 67, 53, 0.35);
+    }
+
+    .home-page-mc .home-donate-card--give:hover,
+    .home-page-mc .home-donate-card--give:focus-visible {
+        box-shadow: 0 2px 6px rgba(234, 67, 53, 0.18), 0 12px 28px rgba(234, 67, 53, 0.14);
+        border-color: rgba(234, 67, 53, 0.55);
+    }
+
+    .home-page-mc .home-donate-card--give:focus-visible {
+        outline-color: #ea4335;
+    }
+
+    .home-page-mc .home-donate-card--verify {
+        background: linear-gradient(160deg, #e8f0fe 0%, #ffffff 55%, #fafcff 100%);
+        border-color: rgba(66, 133, 244, 0.35);
+    }
+
+    .home-page-mc .home-donate-card--verify:hover,
+    .home-page-mc .home-donate-card--verify:focus-visible {
+        box-shadow: 0 2px 6px rgba(66, 133, 244, 0.2), 0 12px 28px rgba(66, 133, 244, 0.16);
+        border-color: rgba(66, 133, 244, 0.55);
+    }
+
+    .home-page-mc .home-donate-eyebrow {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 0.4rem;
+    }
+
+    .home-page-mc .home-donate-card--give .home-donate-eyebrow {
+        color: #c5221f;
+    }
+
+    .home-page-mc .home-donate-card--verify .home-donate-eyebrow {
+        color: #1967d2;
+    }
+
+    .home-page-mc .home-donate-title {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-bottom: 0.55rem;
+        color: #202124;
+        letter-spacing: -0.02em;
+    }
+
+    .home-page-mc .home-donate-body {
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: #3c4043;
+        margin-bottom: 0;
+    }
+
+    .home-page-mc .home-donate-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin-top: 1.1rem;
+        padding: 0.5rem 1.1rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .home-page-mc .home-donate-card--give .home-donate-pill {
+        background: #ea4335;
+        color: #fff;
+        box-shadow: 0 1px 2px rgba(60, 64, 67, 0.2);
+    }
+
+    .home-page-mc .home-donate-card--give:hover .home-donate-pill,
+    .home-page-mc .home-donate-card--give:focus-visible .home-donate-pill {
+        background: #c5221f;
+        box-shadow: 0 2px 8px rgba(234, 67, 53, 0.45);
+    }
+
+    .home-page-mc .home-donate-card--verify .home-donate-pill {
+        background: #4285f4;
+        color: #fff;
+        box-shadow: 0 1px 2px rgba(60, 64, 67, 0.2);
+    }
+
+    .home-page-mc .home-donate-card--verify:hover .home-donate-pill,
+    .home-page-mc .home-donate-card--verify:focus-visible .home-donate-pill {
+        background: #1967d2;
+        box-shadow: 0 2px 8px rgba(66, 133, 244, 0.45);
+    }
+
+    .home-page-mc .home-donate-footnote {
+        font-size: 0.8125rem;
+        color: #5f6368;
+        max-width: 42rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .responsive-paypal {
+        display: flex  ;
+        justify-content: center;
+        align-items: center; 
+    }
+
+    @media (max-width: 645px) {
+         
+    .responsive-paypal {
+        display: flex  ;
+        justify-content: center;
+        align-items: center; 
+        flex-direction: column;
+    }
+    }
+
+
+</style>
+
+<body>
+
+    {% extends 'home/layout.html' %}
+    {% block title %}Home Page{% endblock %}
+    {% block meta_description %}Since 2014, MakeChoice has helped people become happier, more successful, and more self-aware through free personality insights, relationship guidance, and better life decisions.{% endblock %}
+    {% block meta_keywords %}happier life, success mindset, self awareness, free personality test, life choices, mental wellness, relationship guidance{% endblock %}
+    {% block og_title %}Since 2014: Happier, More Successful, More Self-Aware | MakeChoice{% endblock %}
+    {% block og_description %}Take free personality tools and practical guidance to improve happiness, relationships, confidence, and long-term success.{% endblock %}
+    {% block twitter_title %}Since 2014: Happier, More Successful, More Self-Aware | MakeChoice{% endblock %}
+    {% block twitter_description %}Make better life choices with free personality and compatibility guidance from MakeChoice.{% endblock %}
+    {% block main %}
+    <div class="home-page-mc" id="main-content">
+
+    <div class="home-scroll-progress" aria-hidden="true"><span class="home-scroll-progress__bar" id="home-scroll-progress-bar"></span></div>
+
+    <a class="skip-to-main" href="#home-section">Skip to main content</a>
+
+    <!-- Floating Share Buttons -->
+    <div id="crunchy-sharing-float" class="crunchy-floating-icon-bar hide-on-mobile"
+        style="top: 50%; left: 0%; opacity: 1; z-index: 9999; pointer-events: auto;">
+        <a rel="external nofollow noopener noreferrer" class="crunchify-crunchy-sharing-icon-block-square float-block-square rotate"
+            style="background-color: #00b6f1; pointer-events: auto; cursor: pointer;" target="_blank" title="Share on Twitter"
+            href="https://twitter.com/intent/tweet/?text=MakeChoice.org%20is%20world%27s%20%231%20non-profit%20to%20help%20people%20become%20more%20%27Happy%27%2C%20%27Successful%27%20and%20%E2%80%98Relevant%27%20in%20this%20fast%20changing%20world%0A%0ATheir%20goal%20is%20to%20empower%20people%20in%20making%20the%20right%20choice%20when%20confronted%20with%20real-life%20issues%0A&amp;url=https%3A%2F%2Fwww.makechoice.org"><i
+                class="fab fa-twitter" aria-hidden="true"></i></a>
+        <a rel="external nofollow noopener noreferrer" class="crunchify-crunchy-sharing-icon-block-square float-block-square rotate"
+            style="background-color: #007bb6; pointer-events: auto; cursor: pointer;" target="_blank" title="Share on LinkedIn"
+            href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.makechoice.org"><i
+                class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        <a rel="external nofollow noopener noreferrer" class="crunchify-crunchy-sharing-icon-block-square float-block-square rotate"
+            style="background-color: #43d854; pointer-events: auto; cursor: pointer;" target="_blank" title="Share on WhatsApp"
+            href="https://api.whatsapp.com/send?text=MakeChoice.org%20is%20world%27s%20%231%20non-profit%20to%20help%20people%20become%20more%20%27Happy%27%2C%20%27Successful%27%20and%20%E2%80%98Relevant%27%20in%20this%20fast%20changing%20world%0A%0ATheir%20goal%20is%20to%20empower%20people%20in%20making%20the%20right%20choice%20when%20confronted%20with%20real-life%20issues%0A https%3A%2F%2Fwww.makechoice.org"><i
+                class="fab fa-whatsapp" aria-hidden="true"></i></a>
+        <a rel="external nofollow noopener noreferrer" class="crunchify-crunchy-sharing-icon-block-square float-block-square rotate"
+            style="background-color: #4267b2; pointer-events: auto; cursor: pointer;" target="_blank" title="Share on Facebook"
+            href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.makechoice.org"><i class="fab fa-facebook"
+                aria-hidden="true"></i></a>
+    </div>
+    <section class="untree_co-hero home-scroll-section" id="home-section" data-home-section="Hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-12">
+                    <div class="dots d-none d-lg-block"></div>
+                    <div class="row align-items-center">
+                        <div class="col-lg-7 ms-auto order-lg-2" data-aos="fade-right" data-aos-delay="400">
+                            <img src="{{url_for('static', filename = 'images/market-launch-pana.svg')}}" alt="Illustration of people planning and making life choices"
+                                class="img-fluid" />
+                        </div>
+                        <div class="col-lg-5 ">
+                            <h1 class="heading" data-aos="fade-up" data-aos-delay="0">
+                                Brighten Your <span class="text-primary">Future</span>
+                            </h1>
+                            <p class="home-hero-tagline" data-aos="fade-up" data-aos-delay="100" aria-live="polite">
+                                <span class="txt-rotate" data-period="900"
+                                    data-rotate='["My Choice = My Future","Sharpen your mind"]'></span>
+                            </p>
+                            <p class="home-hero-lead" data-aos="fade-up" data-aos-delay="150">
+                                Free personality insights and practical tools to make better choices in relationships, career, and everyday life — 100% confidential.
+                            </p>
+                            <div class="home-hero-actions" data-aos="fade-up" data-aos-delay="200">
+                                <a href="{{ url_for('test.index') }}" class="btn btn-primary btn-lg">
+                                    Take free personality test
+                                </a>
+                                {% if current_user.is_authenticated %}
+                                <a href="{{ url_for('test.results', user_id=current_user.id) }}" class="btn btn-outline-primary">
+                                    My results
+                                </a>
+                                {% endif %}
+                                <a href="#intro-video" class="btn btn-link text-decoration-none px-2">
+                                    Watch intro ↓
+                                </a>
+                            </div>
+                            <p class="home-hero-note" data-aos="fade-up" data-aos-delay="250">
+                                Free forever — no credit card ever, no ads, and we never ask you to pay.
+                                <span class="d-block mt-1">100% anonymous · Since 2014</span>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="container home-mc-stat text-center py-3 px-4">
+            <p class="mb-0" style="font-size: 1.15rem;">
+                <b><span class="stat-count">1,240,389</span></b> people have improved their lives over the past year
+            </p>
+        </div>
+        <p class="home-trust-line">Since 2014, we've helped people become happier, more successful, and more self-aware.</p>
+    </section>
+
+    {% include 'include/partner-initiatives.html' %}
+
+    <section class="untree_co-section pt-3 pb-4 home-intro-video home-scroll-section" id="intro-video" data-home-section="Intro" aria-labelledby="home-intro-video-title">
+        <div class="container">
+            <div class="row justify-content-center mb-3">
+                <div class="col-lg-10 text-center">
+                    <h2 id="home-intro-video-title" class="h4 home-intro-video-title mb-1">See what MakeChoice is about</h2>
+                    <p class="small text-muted mb-0">Short video intro — sound is optional.</p>
+                </div>
+            </div>
+            <div class="home-main-video-wrap py-1">
+                <div class="container-iframe">
+                    <div class="tv-screen">
+                        <iframe width="850" height="575" src="https://www.youtube.com/embed/Isl8FjCuEi8"
+                            title="MakeChoice.org — introduction and how we help with life choices"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen
+                            class="responsive-iframe"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="untree_co-section pt-0 home-scroll-section" id="life-challenges" data-home-section="Challenges">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h2 class="heading">Life is complicated</h2>
+                    <p class="lead text-muted mx-auto px-2" style="max-width: 40rem;">
+                        Life is beautiful when you feel its beauty, but complicated when you see only its problems.
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="h-100 position-relative issue">
+                        <img src="{{url_for('static', filename='images/sad-1.webp')}}"
+                            class="img-fluid img-fit-container" alt="Illustration representing depression and mental health challenges" />
+                        <div class="position-absolute issue-body">
+                            <h5 class="text-black">Depression</h5>
+                            <p class="issue-detail">
+                                The leading cause of disability & suicidal deaths
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="h-100 position-relative issue">
+                        <img src="{{url_for('static', filename='images/sad-2.webp')}}"
+                            class="img-fluid img-fit-container" alt="Illustration representing loneliness and isolation" />
+                        <div class="position-absolute issue-body">
+                            <h5 class="text-black">Loneliness</h5>
+                            <p class="issue-detail">
+                                Lowers learning rate, causes depression & diseases
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="h-100 position-relative issue">
+                        <img src="{{url_for('static', filename='images/sad-3.webp')}}"
+                            class="img-fluid img-fit-container" alt="Illustration representing financial stress and money worries" />
+                        <div class="position-absolute issue-body">
+                            <h5 class="text-black">Financial Issues</h5>
+                            <p class="issue-detail">
+                                Lead to unhealthy habits, sleep problems & diseases
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="h-100 position-relative issue">
+                        <img src="{{url_for('static', filename='images/sad-4.webp')}}"
+                            class="img-fluid img-fit-container" alt="Illustration representing bad habits and unwanted behaviors" />
+                        <div class="position-absolute issue-body">
+                            <h5 class="text-black">Bad Habits</h5>
+                            <p class="issue-detail">
+                                They drain away both mental & physical energy
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="h-100 position-relative issue">
+                        <img src="{{url_for('static', filename='images/sad-5.webp')}}"
+                            class="img-fluid img-fit-container" alt="Illustration representing unhealthy relationships" />
+                        <div class="position-absolute issue-body">
+                            <h5 class="text-black">Unhealthy Relationship</h5>
+                            <p class="issue-detail">
+                                They lead to insecurity, pain & emotional breakdown
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="h-100 position-relative issue">
+                        <img src="{{url_for('static', filename='images/sad-6.webp')}}"
+                            class="img-fluid img-fit-container" alt="Illustration representing health issues and wellness challenges" />
+                        <div class="position-absolute issue-body">
+                            <h5 class="text-black">Health Issues</h5>
+                            <p class="issue-detail">
+                                People with mental disorders die 10 to 20 years earlier
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <hr class="text-center w-50 my-5" /> -->
+            <hr class="my-5">
+            <div class="row life-cards g-4 justify-content-center">
+
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-offset="200">
+                    <h4 class="mb-3">Early patterns</h4>
+                    <p class="text-muted">
+                        Even though they are visible, they fail to be recognized which will consequently lead to a
+                        complicated life.
+                    </p>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-offset="200">
+                    <h4 class="mb-3">Issues grow with time</h4>
+                    <p class="text-muted">
+                        Time may heal or scar the wound, but when it scars the wound, it may lead to a complicated
+                        relationship.
+                    </p>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-offset="200">
+                    <h4 class="mb-3">Bad practices</h4>
+                    <p class="text-muted">
+                        People develop a set of negative <strong>cognitions</strong> of beliefs and expectations for
+                        the world and they <strong>eventually isolate</strong> themselves <strong>leading</strong>
+                        to <strong>bad</strong> practices.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- End Problem -->
+    <!-- Result Section -->
+    <section class="untree_co-section bg-light home-scroll-section" id="life-simple" data-home-section="Solutions">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <h2 class="heading">Life can be simple</h2>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-md-3 mb-4" data-aos="fade-up">
+                    <div class="h-100 position-relative issue">
+                        <img src="{{url_for('static', filename='images/happy-1.webp')}}"
+                            class="img-fluid img-fit-container" alt="Illustration representing healthy relationships" />
+                        <div class="position-absolute issue-body">
+                            <h5 class="text-black">Healthy Relationships</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4" data-aos="fade-up">
+                    <div class="h-100 position-relative issue">
+                        <img src="{{url_for('static', filename='images/happy-2.webp')}}"
+                            class="img-fluid img-fit-container" alt="Illustration representing a healthy mind and body" />
+                        <div class="position-absolute issue-body">
+                            <h5 class="text-black">Healthy Mind & Body</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4" data-aos="fade-up">
+                    <div class="h-100 position-relative issue">
+                        <img src="{{url_for('static', filename='images/happy-3.webp')}}"
+                            class="img-fluid img-fit-container" alt="Illustration representing good habits and routines" />
+                        <div class="position-absolute issue-body">
+                            <h5 class="text-black">Good Habits & Routines</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4" data-aos="fade-up">
+                    <div class="h-100 position-relative issue">
+                        <img src="{{url_for('static', filename='images/happy-4.webp')}}"
+                            class="img-fluid img-fit-container" alt="Illustration representing financial stability" />
+                        <div class="position-absolute issue-body">
+                            <h5 class="text-black">Financial Stability</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-4 pt-4 owl-carousel owl-2-slider">
+                <div class="item mb-4" data-aos="fade-up">
+                    <h5 class="text-black mb-4">Forgive past, others, and yourself</h5>
+                    <div class="untree_co-testimonial">
+                        <div class="text">
+                            <blockquote>
+                                &ldquo;All major religious traditions carry basically same messages; that is love,
+                                compassion, and forgiveness.&rdquo;
+                            </blockquote>
+                        </div>
+                        <div class="author d-flex">
+                            <div class="pic me-3">
+                                <img src="/static/images/dalai_lama.webp" alt="Dalai Lama" class="img-fluid" />
+                            </div>
+                            <div class="d-flex">
+                                <strong class="d-block align-self-center">Dalai Lama</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="item mb-4" data-aos="fade-up">
+                    <h5 class="text-black mb-4">Bring an attitude of gratitude to life</h5>
+                    <div class="untree_co-testimonial">
+                        <div class="text">
+                            <blockquote>
+                                &ldquo;'Thank you' is the best prayer that anyone could say.&rdquo;
+                            </blockquote>
+                        </div>
+                        <div class="author d-flex">
+                            <div class="pic me-3">
+                                <img src="/static/images/alice_walker.webp" alt="Alice Walker" class="img-fluid" />
+                            </div>
+                            <div class="d-flex">
+                                <strong class="d-block align-self-center">Alice Walker</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="item mb-4" data-aos="fade-up">
+                    <h5 class="text-black mb-4">Make right choice</h5>
+                    <div class="untree_co-testimonial">
+                        <div class="text">
+                            <blockquote>
+                                &ldquo;In the space between stimulus (what happens) and how we respond, lies our freedom
+                                to choose.&rdquo;
+                            </blockquote>
+                        </div>
+                        <div class="author d-flex">
+                            <div class="pic me-3">
+                                <img src="/static/images/stephen_r_covey.jpg" alt="Stephen R. Covey"
+                                    class="img-fluid" />
+                            </div>
+                            <div class="d-flex">
+                                <strong class="d-block align-self-center">Stephen R. Covey</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- End Result -->
+    <!-- Solution Section -->
+    <section class="untree_co-section home-scroll-section" id="features-section" data-home-section="How it works">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <h2 class="heading">How can we change our future?</h2>
+                </div>
+            </div>
+            <div class="row mb-5">
+                <div class="col-md-6 text-center">
+                    <h4 class="text-black fw-bold">
+                        Move away from fixing one issue at a time
+                    </h4>
+                    <video controls muted style="width: 100%; height: 280px; background-color: black">
+                        <source src="{{url_for('static', filename = 'videos.mp4')}}" />
+                    </video>
+                </div>
+                <div class="col-md-6 text-center">
+                    <h4 class="text-black fw-bold">
+                        Let's fix the root cause instead
+                    </h4>
+                    <picture>
+                        <img src="{{url_for('static', filename = 'images/choices.webp')}}" class="img-fluid"
+                            alt="Fix the root cause" style="height: 280px" />
+                    </picture>
+                </div>
+            </div>
+            <div class="row mb-4" data-aos="fade-up">
+                <div class="col-md-4">
+                    <h4 class="text-black">
+                        <span class="icon-user me-3 text-primary"></span><b>35,000</b> choices
+                        per day
+                    </h4>
+                    <p class="text-justify">
+                        An adult makes about 35,000 sub-conscious decisions each day whereas a
+                        child makes about 3,000.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="text-black">
+                        <span class="icon-film me-3 text-primary"></span><b>Two</b> primary
+                        choices in life
+                    </h4>
+                    <p class="text-justify">
+                        The choice to accept conditions as they exist, or accept the
+                        responsibility for changing them.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="text-black">
+                        <span class="icon-shield me-3 text-primary"></span><b>The domino effect</b>
+                    </h4>
+                    <p class="text-justify">
+                        Choices often cause a chain reaction that leads to events.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Solution -->
+    <!-- What Motivate Section -->
+    <section class="untree_co-section home-scroll-section" id="motivations" data-home-section="Motivation">
+        <div class="container">
+            <div class="row mb-4" data-aos="fade-up">
+                <div class="col-12 text-center">
+                    <h2 class="heading">What motivates us to make a choice</h2>
+                </div>
+            </div>
+            <div class="row justify-content-between">
+                <div class="col-md-7">
+                    <p>Choice blocks for a better life</p>
+                    <ul class="list-unstyled ul-check primary">
+                        <li><strong>Hope</strong> Desire to succeed</li>
+                        <li><strong>Love</strong> Realization of family & society</li>
+                        <li>
+                            <strong>Peace</strong> Focus & Meditation, Understanding Life
+                        </li>
+                        <li><strong>Health</strong> Needs vs Wants, Nutrition</li>
+                        <li>
+                            <strong>Financial</strong> Needs vs Wants, Rich dad vs Poor Dad
+                        </li>
+                        <li>
+                            <strong>Empathy</strong> Culture awareness, habits of highly effective people
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <img class="img-fluid" src="{{url_for('static', filename = 'images/choice_blocks.webp')}}"
+                        alt="choice blocks" />
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- End What Motivate -->
+    <!-- Programming Section -->
+    <section class="untree_co-section bg-light home-scroll-section" id="mind-framework" data-home-section="Framework">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <h2 class="heading">
+                        Your mind is so strong - Use its autopilot function
+                    </h2>
+                    <p>Train your mind in making right choices every time</p>
+                    <p>
+                        Smart choice framework makes people 'Happy', 'Successful' and 'Relevant' in fast changing world
+                    </p>
+                </div>
+            </div>
+            <div class="row justify-content-between">
+                <div class="col-md-7">
+                    <img src="{{url_for('static', filename = 'images/how.webp')}}" alt="How it works"
+                        class="img-fluid" />
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-4">
+                        <h4>Realize & Accept</h4>
+                        <p>Accept the fact that there is an issue.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4>Seek & find an answer</h4>
+                        <p>Seek answer for the issue at the earliest.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4>Implement the solution</h4>
+                        <p>Implement the solution without any hesitation.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4>Live a happy life</h4>
+                        <p>Live a happy & successful life.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <!-- <div class="slid">
+                    <img src="/static/images/how_makechoice_works.jpg" alt=""  width="500" height="350" align="middle">
+                 </div> -->
+            <div class="col-12 text-center" data-aos="fade-up">
+                <img src="{{url_for('static', filename = 'images/how_makechoice_works.webp')}}" alt="Unique Choices"
+                    class="img-fluid home-mc-wide-diagram" />
+            </div>
+        </div>
+        <script type="text/javascript">
+            var slides = document.querySelectorAll('.slid');
+            let btns = document.querySelectorAll('.bton');
+            let currentSlide = 1;
+
+            // Javascript for image slider manual navigation
+            var manualNav = function (manual) {
+                slides.forEach((slide) => {
+                    slide.classList.remove('active');
+
+                    btns.forEach((btn) => {
+                        btn.classList.remove('active');
+                    });
+                });
+
+                slides[manual].classList.add('active');
+                btns[manual].classList.add('active');
+            }
+
+            btns.forEach((btn, i) => {
+                btn.addEventListener("click", () => {
+                    manualNav(i);
+                    currentSlide = i;
+                });
+            });
+
+            // Javascript for image slider autoplay navigation
+            // var repeat = function (activeClass) {
+            //     let active = document.getElementsByClassName('active');
+            //     let i = 1;
+
+            //     var repeater = () => {
+            //         setTimeout(function () {
+            //             [...active].forEach((activeSlide) => {
+            //                 activeSlide.classList.remove('active');
+            //             });
+
+            //             slides[i].classList.add('active');
+            //             btns[i].classList.add('active');
+            //             i++;
+
+            //             if (slides.length == i) {
+            //                 i = 0;
+            //             }
+            //             if (i >= slides.length) {
+            //                 return;
+            //             }
+            //             repeater();
+            //         }, 8000);
+            //     }
+            //     repeater();
+            // }
+            // repeat();
+        </script>
+    </section>
+
+    <!-- End Programming -->
+    <!-- Fingerprint Section -->
+    <section class="untree_co-section home-scroll-section" id="fingerprint" data-home-section="Fingerprint">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h2 class="heading">Our Fingerprint</h2>
+                    <p>Our choices are like our fingerprint - they make me unique</p>
+                    <p>You are unique - Your choice framework too</p>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <img src="{{url_for('static', filename = 'images/unique_choices.jpeg')}}" alt="Unique Choices"
+                        class="img-fluid" style="border-radius:70%" />
+                </div>
+            </div>
+            <div class="row mb-4 pt-4 owl-carousel owl-2-slider">
+                <div class="item mb-4" data-aos="fade-up">
+                    <div class="untree_co-testimonial">
+                        <div class="text">
+                            <blockquote>
+                                &ldquo;Sometimes it's the smallest decisions that can change your life forever.&rdquo;
+                            </blockquote>
+                        </div>
+                        <div class="author d-flex">
+                            <div class="pic me-3">
+                                <img src="{{url_for('static', filename = 'images/keri_russell.webp')}}"
+                                    alt="Keri Russell" class="img-fluid" />
+                            </div>
+                            <div class="d-flex">
+                                <strong class="d-block align-self-center">Keri Russell</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="item mb-4" data-aos="fade-up">
+                    <div class="untree_co-testimonial">
+                        <div class="text">
+                            <blockquote>
+                                &ldquo;Your life changes the moment you make a new, congruent, and committed
+                                decision.&rdquo;
+                            </blockquote>
+                        </div>
+                        <div class="author d-flex">
+                            <div class="pic me-3">
+                                <img src="{{url_for('static', filename = 'images/tony_robbins.webp')}}"
+                                    alt="Tony Robbins" class="img-fluid" />
+                            </div>
+                            <div class="d-flex">
+                                <strong class="d-block align-self-center">Tony Robbins</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="item mb-4" data-aos="fade-up">
+                    <div class="untree_co-testimonial">
+                        <div class="text">
+                            <blockquote>
+                                &ldquo;Life is a matter of choices, and every choice you make makes you.&rdquo;
+                            </blockquote>
+                        </div>
+                        <div class="author d-flex">
+                            <div class="pic me-3">
+                                <img src="{{url_for('static', filename = 'images/john_c_maxwell.webp')}}"
+                                    alt="John C. Maxwell" class="img-fluid" />
+                            </div>
+                            <div class="d-flex">
+                                <strong class="d-block align-self-center">John C. Maxwell</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item mb-4" data-aos="fade-up">
+                    <div class="untree_co-testimonial">
+                        <div class="text">
+                            <blockquote>
+                                &ldquo;Decisions are the frequent fabric of our daily
+                                design.&rdquo;
+                            </blockquote>
+                        </div>
+                        <div class="author d-flex">
+                            <div class="pic me-3">
+                                <img src="{{url_for('static', filename = 'images/don_yaeger.webp')}}" alt="Don Yaeger"
+                                    class="img-fluid" />
+                            </div>
+                            <div class="d-flex">
+                                <strong class="d-block align-self-center">Don Yaeger</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- End Fingerprint -->
+    <!-- Guarantee Section -->
+    <section class="untree_co-section bg-light home-scroll-section" id="privacy" data-home-section="Privacy">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12 text-center" data-aos="fade-up" data-aos-delay="0">
+                    <h2 class="heading">
+                        Be who you are - 100% privacy and confidentiality
+                    </h2>
+                    <p>Everything you do on this website is anonymous</p>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-6 text-end">
+                    <p class="text-danger my-0" style="font-size: 5em; line-height: 1">
+                        NO
+                    </p>
+                </div>
+                <div class="col-6 text-start">
+                    <p>
+                        Phone tracking<br />
+                        Google tracking<br />
+                        Facebook tracking
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- End Guarantee -->
+    <!-- Testimonials Section -->
+    {% if testimonials is defined and testimonials|length > 0 %}
+    <section class="untree_co-section home-scroll-section" id="testimonials-section" data-home-section="Testimonials">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <h2 class="heading text-center">Testimonials</h2>
+                </div>
+                <div class="col-lg-4 mb-5 text-center text-lg-start mb-lg-0" data-aos="fade-up" data-aos-delay="0">
+                    <div>
+                        <a href="#" class="js-custom-prev-v2 cusotm-slider-nav custom-prev"><span><svg
+                                    class="bi bi-arrow-left" width="1em" height="1em" viewBox="0 0 16 16"
+                                    fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd"
+                                        d="M5.854 4.646a.5.5 0 0 1 0 .708L3.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0z" />
+                                    <path fill-rule="evenodd"
+                                        d="M2.5 8a.5.5 0 0 1 .5-.5h10.5a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z" />
+                                </svg></span></a>
+                        <a href="#" class="js-custom-next-v2 cusotm-slider-nav custom-next"><span>
+                                <svg class="bi bi-arrow-right" width="1em" height="1em" viewBox="0 0 16 16"
+                                    fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd"
+                                        d="M10.146 4.646a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L12.793 8l-2.647-2.646a.5.5 0 0 1 0-.708z" />
+                                    <path fill-rule="evenodd"
+                                        d="M2 8a.5.5 0 0 1 .5-.5H13a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 8z" />
+                                </svg></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-8" data-aos="fade" data-aos-delay="200">
+                    <div class="owl-2-slider owl-carousel">
+                        {% for testi in testimonials %}
+                        <div class="item">
+                            <div class="untree_co-testimonial d-flex">
+                                <div class="text">
+                                    <blockquote>&ldquo;{{testi.content}}&rdquo;</blockquote>
+                                    <div class="author d-flex">
+                                        <div class="pic me-3">
+                                            <img src="{{url_for('static', filename = 'img_avatars/' + (testi.member.avatar_image|avatar_filename))}}"
+                                                alt="{{testi.member.avatar_name}}" class="img-fluid" />
+                                        </div>
+                                        <div>
+                                            <strong class="d-block">{{testi.member.avatar_name}}</strong><span
+                                                class="d-block">{{testi.created_at.strftime('%m-%d-%Y')}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% endif %}
+    <!-- End Testimonials -->
+    <!-- About Section -->
+    <section class="untree_co-section py-4 py-md-5 home-about-mission home-scroll-section" id="about-section" data-home-section="Mission">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="heading h4 mb-3">Our mission</h2>
+                    <p class="home-about-lead mb-4 px-2">
+                        We empower people to make <span class="home-about-accent home-about-accent--emph">right choices</span>
+                        when faced with <span class="home-about-accent">real-life issues</span>, and help them stay
+                        <span class="home-about-accent home-about-accent--happy">&lsquo;Happy&rsquo;, &lsquo;Successful&rsquo;, and &lsquo;Relevant&rsquo;</span>
+                        in a <span class="home-about-accent">fast-changing world</span>.
+                    </p>
+                    <h3 class="h5 mb-3 text-muted">
+                        Our goal is to identify and resolve issues before they become a problem.
+                    </h3>
+                    <p class="h5 mb-4 fw-bold text-dark">My Choice = My Future</p>
+                </div>
+                <div class="col-12 home-offer-wrap text-black">
+                    <p class="fw-bold mb-3 text-start">Everything below is 100% free:</p>
+                    <ul class="home-offer-grid">
+                        <li class="home-offer-item">
+                            <span class="home-offer-item__num" aria-hidden="true">1</span>
+                            <span class="home-offer-item__text"><a href="{{ url_for('test.index') }}">Free personality quiz</a> - One of the world's most advanced and accurate</span>
+                        </li>
+                        <li class="home-offer-item">
+                            <span class="home-offer-item__num" aria-hidden="true">2</span>
+                            <span class="home-offer-item__text">Personality changes tracking - Find how you are changing with time{% if current_user.is_authenticated %} (<a href="{{ url_for('test.results', user_id=current_user.id) }}">my results</a>){% endif %}</span>
+                        </li>
+                        <li class="home-offer-item">
+                            <span class="home-offer-item__num" aria-hidden="true">3</span>
+                            <span class="home-offer-item__text"><a href="{% if current_user.is_authenticated and current_user.test_results %}{{ url_for('forum.index') }}{% else %}{{ url_for('auth.login') }}{% endif %}">Choice Rx</a> - Identify what's impacting you and how to solve issues - 152 issues with over 500+ treatment choices</span>
+                        </li>
+                        <li class="home-offer-item">
+                            <span class="home-offer-item__num" aria-hidden="true">4</span>
+                            <span class="home-offer-item__text"><a href="{{ url_for('poll.index') }}">Polls</a> - Learn how you change based on circumstances</span>
+                        </li>
+                        <li class="home-offer-item">
+                            <span class="home-offer-item__num" aria-hidden="true">5</span>
+                            <span class="home-offer-item__text"><a href="{% if current_user.is_authenticated %}{{ url_for('home.careerCompatibility') }}{% else %}{{ url_for('home.career_about') }}{% endif %}">Find career options</a> that suit your personality</span>
+                        </li>
+                        <li class="home-offer-item">
+                            <span class="home-offer-item__num" aria-hidden="true">6</span>
+                            <span class="home-offer-item__text"><a href="{{ url_for('home.events') }}">Events</a> conducted by verified organizations</span>
+                        </li>
+                        <li class="home-offer-item">
+                            <span class="home-offer-item__num" aria-hidden="true">7</span>
+                            <span class="home-offer-item__text"><a href="{{ url_for('home.index') }}">Compatibility</a> with your family, friends, co-workers</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section><br>
+
+    <!-- End About -->
+
+    <!-- Donation — Google-style cards (whole tile is the tap target, like initiatives above) -->
+    <section class="untree_co-section home-donate-section home-scroll-section py-4 py-md-5" id="donate-section" data-home-section="Donate"
+        aria-labelledby="home-donate-heading">
+        <div class="container">
+            <div class="row justify-content-center mb-3">
+                <div class="col-lg-10 text-center" data-aos="fade-up">
+                    <div class="home-donate-heading-bar" aria-hidden="true"></div>
+                    <h2 id="home-donate-heading" class="heading h4 mb-2">
+                        If this site helped you, help us keep it free
+                    </h2>
+                    <p class="text-muted mb-0 small">
+                        Each card is one tap—same idea as the initiative boxes above.
+                    </p>
+                </div>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-5" data-aos="fade-up" data-aos-delay="50">
+                    <a class="home-donate-card home-donate-card--give" href="/donate"
+                        aria-label="Give to MakeChoice — open the donation page">
+                        <span class="home-donate-card__stripe" aria-hidden="true"></span>
+                        <div class="home-donate-card__inner">
+                            <div class="home-donate-eyebrow">Support the nonprofit</div>
+                            <div class="home-donate-title">Give to MakeChoice</div>
+                            <p class="home-donate-body">
+                                Small gifts cover hosting, upkeep, and the quiet work that keeps the personality test,
+                                forums, and tools online for everyone—no paywall, no pressure.
+                            </p>
+                            <span class="home-donate-pill">
+                                Continue to donate <span aria-hidden="true">→</span>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-5" data-aos="fade-up" data-aos-delay="100">
+                    <a class="home-donate-card home-donate-card--verify"
+                        href="https://www.guidestar.org/profile/47-1878490" target="_blank" rel="noopener noreferrer"
+                        aria-label="View MakeChoice on GuideStar and Candid — opens in a new tab">
+                        <span class="home-donate-card__stripe" aria-hidden="true"></span>
+                        <div class="home-donate-card__inner">
+                            <div class="home-donate-eyebrow">Trust &amp; transparency</div>
+                            <div class="home-donate-title">GuideStar / Candid</div>
+                            <p class="home-donate-body">
+                                See our 501(c)(3) listing and nonprofit profile in one place before you give—opens in a
+                                new tab.
+                            </p>
+                            <span class="home-donate-pill">
+                                View nonprofit profile <span aria-hidden="true">↗</span>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <p class="home-donate-footnote text-center mt-3 mb-0 px-2">
+                U.S. tax-deductible where allowed · EIN 47-1878490 · 501(c)(3). If you cannot give, you are still welcome
+                here.
+            </p>
+        </div>
+    </section>
+
+    <!-- End Donation -->
+    <!-- Contact Section -->
+    <section class="untree_co-section bg-light home-scroll-section" style="padding: 30px;" id="contact-section" data-home-section="Contact">
+        <div class="container">
+            <div class="row mb-4" data-aos="fade-up" data-aos-delay="0">
+                <div class="col-12 text-center">
+                    <h2 class="heading">Contact Us</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-7" style="padding-bottom: 30px">
+                    <form class="contact-form" data-aos="fade-up" data-aos-delay="100"
+                        action="{{url_for('home.contact')}}" method="POST" id="contact-form">
+                        <p id="contact-form-hint" class="small text-muted mb-3">We usually reply within a few business days.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="name">Name</label>
+                                    <input type="text" class="form-control" id="name" required name="name"
+                                        autocomplete="name" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="email">Email address</label>
+                                    <input type="email" class="form-control" id="email" required name="mail"
+                                        autocomplete="email" inputmode="email" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="subject">Subject</label>
+                            <input type="text" class="form-control" id="subject" required name="subject"
+                                autocomplete="off" />
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="message">Message</label>
+                            <textarea name="message" class="form-control" id="message" cols="30" rows="5"
+                                required autocomplete="off" aria-describedby="contact-form-hint"></textarea>
+                        </div>
+                        <div class="g-recaptcha mb-3" data-sitekey="6Le3Jm0aAAAAAPm9fKc1xDFhc7vQJUF00YRHn6r7"></div>
+                        <button type="submit" class="g-recaptcha btn btn-primary btn-lg px-4">Send message</button>
+                    </form>
+                </div>
+                <div class="col-lg-4 ms-auto" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="h5 mb-4">Contact Info</h3>
+                    <address class="text-black d-flex">
+                        <span class="mt-1 icon-location_on me-2"></span><span>2225 Buchanan Rd A, Antioch, CA 94509</span>
+                    </address>
+                    <ul class="list-unstyled ul-links mb-4">
+                        <li>
+                            <a href="tel://14088350983" class="d-flex"><span
+                                    class="mt-1 icon-call me-2"></span><span>+1(408)-835-0983</span></a>
+                        </li>
+                        <li>
+                            <a href="mailto:admin@makechoice.org" class="d-flex">
+                                <span class="mt-1 icon-envelope me-2"></span><span><span
+                                        class="__cf_email__">admin@makechoice.org</span></span></a>
+                        </li>
+                        <li>
+                            <a href="https://www.makechoice.org/" target="_blank" class="d-flex"><span
+                                    class="mt-1 icon-globe me-2"></span><span>MakeChoice.org</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- End Contact -->
+    <!-- Motivational Section -->
+    <section class="untree_co-section home-scroll-section" id="resources" data-home-section="Resources">
+        <div class="container">
+            <div class="row mb-4" data-aos="fade-up">
+                <div class="col-12 text-center">
+                    <h2 class="heading">Below are some great resources for all of us</h2>
+                </div>
+            </div>
+            <div class="row mb-4" data-aos="fade-up">
+                <div class="col-12">
+                    <div class="owl-carousel owl-theme owl-loaded owl-drag good_link_owl">
+                        {% for good_link in good_links %}
+                        <div class="item">
+                            <a href="{{good_link.url}}" target="_blank" rel="noopener noreferrer">
+                                <img src="{{url_for('static', filename='img_good_link/' + good_link.thumbnail)}}"
+                                    alt="{{good_link.caption}}" class="img-fluid" style="height: 150px" />
+
+                                <small class="fw-bold text-black">
+                                    {{good_link.caption}}
+                                </small>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- End Motivational -->
+
+    <button type="button" class="home-back-to-top" id="home-back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+
+    </div><!-- /.home-page-mc -->
+
+    {% endblock %}
+    {% block script %}
+    {{super()}}
+    <script src="https://www.google.com/recaptcha/api.js?render=explicit"></script>
+    <script>
+        function onSubmit(token) {
+            document.getElementById("contact-form").submit();
+        }
+    </script>
+
+
+    <script>
+        $('.owl-carousel2').owlCarousel({
+            loop: false,
+            margin: 10,
+            nav: true,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 3
+                },
+                1000: {
+                    items: 5
+                }
+            }
+        })
+
+    </script>
+
+
+    <script>
+        var TxtRotate = function (el, toRotate, period) {
+            this.toRotate = toRotate;
+            this.el = el;
+            this.loopNum = 0;
+            this.period = parseInt(period, 10) || 900;
+            this.txt = '';
+            this.tick();
+            this.isDeleting = false;
+        };
+
+        TxtRotate.prototype.tick = function () {
+            var i = this.loopNum % this.toRotate.length;
+            var fullTxt = this.toRotate[i];
+
+            if (this.isDeleting) {
+                this.txt = fullTxt.substring(0, this.txt.length - 1);
+            } else {
+                this.txt = fullTxt.substring(0, this.txt.length + 1);
+            }
+
+            this.el.innerHTML = '<span class="wrap">' + this.txt + '</span>';
+
+            var that = this;
+            var delta = 300 - Math.random() * 100;
+
+            if (this.isDeleting) { delta /= 2; }
+
+            if (!this.isDeleting && this.txt === fullTxt) {
+                delta = this.period;
+                this.isDeleting = true;
+            } else if (this.isDeleting && this.txt === '') {
+                this.isDeleting = false;
+                this.loopNum++;
+                delta = 300;
+            }
+
+            setTimeout(function () {
+                that.tick();
+            }, delta);
+        };
+
+        window.onload = function () {
+            var elements = document.getElementsByClassName('txt-rotate');
+            for (var i = 0; i < elements.length; i++) {
+                var toRotate = elements[i].getAttribute('data-rotate');
+                var period = elements[i].getAttribute('data-period');
+                if (toRotate) {
+                    new TxtRotate(elements[i], JSON.parse(toRotate), period);
+                }
+            }
+            // INJECT CSS
+            var css = document.createElement("style");
+            css.type = "text/css";
+            css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
+            document.body.appendChild(css);
+        };
+    </script>
+
+    {% endblock %}
+
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+        integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
+        integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
+        crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    
+    <script>
+        $(function () {
+            var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function count($this) {
+                var current = parseInt($this.html(), 10);
+                current = current + 10000;
+                $this.html(++current);
+                if (current > $this.data('count')) {
+                    $this.html($this.data('count').toLocaleString());
+                } else {
+                    setTimeout(function () { count($this); }, 5);
+                }
+            }
+
+            $(".stat-count").each(function () {
+                var target = parseInt($(this).text().replace(/,/g, ''), 10);
+                $(this).data('count', target);
+                if (prefersReducedMotion) {
+                    $(this).text(target.toLocaleString());
+                } else {
+                    $(this).html('0');
+                    count($(this));
+                }
+            });
+
+            var scrollSections = document.querySelectorAll('.home-scroll-section');
+            var sectionRatios = new Map();
+            var progressBar = document.getElementById('home-scroll-progress-bar');
+
+            function setActiveScrollSection() {
+                var best = null;
+                var bestRatio = 0;
+                scrollSections.forEach(function (section) {
+                    var ratio = sectionRatios.get(section) || 0;
+                    if (ratio > bestRatio) {
+                        bestRatio = ratio;
+                        best = section;
+                    }
+                });
+                scrollSections.forEach(function (section) {
+                    var isActive = section === best && bestRatio >= 0.08;
+                    section.classList.toggle('is-active', isActive);
+                    if (isActive) {
+                        section.setAttribute('aria-current', 'location');
+                    } else {
+                        section.removeAttribute('aria-current');
+                    }
+                });
+            }
+
+            if (scrollSections.length && 'IntersectionObserver' in window) {
+                var sectionObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        sectionRatios.set(entry.target, entry.intersectionRatio);
+                    });
+                    setActiveScrollSection();
+                }, {
+                    root: null,
+                    rootMargin: '-12% 0px -45% 0px',
+                    threshold: [0, 0.08, 0.15, 0.25, 0.4, 0.55, 0.7, 0.85, 1]
+                });
+                scrollSections.forEach(function (section) {
+                    sectionRatios.set(section, 0);
+                    sectionObserver.observe(section);
+                });
+            }
+
+            function updateScrollProgress() {
+                if (!progressBar) return;
+                var doc = document.documentElement;
+                var scrollTop = doc.scrollTop || document.body.scrollTop;
+                var scrollHeight = doc.scrollHeight - doc.clientHeight;
+                var pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+                progressBar.style.width = pct + '%';
+            }
+
+            window.addEventListener('scroll', updateScrollProgress, { passive: true });
+            updateScrollProgress();
+
+            var backToTop = document.getElementById('home-back-to-top');
+            if (backToTop) {
+                var toggleBackToTop = function () {
+                    if (window.scrollY > 480) {
+                        backToTop.classList.add('is-visible');
+                    } else {
+                        backToTop.classList.remove('is-visible');
+                    }
+                };
+                window.addEventListener('scroll', toggleBackToTop, { passive: true });
+                toggleBackToTop();
+                backToTop.addEventListener('click', function () {
+                    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+                });
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

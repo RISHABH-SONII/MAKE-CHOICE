@@ -1,0 +1,188 @@
+{% extends 'auth/layout.html' %} {% block title %}Sign Up{% endblock %} {% block style %} {{super()}}
+<style>
+    .register-shell {
+        width: 100%;
+        max-width: 760px;
+        margin: 2rem auto;
+    }
+
+    .register-card {
+        background: #ffffff;
+        border: 1px solid #e8eff6;
+        border-radius: 18px;
+        box-shadow: 0 14px 34px rgba(23, 74, 106, 0.08);
+        padding: 2rem 2rem 1.6rem;
+    }
+
+    .register-title {
+        font-size: 1.9rem;
+        margin-bottom: 0.35rem;
+        color: #153b57;
+    }
+
+    .register-subtitle {
+        color: #5f7083;
+        margin-bottom: 1rem;
+    }
+
+    .helper-note {
+        font-size: 0.9rem;
+        color: #6f8094;
+    }
+
+    .form-control {
+        min-height: 46px;
+        border-color: #d8e4ee;
+    }
+
+    .form-control:focus {
+        border-color: #78a9c5;
+        box-shadow: 0 0 0 0.2rem rgba(120, 169, 197, 0.2);
+    }
+
+    .comfort-note {
+        background: #f2f8fb;
+        border: 1px solid #d9e9f1;
+        border-radius: 12px;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 1rem;
+        color: #3c5c72;
+        font-size: 0.95rem;
+    }
+
+    .register-submit {
+        border-radius: 999px;
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+        background-color: #1d6b85;
+        border-color: #1d6b85;
+    }
+
+    .secondary-link {
+        color: #1d6b85;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .secondary-link:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        .register-shell {
+            margin-top: 1.1rem;
+        }
+
+        .register-card {
+            border-radius: 12px;
+            padding: 1.2rem;
+        }
+
+        .register-title {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+{% endblock %} {% block main %}
+<section id="sign-up" class="untree_co-section py-4 py-lg-0">
+    <div class="d-flex justify-content-between justify-content-md-end align-items-center">
+        <p class="d-md-none mb-0">
+            <a href="{{url_for('home.index')}}" class="logo text-black">MakeChoice</a>
+        </p>
+    </div>
+
+    <div class="register-shell" data-aos="fade-up">
+        <div class="register-card">
+            {% if for_employee %}
+            <h1 class="register-title">Team account registration</h1>
+            <p class="register-subtitle mb-2">Simple setup for private, respectful team insights.</p>
+            <p class="mb-3"><a class="secondary-link" href="{{url_for('home.corporate_about')}}">See team account benefits</a></p>
+            {% else %}
+            <h1 class="register-title">Create your account</h1>
+            <p class="register-subtitle">A calm, supportive start to better choices and emotional wellbeing.</p>
+            {% endif %}
+
+            <div class="comfort-note">You only need a few details to begin. We keep this process simple and private.</div>
+
+            {% include 'include/notification.html' %}
+
+            <form action="{{url_for('auth.register')}}" method="post" class="form-section" id="register-form" novalidate>
+                <input type="hidden" name="avatar_image" value="avatars-1.png" id="avatar" />
+                <input type="hidden" name="avatar_name" id="avatar-name" value="" />
+                <input type="hidden" name="date_of_birth" id="date_of_birth" value="2000-01-01" />
+                <input type="hidden" name="gender" id="gender" value="others" />
+
+                {% if for_employee %}
+                <div class="alert alert-light border mb-3" role="alert">
+                    If you want to add a new team, send your team name, logo, and description to
+                    <a href="mailto:admin@makechoice.org">admin@makechoice.org</a>.
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="company">Select your team</label>
+                    <select class="form-control" name="company" id="company">
+                        {% for company in companies %}
+                        <option value="{{company.id}}">{{company.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% endif %}
+
+                <div class="form-group mb-3">
+                    <label for="name">Full name</label>
+                    <input class="form-control" type="text" name="name" id="name" placeholder="Your name" autocomplete="name" required />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="email">Email</label>
+                    <input class="form-control" type="email" name="email" id="email" placeholder="name@example.com" autocomplete="email" required />
+                    <small class="helper-note">We use this to send your activation link and important account updates.</small>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="password">Password</label>
+                    <input class="form-control" type="password" name="password" id="password" placeholder="Create a password" autocomplete="new-password" required />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="confirm-password">Confirm password</label>
+                    <input class="form-control" type="password" name="confirm_password" id="confirm-password" placeholder="Re-enter your password" autocomplete="new-password" required />
+                </div>
+
+                <div class="g-recaptcha mb-3" data-sitekey="6Le3Jm0aAAAAAPm9fKc1xDFhc7vQJUF00YRHn6r7"></div>
+
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                    <small class="helper-note mb-0">Protected with reCAPTCHA for account safety.</small>
+                    <button type="submit" class="btn btn-primary form-button register-submit">Sign up</button>
+                </div>
+
+                <div class="text-center mt-4">
+                    Already have an account? <a href="{{url_for('auth.login')}}" class="secondary-link">Log in</a>
+                </div>
+            </form>
+        </div>
+
+        {% include 'include/auth-sister-sites.html' %}
+    </div>
+</section>
+{% endblock %}{% block script %} {{super()}}
+<script src="https://www.google.com/recaptcha/api.js"></script>
+<script>
+	function onSubmit(token) {
+		document.getElementById("register-form").submit();
+	}
+</script>
+<script>
+	function validatePassword() {
+		let password = document.querySelector("#password");
+		let confirmPassword = document.querySelector("#confirm-password");
+		if (password.value != confirmPassword.value) {
+			confirmPassword.setCustomValidity("Passwords don't match");
+		} else {
+			confirmPassword.setCustomValidity("");
+		}
+	}
+	document.querySelector("#confirm-password").onkeyup = validatePassword;
+</script>
+
+{% endblock %}

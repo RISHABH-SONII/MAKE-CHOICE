@@ -1,0 +1,117 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+{% include 'include/navbar.html' %}
+
+<style>
+    .cancel-hero {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        padding: 120px 0 100px 0;
+        text-align: center;
+        margin-top: 70px;
+    }
+    .cancel-hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+    .cancel-icon {
+        font-size: 6rem;
+        margin-bottom: 30px;
+    }
+    .cancel-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        padding: 50px;
+        margin: -80px auto 50px;
+        max-width: 800px;
+        position: relative;
+        z-index: 10;
+    }
+    .cancel-card h2 {
+        color: #f5576c;
+        margin-bottom: 20px;
+    }
+    .cancel-card p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: #555;
+    }
+    .action-btn {
+        background: #667eea;
+        color: white;
+        padding: 15px 40px;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        margin: 10px;
+        transition: all 0.3s;
+    }
+    .action-btn:hover {
+        background: #764ba2;
+        color: white;
+        text-decoration: none;
+        transform: scale(1.05);
+    }
+    .other-options {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 10px;
+        margin: 30px 0;
+    }
+</style>
+
+<div class="cancel-hero">
+    <div class="container">
+        <div class="cancel-icon">😔</div>
+        <h1>Donation Cancelled</h1>
+        <p style="font-size: 1.3rem;">Your donation was not completed</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="cancel-card">
+        <h2>We Understand</h2>
+        <p>
+            Your donation was cancelled. No charges have been made to your account.
+        </p>
+        
+        <p>
+            If you experienced any issues during the donation process, please don't hesitate to contact us. 
+            We're here to help and would love to assist you in supporting our mission.
+        </p>
+
+        <div class="other-options">
+            <h3>Other Ways to Support</h3>
+            <p>If you'd prefer a different donation method, we offer several options:</p>
+            <ul style="font-size: 1.1rem; line-height: 2;">
+                <li>💳 <strong>Credit Card (Stripe)</strong> - Secure one-time donations</li>
+                <li>💰 <strong>PayPal</strong> - One-time or recurring donations</li>
+                <li>🏢 <strong>Corporate Matching</strong> - Double your impact</li>
+                <li>📅 <strong>Monthly Giving</strong> - Sustained support throughout the year</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="/donate" class="action-btn">Try Again</a>
+            <a href="/" class="action-btn">Return to Home</a>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding-top: 30px; border-top: 2px solid #e0e0e0;">
+            <h3>Need Help?</h3>
+            <p style="font-size: 1.1rem;">
+                Contact us at <a href="mailto:admin@makechoice.org">admin@makechoice.org</a> 
+                or call <strong>(925) 621-8636</strong>
+            </p>
+            <p>We're here to answer any questions you may have.</p>
+        </div>
+    </div>
+</div>
+
+{% include 'include/footer.html' %}
+{% endblock %}
+

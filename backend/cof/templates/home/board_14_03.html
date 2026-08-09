@@ -1,0 +1,45 @@
+<!-- This template is used for displaying the team member profile -->
+{% extends 'home/layout.html' %} {% block title %}Board of Advisors{% endblock %} {% block
+main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12">
+				<div class="row mb-4">
+					<div class="col-12 text-center">
+						<h2 class="heading">Board of Advisors</h2>
+						<h4 class="text-black">Visionaries making world a better place for future generations</h4>
+					</div>
+				</div>
+				<div class="row">
+					{% for advisor in advisors %}
+					<div class="col-md-3 col-12 mb-4">
+						<a
+							href="{{url_for('home.advisor', advisor_name=advisor.name.replace(' ', '_'))}}"
+							class="d-block card text-black h-100 shadow"
+						>
+							<div class="h-50 overflow-hidden">
+								<img
+									class="card-img-top img-fit-container"
+									src="{{url_for('static', filename='img_avatars/'+ (advisor.avatar_image|avatar_filename))}}"
+									alt="Photo of {{ advisor.name }}, MakeChoice advisor"
+									onerror="this.onerror=null; this.src='/static/img_avatars/avatars-1.png'"
+								/>
+							</div>
+							<div class="card-body">
+								<h3 class="card-title">{{advisor.name}}</h3>
+								<p><strong>{{advisor.advisor_position}}</strong></p>
+								<p>{{advisor.description}}</p>
+							</div>
+						</a>
+					</div>
+					{% endfor %}
+				</div>
+				<div style="text-align: center;background: #d6f9ed;border: 1px solid aquamarine;;padding: 15px; margin-left: auto;margin-right: auto;border-radius: 5px; width: 70%">
+					<p style="margin-bottom: 0; color: green">Please contact us if you would like to be part of the board for MakeChoice.org</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}

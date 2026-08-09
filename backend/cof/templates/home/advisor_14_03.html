@@ -1,0 +1,158 @@
+{% extends 'home/layout.html' %}{% block title %}{{advisor.avatar_name}}{%
+endblock %}{% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 text-center mb-4">
+				<h2 class="heading text-center" data-aos="fade-up">Board Member</h2>
+			</div>
+			<div class="col-md-6 offset-md-3 text-center">
+				<div
+					class="w-50 mx-auto rounded-circle overflow-hidden border border-primary shadow"
+					style="aspect-ratio: 1/1"
+				>
+					<img
+						id="avatar_thumbnail"
+						class="inactive avatar_thumbnail img-fit-container"
+						src="{{url_for('static', filename='img_avatars/'+ (advisor.avatar_image|avatar_filename))}}"
+						alt="Photo of {{ advisor.avatar_name }}, MakeChoice board member"
+						onerror="this.onerror=null; this.src='/static/img_avatars/avatars-1.png'"
+					/>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-3 text-center">
+				<h2>Position</h2>
+
+				<p>{{advisor.advisor_position}}</p>
+			</div>
+			<div class="col-md-6" >
+				<h2 class="text-center">About Me</h2>
+				<p id="description" >{{advisor.description}}</p>
+			</div>
+			<div class="col-md-3">
+				<h3 class="text-center">Contact Information</h3>
+				<table class="data">
+					<tbody>
+						{% if advisor.show_contact %}
+						{% if advisor.email %}
+						<tr class="data-email">
+							<td class="text-center align-middle text-primary">
+								<i class="icon-envelope pr-3"></i>
+							</td>
+							<td>
+								<a href="mailto:{{advisor.email}}" class="text-black hover-underline"
+									>{{advisor.email}}</a
+								>
+							</td>
+						</tr>
+						{% endif %}
+						{% if advisor.phone %}
+						<tr>
+							<td class="text-center align-middle text-primary">
+								<i class="icon-call pr-3"></i>
+							</td>
+							<td>
+								<a href="tel:{{advisor.phone}}" class="text-black hover-underline"
+									>{{advisor.phone}}</a
+								>
+							</td>
+						</tr>
+						{% endif %}
+						{% endif %} {% if advisor.twitter_link %}
+						<tr class="data-twitter">
+							<td class="text-center align-middle text-primary">
+								<i class="icon-twitter pr-3"></i>
+							</td>
+							<td>
+								<a
+									href="{{advisor.twitter_link}}"
+									target="_blank"
+									class="text-black hover-underline"
+									>{{advisor.twitter_link}}</a
+								>
+							</td>
+						</tr>
+						{% endif %} {% if advisor.linkedin_link %}
+						<tr class="data-linkedIn">
+							<td class="text-center align-middle text-primary">
+								<i class="icon-linkedin pr-3"></i>
+							</td>
+							<td>
+								<a
+									href="{{advisor.linkedin_link}}"
+									target="_blank"
+									class="text-black hover-underline"
+									>{{advisor.linkedin_link}}</a
+								>
+							</td>
+						</tr>
+						{% endif %} {% if advisor.facebook_link %}
+						<tr>
+							<td class="text-center align-middle text-primary">
+								<i class="icon-facebook pr-3"></i>
+							</td>
+							<td class="text-center align-middle text-primary">
+								<a
+									href="{{advisor.facebook_link}}"
+									class="text-black hover-underline"
+									target="_blank"
+									>{{advisor.facebook_link}}</a
+								>
+							</td>
+						</tr>
+						{% endif %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<div id="fh5co-project" class="mt-4 aos-init aos-animate" data-aos="fade-up">
+		<div class="fh5co-explore fh5co-explore1">
+			<div class="container"></div>
+		</div>
+	</div>
+</section>
+<script>
+const convertLinks = ( input ) => {
+
+  let text = input;
+  const linksFound = text.match( /(?:www|https?)[^\s]+/g );
+  const aLink = [];
+
+  if ( linksFound != null ) {
+
+    for ( let i=0; i<linksFound.length; i++ ) {
+      let replace = linksFound[i];
+      if ( !( linksFound[i].match( /(http(s?)):\/\// ) ) ) { replace = 'http://' + linksFound[i] }
+      let linkText = replace.split( '/' )[2];
+      if ( linkText.substring( 0, 3 ) == 'www' ) { linkText = linkText.replace( 'www.', '' ) }
+      if ( linkText.match( /youtu/ ) ) {
+
+        let youtubeID = replace.split( '/' ).slice(-1)[0];
+        aLink.push( '<div class="video-wrapper"><iframe src="https://www.youtube.com/embed/' + youtubeID + '" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' )
+      }
+      else if ( linkText.match( /vimeo/ ) ) {
+        let vimeoID = replace.split( '/' ).slice(-1)[0];
+        aLink.push( '<div class="video-wrapper"><iframe src="https://player.vimeo.com/video/' + vimeoID + '" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>' )
+      }
+      else {
+        aLink.push( '<a href="' + replace + '" target="_blank">' + linkText + '</a>' );
+      }
+      text = text.split( linksFound[i] ).map(item => { return aLink[i].includes('iframe') ? item.trim() : item } ).join( aLink[i] );
+    }
+    return text;
+
+  }
+  else {
+    return input;
+  }
+}
+
+ const x = document.getElementById('description');
+x.innerHTML = convertLinks(x.innerHTML);
+
+
+</script>
+{% endblock %}

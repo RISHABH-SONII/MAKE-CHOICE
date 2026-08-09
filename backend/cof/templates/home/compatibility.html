@@ -1,0 +1,979 @@
+{% extends 'home/layout.html' %}
+{% block title %}Compatibility{% endblock %}
+{% block meta_description %}Build happier relationships and stronger life choices with compatibility insights for family, friends, career, and teams. Improve self-awareness and emotional wellbeing with MakeChoice.{% endblock %}
+{% block meta_keywords %}compatibility test, family compatibility, friendship compatibility, career compatibility, team compatibility, self awareness, happier relationships{% endblock %}
+{% block og_title %}Compatibility for Happier Relationships | MakeChoice{% endblock %}
+{% block og_description %}Discover compatibility insights that help you build trust, emotional resilience, and long-term success in family, friendships, career, and teams.{% endblock %}
+{% block twitter_title %}Compatibility for Happier Relationships | MakeChoice{% endblock %}
+{% block twitter_description %}Use compatibility insights to become more self-aware, improve relationships, and make better life choices.{% endblock %}
+{% block main %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Compatibility | MakeChoice",
+  "description": "Build happier relationships and stronger life choices with compatibility insights for family, friends, career, and teams.",
+  "url": "https://www.makechoice.org/",
+  "isPartOf": { "@type": "WebSite", "name": "MakeChoice", "url": "https://www.makechoice.org" },
+  "publisher": { "@type": "Organization", "name": "Changing Our Futures", "url": "https://www.makechoice.org" }
+}
+</script>
+
+<style>
+    .compat-page {
+        --compat-blue: #4285f4;
+        --compat-text: #202124;
+        --compat-muted: #5f6368;
+        --compat-radius: 16px;
+        --compat-shadow: 0 1px 3px rgba(60, 64, 67, 0.12), 0 6px 20px rgba(60, 64, 67, 0.08);
+        background: linear-gradient(180deg, #f4f8ff 0%, #fafbfc 28%, #ffffff 100%);
+        padding: 6.25rem 0 3.5rem;
+    }
+
+    .compat-progress-top {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 1030;
+        background: rgba(32, 33, 36, 0.06);
+        pointer-events: none;
+    }
+
+    .compat-progress-top__bar {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #4285f4, #34a853);
+        transition: width 0.15s ease-out;
+    }
+
+    /* Hero */
+    .compat-hero {
+        display: grid;
+        gap: 1.75rem;
+        align-items: center;
+        padding: 2rem;
+        border-radius: var(--compat-radius);
+        background: linear-gradient(160deg, #e8f0fe 0%, #ffffff 50%, #fafcff 100%);
+        border: 1px solid rgba(66, 133, 244, 0.2);
+        box-shadow: var(--compat-shadow);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+    .compat-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #4285f4 25%, #ea4335 25% 50%, #fbbc04 50% 75%, #34a853 75%);
+    }
+
+    .compat-hero__badge {
+        display: inline-flex;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #1967d2;
+        background: #e8f0fe;
+        border: 1px solid rgba(66, 133, 244, 0.25);
+    }
+
+    .compat-hero h1 {
+        font-size: clamp(1.65rem, 4vw, 2.35rem);
+        font-weight: 700;
+        color: #10234f;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        margin: 0.85rem 0 0.75rem;
+    }
+
+    .compat-hero__lead {
+        font-size: 1.05rem;
+        line-height: 1.65;
+        color: #3c4043;
+        margin: 0 0 1.25rem;
+        max-width: 36rem;
+    }
+
+    .compat-hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        align-items: center;
+    }
+
+    .compat-hero__actions .btn {
+        border-radius: 999px;
+        font-weight: 600;
+    }
+
+    .compat-hero__trust {
+        font-size: 0.8125rem;
+        color: var(--compat-muted);
+        margin: 0.75rem 0 0;
+        line-height: 1.5;
+    }
+
+    .compat-hero__about-link {
+        display: inline-block;
+        margin-top: 0.65rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #1967d2;
+        text-decoration: none;
+    }
+
+    .compat-hero__about-link:hover {
+        text-decoration: underline;
+        color: #1557b0;
+    }
+
+    .compat-hero__visual {
+        text-align: center;
+    }
+
+    .compat-hero__visual img {
+        max-width: 100%;
+        height: auto;
+        max-height: 260px;
+    }
+
+    /* Journey layout */
+    .compat-journey-header {
+        text-align: center;
+        margin-bottom: 1.75rem;
+    }
+
+    .compat-journey-header h2 {
+        font-size: clamp(1.35rem, 3vw, 1.75rem);
+        color: #10234f;
+        margin: 0 0 0.5rem;
+        font-weight: 700;
+    }
+
+    .compat-journey-header p {
+        margin: 0 auto;
+        max-width: 34rem;
+        color: var(--compat-muted);
+        font-size: 1rem;
+        line-height: 1.55;
+    }
+
+    .compat-journey-layout {
+        display: grid;
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    /* Sidebar step nav */
+    .compat-journey-nav {
+        display: none;
+    }
+
+    .compat-journey-nav__title {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--compat-muted);
+        margin-bottom: 0.75rem;
+    }
+
+    .compat-journey-nav__list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .compat-journey-nav__link {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.55rem 0.65rem;
+        margin-bottom: 0.25rem;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #3c4043;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .compat-journey-nav__link:hover {
+        background: #e8f0fe;
+        color: #1967d2;
+    }
+
+    .compat-journey-nav__link.is-active {
+        background: #e8f0fe;
+        color: #1967d2;
+        font-weight: 700;
+        box-shadow: inset 3px 0 0 #4285f4;
+    }
+
+    .compat-journey-nav__num {
+        flex-shrink: 0;
+        width: 1.65rem;
+        height: 1.65rem;
+        border-radius: 50%;
+        background: #f1f3f4;
+        color: #5f6368;
+        font-size: 0.75rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .compat-journey-nav__link.is-active .compat-journey-nav__num {
+        background: #4285f4;
+        color: #fff;
+    }
+
+    .compat-journey-nav__cta {
+        margin-top: 1rem;
+        width: 100%;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    /* Steps */
+    .compat-steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .compat-step {
+        scroll-margin-top: 6rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .compat-step:last-child {
+        margin-bottom: 0;
+    }
+
+    .compat-step__card {
+        border-radius: var(--compat-radius);
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid rgba(32, 33, 36, 0.1);
+        box-shadow: var(--compat-shadow);
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .compat-step.is-active .compat-step__card {
+        border-color: rgba(66, 133, 244, 0.4);
+        box-shadow: 0 4px 24px rgba(66, 133, 244, 0.14);
+    }
+
+    .compat-step--finish.is-active .compat-step__card {
+        border-color: rgba(52, 168, 83, 0.45);
+        box-shadow: 0 4px 24px rgba(52, 168, 83, 0.12);
+    }
+
+    .compat-step__media img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .compat-step__body {
+        padding: 1.2rem 1.35rem 1.35rem;
+    }
+
+    .compat-step__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .compat-step__num-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 4.5rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #fff;
+        background: #4285f4;
+    }
+
+    .compat-step[data-step="2"] .compat-step__num-badge { background: #5c9ef5; }
+    .compat-step[data-step="3"] .compat-step__num-badge { background: #ea4335; }
+    .compat-step[data-step="4"] .compat-step__num-badge { background: #e37400; }
+    .compat-step[data-step="5"] .compat-step__num-badge { background: #f9ab00; }
+    .compat-step[data-step="6"] .compat-step__num-badge { background: linear-gradient(135deg, #1967d2, #34a853); }
+
+    .compat-step__phase {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--compat-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .compat-step__card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #10234f;
+        margin: 0 0 0.5rem;
+        line-height: 1.3;
+    }
+
+    .compat-step__card p {
+        color: #43536f;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0 0 1rem;
+    }
+
+    .compat-step__connector {
+        display: flex;
+        justify-content: center;
+        padding: 0.35rem 0 0.5rem;
+        color: #9aa0a6;
+    }
+
+    .compat-step__connector svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .compat-step__actions .btn {
+        border-radius: 999px;
+        font-weight: 600;
+    }
+
+    .compat-step--start .compat-step__actions .btn-primary {
+        padding-left: 1.35rem;
+        padding-right: 1.35rem;
+    }
+
+    /* Mobile step pills */
+    .compat-mobile-progress {
+        display: flex;
+        gap: 0.35rem;
+        overflow-x: auto;
+        padding: 0.25rem 0 1rem;
+        margin-bottom: 0.5rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .compat-mobile-progress::-webkit-scrollbar {
+        display: none;
+    }
+
+    .compat-mobile-progress__pill {
+        flex: 0 0 auto;
+        padding: 0.4rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: #f1f3f4;
+        color: #5f6368;
+        border: none;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .compat-mobile-progress__pill.is-active {
+        background: #1967d2;
+        color: #fff;
+    }
+
+    /* Sister programs — prominent, equal weight */
+    .compat-programs {
+        margin-top: 2.5rem;
+        padding: 2rem 0 0.5rem;
+        border-top: 1px solid rgba(32, 33, 36, 0.08);
+    }
+
+    .compat-programs__bar {
+        height: 4px;
+        width: min(240px, 60%);
+        margin: 0 auto 1rem;
+        border-radius: 4px;
+        background: linear-gradient(
+            90deg,
+            #4285f4 0%,
+            #4285f4 25%,
+            #ea4335 25%,
+            #ea4335 50%,
+            #fbbc04 50%,
+            #fbbc04 75%,
+            #34a853 75%,
+            #34a853 100%
+        );
+    }
+
+    .compat-programs__title {
+        font-size: clamp(1.35rem, 3vw, 1.75rem);
+        font-weight: 700;
+        color: #10234f;
+        margin: 0 0 0.65rem;
+        letter-spacing: -0.02em;
+    }
+
+    .compat-programs__intro {
+        max-width: 40rem;
+        margin: 0 auto 1.75rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #3c4043;
+    }
+
+    .compat-programs__intro a {
+        font-weight: 600;
+        color: #1967d2;
+        white-space: nowrap;
+    }
+
+    .compat-program-card {
+        height: 100%;
+        padding: 1.35rem 1.4rem 1.4rem;
+        border-radius: var(--compat-radius);
+        background: #fff;
+        border: 1px solid rgba(32, 33, 36, 0.1);
+        box-shadow: var(--compat-shadow);
+        border-top: 5px solid #4285f4;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .compat-program-card--money {
+        border-top-color: #4285f4;
+        background: linear-gradient(180deg, #f8fbff 0%, #ffffff 45%);
+    }
+
+    .compat-program-card--kfn {
+        border-top-color: #34a853;
+        background: linear-gradient(180deg, #f6fcf8 0%, #ffffff 45%);
+    }
+
+    .compat-program-card--wpulse {
+        border-top-color: #5c6bc0;
+        background: linear-gradient(180deg, #f8f9fe 0%, #ffffff 45%);
+    }
+
+    .compat-program-card__name {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #10234f;
+        margin: 0 0 0.5rem;
+    }
+
+    .compat-program-card__desc {
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: #43536f;
+        margin: 0 0 1.15rem;
+        flex-grow: 1;
+    }
+
+    .compat-program-card__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        align-items: center;
+    }
+
+    .compat-program-card__link {
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        color: #5f6368;
+    }
+
+    .compat-program-card__link:hover {
+        color: #1967d2;
+        text-decoration: underline;
+    }
+
+    .compat-program-card__link--primary {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.45rem 1rem;
+        border-radius: 999px;
+        background: #1967d2;
+        color: #fff !important;
+        text-decoration: none !important;
+    }
+
+    .compat-program-card__link--primary:hover {
+        background: #1557b0;
+        color: #fff !important;
+    }
+
+    .compat-program-card--kfn .compat-program-card__link--primary {
+        background: #188038;
+    }
+
+    .compat-program-card--kfn .compat-program-card__link--primary:hover {
+        background: #137333;
+    }
+
+    .compat-program-card--wpulse .compat-program-card__link--primary {
+        background: #3949ab;
+    }
+
+    .compat-program-card--wpulse .compat-program-card__link--primary:hover {
+        background: #303f9f;
+    }
+
+    /* Bottom CTA */
+    .compat-cta-band {
+        margin-top: 2.5rem;
+        padding: 2rem 1.5rem;
+        border-radius: var(--compat-radius);
+        text-align: center;
+        background: linear-gradient(135deg, #10234f 0%, #1967d2 55%, #4285f4 100%);
+        color: #fff;
+        box-shadow: 0 12px 32px rgba(16, 35, 79, 0.22);
+    }
+
+    .compat-cta-band h2 {
+        font-size: clamp(1.25rem, 3vw, 1.6rem);
+        margin: 0 0 0.5rem;
+        font-weight: 700;
+    }
+
+    .compat-cta-band p {
+        margin: 0 auto 1.25rem;
+        max-width: 28rem;
+        opacity: 0.92;
+        font-size: 0.95rem;
+        line-height: 1.55;
+    }
+
+    .compat-cta-band .btn-light {
+        border-radius: 999px;
+        font-weight: 700;
+        color: #1967d2;
+        padding: 0.65rem 1.5rem;
+    }
+
+    /* Reviews */
+    .compat-reviews {
+        padding: 3rem 0 2rem;
+        background: #fafbfc;
+        border-top: 1px solid rgba(32, 33, 36, 0.06);
+    }
+
+    .compat-reviews h2 {
+        text-align: center;
+        font-size: 1.5rem;
+        color: #10234f;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+    }
+
+    @media (min-width: 768px) {
+        .compat-hero {
+            grid-template-columns: 1fr 1fr;
+            padding: 2.25rem 2.5rem;
+        }
+
+        .compat-step__card {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+        }
+
+        .compat-step__media img {
+            height: 100%;
+            min-height: 220px;
+        }
+    }
+
+    @media (min-width: 992px) {
+        .compat-page {
+            padding-top: 7rem;
+        }
+
+        .compat-journey-layout {
+            grid-template-columns: 220px 1fr;
+            gap: 2rem;
+        }
+
+        .compat-journey-nav {
+            display: block;
+            position: sticky;
+            top: 6.5rem;
+            padding: 1.15rem;
+            border-radius: var(--compat-radius);
+            background: #fff;
+            border: 1px solid rgba(32, 33, 36, 0.08);
+            box-shadow: var(--compat-shadow);
+        }
+
+        .compat-mobile-progress {
+            display: none;
+        }
+
+        .compat-step {
+            margin-bottom: 2rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .compat-step__card,
+        .compat-progress-top__bar,
+        .compat-journey-nav__link {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="compat-progress-top" aria-hidden="true">
+    <span class="compat-progress-top__bar" id="compat-scroll-bar"></span>
+</div>
+
+<section class="compat-page" id="compat-page">
+    <div class="container">
+        <header class="compat-hero">
+            <div class="compat-hero__content">
+                <span class="compat-hero__badge">Compatibility</span>
+                <h1>Find your true self and build better relationships</h1>
+                <p class="compat-hero__trust">
+                    Free forever — no credit card, no ads, we never ask you to pay to use the path.
+                </p>
+                <a href="{{ url_for('home.about') }}" class="compat-hero__about-link">Who we are &amp; what we do →</a>
+            </div>
+            <div class="compat-hero__visual" aria-hidden="true">
+                <img src="{{ url_for('static', filename='images/market-launch-pana.svg') }}"
+                    alt="" width="400" height="300" loading="eager" />
+            </div>
+        </header>
+
+        <div class="compat-journey-header">
+            <h2>Six steps for a happier life</h2>
+            <p>Start at Step 1 and go in order — each step helps you understand yourself and the people around you.</p>
+        </div>
+
+        <div class="compat-mobile-progress" role="tablist" aria-label="Journey steps">
+            <button type="button" class="compat-mobile-progress__pill is-active" data-jump="compat-step-1">1 · You</button>
+            <button type="button" class="compat-mobile-progress__pill" data-jump="compat-step-2">2 · Family</button>
+            <button type="button" class="compat-mobile-progress__pill" data-jump="compat-step-3">3 · Friends</button>
+            <button type="button" class="compat-mobile-progress__pill" data-jump="compat-step-4">4 · Career</button>
+            <button type="button" class="compat-mobile-progress__pill" data-jump="compat-step-5">5 · Teams</button>
+            <button type="button" class="compat-mobile-progress__pill" data-jump="compat-step-6">6 · Growth</button>
+        </div>
+
+        <div class="compat-journey-layout">
+            <nav class="compat-journey-nav" aria-label="Journey steps">
+                <p class="compat-journey-nav__title">Your path</p>
+                <ul class="compat-journey-nav__list">
+                    <li><a class="compat-journey-nav__link is-active" href="#compat-step-1" data-step-nav="1"><span class="compat-journey-nav__num">1</span> Know yourself</a></li>
+                    <li><a class="compat-journey-nav__link" href="#compat-step-2" data-step-nav="2"><span class="compat-journey-nav__num">2</span> Family</a></li>
+                    <li><a class="compat-journey-nav__link" href="#compat-step-3" data-step-nav="3"><span class="compat-journey-nav__num">3</span> Friends</a></li>
+                    <li><a class="compat-journey-nav__link" href="#compat-step-4" data-step-nav="4"><span class="compat-journey-nav__num">4</span> Career</a></li>
+                    <li><a class="compat-journey-nav__link" href="#compat-step-5" data-step-nav="5"><span class="compat-journey-nav__num">5</span> Teams</a></li>
+                    <li><a class="compat-journey-nav__link" href="#compat-step-6" data-step-nav="6"><span class="compat-journey-nav__num">6</span> Self-actualization</a></li>
+                </ul>
+                <a href="{{ url_for('test.index') }}" class="btn btn-primary btn-sm compat-journey-nav__cta">Start Step 1</a>
+            </nav>
+
+            <ol class="compat-steps">
+                <li class="compat-step compat-step--start is-active" id="compat-step-1" data-step="1">
+                    <article class="compat-step__card">
+                        <div class="compat-step__media">
+                            <img src="{{ url_for('static', filename='images/personalitiesAll.jpeg') }}" alt="Personality types overview on MakeChoice" loading="lazy" />
+                        </div>
+                        <div class="compat-step__body">
+                            <div class="compat-step__meta">
+                                <span class="compat-step__num-badge">Step 1</span>
+                                <span class="compat-step__phase">Foundation</span>
+                            </div>
+                            <h3>Discover your personality</h3>
+                            <p>Everything else builds on this. Understand your natural patterns so your choices match who you really are — take the free test first.</p>
+                            <div class="compat-step__actions">
+                                <a href="{{ url_for('test.index') }}" class="btn btn-primary">Start Step 1 — Free test</a>
+                            </div>
+                        </div>
+                    </article>
+                    <div class="compat-step__connector" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                    </div>
+                </li>
+
+                <li class="compat-step" id="compat-step-2" data-step="2">
+                    <article class="compat-step__card">
+                        <div class="compat-step__media">
+                            <img src="{{ url_for('static', filename='images/family.jpeg') }}" alt="Family spending time together" loading="lazy" />
+                        </div>
+                        <div class="compat-step__body">
+                            <div class="compat-step__meta">
+                                <span class="compat-step__num-badge">Step 2</span>
+                                <span class="compat-step__phase">Close circle</span>
+                            </div>
+                            <h3>Family compatibility</h3>
+                            <p>Apply your personality insights at home — learn communication styles and build stronger family connections.</p>
+                            <div class="compat-step__actions">
+                                <a href="{{ url_for('home.family_about') }}" class="btn btn-outline-primary btn-sm">Explore family compatibility</a>
+                            </div>
+                        </div>
+                    </article>
+                    <div class="compat-step__connector" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                    </div>
+                </li>
+
+                <li class="compat-step" id="compat-step-3" data-step="3">
+                    <article class="compat-step__card">
+                        <div class="compat-step__media">
+                            <img src="{{ url_for('static', filename='images/frnds.jpg') }}" alt="Friends together" loading="lazy" />
+                        </div>
+                        <div class="compat-step__body">
+                            <div class="compat-step__meta">
+                                <span class="compat-step__num-badge">Step 3</span>
+                                <span class="compat-step__phase">Social life</span>
+                            </div>
+                            <h3>Friendship compatibility</h3>
+                            <p>See which friendships support your growth, where friction comes from, and how to set healthy boundaries.</p>
+                            <div class="compat-step__actions">
+                                {% if current_user.is_authenticated %}
+                                <a href="{{ url_for('home.interUserCompatibility', user_id=current_user.id) }}" class="btn btn-outline-primary btn-sm">Compare with friends</a>
+                                {% else %}
+                                <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-sm">Sign in to compare</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </article>
+                    <div class="compat-step__connector" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                    </div>
+                </li>
+
+                <li class="compat-step" id="compat-step-4" data-step="4">
+                    <article class="compat-step__card">
+                        <div class="compat-step__media">
+                            <img src="{{ url_for('static', filename='images/careerFind.jpg') }}" alt="Career exploration" loading="lazy" />
+                        </div>
+                        <div class="compat-step__body">
+                            <div class="compat-step__meta">
+                                <span class="compat-step__num-badge">Step 4</span>
+                                <span class="compat-step__phase">Career fit</span>
+                            </div>
+                            <h3>Career compatibility</h3>
+                            <p>Match personality, talents, and interests to work you can enjoy long term — not just a job that pays the bills.</p>
+                            <div class="compat-step__actions">
+                                <a href="{% if current_user.is_authenticated %}{{ url_for('home.careerCompatibility') }}{% else %}{{ url_for('home.career_about') }}{% endif %}" class="btn btn-outline-primary btn-sm">Explore career fit</a>
+                            </div>
+                        </div>
+                    </article>
+                    <div class="compat-step__connector" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                    </div>
+                </li>
+
+                <li class="compat-step" id="compat-step-5" data-step="5">
+                    <article class="compat-step__card">
+                        <div class="compat-step__media">
+                            <img src="{{ url_for('static', filename='images/team.jpg') }}" alt="Team collaboration" loading="lazy" />
+                        </div>
+                        <div class="compat-step__body">
+                            <div class="compat-step__meta">
+                                <span class="compat-step__num-badge">Step 5</span>
+                                <span class="compat-step__phase">Collaborate</span>
+                            </div>
+                            <h3>Team compatibility</h3>
+                            <p>Bring insights into groups — improve communication, reduce friction, and work better with colleagues or volunteers.</p>
+                            <div class="compat-step__actions">
+                                <a href="{{ url_for('home.corporate_about') }}" class="btn btn-outline-primary btn-sm">Explore team compatibility</a>
+                            </div>
+                        </div>
+                    </article>
+                    <div class="compat-step__connector" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                    </div>
+                </li>
+
+                <li class="compat-step compat-step--finish" id="compat-step-6" data-step="6">
+                    <article class="compat-step__card">
+                        <div class="compat-step__media">
+                            <img src="{{ url_for('static', filename='images/personalGrowth.jpg') }}" alt="Personal growth" loading="lazy" />
+                        </div>
+                        <div class="compat-step__body">
+                            <div class="compat-step__meta">
+                                <span class="compat-step__num-badge">Step 6</span>
+                                <span class="compat-step__phase">Your outcome</span>
+                            </div>
+                            <h3>Self-actualization</h3>
+                            <p>You have applied compatibility across your life. Keep growing with purpose and make choices that fit the person you are becoming.</p>
+                            <div class="compat-step__actions">
+                                <a href="{{ url_for('test.index') }}" class="btn btn-primary btn-sm">Revisit your personality</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+            </ol>
+        </div>
+
+        {% include 'include/partner-initiatives-subtle.html' %}
+
+        <aside class="compat-cta-band" aria-labelledby="compat-cta-title">
+            <h2 id="compat-cta-title">Ready to begin?</h2>
+            <p>Step 1 takes about 10 minutes. It is free, private, and unlocks the rest of your journey.</p>
+            <a href="{{ url_for('test.index') }}" class="btn btn-light btn-lg">Start Step 1 — Free personality test</a>
+        </aside>
+    </div>
+</section>
+
+{% if testimonials is defined and testimonials|length > 0 %}
+<section class="compat-reviews" id="compat-reviews">
+    <div class="container">
+        <h2>What people say</h2>
+        <div class="row">
+            <div class="col-lg-4 mb-4 mb-lg-0 text-center text-lg-start">
+                <a href="#" class="js-custom-prev-v2 cusotm-slider-nav custom-prev" aria-label="Previous review"><span>
+                    <svg class="bi bi-arrow-left" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M5.854 4.646a.5.5 0 0 1 0 .708L3.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0z"/>
+                        <path fill-rule="evenodd" d="M2.5 8a.5.5 0 0 1 .5-.5h10.5a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+                    </svg>
+                </span></a>
+                <a href="#" class="js-custom-next-v2 cusotm-slider-nav custom-next" aria-label="Next review"><span>
+                    <svg class="bi bi-arrow-right" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M10.146 4.646a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L12.793 8l-2.647-2.646a.5.5 0 0 1 0-.708z"/>
+                        <path fill-rule="evenodd" d="M2 8a.5.5 0 0 1 .5-.5H13a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 8z"/>
+                    </svg>
+                </span></a>
+            </div>
+            <div class="col-lg-8">
+                <div class="owl-2-slider owl-carousel">
+                    {% for testi in testimonials %}
+                    <div class="item">
+                        <div class="untree_co-testimonial d-flex">
+                            <div class="text">
+                                <blockquote>&ldquo;{{ testi.content }}&rdquo;</blockquote>
+                                <div class="author d-flex">
+                                    <div class="pic me-3">
+                                        <img src="{{ url_for('static', filename='img_avatars/' + (testi.member.avatar_image|avatar_filename)) }}"
+                                            alt="{{ testi.member.avatar_name }}" class="img-fluid" loading="lazy" />
+                                    </div>
+                                    <div>
+                                        <strong class="d-block">{{ testi.member.avatar_name }}</strong>
+                                        <span class="d-block">{{ testi.created_at.strftime('%m-%d-%Y') }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+<script>
+(function () {
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var steps = document.querySelectorAll('.compat-step');
+    var navLinks = document.querySelectorAll('.compat-journey-nav__link');
+    var mobilePills = document.querySelectorAll('.compat-mobile-progress__pill');
+    var scrollBar = document.getElementById('compat-scroll-bar');
+    var stepRatios = new Map();
+
+    function setActiveStep(stepId) {
+        var num = stepId ? stepId.replace('compat-step-', '') : '1';
+        steps.forEach(function (step) {
+            step.classList.toggle('is-active', step.id === stepId);
+        });
+        navLinks.forEach(function (link) {
+            var href = link.getAttribute('href') || '';
+            link.classList.toggle('is-active', href === '#' + stepId);
+        });
+        mobilePills.forEach(function (pill) {
+            pill.classList.toggle('is-active', pill.getAttribute('data-jump') === stepId);
+        });
+    }
+
+    function updateFromObserver() {
+        var best = null;
+        var bestRatio = 0;
+        steps.forEach(function (step) {
+            var ratio = stepRatios.get(step) || 0;
+            if (ratio > bestRatio) {
+                bestRatio = ratio;
+                best = step;
+            }
+        });
+        if (best && bestRatio >= 0.12) {
+            setActiveStep(best.id);
+        }
+    }
+
+    if (steps.length && 'IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                stepRatios.set(entry.target, entry.intersectionRatio);
+            });
+            updateFromObserver();
+        }, { rootMargin: '-20% 0px -45% 0px', threshold: [0, 0.1, 0.2, 0.35, 0.5, 0.7] });
+        steps.forEach(function (step) {
+            stepRatios.set(step, 0);
+            observer.observe(step);
+        });
+    }
+
+    function smoothScrollTo(el) {
+        if (!el) return;
+        el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    navLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            var id = (this.getAttribute('href') || '').slice(1);
+            var target = document.getElementById(id);
+            if (target) {
+                e.preventDefault();
+                smoothScrollTo(target);
+                if (history.replaceState) history.replaceState(null, '', '#' + id);
+            }
+        });
+    });
+
+    mobilePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+            var id = this.getAttribute('data-jump');
+            smoothScrollTo(document.getElementById(id));
+        });
+    });
+
+    function updateScrollBar() {
+        if (!scrollBar) return;
+        var doc = document.documentElement;
+        var h = doc.scrollHeight - doc.clientHeight;
+        scrollBar.style.width = (h > 0 ? (doc.scrollTop / h) * 100 : 0) + '%';
+    }
+
+    window.addEventListener('scroll', updateScrollBar, { passive: true });
+    updateScrollBar();
+})();
+</script>
+{% endblock %}

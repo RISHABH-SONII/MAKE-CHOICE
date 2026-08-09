@@ -1,191 +1,275 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:make_choice/common%20widgets/commonAppbar.dart';
 import 'package:make_choice/routes/routes.dart';
 import 'package:make_choice/screen/treatment_screen/treatment_controller.dart';
-import 'package:make_choice/utils/appFonts.dart';
-
-import '../../utils/appColors.dart';
+import 'package:make_choice/utils/appColors.dart';
 
 class TreatmentScreen extends StatelessWidget {
   TreatmentScreen({Key? key}) : super(key: key);
   final TreatmentController controller = Get.put(TreatmentController());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(),
-      body: Padding(
-        padding: const EdgeInsets.only(left: 18, right: 18, bottom: 30, top: 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: double.infinity,
-              decoration: BoxDecoration(color: AppColors.PrimaryColor, borderRadius: BorderRadius.circular(5)),
-              padding: const EdgeInsets.all(10),
-              child: Center(
-                  child: Text(
-                controller.IssueName, // issue name will be come from the selcted issue id
-                style: AppFonts.IBMPlexSans.copyWith(fontSize: 22,
-                color: Colors.white ),
-              )),
-            ),
-            /*const Text(
-              'Verified treatments',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            // replace with verify deatil come under verify treatment
-            Obx(
-              () {
-                return controller.genericDetails == null || controller.genericDetails.isEmpty
-                    ? Center(
-                        child: CircularProgressIndicator(
-                          color: Colors.blue,
-                        ),
-                      )
-                    : Expanded(
-                        child: ListView.builder(
-                          itemCount: controller.genericDetails.length,
-                          itemBuilder: (context, index) {
-                            final treatment = controller.genericDetails[index];
-                            return controller.genericDetails != null && controller.genericDetails.isNotEmpty
-                                ? Padding(
-                                    padding: const EdgeInsets.only(bottom: 16.0),
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(8),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.grey.withOpacity(0.5),
-                                            blurRadius: 4,
-                                            offset: const Offset(0, 2),
-                                          ),
-                                        ],
-                                      ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(16.0),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              treatment.name ?? "",
-                                              style: AppFonts.IBMPlexSans.copyWith(
-                                                color: Colors.green,
-                                                fontSize: 18,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                            const SizedBox(height: 8),
-                                            Text(
-                                              treatment.detail ?? "",
-                                              style: AppFonts.IBMPlexSans.copyWith(fontSize: 14, fontWeight: FontWeight.w300),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                : Container();
-                          },
-                        ),
-                      );
-              },
-            ),*/
-            const SizedBox(height: 16),
-            const Text(
-              'Generic treatments',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,color:AppColors.PrimaryColor ),
-            ),
-            const SizedBox(height: 16),
-            Obx(
-              () {
-                return controller.genericDetails == null || controller.genericDetails.isEmpty
-                    ? const Center(
-                        child: CupertinoActivityIndicator(
-                          color: AppColors.PrimaryColor ,
-                        ),
-                      )
-                    : Expanded(
-                        child: ListView.builder(
-                          itemCount: controller.genericDetails.length,
-                          itemBuilder: (context, index) {
-                            final treatment = controller.genericDetails[index];
-                            return controller.genericDetails != null && controller.genericDetails.isNotEmpty
-                                ? Padding(
-                                    padding: const EdgeInsets.only(bottom: 16.0),
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(8),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.grey.withOpacity(0.5),
-                                            blurRadius: 4,
-                                            offset: const Offset(0, 2),
-                                          ),
-                                        ],
-                                      ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(16.0),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              treatment.name ?? "",
-                                              style: AppFonts.IBMPlexSans.copyWith(
-                                                color: Colors.green,
-                                                fontSize: 18,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                            const SizedBox(height: 8),
-                                            Text(
-                                              treatment.detail ?? "",
-                                              style: AppFonts.IBMPlexSans.copyWith(fontSize: 14, fontWeight: FontWeight.w300),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                : Container();
-                          },
-                        ),
-                      );
-              },
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                TextButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.PrimaryColor , minimumSize: const Size(80, 40)),
-                  onPressed: () {
-                    Get.toNamed(Routes.postQuestion);
-                  },
-                  child: Text(
-                    'GET HELP FROM OTHERS',
-                    style: AppFonts.IBMPlexSans.copyWith(fontSize: 11, color: Colors.white, fontWeight: FontWeight.bold),
-                  ),
+      backgroundColor: const Color(0xFFF8F9FA),
+      appBar: CommonAppBar(toolbarHeight: 60),
+      body: Column(
+        children: [
+          // ── Header Issue Title Card ──────────────────────────────────────
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(28),
+                bottomRight: Radius.circular(28),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0x0A000000),
+                  blurRadius: 10,
+                  offset: Offset(0, 4),
                 ),
-                TextButton(
-                  style: ElevatedButton.styleFrom(minimumSize: const Size(80, 40), side: const BorderSide(color: AppColors.PrimaryColor )),
-                  onPressed: () {
-                    Get.dialog(TreatmentDialog());
-
-                    // Action for "Have Solved Your Issue?"
-                  },
-                  child: Text(
-                    'HAVE SOLVED YOUR ISSUE?',
-                    style: AppFonts.IBMPlexSans.copyWith(fontSize: 10, color: AppColors.PrimaryColor ),
+              ],
+            ),
+            child: Column(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 18, vertical: 12),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFFF6B35), Color(0xFFFF8C42)],
+                    ),
+                    borderRadius: BorderRadius.circular(18),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.PrimaryColor.withOpacity(0.3),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.medical_services_rounded,
+                          color: Colors.white, size: 22),
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: Text(
+                          controller.IssueName,
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.nunito(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 26),
-          ],
-        ),
+          ),
+
+          const SizedBox(height: 20),
+
+          // ── Generic Treatments Section ──────────────────────────────────
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
+              children: [
+                const Icon(Icons.auto_awesome_rounded,
+                    color: AppColors.PrimaryColor, size: 20),
+                const SizedBox(width: 8),
+                Text(
+                  'Generic Treatments',
+                  style: GoogleFonts.nunito(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    color: const Color(0xFF2D3748),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          Expanded(
+            child: Obx(
+              () {
+                if (controller.genericDetails == null ||
+                    controller.genericDetails.isEmpty) {
+                  return const Center(
+                    child: CupertinoActivityIndicator(
+                      color: AppColors.PrimaryColor,
+                      radius: 18,
+                    ),
+                  );
+                }
+
+                return ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  physics: const BouncingScrollPhysics(),
+                  itemCount: controller.genericDetails.length,
+                  itemBuilder: (context, index) {
+                    final treatment = controller.genericDetails[index];
+                    return Container(
+                      margin: const EdgeInsets.only(bottom: 14),
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        border:
+                            Border.all(color: Colors.grey.shade200, width: 1.5),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.03),
+                            blurRadius: 10,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const Icon(Icons.check_circle_rounded,
+                                  color: Color(0xFF38A169), size: 20),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  treatment.name ?? "",
+                                  style: GoogleFonts.nunito(
+                                    color: const Color(0xFF276749),
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            treatment.detail ?? "",
+                            style: GoogleFonts.nunito(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: const Color(0xFF4A5568),
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+
+          // ── Bottom Action Buttons Bar ────────────────────────────────────
+          Container(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(24),
+                topRight: Radius.circular(24),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0x0F000000),
+                  blurRadius: 12,
+                  offset: Offset(0, -4),
+                ),
+              ],
+            ),
+            child: Row(
+              children: [
+                // GET HELP FROM OTHERS
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => Get.toNamed(Routes.postQuestion),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFFFF6B35), Color(0xFFFF8C42)],
+                        ),
+                        borderRadius: BorderRadius.circular(14),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.PrimaryColor.withOpacity(0.3),
+                            blurRadius: 8,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.forum_rounded,
+                              color: Colors.white, size: 16),
+                          const SizedBox(width: 6),
+                          Text(
+                            'GET HELP',
+                            style: GoogleFonts.nunito(
+                              fontSize: 13,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(width: 10),
+
+                // HAVE SOLVED YOUR ISSUE?
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Get.dialog(TreatmentDialog()),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      side: const BorderSide(
+                          color: AppColors.PrimaryColor, width: 1.5),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.verified_rounded,
+                            color: AppColors.PrimaryColor, size: 16),
+                        const SizedBox(width: 6),
+                        Text(
+                          'SOLVED ISSUE?',
+                          style: GoogleFonts.nunito(
+                            fontSize: 12,
+                            color: AppColors.PrimaryColor,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -196,66 +280,131 @@ class TreatmentDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final TreatmentController controller = Get.find<TreatmentController>();
 
-    return AlertDialog(
-      title: const Text('Treatments'),
-      content: Obx(() {
-        if (controller.isLoading.value) {
-          return const Center(child: CupertinoActivityIndicator(
-            radius: 24,
-              color: AppColors.PrimaryColor,
-          ));
-        }
-
-        return SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // if (controller.verifyDetails.isNotEmpty) ...[ // Uncomment to add verified details section
-              //   Text('Verified Treatments', style: TextStyle(fontWeight: FontWeight.bold)),
-              //   ...controller.verifyDetails.map((detail) {
-              //     return TreatmentTile(
-              //       detail: detail.detail ?? 'No detail available',
-              //       id: detail.id ?? '', // Ensure ID is passed
-              //       selectedIds: controller.selectedTreatmentIds,
-              //     );
-              //   }).toList(),
-              //   SizedBox(height: 20),
-              // ],
-              if (controller.genericDetails.isNotEmpty) ...[
-                const Text('Generic Treatments', style: TextStyle(fontWeight: FontWeight.bold)),
-                GetBuilder<TreatmentController>(
-                  builder: (_) {
-                    return Column(
-                      children: controller.genericDetails.map((detail) {
-                        return TreatmentTile(
-                          detail: detail.detail ?? 'No detail available',
-                          id: detail.id ?? '', // Ensure ID is passed
-                          selectedIds: controller.selectedTreatmentIds,
-                        );
-                      }).toList(),
-                    );
-                  },
+    return Dialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+      ),
+      backgroundColor: Colors.white,
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Select Treatments',
+                  style: GoogleFonts.nunito(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    color: const Color(0xFF2D3748),
+                  ),
                 ),
-              ]
-            ],
-          ),
-        );
-      }),
-      actions: [
-        TextButton(
-          onPressed: () {
-            print('Selected IDs: ${controller.selectedTreatmentIds}');
-            Get.back();
-          },
-          child: const Text("I haven't solved my issue yet",style: TextStyle(color: AppColors.PrimaryColor ),),
+                GestureDetector(
+                  onTap: () => Get.back(),
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade100,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.close_rounded,
+                        size: 18, color: Color(0xFF718096)),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Divider(color: Colors.grey.shade200, height: 1),
+            const SizedBox(height: 14),
+            Obx(() {
+              if (controller.isLoading.value) {
+                return const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(20.0),
+                    child: CupertinoActivityIndicator(
+                      radius: 18,
+                      color: AppColors.PrimaryColor,
+                    ),
+                  ),
+                );
+              }
+
+              return SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (controller.genericDetails.isNotEmpty) ...[
+                      GetBuilder<TreatmentController>(
+                        builder: (_) {
+                          return Column(
+                            children: controller.genericDetails.map((detail) {
+                              return TreatmentTile(
+                                detail: detail.detail ?? 'No detail available',
+                                id: detail.id ?? '',
+                                selectedIds: controller.selectedTreatmentIds,
+                              );
+                            }).toList(),
+                          );
+                        },
+                      ),
+                    ]
+                  ],
+                ),
+              );
+            }),
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                    onPressed: () {
+                      Get.back();
+                    },
+                    child: Text(
+                      "Not Solved Yet",
+                      style: GoogleFonts.nunito(
+                        color: const Color(0xFF718096),
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      controller.submitTreatment();
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFFFF6B35), Color(0xFFFF8C42)],
+                        ),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Center(
+                        child: Text(
+                          'Submit',
+                          style: GoogleFonts.nunito(
+                            color: Colors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
-        TextButton(
-          onPressed: () {
-            controller.submitTreatment();
-          },
-          child: const Text('Submit',style: TextStyle(color:AppColors.PrimaryColor ),),
-        ),
-      ],
+      ),
     );
   }
 }
@@ -263,7 +412,7 @@ class TreatmentDialog extends StatelessWidget {
 class TreatmentTile extends StatelessWidget {
   final String detail;
   final String id;
-  final RxList<String> selectedIds; // List to store selected IDs
+  final RxList<String> selectedIds;
 
   TreatmentTile({
     required this.detail,
@@ -273,24 +422,58 @@ class TreatmentTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isSelected = selectedIds.contains(id); // Check if this ID is selected
+    final isSelected = selectedIds.contains(id);
     final controller = Get.find<TreatmentController>();
+
     return GestureDetector(
       onTap: () {
-        print('Selected IDs: ${selectedIds}');
-        // Call the controller method to toggle selection and update the UI
         controller.toggleSelection(id);
       },
       child: GetBuilder<TreatmentController>(
         builder: (_) {
-          return Card(
-            color: isSelected ?AppColors.PrimaryColor  : Colors.white, // Highlight selected card
-            child: Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: Text(
-                detail,
-                style: const TextStyle(fontSize: 16,color: Colors.white),
+          return AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: isSelected ? AppColors.PrimaryColor : Colors.white,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: isSelected
+                    ? AppColors.PrimaryColor
+                    : Colors.grey.shade200,
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: isSelected
+                      ? AppColors.PrimaryColor.withOpacity(0.25)
+                      : Colors.black.withOpacity(0.02),
+                  blurRadius: 6,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  isSelected
+                      ? Icons.check_circle_rounded
+                      : Icons.circle_outlined,
+                  color: isSelected ? Colors.white : Colors.grey.shade400,
+                  size: 20,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    detail,
+                    style: GoogleFonts.nunito(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: isSelected ? Colors.white : const Color(0xFF2D3748),
+                    ),
+                  ),
+                ),
+              ],
             ),
           );
         },

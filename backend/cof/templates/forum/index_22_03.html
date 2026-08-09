@@ -1,0 +1,201 @@
+{% extends 'forum/layout.html' %}{% block title %}Choice Framework{% endblock %}
+{% block main %}
+<style>
+
+.activ{
+background-color: #FFD662FF;
+border: 100px solid;
+border-color: black;
+
+}
+
+.choices{
+margin-bottom: 10px;
+margin-left: 3px;
+margin-right: 3px;
+}
+
+.choices a{
+height: 100%;
+border-radius: .25rem;
+border: 10px solid;
+text-align: center;
+font-size: 90%;
+}
+
+.choices a:hover{
+background-color: #FFD662FF;
+}
+
+@media (max-width: 770px){
+	.choices{
+		width:100%;
+	}
+
+}
+</style>
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12">
+				<div class="row mb-4">
+					<div class="col-12 text-center">
+						<h2 class="heading">Choice Framework</h2>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-4 order-md-2">
+						<div class="p-4" style="border-radius:30px; background-color: #FFD662FF;display: flex;flex-direction: column;">
+							<p
+								class="text-white font-weight-bold mb-4"
+								style="font-size: 2rem; text-align: center;"
+							>
+								All your questions answered.
+							</p>
+							<a href="{{url_for('forum.new_post')}}" class="btn btn-light"
+								>Ask a Question</a
+							>
+						</div><br>
+					</div>
+
+					<div class="col-md-8 order-md-1">
+						<nav class="mb-4">
+							<ul class="nav nav-tabs" style="display: flex;justify-content: center;">
+								{% if current_user.is_authenticated %}
+								<li class="nav-item choices border rounded" style="margin-bottom: 5px">
+									<a id="a1"
+										href="{{url_for('forum.index')}}?cat=me"
+										class="nav-link {{'activ' if request.args.cat=='me'}}"
+                                                                                 style=""
+										>For me</a
+									>
+								</li>
+								{% endif %}
+								<li class="nav-item choices border rounded" style="margin-bottom: 5px;">
+									<a id="a2"
+										href="{{url_for('forum.index')}}?cat=all"
+										class="nav-link {{'activ' if request.args.cat=='all'}}"   style=""  
+										>All</a
+									>
+								</li>
+								<li class="nav-item choices border rounded" style="margin-bottom: 5px">
+									<a id="a3"
+										href="{{url_for('forum.index')}}?cat=new"
+										class="nav-link {{'activ' if request.args.cat=='new'}}" style=""
+										>Newest</a
+									>
+								</li>
+								<li class="nav-item choices border rounded" style="margin-bottom: 5px">
+									<a id="a4"
+										href="{{url_for('forum.index')}}?cat=pop"
+										class="nav-link {{'activ' if request.args.cat=='pop'}}" style=""
+										>Popular</a
+									>
+								</li>
+								<li class="nav-item choices border rounded" style="margin-bottom: 5px">
+									<a      id="a5"
+										href="{{url_for('forum.index')}}?cat=un"
+										class="nav-link {{'activ' if request.args.cat=='un'}}" style=""
+										>Unanswered</a
+									>
+								</li>
+							</ul>
+						</nav>
+						<!-- Posts -->
+						<div class="posts-container" style="padding-left: 30px;padding-right: 30px;box-shadow: 1px 1px 15px 1px #a79696cc; border-radius: 10px;">
+						{% if posts == None %}
+						<div class="text-center">
+							<p>You have to take the personality test to use this feature</p>
+							<a href="{{url_for('test.index')}}" class="btn btn-primary"
+								>Take the test</a
+							>
+						</div>
+						{% elif posts|length == 0 %}
+						<div class="text-center">
+							<p>
+								There is no posts yet.
+								<a href="{{url_for('forum.new_post')}}">Create your own</a>
+							</p>
+						</div>
+						{% else %} {% for post in posts %}
+						<div class="mb-2 py-3">
+
+							<div class="row" style="background-color: #d3d3d345;padding: 15px;border-radius: 10px;border: 1px solid #9e9e9e59;">
+
+
+
+
+								<div class="col-12  text-white">
+									<div class="row align-items-center" style="padding-top: 15px; padding-bottom: 12px; border-radius: 30px;  padding-left: 10px;padding-right: 15px;  font-size: 11px;  text-transform: uppercase; font-weight: 700;  background:#407bff;  letter-spacing: 0.05rem;">
+										<div class="col-md-10">
+											
+
+										<a
+											href="{{url_for('forum.display_post', post_id=post.id)}}"
+											class="text-white font-weight-bold  mb-3 "
+											> {{post.content}} </a>
+
+
+										</div>
+
+										<div class="col-md-2 text-md-left text-center">
+ <style>
+.b:hover {
+	
+	font-size:revert;
+        text-decoration: underline;
+}
+     </style>
+
+										<i class="icon-comment"></i>
+										<span>{{post.answers|length}}</span> <a href="{{url_for('forum.display_post', post_id=post.id)}}" class="text-white font-weight-bold  mb-3 b"> Answer</a>
+										</div>
+									</div> 
+								</div>
+                                                               <br><br>
+
+
+
+								{% set top_answer = post_top_answer(post) %} {% if top_answer !=
+								None %}
+								<div class="col-12  text-black" style="border-radius: 20px;padding-left: 30px;">
+                                                                       <div style="    padding-top: 10px;"></div>
+									<div class="row align-items-center" style=" background: #c8c4c433;border-radius: 20px;">
+										<div class="col-md-2" style="display: flex;flex-direction: column;margin: 0 auto; padding-top: 5px;">
+											<i class="fa fa-star align-items-center" aria-hidden="true" style="color: gold;margin: 5px auto;"></i>
+												<p style="font-size: small;width: 100%;text-align: center;">Top Answer</p>
+										</div>
+										<div class="col-md-8">
+											<p class="my-2">{{top_answer.content}}</p>
+										</div>
+										<div class="col-md-2 text-md-left text-center">
+											<i class="fas fa-thumbs-up"></i>
+											<b
+												>{{top_answer.reactions|selectattr('reaction.name',
+												'equalto', "like")|list|length}}</b
+											>
+										</div>
+									</div>
+								</div>
+								{% endif %}
+							</div>
+						</div>
+						{% endfor %} {% endif %}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	let nav = document.querySelector(".nav-link");
+	nav.addEventListner("click", function(event){
+		
+	})
+	
+<script>
+
+
+{% endblock %}

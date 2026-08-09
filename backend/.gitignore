@@ -1,0 +1,15 @@
+# Secrets - never commit these
+config/stripe.json
+config/email.php
+cof/database.ini
+cof/.flask_secret_key
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+*.egg-info/
+
+# OS/editor
+.DS_Store

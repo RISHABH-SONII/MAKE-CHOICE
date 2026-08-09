@@ -18,6 +18,9 @@ class ChooseConcernController extends GetxController {
   var selectedConcern = "".obs;
   var isButtonVisible = false.obs;
   var isLoading = true.obs;
+  var isSubmitting = false.obs;
+  var isLoadingNav1 = false.obs;
+  var isLoadingNav2 = false.obs;
   RxString selectedConcernId = ''.obs;
   RxString selectedConcernName = ''.obs;
   //String selectedConcernIDForApi = '';
@@ -87,7 +90,8 @@ class ChooseConcernController extends GetxController {
   // submit the selected concern from concern flow along with its id
 
   void submitConcernIdApi() async {
-    isLoading.value = true;
+    if (isSubmitting.value) return;
+    isSubmitting.value = true;
     final client = RestApiClient();
     String? loginToken = await SecureStorage().readSecureData("token");
     if (loginToken != null && loginToken.isNotEmpty) {
@@ -97,26 +101,32 @@ class ChooseConcernController extends GetxController {
       print("SELECTEDId ======>>> ${selectedConcernId.runtimeType}");
       print("SELECTEDname======>>> $selectedConcernName");
       await client.sendConcernId("Bearer $loginToken", data).then((value) async {
-        isLoading.value = false;
+        isSubmitting.value = false;
         if (value.data.message == "Issue added successfully") {
           await SecureStorage().writeSecureData("issueID", value.data.issue_id.toString());
           print("Message==== ${value.data.message}");
           MyUtils.showToast(message: "${value.data.message}");
-          Get.toNamed(Routes.symptomSelction, arguments: {"issueId": selectedConcernId, "issueName": selectedConcernName, "screenName": "concernSc"});
+          Get.toNamed(Routes.symptomSelction, arguments: {"issueId": selectedConcernId.value, "issueName": selectedConcernName.value, "screenName": "concernSc"});
         } else {
           print("API response: ${value.data.message}");
         }
       }).onError((error, stackTrace) {
-        isLoading.value = false;
+        isSubmitting.value = false;
         if (error is DioException) {
           var err = error as DioException;
+          final responseMsg = err.response?.data?["message"]?.toString() ?? err.message;
+          if (responseMsg != null && responseMsg.isNotEmpty) {
+            MyUtils.showToast(message: responseMsg);
+          } else {
+            MyUtils.showToast(message: "Failed to add concern. Please try again.");
+          }
           print('error value : - ${err.message}');
         }
         print("In Catch error $stackTrace");
         print("In Catch error $error");
       });
     } else {
-      isLoading.value = false;
+      isSubmitting.value = false;
       print("Invalid or missing token, or no answers selected.");
     }
   }

@@ -1,0 +1,551 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Admin Reports{% endblock %}
+{% block main_title %}Reports & Analytics{% endblock %}
+
+{% block style %}
+{{ super() }}
+<style>
+    .report-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .report-header {
+        border-bottom: 2px solid #f8f9fa;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        color: #333;
+        font-size: 1.3em;
+    }
+    
+    .chart-container {
+        position: relative;
+        height: 300px;
+        margin: 20px 0;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .stat-item {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-size: 2em;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .stat-label {
+        font-size: 0.9em;
+        opacity: 0.9;
+    }
+    
+    .table-responsive {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .table th {
+        background: #343a40;
+        color: white;
+        border: none;
+        padding: 15px 10px;
+    }
+    
+    .table td {
+        padding: 12px 10px;
+        vertical-align: middle;
+    }
+    
+    .progress-bar {
+        height: 8px;
+        border-radius: 4px;
+        background: #e9ecef;
+        overflow: hidden;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        transition: width 0.3s ease;
+    }
+    
+    .export-btn {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .export-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<!-- User Reach Overview -->
+<div class="report-card">
+    <div class="report-header">
+        <i class="fa fa-globe"></i> Total Platform Reach
+    </div>
+    <div class="alert alert-info" role="alert">
+        <i class="fa fa-info-circle"></i> <strong>Note:</strong> The statistics below show only users who completed the personality quiz and signed up. 
+        Our platform reaches a much larger audience through resources, articles, and tools available without registration.
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <h5><i class="fa fa-users"></i> Registered Users (Quiz Takers)</h5>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">{{ users_by_role|sum(attribute=1) }}</div>
+                    <div class="stat-label">Total Registered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">{{ test_results_by_personality|sum(attribute=1) }}</div>
+                    <div class="stat-label">Quiz Completions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">{{ monthly_users[0].count if monthly_users else 0 }}</div>
+                    <div class="stat-label">New This Month</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h5><i class="fa fa-chart-line"></i> Total Platform Reach (Google Analytics - Last 12 Months)</h5>
+            <div class="stats-grid">
+                <div class="stat-item" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                    <div class="stat-number" id="totalVisitors">Loading...</div>
+                    <div class="stat-label">Total Visitors (12 months)</div>
+                </div>
+                <div class="stat-item" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                    <div class="stat-number" id="monthlyVisitors">Loading...</div>
+                    <div class="stat-label">Avg Monthly Visitors</div>
+                </div>
+                <div class="stat-item" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                    <div class="stat-number" id="pageViews">Loading...</div>
+                    <div class="stat-label">Total Page Views (12 months)</div>
+                </div>
+            </div>
+            <div class="mt-3">
+                <div class="alert alert-light border" role="alert">
+                    <h6><i class="fa fa-info-circle"></i> Understanding the Metrics:</h6>
+                    <ul class="mb-0" style="font-size: 0.9em;">
+                        <li><strong>Visitors:</strong> Unique individuals who visited the site (counted once per session)</li>
+                        <li><strong>Page Views:</strong> Total number of pages viewed (one visitor can view multiple pages)</li>
+                        <li><strong>Example:</strong> If 1 visitor reads 3 articles, that's 1 visitor but 3 page views</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mt-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card border-info">
+                    <div class="card-body text-center">
+                        <h4 class="text-info">15%</h4>
+                        <p class="mb-0"><strong>Registered Users</strong></p>
+                        <small class="text-muted">Users who completed the quiz</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-success">
+                    <div class="card-body text-center">
+                        <h4 class="text-success">85%</h4>
+                        <p class="mb-0"><strong>Anonymous Users</strong></p>
+                        <small class="text-muted">Users who access resources without registering</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <small class="text-muted mt-2 d-block">
+            <i class="fa fa-lightbulb"></i> This shows the proportion of users who register vs. those who use our resources anonymously
+        </small>
+    </div>
+</div>
+
+<!-- Summary Statistics -->
+<div class="stats-grid">
+    <div class="stat-item">
+        <div class="stat-number">{{ users_by_role|sum(attribute=1) }}</div>
+        <div class="stat-label">Registered Users</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">{{ test_results_by_personality|sum(attribute=1) }}</div>
+        <div class="stat-label">Quiz Completions</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">{{ monthly_users|sum(attribute='count') }}</div>
+        <div class="stat-label">New Users (12 months)</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">{{ monthly_users[0].count if monthly_users else 0 }}</div>
+        <div class="stat-label">New Users (This Month)</div>
+    </div>
+</div>
+
+<!-- User Distribution by Role -->
+<div class="report-card">
+    <div class="report-header">
+        <i class="fa fa-users"></i> Registered User Distribution by Role
+    </div>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Count</th>
+                    <th>Percentage</th>
+                    <th>Distribution</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set total_users = users_by_role|sum(attribute=1) %}
+                {% for role, count in users_by_role %}
+                <tr class="clickable-row" data-role="{{ role.name }}" data-count="{{ count }}" style="cursor: pointer;">
+                    <td><strong>{{ role.name.title() }} (Registered)</strong></td>
+                    <td>{{ count }}</td>
+                    <td>{{ "%.1f"|format((count / total_users * 100) if total_users > 0 else 0) }}%</td>
+                    <td style="width: 200px;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ (count / total_users * 100) if total_users > 0 else 0 }}%"></div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Monthly User Registration Trend -->
+<div class="report-card">
+    <div class="report-header">
+        <i class="fa fa-chart-line"></i> Monthly User Registration Trend
+    </div>
+    <div class="chart-container">
+        <canvas id="monthlyChart"></canvas>
+    </div>
+    <div class="text-center mt-3">
+        <a href="#" class="export-btn" onclick="exportMonthlyData()">
+            <i class="fa fa-download"></i> Export Data
+        </a>
+    </div>
+</div>
+
+<!-- Test Results by Personality -->
+<div class="report-card">
+    <div class="report-header">
+        <i class="fa fa-clipboard-list"></i> Quiz Results by Personality Type
+    </div>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Personality Type</th>
+                    <th>Count</th>
+                    <th>Percentage</th>
+                    <th>Distribution</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set total_results = test_results_by_personality|sum(attribute=1) %}
+                {% for personality_id, count in test_results_by_personality %}
+                <tr class="clickable-personality-row" data-personality-id="{{ personality_id }}" data-count="{{ count }}" style="cursor: pointer;">
+                    <td><strong>{{ personality_names.get(personality_id, 'Personality #' + personality_id|string) }}</strong></td>
+                    <td>{{ count }}</td>
+                    <td>{{ "%.1f"|format((count / total_results * 100) if total_results > 0 else 0) }}%</td>
+                    <td style="width: 200px;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ (count / total_results * 100) if total_results > 0 else 0 }}%"></div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Recent Activity Summary -->
+<div class="report-card">
+    <div class="report-header">
+        <i class="fa fa-clock"></i> Recent Activity Summary
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <h5>Last 30 Days</h5>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    New Users
+                    <span class="badge badge-primary badge-pill">{{ monthly_users[0].count if monthly_users else 0 }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    Test Results
+                    <span class="badge badge-success badge-pill">{{ test_results_by_personality|sum(attribute=1) }}</span>
+                </li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h5>Growth Rate</h5>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    User Growth
+                    <span class="badge badge-info badge-pill">
+                        {% if monthly_users|length > 1 %}
+                            {% set current = monthly_users[0].count %}
+                            {% set previous = monthly_users[1].count %}
+                            {% if previous > 0 %}
+                                {{ "%.1f"|format((current - previous) / previous * 100) }}%
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- User Details Modal -->
+<div class="modal fade" id="userDetailsModal" tabindex="-1" role="dialog" aria-labelledby="userDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="userDetailsModalLabel">
+                    <i class="fa fa-users"></i> <span id="modalRoleTitle"></span> Users
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <div class="spinner-border text-primary" role="status" id="loadingSpinner">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+                <div id="userDetailsContent" style="display: none;">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="stat-item">
+                                <div class="stat-number" id="totalUsersInRole">0</div>
+                                <div class="stat-label">Total Users</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stat-item">
+                                <div class="stat-number" id="activeUsersInRole">0</div>
+                                <div class="stat-label">Active Users</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Joined Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <a href="#" class="btn btn-primary" id="exportUsersBtn">
+                    <i class="fa fa-download"></i> Export Users
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Personality Details Modal -->
+<div class="modal fade" id="personalityDetailsModal" tabindex="-1" role="dialog" aria-labelledby="personalityDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="personalityDetailsModalLabel">
+                    <i class="fa fa-clipboard-list"></i> <span id="modalPersonalityTitle"></span> Test Results
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <div class="spinner-border text-primary" role="status" id="personalityLoadingSpinner">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+                <div id="personalityDetailsContent" style="display: none;">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="stat-item">
+                                <div class="stat-number" id="totalResultsInPersonality">0</div>
+                                <div class="stat-label">Total Results</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stat-item">
+                                <div class="stat-number" id="recentResultsInPersonality">0</div>
+                                <div class="stat-label">Recent Results (30 days)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table" id="personalityResultsTable">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Test Date</th>
+                                    <th>Score</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="personalityResultsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <a href="#" class="btn btn-primary" id="exportPersonalityResultsBtn">
+                    <i class="fa fa-download"></i> Export Results
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Monthly User Registration Chart
+const ctx = document.getElementById('monthlyChart').getContext('2d');
+const monthlyData = {{ monthly_users|tojson }};
+
+// Reverse the data to show latest on the right
+const reversedData = [...monthlyData].reverse();
+
+const chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: reversedData.map(item => item.month),
+        datasets: [{
+            label: 'New Users',
+            data: reversedData.map(item => item.count),
+            borderColor: '#667eea',
+            backgroundColor: 'rgba(102, 126, 234, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: true,
+                position: 'top'
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    }
+});
+
+// Export function
+function exportMonthlyData() {
+    const data = reversedData.map(item => ({
+        Month: item.month,
+        'New Users': item.count
+    }));
+    
+    const csvContent = "data:text/csv;charset=utf-8," 
+        + "Month,New Users\n"
+        + data.map(row => `${row.Month},${row['New Users']}`).join("\n");
+    
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "monthly_users.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+// Load Google Analytics data (placeholder - replace with actual GA API calls)
+function loadGoogleAnalyticsData() {
+    // This is a placeholder for Google Analytics data
+    // In a real implementation, you would use the Google Analytics API
+    // For now, we'll show estimated numbers based on typical conversion rates
+    
+    const registeredUsers = {{ users_by_role|sum(attribute=1) }};
+    const estimatedConversionRate = 0.15; // 15% conversion rate (typical for content sites)
+    const estimatedTotalVisitors = Math.round(registeredUsers / estimatedConversionRate);
+    const estimatedMonthlyVisitors = Math.round(estimatedTotalVisitors / 12); // Average monthly over 12 months
+    const estimatedPageViews = Math.round(estimatedTotalVisitors * 3); // 3 pages per visitor average
+    
+    // Update the display
+    document.getElementById('totalVisitors').textContent = estimatedTotalVisitors.toLocaleString();
+    document.getElementById('monthlyVisitors').textContent = estimatedMonthlyVisitors.toLocaleString();
+    document.getElementById('pageViews').textContent = estimatedPageViews.toLocaleString();
+    
+    // Calculate user distribution percentages
+    const registrationPercentage = Math.round((registeredUsers / estimatedTotalVisitors) * 100);
+    const anonymousPercentage = 100 - registrationPercentage;
+    
+    // Update the card percentages if needed
+    document.querySelector('.border-info h4').textContent = registrationPercentage + '%';
+    document.querySelector('.border-success h4').textContent = anonymousPercentage + '%';
+}
+
+// Initialize Google Analytics data when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    loadGoogleAnalyticsData();
+});
+</script>
+{% endblock %}

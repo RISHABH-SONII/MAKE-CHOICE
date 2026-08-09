@@ -1,0 +1,182 @@
+{% extends 'ist/layout.html' %} {% block title
+%}{{issue_treatment.issue.name}}{% endblock %} {% block style %}
+<style>
+	.treatment {
+		min-height: 150px;
+		height: 100%;
+	}
+	.treatmentsubmit {
+		min-height: 150px;
+		height: 100%;
+		cursor: pointer;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		background-color: var(--white);
+		color: var(--success);
+		border: 1px solid var(--success);
+		transition: 0.3s ease-in-out;
+	}
+	.treatmentsubmit.active {
+		background-color: var(--success);
+		color: var(--white);
+	}
+	.treatmentsubmit:hover {
+		background-color: var(--success);
+		color: var(--white);
+	}
+	.buttons {
+		width: 200px;
+		margin: 0 auto;
+		display: inline;
+	}
+</style>
+{% endblock %} {% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row" style="padding-bottom: 1px;">
+			<div class="col-12">
+				<center><h1  style="background: #c5e0e0;border-radius: 10px; padding-left: 10px;">{{issue_treatment.issue.name}}</h1></center>
+				<p>{{issue_treatment.issue.detail}}</p><br>
+				<div class="row mb-2 ml-2" style="align-content: center;">					
+					<h2 style= "align-content: center;">Verified treatments</h2>
+				</div>
+				<div class="row mb-4">
+					{% if not verified %}
+					<div class="row ml-4">
+						<p class="text-danger mb-3 ml-4">People similar to your personality have not confirmed what treatment works for {{issue_treatment.issue.name}} - however, below you can find generic treatments</p><br>
+					</div>
+					{% else %}
+					<div class="row ml-4">
+						<p>(People similar to you have confirmed these worked for them)</p>
+					</div>
+					<div class="row ml-4">
+						{% for k2, v2 in verified.items() %}
+								
+								<div class="col-lg-4 col-md-3 mb-4">
+									<div class="rounded border shadow p-3 treatment big">
+										<h4 class="text-success mb-3">{{k2}}</h4>
+										<p>{{v2}}</p>
+									</div>
+								</div>
+							
+						{% endfor %}
+					{% endif %}
+					</div>		
+				</div>
+				<div class="row mb-2 ml-4 justify-content-center" style="align-content: center;">
+					<h2 style= "align-content: center; padding: 0px;">Generic treatments</h2>
+				</div><br>
+				<div class="row mb-4" style="padding: 20px; margin: 10px">
+					{% if not generic %}
+					<div class="row ml-3">					
+						<h4 class="text-danger mb-2 ml-2" >No generic treatments found</h4>
+					</div>
+					{% else %}
+						{% for k1, v1 in generic.items() %}
+							<div class="col-lg-4 col-md-3 mb-4">
+								<div class="rounded border shadow p-3 treatment big">
+									<h4 class="text-success mb-3">{{k1}}</h4>
+									<p>{{v1}}</p>
+								</div>
+							</div>							
+						{% endfor %}
+					{% endif %}	
+					</div>
+				</div>
+				
+			</div>
+			<div class="text-center">
+				<a href="{{url_for('forum.new_post')}}" class="btn btn-primary ml-3"
+					>Get help from others</a
+				>
+				{% if not issue_treatment.is_solved %}
+				<button
+					class="btn btn-outline-primary"
+					data-toggle="modal"
+					data-target="#treatments-dialog"
+					id="treatment-feedback-button"
+				>Have solved your issue?</button>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</section>
+{% if not issue_treatment.is_solved %}
+<!-- Modal -->
+<div
+	class="modal fade"
+	id="treatments-dialog"
+	tabindex="-1"
+	role="dialog"
+	aria-labelledby="AvatarLabel"
+	aria-hidden="true"
+>
+	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header text-center">
+				<div class="col-11">
+					<h4 class="modal-title font-weight-bold py-2">
+						Which treatment helped you solve <mark style="color: var(--primary); background-color: white;">{{issue_treatment.issue.name}}</mark>?
+					</h4>
+					
+				</div>
+			</div>
+			<div class="modal-body avatar-body">
+				<p id="selected_treatment" class="d-none">Selected treatments:<mark id="no_of_treatment" style="background-color: white;"></mark></p>
+				<div class="row mb-3">
+					{% for treatment in issue_treatment.issue.treatments %}
+					<div class="col-lg-3 col-md-4 mb-3">
+						<div class="p-3 treatmentsubmit rounded" data-id="{{treatment.treatment.id}}">
+							<h5>{{treatment.treatment.name}}</h5>
+						</div>
+					</div>
+					{% endfor %}
+				</div>
+				<div class="row">
+					<div class="text-center" style="padding-left: 100px; padding-top: 12px;">
+						<button class="btn btn-secondary ml-2" data-dismiss="modal" aria-label="Close">I haven't solve my issue yet</button>
+					</div>
+					<div class="text-center" style="padding-left: 140px; padding-top: 12px;">
+						<button id="tsubmit" class="btn btn-warning">Submit</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endif %} {% endblock %} {% block script %} {{super()}} {% if feedback %}
+<script>
+	$('#treatment-feedback-button').click();
+</script>
+{% endif %} {% if not issue_treatment.is_solved %}
+<script>
+	document.querySelectorAll(".treatmentsubmit").forEach((treatmentsubmit) => {
+		treatmentsubmit.addEventListener("click", (e) => {
+			treatmentsubmit.classList.toggle('active');
+			let selected_treatment = document.querySelector("#selected_treatment");
+			selected_treatment.classList.remove("d-none")
+			let alltreatments = document.querySelectorAll('.treatmentsubmit.active');
+			document.getElementById("no_of_treatment").innerHTML=alltreatments.length;
+		});
+	});
+	
+	document.querySelector("#tsubmit").addEventListener("click", (e) => {
+		let alltreatments = document.querySelectorAll('.treatmentsubmit.active');
+		let submitForm = $(`<form action="{{url_for('ist.solve_issue', issue_id=issue_treatment.issue_id)}}" method="POST"></form>`)
+		alltreatments.forEach(treatmentsubmit => {
+			submitForm.append(`<input name='alltreatments' type='text' value='${treatmentsubmit.getAttribute('data-id')}' />`)
+			
+		})
+		
+		
+		$('body').append(submitForm);
+		submitForm.submit()
+	})
+
+	var open_dialog = "{{ open_dialog }}";
+	if(open_dialog == 1){
+		$('#treatments-dialog').modal("show");
+	}
+</script>
+{% endif %} {% endblock %}

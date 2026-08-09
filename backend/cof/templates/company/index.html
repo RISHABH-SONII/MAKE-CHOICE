@@ -1,0 +1,73 @@
+{% extends 'company/layout.html' %} {% block title %}All companies{% endblock %}
+{% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12">
+				<div class="d-flex justify-content-center">
+				<a
+					href="{{url_for('company.new')}}"
+					class="btn btn-primary mb-4"
+					>Add new company</a
+				>
+				</div>
+				<div class="table-responsive">
+					<table class="table table-bordered">
+						<thead class="thead-dark">
+							<tr>
+								<th>ID</th>
+								<th>Name</th>
+								<th>Logo</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							{% for company in companies %}
+							<tr>
+								<td class="align-middle">{{loop.index}}</td>
+								<td style="width: 50%;" class="align-middle">
+									<a
+										href="{{url_for('company.display_company', company_id=company.id)}}"
+										>{{company.name}}</a
+									>
+								</td>
+								<td class="align-middle text-center">
+									<img src="{{url_for('static', filename='img_company_logos/' + company.logo|string)}}" onerror="this.src = `{{url_for('static', filename='img_company_logos/company.png')}}`" alt="{{company.name}}" class="img-fluid" style="max-height: 70px; max-width: 200px;">
+								</td>
+								<td>
+									<a
+										href="{{url_for('company.edit', company_id=company.id)}}"
+										class="btn btn-success"
+										>Edit</a
+									>
+									<a
+										class="btn btn-danger delete-button"
+										data-link="{{url_for('company.delete', company_id=company.id)}}"
+										>Delete</a
+									>
+								</td>
+							</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %} {% block script %} {{super()}}
+<script>
+	deleteButtons = document.querySelectorAll(".delete-button");
+	deleteButtons.forEach((button) => {
+		button.addEventListener("click", (e) => {
+			if (
+				window.confirm(
+					"This will delete the company and all of its employees' account. Are you sure to delete this?"
+				)
+			) {
+				window.open(button.getAttribute("data-link"), "_self");
+			}
+		});
+	});
+</script>
+{% endblock %}

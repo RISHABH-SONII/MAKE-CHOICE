@@ -1,0 +1,1040 @@
+{% extends 'admin/layout.html' %}
+
+{% block main_title %}Donation Campaigns & Social Media Content{% endblock %}
+
+{% block main %}
+<style>
+    .donations-container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .month-card {
+        background: #f8f9fa;
+        border-left: 5px solid #007bff;
+        padding: 25px;
+        margin-bottom: 30px;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    .month-card:hover {
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transform: translateY(-2px);
+    }
+    .month-card.current-month {
+        border-left-color: #28a745;
+        background: #e8f5e9;
+    }
+    .month-title {
+        color: #007bff;
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+    .current-month .month-title {
+        color: #28a745;
+    }
+    .campaign-theme {
+        background: #fff3cd;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 15px 0;
+        border-left: 4px solid #ffc107;
+    }
+    .social-post {
+        background: white;
+        border: 1px solid #dee2e6;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 8px;
+    }
+    .platform-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+    .platform-facebook { background: #1877f2; color: white; }
+    .platform-twitter { background: #1da1f2; color: white; }
+    .platform-instagram { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); color: white; }
+    .platform-linkedin { background: #0077b5; color: white; }
+    .copy-btn {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+    }
+    .copy-btn:hover {
+        background: #0056b3;
+    }
+    .generate-image-btn {
+        background: #6f42c1;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        margin-left: 10px;
+        transition: all 0.3s;
+    }
+    .generate-image-btn:hover {
+        background: #5a32a3;
+    }
+    .image-tools {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+    }
+    .tool-link {
+        display: inline-block;
+        padding: 8px 15px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    .gemini-link {
+        background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+        color: white;
+    }
+    .gemini-link:hover {
+        background: linear-gradient(135deg, #3367d6 0%, #2d8e47 100%);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .canva-link {
+        background: linear-gradient(135deg, #00c4cc 0%, #7c51ff 100%);
+        color: white;
+    }
+    .canva-link:hover {
+        background: linear-gradient(135deg, #00a8b0 0%, #6640e6 100%);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .hashtags {
+        color: #007bff;
+        font-weight: 500;
+        margin-top: 10px;
+    }
+    .image-description {
+        background: #e7f3ff;
+        padding: 15px;
+        border-radius: 5px;
+        margin-top: 15px;
+        border-left: 4px solid #007bff;
+    }
+    .stats-box {
+        background: #d4edda;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+        border-left: 4px solid #28a745;
+    }
+    .donation-info {
+        background: #d1ecf1;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+        border-left: 4px solid #17a2b8;
+    }
+    .quick-links {
+        background: #fff3cd;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+    }
+    .alert-success {
+        display: none;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="donations-container">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="mb-3">💝 Donation Campaigns & Social Media Content</h1>
+            <p class="lead">Monthly social media posts to encourage donations and showcase our impact</p>
+        </div>
+    </div>
+
+    <!-- Donation Information -->
+    <div class="donation-info">
+        <h3>📋 Donation Information</h3>
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <p><strong>Stripe (Credit Card):</strong> <a href="https://www.makechoice.org/donate" target="_blank">makechoice.org/donate</a></p>
+                <p><strong>PayPal:</strong> <a href="https://www.paypal.com/us/fundraiser/charity/1236165" target="_blank">paypal.com/us/fundraiser/charity/1236165</a></p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Tax Status:</strong> 100% tax-deductible (501c3)</p>
+                <p><strong>EIN:</strong> 47-1878490</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="quick-links">
+        <h4>🔗 Quick Navigation</h4>
+        <div class="row">
+            <div class="col-md-3"><a href="#january">January</a></div>
+            <div class="col-md-3"><a href="#february">February</a></div>
+            <div class="col-md-3"><a href="#march">March</a></div>
+            <div class="col-md-3"><a href="#april">April</a></div>
+            <div class="col-md-3"><a href="#may">May</a></div>
+            <div class="col-md-3"><a href="#june">June</a></div>
+            <div class="col-md-3"><a href="#july">July</a></div>
+            <div class="col-md-3"><a href="#august">August</a></div>
+            <div class="col-md-3"><a href="#september">September</a></div>
+            <div class="col-md-3"><a href="#october">October</a></div>
+            <div class="col-md-3"><a href="#november">November</a></div>
+            <div class="col-md-3"><a href="#december">December</a></div>
+        </div>
+    </div>
+
+    <!-- JANUARY -->
+    <div class="month-card {% if current_month == 1 %}current-month{% endif %}" id="january">
+        <h2 class="month-title">🎯 January - New Year, New Futures</h2>
+        
+        <div class="campaign-theme">
+            <h4>Campaign Theme:</h4>
+            <p><strong>"Start 2025 Right: Invest in Youth Futures"</strong></p>
+            <p>Focus on New Year resolutions, fresh starts, and helping youth make better choices for their future.</p>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-facebook">Facebook</span>
+                <span class="platform-badge platform-instagram">Instagram</span>
+                <span class="platform-badge platform-linkedin">LinkedIn</span>
+            </div>
+            <h5>Post 1: New Year Impact</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>🎊 Start 2025 by changing lives! This January, help us empower 1,000 youth to make better choices for their future.</p>
+                <p>✨ Your donation helps provide:</p>
+                <p>• Free personality assessments<br>
+                • Career guidance for confused teens<br>
+                • Mental health support before issues escalate<br>
+                • Life skills training</p>
+                <p>💝 Every dollar = One more young person discovering their true potential</p>
+                <p>🔗 Donate today: www.makechoice.org/donate<br>
+                Tax-deductible | 501(c)(3) | EIN: 47-1878490</p>
+                <div class="hashtags">#NewYearNewFutures #YouthEmpowerment #MentalHealthMatters #CareerGuidance #MakeChoice #NonprofitImpact #ChangeALife</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create an inspiring image showing diverse young people (teens and young adults of various ethnicities) standing at a crossroads with multiple bright, glowing paths ahead of them. The scene should be hopeful and uplifting, with a sunrise in the background symbolizing new beginnings. Include subtle elements such as a compass, an open book, and digital devices displaying the MakeChoice.org interface. Use vibrant colors: blues, greens, and golds. Style: Modern, professional, and optimistic. Text overlay: "New Year, New Futures - Start 2025 Right"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-twitter">Twitter/X</span>
+            </div>
+            <h5>Post 2: Quick Impact Tweet</h5>
+            <div class="mt-3">
+                <p><strong>Tweet:</strong></p>
+                <p>🎯 New Year Resolution: Help 1,000 youth find their path in 2025!</p>
+                <p>Your $25 = 1 student gets career guidance<br>
+                Your $50 = Mental health support for 2 teens<br>
+                Your $100 = Life-changing impact for 5 youth</p>
+                <p>Donate: [link] 💝<br>
+                Tax-deductible 501(c)(3)</p>
+                <div class="hashtags">#YouthMentalHealth #CareerGuidance #NonprofitImpact</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create a dynamic, eye-catching image showing the impact of donations through visual metaphors: a $25 bill transforming into a graduation cap, a $50 bill becoming a heart with a plus sign (representing health), and a $100 bill transforming into multiple happy youth faces. Use a clean, modern infographic style with bright, optimistic colors. Include visual elements such as upward arrows showing growth, sparkles representing positive change, and diverse youth silhouettes. Color palette: Vibrant blues, greens, and golds. Style: Modern infographic, clean, and impactful. Text overlay: "Your Donation = Real Impact"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Tweet</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+    </div>
+
+    <!-- FEBRUARY -->
+    <div class="month-card {% if current_month == 2 %}current-month{% endif %}" id="february">
+        <h2 class="month-title">❤️ February - Love & Mental Health</h2>
+        
+        <div class="campaign-theme">
+            <h4>Campaign Theme:</h4>
+            <p><strong>"Show Love Through Action: Support Youth Mental Health"</strong></p>
+            <p>Tie into Valentine's Day and focus on self-love, mental health awareness, and supporting youth in crisis.</p>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-facebook">Facebook</span>
+                <span class="platform-badge platform-instagram">Instagram</span>
+            </div>
+            <h5>Post 1: Valentine's Mental Health</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>❤️ This Valentine's Day, show love to those who need it most.</p>
+                <p>💔 Did you know? Teen depression rates are at historic highs. But we're changing that.</p>
+                <p>✨ MakeChoice.org helps youth:</p>
+                <p>• Identify mental health issues BEFORE they escalate<br>
+                • Find personalized solutions that work<br>
+                • Build self-awareness and confidence<br>
+                • Connect with support systems</p>
+                <p>💝 Your donation = Love in action</p>
+                <p>📊 15,000+ youth served monthly | 100% anonymous | 100% free</p>
+                <p>🔗 Spread love: www.makechoice.org/donate</p>
+                <div class="hashtags">#ValentinesDay #MentalHealthMatters #YouthSupport #TeenDepression #SelfLove #MakeChoice #501c3</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create a warm, compassionate image featuring a diverse group of teenagers sitting in a supportive circle, with soft heart-shaped light effects surrounding them. The scene should convey safety, understanding, and hope. Include subtle elements such as a smartphone displaying positive mental health messages, a journal, and supportive hands reaching out. Color palette: Soft pinks, warm oranges, and calming purples. Style: Gentle, empathetic, and professional. Text overlay: "Love in Action - Support Youth Mental Health"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+    </div>
+
+    <!-- MARCH -->
+    <div class="month-card {% if current_month == 3 %}current-month{% endif %}" id="march">
+        <h2 class="month-title">🌱 March - Growth & Opportunity</h2>
+        
+        <div class="campaign-theme">
+            <h4>Campaign Theme:</h4>
+            <p><strong>"Spring into Action: Help Youth Grow"</strong></p>
+            <p>Focus on growth, new opportunities, career development, and preparing for the future.</p>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-linkedin">LinkedIn</span>
+                <span class="platform-badge platform-facebook">Facebook</span>
+            </div>
+            <h5>Post 1: Career Development Focus</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>🌱 Spring is about growth. So is our mission.</p>
+                <p>🎯 Many students face a critical challenge: choosing the right career path without guidance.</p>
+                <p>💡 MakeChoice.org's AI-powered platform helps youth:</p>
+                <p>• Discover careers matching their TRUE personality<br>
+                • Understand their strengths & growth areas<br>
+                • Make informed decisions about their future<br>
+                • Access free career counseling workshops</p>
+                <p>📈 Results: 85% of users report increased career clarity</p>
+                <p>🌟 Your support helps us provide FREE career guidance to underserved youth</p>
+                <p>💼 Invest in the next generation: www.makechoice.org/donate</p>
+                <div class="hashtags">#CareerDevelopment #YouthEmpowerment #AIforGood #WorkforceDevelopment #MakeChoice #NonprofitImpact</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create a professional, inspiring image showing a young person standing at the base of a mountain composed of career pathways, with various career symbols (stethoscope, laptop, paintbrush, wrench, etc.) floating as glowing stepping stones leading upward. Include AI and tech elements subtly integrated throughout. The scene should convey growth and possibility. Color palette: Fresh greens, blues, and whites suggesting spring and growth. Style: Modern, professional, and aspirational. Text overlay: "Spring into Your Future - AI-Powered Career Guidance"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+    </div>
+
+    <!-- APRIL -->
+    <div class="month-card {% if current_month == 4 %}current-month{% endif %}" id="april">
+        <h2 class="month-title">🌸 April - Awareness & Prevention</h2>
+        
+        <div class="campaign-theme">
+            <h4>Campaign Theme:</h4>
+            <p><strong>"Prevention Over Reaction: Stop Problems Before They Start"</strong></p>
+            <p>Focus on our unique proactive approach and early intervention.</p>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-facebook">Facebook</span>
+                <span class="platform-badge platform-instagram">Instagram</span>
+            </div>
+            <h5>Post 1: Proactive Approach</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>🌸 What if we could prevent mental health crises BEFORE they happen?</p>
+                <p>🎯 That's exactly what we do.</p>
+                <p>❌ Most organizations: Fix problems after they occur<br>
+                ✅ MakeChoice.org: Prevent problems from happening</p>
+                <p>🔍 Our AI detects early warning signs:<br>
+                • Personality changes indicating stress<br>
+                • Relationship issues before they escalate<br>
+                • Career misalignment causing anxiety<br>
+                • Mental health red flags</p>
+                <p>📊 Impact: 70% fewer crisis interventions needed</p>
+                <p>💡 Prevention is better than cure. Your donation funds this innovative approach.</p>
+                <p>🔗 Support prevention: www.makechoice.org/donate</p>
+                <div class="hashtags">#PreventionMatters #MentalHealthAwareness #EarlyIntervention #InnovativeNonprofit #MakeChoice #YouthSupport</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create a split-screen image. Left side: A dark, chaotic scene with storm clouds representing crisis. Right side: A bright, calm scene with clear skies and a protective shield representing prevention. In the center, show a young person protected by the shield, with AI and tech elements forming the protective barrier. Include visual metaphors such as warning lights, early detection symbols, and preventive care icons. Color palette: Dark grays transitioning to bright blues and greens. Style: Dramatic contrast, professional, and impactful. Text overlay: "Prevention Over Reaction"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+    </div>
+
+    <!-- MAY -->
+    <div class="month-card {% if current_month == 5 %}current-month{% endif %}" id="may">
+        <h2 class="month-title">🎓 May - Graduation & Future Planning</h2>
+        
+        <div class="campaign-theme">
+            <h4>Campaign Theme:</h4>
+            <p><strong>"Graduating to Success: Help Students Choose Wisely"</strong></p>
+            <p>Focus on graduation season, college decisions, and career planning for graduates.</p>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-facebook">Facebook</span>
+                <span class="platform-badge platform-linkedin">LinkedIn</span>
+            </div>
+            <h5>Post 1: Graduation Season</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>🎓 Graduation season is here! But for many students, it's terrifying.</p>
+                <p>😰 "What career should I choose?"<br>
+                😰 "What if I pick the wrong major?"<br>
+                😰 "How do I know what's right for ME?"</p>
+                <p>✨ MakeChoice.org provides answers:</p>
+                <p>• AI-powered personality assessment<br>
+                • Career recommendations ranked by success probability<br>
+                • Free counseling with career experts<br>
+                • Ongoing support as they grow</p>
+                <p>🎯 152 issues addressed | 500+ solutions | 15,000+ users monthly</p>
+                <p>💝 Your donation helps graduates make confident, informed choices</p>
+                <p>🔗 Invest in their future: www.makechoice.org/donate</p>
+                <div class="hashtags">#GraduationSeason #ClassOf2025 #CareerPlanning #CollegeDecisions #MakeChoice #YouthSuccess</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create an uplifting graduation-themed image showing diverse graduates in caps and gowns standing at a crossroads with multiple glowing pathways ahead, each path displaying different career symbols. Include elements such as a diploma, a laptop showing career options, a compass, and supportive mentors in the background. The scene should be celebratory yet thoughtful. Color palette: Academic blues and golds with bright, hopeful colors. Style: Celebratory, professional, and inspiring. Text overlay: "Graduate to Success - Choose Your Path Wisely"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+    </div>
+
+    <!-- JUNE -->
+    <div class="month-card {% if current_month == 6 %}current-month{% endif %}" id="june">
+        <h2 class="month-title">🌈 June - Pride & Inclusion</h2>
+        
+        <div class="campaign-theme">
+            <h4>Campaign Theme:</h4>
+            <p><strong>"Everyone Deserves Support: Inclusive Mental Health for All"</strong></p>
+            <p>Focus on inclusivity, supporting LGBTQ+ youth, and creating safe spaces.</p>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-facebook">Facebook</span>
+                <span class="platform-badge platform-instagram">Instagram</span>
+            </div>
+            <h5>Post 1: Pride & Support</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>🌈 Pride Month reminds us: EVERYONE deserves support, guidance, and a bright future.</p>
+                <p>💝 MakeChoice.org is a safe space for ALL youth:</p>
+                <p>• 100% anonymous - no judgment<br>
+                • No tracking - complete privacy<br>
+                • Inclusive support for all genders & identities<br>
+                • Culturally sensitive guidance</p>
+                <p>🎯 We serve males, females, transgender, and non-binary youth</p>
+                <p>✨ Our platform helps with:<br>
+                • Identity exploration & self-acceptance<br>
+                • Mental health support<br>
+                • Career guidance without bias<br>
+                • Building confidence</p>
+                <p>🏳️‍🌈 Your donation creates safe spaces for ALL youth to thrive</p>
+                <p>🔗 Support inclusion: www.makechoice.org/donate</p>
+                <div class="hashtags">#PrideMonth #LGBTQ #InclusiveSupport #MentalHealthForAll #SafeSpace #MakeChoice #YouthEmpowerment</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create a vibrant, inclusive image showing diverse youth of all genders, ethnicities, and identities standing together in a supportive circle, with rainbow light elements surrounding them. Include symbols of acceptance, support, and growth. The scene should feel safe, welcoming, and empowering. Color palette: Rainbow colors blended with soft, welcoming tones. Style: Warm, inclusive, professional, and celebratory. Text overlay: "Safe Space for All - Everyone Deserves Support"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+    </div>
+
+    <!-- JULY -->
+    <div class="month-card {% if current_month == 7 %}current-month{% endif %}" id="july">
+        <h2 class="month-title">🎆 July - Independence & Freedom</h2>
+        
+        <div class="campaign-theme">
+            <h4>Campaign Theme:</h4>
+            <p><strong>"Freedom to Choose: Empowering Independent Thinking"</strong></p>
+            <p>Focus on independence, making your own choices, and breaking free from limiting beliefs.</p>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-facebook">Facebook</span>
+                <span class="platform-badge platform-twitter">Twitter/X</span>
+            </div>
+            <h5>Post 1: Independence Day Theme</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>🎆 True independence = Freedom to make YOUR OWN choices</p>
+                <p>🗽 MakeChoice.org empowers youth to think independently:</p>
+                <p>• Break free from peer pressure<br>
+                • Make decisions based on YOUR personality<br>
+                • Choose careers that fit YOU, not others' expectations<br>
+                • Build confidence in your choices</p>
+                <p>💪 We teach critical thinking & decision-making skills</p>
+                <p>📊 Results: 90% report increased confidence in their decisions</p>
+                <p>✨ Your donation = Freedom for youth to choose their own path</p>
+                <p>🔗 Support independence: www.makechoice.org/donate</p>
+                <div class="hashtags">#IndependenceDay #FreedomToChoose #CriticalThinking #YouthEmpowerment #MakeChoice #DecisionMaking</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create a patriotic yet modern image showing a young person standing confidently on a mountain peak with arms raised in victory, with multiple paths they've chosen glowing behind them. Include American flag elements subtly integrated, fireworks in the sky, and symbols of independent thinking (lightbulb, compass, and open book). Color palette: Patriotic reds, whites, and blues with gold accents. Style: Triumphant, inspiring, and professional. Text overlay: "Freedom to Choose Your Path"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+    </div>
+
+    <!-- AUGUST -->
+    <div class="month-card {% if current_month == 8 %}current-month{% endif %}" id="august">
+        <h2 class="month-title">📚 August - Back to School</h2>
+        
+        <div class="campaign-theme">
+            <h4>Campaign Theme:</h4>
+            <p><strong>"Start the School Year Right: Mental Health & Success"</strong></p>
+            <p>Focus on back-to-school preparation, academic success, and mental health support.</p>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-facebook">Facebook</span>
+                <span class="platform-badge platform-instagram">Instagram</span>
+            </div>
+            <h5>Post 1: Back to School Support</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>📚 Back to school anxiety is REAL.</p>
+                <p>😰 New school year = New pressures:<br>
+                • Academic stress<br>
+                • Social anxiety<br>
+                • Career decisions<br>
+                • Identity questions</p>
+                <p>✨ MakeChoice.org helps students start strong:</p>
+                <p>• Free personality assessment<br>
+                • Stress management tools<br>
+                • Career exploration<br>
+                • Anonymous support 24/7</p>
+                <p>📊 15,000+ students use our platform monthly</p>
+                <p>💝 Your donation = One less anxious student</p>
+                <p>🔗 Help them thrive: www.makechoice.org/donate<br>
+                Tax-deductible | 100% goes to programs</p>
+                <div class="hashtags">#BackToSchool #StudentMentalHealth #AcademicSuccess #SchoolAnxiety #MakeChoice #YouthSupport</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create a supportive back-to-school image showing diverse students with backpacks who, instead of looking stressed, appear confident and prepared. Include elements such as smartphones displaying the MakeChoice app, supportive peers, a calm school environment, and symbols of mental wellness (peaceful mind, balanced scale, and supportive hands). Color palette: Academic blues, fresh greens, and warm yellows. Style: Supportive, modern, and relatable. Text overlay: "Start Strong - Mental Health Support for Students"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+    </div>
+
+    <!-- SEPTEMBER -->
+    <div class="month-card {% if current_month == 9 %}current-month{% endif %}" id="september">
+        <h2 class="month-title">🍂 September - Suicide Prevention Month</h2>
+        
+        <div class="campaign-theme">
+            <h4>Campaign Theme:</h4>
+            <p><strong>"Every Life Matters: Suicide Prevention Through Early Detection"</strong></p>
+            <p>Focus on suicide prevention, mental health awareness, and our early warning system.</p>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-facebook">Facebook</span>
+                <span class="platform-badge platform-linkedin">LinkedIn</span>
+            </div>
+            <h5>Post 1: Suicide Prevention (Sensitive)</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>💛 September is Suicide Prevention Month. Let's talk about it.</p>
+                <p>📊 Teen suicide rates are at historic highs. But there's hope.</p>
+                <p>🎯 MakeChoice.org's early warning system detects:<br>
+                • Personality changes indicating distress<br>
+                • Isolation patterns<br>
+                • Mental health red flags<br>
+                • Crisis indicators</p>
+                <p>✨ We intervene BEFORE crisis happens:</p>
+                <p>• Anonymous support 24/7<br>
+                • Connection to professional help<br>
+                • Peer support networks<br>
+                • Ongoing monitoring</p>
+                <p>💝 Your donation saves lives. Literally.</p>
+                <p>🔗 Support prevention: www.makechoice.org/donate</p>
+                <p>🆘 If you're in crisis: 988 Suicide & Crisis Lifeline</p>
+                <div class="hashtags">#SuicidePrevention #MentalHealthMatters #YouAreNotAlone #CrisisPrevention #MakeChoice #SaveLives</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create a sensitive, hope-focused image showing a person in darkness reaching toward a hand of light and support. Include elements representing hope: a sunrise breaking through clouds, supportive community silhouettes, lifeline symbols, and the 988 crisis number subtly integrated. The scene should convey that help is available and hope exists. Color palette: Dark blues transitioning to warm, hopeful yellows and oranges. Style: Sensitive, hopeful, professional, and respectful. Text overlay: "You Are Not Alone - Help is Here"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+    </div>
+
+    <!-- OCTOBER -->
+    <div class="month-card {% if current_month == 10 %}current-month{% endif %}" id="october">
+        <h2 class="month-title">🎃 October - Mental Health Awareness</h2>
+        
+        <div class="campaign-theme">
+            <h4>Campaign Theme:</h4>
+            <p><strong>"No Tricks, Just Treatment: Real Solutions for Mental Health"</strong></p>
+            <p>Focus on mental health awareness month and our comprehensive treatment database.</p>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-facebook">Facebook</span>
+                <span class="platform-badge platform-instagram">Instagram</span>
+            </div>
+            <h5>Post 1: Mental Health Awareness</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>🎃 October = Mental Health Awareness Month</p>
+                <p>👻 What's truly scary? Not having access to mental health support.</p>
+                <p>✨ MakeChoice.org provides FREE access to:</p>
+                <p>• 152 mental health issues covered<br>
+                • 500+ treatment options<br>
+                • Solutions from people like YOU<br>
+                • 100% anonymous support</p>
+                <p>🎯 Our unique approach:<br>
+                We match treatments to YOUR personality, not generic advice</p>
+                <p>📊 What works for someone else might not work for you. We find what WILL work.</p>
+                <p>💝 Your donation = Access to personalized mental health support for underserved youth</p>
+                <p>🔗 Support mental health: www.makechoice.org/donate</p>
+                <div class="hashtags">#MentalHealthAwareness #MentalHealthMonth #EndTheStigma #MakeChoice #PersonalizedCare #YouthSupport</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create a Halloween-themed yet professional image showing a person removing a "scary mask" of mental health stigma to reveal their true, confident self underneath. Include subtle Halloween elements (autumn leaves and pumpkins) but keep the focus on breaking stigma. Show a supportive community, treatment options as glowing paths, and symbols of healing. Color palette: Autumn oranges, purples, and warm tones. Style: Creative, stigma-breaking, and professional. Text overlay: "Break the Stigma - Real Solutions for Real People"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+    </div>
+
+    <!-- NOVEMBER -->
+    <div class="month-card {% if current_month == 11 %}current-month{% endif %}" id="november">
+        <h2 class="month-title">🦃 November - Gratitude & Giving Tuesday</h2>
+        
+        <div class="campaign-theme">
+            <h4>Campaign Theme:</h4>
+            <p><strong>"Grateful for Growth: Thanksgiving & Giving Tuesday"</strong></p>
+            <p>Focus on gratitude, impact stories, and Giving Tuesday campaign.</p>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-facebook">Facebook</span>
+                <span class="platform-badge platform-linkedin">LinkedIn</span>
+            </div>
+            <h5>Post 1: Thanksgiving Gratitude</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>🦃 This Thanksgiving, we're grateful for YOU.</p>
+                <p>🙏 Thanks to your support in 2024:</p>
+                <p>✅ 15,000+ youth served monthly<br>
+                ✅ 180,000+ personality assessments completed<br>
+                ✅ 50,000+ career guidance sessions<br>
+                ✅ 25,000+ mental health interventions<br>
+                ✅ Zero cost to families</p>
+                <p>💝 Every donation made a difference:</p>
+                <p>• Sarah found her career path (now in college!)<br>
+                • Marcus overcame depression<br>
+                • Priya built confidence<br>
+                • James discovered his true self</p>
+                <p>🎯 But 10,000+ youth are still on our waitlist</p>
+                <p>🔗 Help us serve more: www.makechoice.org/donate<br>
+                Tax-deductible | 97% goes directly to programs</p>
+                <div class="hashtags">#Thanksgiving #Grateful #GivingBack #YouthImpact #MakeChoice #NonprofitSuccess</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create a warm, gratitude-themed image showing diverse youth and families gathered together in a supportive community setting, with subtle Thanksgiving elements (autumn colors and harvest themes). Include visual representations of growth and success: graduation caps, career symbols, mental health symbols, and happy faces. Show a sense of community and thankfulness. Color palette: Warm autumn colors including oranges, browns, golds, and reds. Style: Warm, grateful, and community-focused. Text overlay: "Grateful for Growth - Thank You for Changing Lives"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-facebook">Facebook</span>
+                <span class="platform-badge platform-twitter">Twitter/X</span>
+                <span class="platform-badge platform-instagram">Instagram</span>
+            </div>
+            <h5>Post 2: Giving Tuesday Campaign</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>💝 GIVING TUESDAY IS HERE! 💝</p>
+                <p>🎯 Today, your donation goes 2X further!</p>
+                <p>[If you have a matching donor: "Thanks to [Company Name], all donations are MATCHED dollar-for-dollar!"]</p>
+                <p>💰 Impact of YOUR donation:</p>
+                <p>$25 = Career guidance for 1 student<br>
+                $50 = Mental health support for 2 teens<br>
+                $100 = Personality assessments for 10 youth<br>
+                $250 = Life-changing impact for 25 young people</p>
+                <p>⏰ 24 hours only! Don't miss this chance to double your impact.</p>
+                <p>🔗 DONATE NOW: www.makechoice.org/donate</p>
+                <p>Tax-deductible | 501(c)(3) | EIN: 47-1878490</p>
+                <div class="hashtags">#GivingTuesday #DoubleYourImpact #YouthEmpowerment #MakeChoice #Donate #NonprofitImpact</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create an energetic Giving Tuesday image featuring a large "2X" symbol in the center with arrows showing donation multiplication. Show diverse hands reaching up toward the 2X symbol, representing community giving. Include visual elements: a calendar showing "Giving Tuesday," a clock showing urgency (24 hours), dollar signs doubling, and happy youth faces in the background demonstrating impact. Use a dynamic, action-oriented composition. Color palette: Bold reds, oranges, and blues suggesting urgency and trust. Style: Dynamic, urgent, and celebratory. Text overlay: "Giving Tuesday - Double Your Impact Today!"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+    </div>
+
+    <!-- DECEMBER -->
+    <div class="month-card {% if current_month == 12 %}current-month{% endif %}" id="december">
+        <h2 class="month-title">🎄 December - Year-End Giving</h2>
+        
+        <div class="campaign-theme">
+            <h4>Campaign Theme:</h4>
+            <p><strong>"End 2024 Strong: Tax-Deductible Giving & Holiday Impact"</strong></p>
+            <p>Focus on year-end tax benefits, holiday giving, and annual impact report.</p>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-facebook">Facebook</span>
+                <span class="platform-badge platform-linkedin">LinkedIn</span>
+            </div>
+            <h5>Post 1: Year-End Tax Benefits</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>🎄 End 2024 with impact + tax benefits!</p>
+                <p>⏰ December 31 deadline for 2024 tax deductions</p>
+                <p>💰 Smart giving = Lower taxes + Changed lives:</p>
+                <p>✅ 100% tax-deductible (501c3)<br>
+                ✅ 97% goes directly to programs<br>
+                ✅ Transparent financials (public since 2014)<br>
+                ✅ Immediate impact</p>
+                <p>📊 2024 Impact Report:</p>
+                <p>• 180,000+ youth served<br>
+                • 15 states reached<br>
+                • 8 languages supported<br>
+                • $0 cost to families</p>
+                <p>🎯 Your donation = Tax savings + Youth futures</p>
+                <p>🔗 Donate by Dec 31: www.makechoice.org/donate<br>
+                EIN: 47-1878490</p>
+                <div class="hashtags">#YearEndGiving #TaxDeductible #CharitableDonation #MakeChoice #501c3 #ImpactReport</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create a festive yet professional year-end image showing a calendar turning from December to January, with holiday elements (lights and ornaments) and financial/tax symbols (calculator and tax forms) transforming into images of happy, successful youth. Include elements showing growth charts, success metrics, and the transformation of donations into real impact. Color palette: Holiday reds and greens with professional blues and golds. Style: Festive yet professional and impact-focused. Text overlay: "End 2024 Strong - Give with Impact & Tax Benefits"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+
+        <div class="social-post">
+            <div>
+                <span class="platform-badge platform-instagram">Instagram</span>
+                <span class="platform-badge platform-facebook">Facebook</span>
+            </div>
+            <h5>Post 2: Holiday Spirit</h5>
+            <div class="mt-3">
+                <p><strong>Caption:</strong></p>
+                <p>🎁 The best gift doesn't come in a box.</p>
+                <p>✨ This holiday season, give the gift of:</p>
+                <p>• Hope to a struggling teen<br>
+                • Clarity to a confused graduate<br>
+                • Confidence to an anxious student<br>
+                • A future to a youth in need</p>
+                <p>💝 Your holiday donation = A lifetime of impact</p>
+                <p>🎄 Make this season meaningful</p>
+                <p>🔗 Give hope: www.makechoice.org/donate</p>
+                <div class="hashtags">#HolidayGiving #GiftOfHope #MakeADifference #MakeChoice #SeasonOfGiving #YouthEmpowerment</div>
+            </div>
+            <div class="image-description">
+                <strong>🎨 Image Description for Gemini:</strong>
+                <p>Create a heartwarming holiday image showing a gift box opening to reveal not physical items, but glowing symbols of impact: a lightbulb (hope), a path leading upward (clarity), a shield (confidence), and a sunrise (future). Surround the box with gentle holiday elements (lights, snowflakes, and warm glow) but keep the focus on the intangible gifts. Show diverse youth in the background receiving these gifts of hope. Color palette: Warm holiday reds and golds with soft, hopeful whites and blues. Style: Heartwarming, meaningful, and holiday-themed but not commercial. Text overlay: "The Gift That Lasts Forever"</p>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy Post</button>
+            <button class="copy-btn" onclick="copyImagePrompt(this)">📋 Copy Image Prompt</button>
+            <div class="image-tools">
+                <a href="https://gemini.google.com/app" target="_blank" class="tool-link gemini-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Gemini Imagen
+                </a>
+                <a href="https://www.canva.com/create/ai-image-generator/" target="_blank" class="tool-link canva-link" onclick="copyImagePromptToClipboard(this)">
+                    🎨 Open Canva AI
+                </a>
+            </div>
+            <div class="alert alert-success"></div>
+        </div>
+    </div>
+
+    <!-- Statistics Box -->
+    <div class="stats-box">
+        <h3>📊 Quick Impact Stats (Use in Any Post)</h3>
+        <ul>
+            <li>15,000+ youth served monthly</li>
+            <li>152 issues addressed</li>
+            <li>500+ treatment options available</li>
+            <li>100% anonymous & free</li>
+            <li>97% of funds go directly to programs</li>
+            <li>10+ years serving communities</li>
+            <li>85% report increased career clarity</li>
+            <li>70% fewer crisis interventions needed</li>
+            <li>90% increased confidence in decisions</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+function copyToClipboard(button) {
+    const post = button.closest('.social-post');
+    const content = post.querySelector('div.mt-3').innerText;
+    
+    navigator.clipboard.writeText(content).then(() => {
+        const alert = post.querySelector('.alert-success');
+        alert.textContent = '✓ Post copied to clipboard!';
+        alert.className = 'alert alert-success';
+        alert.style.display = 'block';
+        setTimeout(() => {
+            alert.style.display = 'none';
+        }, 3000);
+    });
+}
+
+function copyImagePrompt(button) {
+    const post = button.closest('.social-post');
+    const imageDesc = post.querySelector('.image-description p:last-child').innerText;
+    
+    navigator.clipboard.writeText(imageDesc).then(() => {
+        const alert = post.querySelector('.alert-success');
+        alert.textContent = '✓ Image prompt copied to clipboard!';
+        alert.className = 'alert alert-success';
+        alert.style.display = 'block';
+        setTimeout(() => {
+            alert.style.display = 'none';
+        }, 3000);
+    });
+}
+
+function copyImagePromptToClipboard(link) {
+    const post = link.closest('.social-post');
+    const imageDesc = post.querySelector('.image-description p:last-child').innerText;
+    
+    navigator.clipboard.writeText(imageDesc).then(() => {
+        const alert = post.querySelector('.alert-success');
+        alert.innerHTML = '<strong>✓ Image prompt copied!</strong><br><small>Now paste it into the opened tool</small>';
+        alert.className = 'alert alert-success';
+        alert.style.display = 'block';
+        setTimeout(() => {
+            alert.style.display = 'none';
+        }, 3000);
+    });
+}
+
+function generateImage(button, month) {
+    const post = button.closest('.social-post');
+    const imageDesc = post.querySelector('.image-description p:last-child').innerText;
+    
+    button.disabled = true;
+    button.textContent = '⏳ Generating...';
+    
+    fetch('/admin/donations/generate-image', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            description: imageDesc,
+            month: month
+        })
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        button.disabled = false;
+        button.textContent = '🎨 Generate Image with Gemini';
+        
+        const alert = post.querySelector('.alert-success');
+        if (data.success) {
+            alert.innerHTML = `<strong>✓ Image Prompt Generated!</strong><br>
+                <small>${data.message}</small><br>
+                <textarea class="form-control mt-2" rows="3" readonly>${data.image_prompt}</textarea>
+                <small class="text-muted">${data.instructions || ''}</small>`;
+            alert.className = 'alert alert-info';
+        } else {
+            alert.innerHTML = `<strong>⚠️ ${data.message}</strong><br>
+                <small>You can still use this prompt manually:</small><br>
+                <textarea class="form-control mt-2" rows="3" readonly>${data.image_prompt || imageDesc}</textarea>`;
+            alert.className = 'alert alert-warning';
+        }
+        alert.style.display = 'block';
+    })
+    .catch(error => {
+        button.disabled = false;
+        button.textContent = '🎨 Generate Image with Gemini';
+        
+        const alert = post.querySelector('.alert-success');
+        alert.innerHTML = `<strong>⚠️ Error:</strong> ${error.message}<br>
+            <small>Here's the image prompt you can use manually:</small><br>
+            <textarea class="form-control mt-2" rows="3" readonly>${imageDesc}</textarea>`;
+        alert.className = 'alert alert-warning';
+        alert.style.display = 'block';
+    });
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+{% block title %}Unsubscribed Successfully{% endblock %}
+{% block content %}
+
+<section class="untree_co-hero" style="padding-top: 150px; padding-bottom: 100px;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-lg" style="border-radius: 15px; border: none;">
+                    <div class="card-body p-5 text-center">
+                        <i class="fa fa-check-circle" style="font-size: 80px; color: #28a745;"></i>
+                        <h2 class="mt-4" style="color: #333;">Successfully Unsubscribed</h2>
+                        <p style="color: #666; font-size: 16px;" class="mt-3">
+                            {{email}} has been unsubscribed from all MakeChoice.org emails.
+                        </p>
+                        
+                        <div class="alert alert-info mt-4">
+                            <i class="fa fa-info-circle"></i>
+                            You will no longer receive:
+                            <ul class="text-left mt-2 mb-0">
+                                <li>Personality test reminders</li>
+                                <li>Forum answer notifications</li>
+                                <li>Issue follow-up emails</li>
+                                <li>Team notifications</li>
+                                <li>Any other automated emails</li>
+                            </ul>
+                        </div>
+                        
+                        <p class="mt-4" style="color: #666;">
+                            You will still receive critical account-related emails like:
+                            <br><small>(Password resets, account verification)</small>
+                        </p>
+                        
+                        <hr class="my-4">
+                        
+                        <p style="color: #666;">Changed your mind?</p>
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-primary">
+                            <i class="fa fa-sign-in-alt"></i> Sign In to Manage Preferences
+                        </a>
+                        
+                        <div class="mt-4">
+                            <a href="{{ url_for('home.index') }}" style="color: #999;">
+                                <i class="fa fa-home"></i> Return to Homepage
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,52 @@
+{% extends 'ist/layout.html' %} {% block title %}Select Treatment{% endblock %}
+{% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 text-center mb-4">
+				<h1 class="heading">Select your treatment</h1>
+			</div>
+			<div class="col-md-8 offset-md-2 mb-4">
+				<form
+					action="{{url_for('ist.add_treatment', issue_id=issue_id)}}"
+					method="post"
+				>
+					<div class="form-group">
+						<select
+							name="treatment"
+							id="treatment-select"
+							class="form-control mb-4"
+						>
+							<option value="" disabled selected hidden>
+								-- Select your treatment --
+							</option>
+							{% for treatment in treatments %}
+							<option value="{{treatment.id}}" data-index="{{loop.index0}}">
+								{{treatment.name}}
+							</option>
+							{% endfor %}
+						</select>
+						<p id="treatment-detail"></p>
+					</div>
+					<div class="form-group text-center">
+						<button type="submit" class="btn btn-primary">
+							Choose Treatment
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %} {% block script %} {{super()}}
+<script>
+	let treatmentDetails = {{treatments|map(attribute='detail')|list|safe}}
+	let treatmentSelector = document.querySelector('#treatment-select')
+	treatmentSelector.addEventListener('change', e => {
+	          let treatmentDescription = document.querySelector('#treatment-detail')
+	          let selectedOption = document.querySelector('option:checked')
+	       console.log(selectedOption.getAttribute('data-index'))
+	       treatmentDescription.innerHTML = treatmentDetails[selectedOption.getAttribute('data-index')]
+	})
+</script>
+{% endblock %}

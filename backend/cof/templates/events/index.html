@@ -1,0 +1,102 @@
+{% extends 'home/layout.html' %}
+{% block title %}Events{% endblock %}
+{% block meta_description %}Discover verified events that help people build confidence, happiness, and success through better choices, learning, and community support.{% endblock %}
+{% block meta_keywords %}events, personal growth events, confidence building, wellbeing events, community learning, MakeChoice events{% endblock %}
+{% block og_title %}Events for Growth, Happiness, and Success | MakeChoice{% endblock %}
+{% block og_description %}Explore verified community events focused on personal growth, emotional wellbeing, and better life decisions.{% endblock %}
+{% block twitter_title %}Events for Growth, Happiness, and Success | MakeChoice{% endblock %}
+{% block twitter_description %}Find trusted events that support self-awareness, better choices, and long-term life success.{% endblock %}
+{% block main %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Events | MakeChoice",
+  "description": "Verified events focused on personal growth, emotional wellbeing, and better life decisions.",
+  "url": "https://www.makechoice.org/events",
+  "about": [
+    "personal growth events",
+    "wellbeing events",
+    "community support",
+    "life choices"
+  ],
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MakeChoice",
+    "url": "https://www.makechoice.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Changing Our Futures",
+    "url": "https://www.makechoice.org"
+  }
+}
+</script>
+
+
+<section class="untree_co-hero">
+    <br></br>
+    <div class="container">
+        <div class="row">
+            <div class="text-center h3 text-dark">Events conducted by organizations in helping create a better future</div>
+            <br></br>
+            {% include 'include/partner-initiatives.html' %}
+            <iframe src="https://calendar.google.com/calendar/embed?height=600&wkst=1&bgcolor=%23ffffff&ctz=America%2FLos_Angeles&mode=WEEK&showTabs=1&showPrint=0&showDate=1&showTitle=0&src=Y29mNTAxYzNAZ21haWwuY29t&src=cHUwN2s3bmUzbHY5c2VwYTNjZzU4anM5cjhAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&src=dmlzaHljaGVzc2FjYWRlbXk1QGdtYWlsLmNvbQ&color=%23A79B8E&color=%23D81B60&color=%23A79B8E"
+                style="border-width:0" width="800" height="600" frameborder="0" scrolling="no"></iframe>
+        </div>
+        <br>
+
+        <div class="container text-center ">
+            <h2>Personalized Learning</h2>
+            <iframe width="650" height="375" src="https://www.youtube.com/embed/0KLFCdx2rIY" title="YouTube video player" frameborder="2" autoplay; gyroscope; picture-in-picture allowfullscreen></iframe>
+        </div>
+
+        <br>
+
+
+
+    </div>
+</section>
+
+<div class="text-center h2 text-dark">All organizations below have been verified</div>
+<div class="container text-center">
+    <table class="table">
+        <thead class="thead-dark">
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">How we help in making good choices</th>
+                <th scope="col">Website</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            {% for evt in allEvents %}
+            <tr>
+                <th scope="row">{{loop.index}}</th>
+                <td>{{evt.name}}</td>
+                <td>
+                    <a href="{{links[loop.index-1]}}">{{txts[loop.index-1]}}</a>
+                </td>
+                <td><a href="{{evt.contact}}">Contact</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+<section class="untree_co-hero">
+    <br></br>
+    <div class="container">
+        <div class="row">
+            <div class="text-center h3 text-dark">Please use form below to add your events to this calendar</div>
+
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScN1Xv7-EHuIBZ6hKNk0YtJ5-mwHpO0MjkoHzLPBzUdLgNzgw/viewform?embedded=true" width="640" height="300" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

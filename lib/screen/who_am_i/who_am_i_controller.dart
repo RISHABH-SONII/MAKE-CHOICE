@@ -7,6 +7,7 @@ import 'package:make_choice/secure_storage.dart';
 import 'package:make_choice/utils/myUtils.dart';
 
 class WhoAmIController extends GetxController {
+  var isModernUI = true.obs;
   var personalityName;
   final List<Color> colors = [
     Colors.red,

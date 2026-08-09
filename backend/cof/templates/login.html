@@ -1,0 +1,69 @@
+{% extends 'layout/main-form-layout.html' %} {% block title %}Login{% endblock
+%} {% block heading %}Login Heading{% endblock %} {% block subheading %}Login
+Subheading{% endblock %} {% block content %}
+<section class="untree_co-section">
+	<div
+		class="d-flex justify-content-between justify-content-md-end align-items-center"
+	>
+		<p class="d-md-none">
+			<a href="/" class="logo text-black"
+				>MakeChoice<span class="text-primary">.</span></a
+			>
+		</p>
+		
+		<p>
+			<span class="d-none d-md-inline">Don't have an Account? {{status}}</span>
+			<a href="/signup/user" class="text-primary">Sign Up</a>
+		</p>
+		
+	</div>
+	<h2 class="heading text-center">Login</h2>
+	<form
+		action="/login"
+		method="post"
+		data-aos="fade-up"
+		class="form-section my-4"
+	>
+		<input
+			type="text"
+			name="login_mode"
+			hidden
+			readonly
+			required
+			value="{{login_mode}}"
+		/>
+		<div class="form-group">
+			<label for="email">Email</label>
+			<input
+				class="form-control"
+				type="email"
+				name="email"
+				id="email"
+				required
+			/>
+		</div>
+		<div class="form-group">
+			<label for="password">Password</label>
+			<input
+				class="form-control"
+				type="password"
+				name="password"
+				id="password"
+				required
+			/>
+		</div>
+		<div
+			class="d-flex flex-md-row-reverse justify-content-md-between flex-column align-items-center"
+		>
+			<button type="submit" class="btn btn-primary mb-3 form-button">
+				Login
+			</button>
+			<p>
+				<a href="/forgot_password" class="text-primary"
+					>Forgot your password?</a
+				>
+			</p>
+		</div>
+	</form>
+</section>
+{% endblock %}

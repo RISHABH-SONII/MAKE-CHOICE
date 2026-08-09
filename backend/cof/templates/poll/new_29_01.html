@@ -1,0 +1,429 @@
+{% extends 'poll/layout.html' %} {% block title %}New Polls{% endblock %} {%
+block style %} {{super()}}
+<link
+	rel="stylesheet"
+	href="{{url_for('static', filename='css/basic.min.css')}}"
+/>
+<link
+	rel="stylesheet"
+	href="{{url_for('static', filename='css/dropzone.min.css')}}"
+/>
+<style>
+	.category {
+		width: 100%;
+		color: var(--secondary);
+		cursor: pointer;
+		transition: all 0.3s ease-in-out;
+	}
+
+	.category.active {
+		background-color: var(--primary);
+		color: var(--white);
+	}
+
+	.category.active ~ p {
+		color: black;
+		font-weight: bold;
+	}
+
+	.category > div {
+		padding-bottom: 100%;
+	}
+
+	.category:hover {
+		color: var(--white);
+	}
+
+	.category .icon {
+		font-size: 3rem;
+	}
+</style>
+{% endblock %} {% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-8 offset-md-2">
+				<h1 class="heading">Create Poll</h1>
+				<form
+					action="{{url_for('poll.new_poll')}}"
+					method="POST"
+					enctype="multipart/form-data"
+					id="poll-form"
+				>
+					<h3>What kind of choice you want to make?</h3>
+					<small id="category-error-message" class="text-danger"></small>
+					<div class="row">
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Local"
+							>
+								<i class="icon icon-location_on"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Local</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Health"
+							>
+								<i class="icon icon-heartbeat"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Health</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Politics"
+							>
+								<i class="icon icon-check"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Politics</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Human rights"
+							>
+								<i class="icon icon-people_outline"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Human rights</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Economic justice"
+							>
+								<i class="icon icon-money"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Economic justice</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Racial justice"
+							>
+								<i class="icon icon-hammer2"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Racial justice</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Animals"
+							>
+								<i class="icon icon-paw"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Animals</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Women's rights"
+							>
+								<i class="icon icon-venus"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Women's rights</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Environment"
+							>
+								<i class="icon icon-leaf"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Environment</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Family"
+							>
+								<i class="icon icon-family_restroom"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Family</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Criminal justice"
+							>
+								<i class="icon icon-balance-scale"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Criminal justice</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Entertainment"
+							>
+								<i class="icon icon-play_circle_outline"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Entertainment</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Immigration"
+							>
+								<i class="icon icon-airplanemode_on"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Immigration</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Food"
+							>
+								<i class="icon icon-restaurant"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Food</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Education"
+							>
+								<i class="icon icon-graduation-cap"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Education</p>
+						</div>
+						<!-- Item -->
+						<div class="col-md-3 col-4">
+							<div
+								class="border border-secondary rounded-circle hover-primary d-flex justify-content-center align-items-center mt-4 mb-2 category"
+								data-category="Other"
+							>
+								<i class="icon icon-question"></i>
+								<div></div>
+							</div>
+							<p class="text-center">Other</p>
+						</div>
+					</div>
+					<input type="text" name="category" hidden id="category" required />
+					<input type="text" name="image" hidden required />
+					<div class="form-group my-4">
+						<h3>Title</h3>
+						<p id="link-display" class="d-none">Your choice link would be: <i class="text-success"></i></p>
+						<input
+                                                        id="myinput1"
+							type="text" maxlength="100"
+							name="title"
+							class="form-control"
+							placeholder="Enter your title (not more than 100 characters)"
+							required
+						/>
+					</div>
+					<div class="form-group mb-4">
+						<h3>Description</h3>
+						<textarea
+							class="form-control"
+							name="description"
+							placeholder="Describe your idea"
+							cols="30"
+							rows="10"
+							required
+						></textarea>
+					</div>
+					<div class="form-group mb-4">
+						<h3>Choice A</h3>
+						<input
+							type="text"
+							name="choice_a"
+							class="form-control"
+							placeholder="Your choice"
+							required
+						/>
+					</div>
+					<div class="form-group mb-4">
+						<h3>Choice B</h3>
+						<input
+							type="text"
+							name="choice_b"
+							class="form-control"
+							placeholder="Your choice"
+							required
+						/>
+					</div>
+					<div class="form-group mb-4">
+						<div class="dropzone" id="image-dropzone">
+							<div class="dz-message">
+								<img
+									src="{{url_for('static', filename='images/image-placeholder-drop.svg')}}"
+									class="mb-3"
+									alt="Drop Image"
+								/>
+								<p>Drop image here or</p>
+								<button
+									type="button"
+									class="btn btn-outline-primary"
+									id="dropzone-upload-button"
+								>
+									Click to upload
+								</button>
+							</div>
+						</div>
+						<small id="dropzone-error-message" class="text-danger"></small>
+					</div>
+					<div class="form-group">
+						<div class="text-center">
+							<button type="submit" class="btn btn-primary text-white w-100">
+								Create Poll
+							</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %} {% block script %} {{super()}}
+<script src="{{url_for('static', filename='js/dropzone.min.js')}}"></script>
+<script>
+
+
+
+//check title length and alert if it exceed 100 char
+
+$( "#myinput1" ).on('input', function() {
+    if ($(this).val().length>99) {
+       
+        alert('you have reached a limit of 100 characters');       
+    }
+});
+
+	// Config Dropzone
+	Dropzone.options.imageDropzone = {
+		url: `{{url_for('poll.upload_image')}}`,
+		uploadMultiple: false,
+		acceptedFiles: "image/*",
+		addRemoveLinks: true,
+		paramName: "image",
+		clickable: "#dropzone-upload-button",
+		maxFiles: 1,
+		maxFileSize: 200,
+		init: function () {
+			this.on("success", (data) => {
+				let imageFileName = data.xhr.response;
+				document
+					.querySelector('input[name="image"]')
+					.setAttribute("value", imageFileName);
+				document.querySelector("#dropzone-error-message").innerHTML = "";
+			});
+			this.on("removedfile", (file) => {
+				if (file.status != "error") {
+					$.ajax({
+						url: `{{url_for('poll.remove_image')}}`,
+						method: "POST",
+						dataType: "json",
+						contentType: "application/json",
+						data: JSON.stringify({
+							filename: document
+								.querySelector("input[name='image']")
+								.getAttribute("value"),
+						}),
+						success: function (data, status, xhr) {
+							console.log("remove success");
+							document
+								.querySelector('input[name="image"]')
+								.removeAttribute("value");
+							document.querySelector("#dropzone-error-message").innerHTML = "";
+						},
+						error: function (err) {
+							console.error(err);
+						},
+					});
+				}
+			});
+			this.on("error", (file, message) => {
+				this.removeFile(file);
+				document.querySelector("#dropzone-error-message").innerHTML = message;
+			});
+		},
+	};
+
+	let categoryInput = document.querySelector("#category");
+	let categoryList = document.querySelectorAll(".category");
+	categoryList.forEach((category) => {
+		category.addEventListener("click", (e) => {
+			// Remove all category active status
+			removeCategoryActiveStatus();
+
+			// Set this category to active
+			category.classList.add("active");
+
+			// Set category input value to this category
+			categoryInput.setAttribute(
+				"value",
+				category.getAttribute("data-category")
+			);
+			document.querySelector("#category-error-message").innerHTML = "";
+
+			// Focus to title
+			document.querySelector('input[name="title"]').focus()
+		});
+	});
+	function removeCategoryActiveStatus() {
+		categoryList.forEach((category) => {
+			category.classList.remove("active");
+		});
+	}
+	submitButton = document.querySelector("button[type='submit']");
+	submitButton.addEventListener("click", function (e) {
+		if (
+			!document.querySelector("input[name='category']").getAttribute("value")
+		) {
+			document.querySelector("#category-error-message").innerHTML =
+				"Please choose a category";
+		} else if (
+			!document.querySelector("input[name='image']").getAttribute("value")
+		) {
+			document.querySelector("#dropzone-error-message").innerHTML =
+				"Please upload your image";
+		}
+	});
+
+	let linkDisplayParent = document.querySelector('#link-display')
+	let linkDisplay= document.querySelector('#link-display i')
+	let titleInput = document.querySelector('input[name="title"]')
+	titleInput.addEventListener('keyup', e => {
+		let title = titleInput.value
+		linkDisplay.innerHTML = '/' + title.trim().replaceAll(' ', '_').toLowerCase()
+		if (title) {
+			linkDisplayParent.classList.remove('d-none')
+		} else {
+			linkDisplayParent.classList.add('d-none')
+		}
+	})
+</script>
+{% endblock %}

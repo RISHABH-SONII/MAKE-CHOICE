@@ -1,0 +1,184 @@
+{% extends 'layout.html' %} {% block style %}
+<!-- AOS -->
+<link rel="stylesheet" href="{{url_for('static', filename = 'css/aos.css')}}" />
+<style>
+	.auth-side {
+		background: radial-gradient(circle at top left, #2b8cc9 0%, rgba(43, 140, 201, 0.45) 24%, transparent 50%),
+			radial-gradient(circle at 85% 80%, #4ec2b6 0%, rgba(78, 194, 182, 0.28) 22%, transparent 52%),
+			linear-gradient(155deg, #0f2f4a 0%, #174a6a 42%, #1d6b85 100%);
+		color: #fff;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.auth-side::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgba(12, 33, 53, 0.1) 0%, rgba(12, 33, 53, 0.62) 100%);
+	}
+
+	.auth-side::after {
+		content: "";
+		position: absolute;
+		right: -80px;
+		bottom: -120px;
+		width: 300px;
+		height: 300px;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.12);
+		filter: blur(1px);
+	}
+
+	.auth-side .support-card {
+		background: rgba(255, 255, 255, 0.12);
+		border: 1px solid rgba(255, 255, 255, 0.34);
+		border-radius: 18px;
+		padding: 1.1rem 1.15rem;
+		margin-top: 1.5rem;
+		backdrop-filter: blur(6px);
+		-webkit-backdrop-filter: blur(6px);
+	}
+
+	.auth-side .support-card h5 {
+		font-size: 1.08rem;
+		letter-spacing: 0.01em;
+	}
+
+	.auth-side .support-card p {
+		margin-bottom: 0.5rem;
+		color: rgba(255, 255, 255, 0.94);
+	}
+
+	.auth-side-sister {
+		margin-top: 1.25rem;
+		padding: 1rem 1.05rem;
+		border-radius: 16px;
+		border: 1px solid rgba(255, 255, 255, 0.28);
+		background: rgba(255, 255, 255, 0.1);
+		backdrop-filter: blur(6px);
+		-webkit-backdrop-filter: blur(6px);
+	}
+
+	.auth-side-sister__label {
+		margin: 0 0 0.7rem;
+		font-size: 0.84rem;
+		line-height: 1.4;
+		color: rgba(255, 255, 255, 0.92);
+	}
+
+	.auth-side-sister__links {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+
+	.auth-side-sister__links a {
+		color: #fff;
+		font-weight: 700;
+		text-decoration: none;
+		font-size: 0.92rem;
+		padding: 0.45rem 0.65rem;
+		border-radius: 999px;
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		background: rgba(255, 255, 255, 0.08);
+		transition: background 0.18s ease, border-color 0.18s ease;
+	}
+
+	.auth-side-sister__links a:hover,
+	.auth-side-sister__links a:focus-visible {
+		background: rgba(255, 255, 255, 0.18);
+		border-color: rgba(255, 255, 255, 0.55);
+		outline: none;
+	}
+
+	/* .container-fluid.px-0 strips the container's own 15px side padding, but the
+	   Bootstrap .row still carries -15px side margins (the loaded build doesn't zero
+	   them via .g-0). That pushed the split-screen layout ~15px past a 390px phone,
+	   scrolling the page sideways. Cancel the row's negative margins. */
+	.container-fluid.px-0 > .row {
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	.auth-main {
+		background: linear-gradient(180deg, #eef6fd 0%, #f9fcff 42%, #ffffff 100%);
+		display: flex;
+		align-items: center;
+	}
+
+	.auth-main-inner {
+		width: min(880px, 100%);
+		margin: 0 auto;
+		padding: 1rem 1.25rem;
+		position: relative;
+		z-index: 1;
+	}
+
+	@media (max-width: 991px) {
+		.auth-main {
+			align-items: flex-start;
+		}
+
+		.auth-main-inner {
+			padding-top: 1.35rem;
+		}
+	}
+</style>
+{% endblock %} {% block script %}
+<!-- AOS -->
+<script src="{{url_for('static', filename = 'js/aos.js')}}"></script>
+
+{% endblock %} {% block content %}
+
+<div class="container-fluid px-0">
+	<div class="row g-0 min-vh-100">
+		<section class="col-lg-5 d-lg-block d-none auth-side">
+			<div class="container position-relative" style="z-index: 1;">
+				<div class="untree_co-section">
+					<p class="mb-5">
+						<a href="/" class="logo"
+							><img
+								src="{{url_for('static', filename='images/white_logo.png')}}"
+								alt="Makechoice logo"
+								style="
+									object-fit: cover;
+									object-position: -20px;
+									max-height: 150px;
+									width: 100%;
+								"
+						/></a>
+					</p>
+					<img
+						src="{{url_for('static', filename='images/banner-7.png')}}"
+						alt="my choice my future"
+						class="img-fluid"
+					/>
+					<div class="support-card">
+						<h5 class="mb-2 text-white">You are in a safe space</h5>
+						<p class="mb-1">- Private, respectful, and judgment-free support.</p>
+						<p class="mb-1">- Gentle tools for better choices and emotional clarity.</p>
+						<p class="mb-0">- Help available whenever you are ready.</p>
+					</div>
+
+					<div class="auth-side-sister">
+						<p class="auth-side-sister__label mb-0">Services from our nonprofit — explore while you are here:</p>
+						<div class="auth-side-sister__links">
+							<a href="https://kfn.one/" target="_blank" rel="noopener noreferrer">KFN — Key Future Network</a>
+							<a href="https://wpulse.org/" target="_blank" rel="noopener noreferrer">Wellness Pulse</a>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</section>
+		<section class="col-lg-7 col-12 auth-main">
+			<div class="auth-main-inner">
+				<!-- Form content -->
+				{% block main %}{% endblock %}
+			</div>
+		</section>
+	</div>
+</div>
+
+{% endblock %}

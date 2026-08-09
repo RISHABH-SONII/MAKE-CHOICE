@@ -1,0 +1,29 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Poll Manager{% endblock %}
+{% block main_title %}Poll Manager{% endblock %}
+{% block main %}
+  <div class="container">
+
+    <form action="{{url_for('admin.win_mail',member_id=member_id,scholarpoll_id=scholarpoll_id)}}" method="POST">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          value = {{email}}
+          placeholder= "enter valid email of winner"
+          class="form-control">
+        </input>
+      </div>
+      <div class="text-center">
+         click here, to declare this user as the winner by sending him a mail
+
+        <button type="submit" class="btn btn-primary">
+          send mail
+        </button>
+      </div>
+    </form>
+
+  </div>
+{% endblock %}

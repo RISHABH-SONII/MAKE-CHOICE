@@ -1,0 +1,545 @@
+{% extends 'poll/layout.html' %}{% block title %}Poll{% endblock %}
+{% block style %}
+{{super()}}
+<style>
+	.reaction.active i {
+		background-color: var(--primary);
+		color: var(--white);
+	}
+
+
+	.poll-nav{
+		padding: 20px;
+		padding-left: 21%;
+		padding-right: 21%;
+		
+	}
+
+	.poll-links:hover {
+		"background-color: #f7a543f2; 
+	}
+
+	.poll-header{
+		margin-top: 7%;
+		padding: 20px;
+    		background-color: #c0c0c01f;
+    		margin-bottom: 50px;
+    		border-radius: 10px;
+    		box-shadow: 1px 1px 10px 1px #4a4d4f78;
+	}
+
+	.activ{
+		background-color: #f7a543f2;
+    		color: whitesmoke;
+	}
+
+	.poll-item.active {
+		background-color:#2196f3;
+		color: white; 
+	}
+
+	@media (max-width: 1000px) {
+		.poll-links{
+			width: 100%;
+			margin-bottom: 5px;
+		}
+
+		.poll-nav {
+			padding-left: 10%;
+			padding-right: 10%;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.poll-content {
+			height: 200px;
+		}
+		
+	}
+</style>
+{% endblock %}
+{% block
+main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-8 offset-md-2">
+				<div class='poll-header'>
+					{% if my %}
+					<h1 class="text-center mb-4">Here are polls you have created</h1>
+					<div class="text-center mb-4">
+						<a href="{{url_for('poll.new_poll')}}" class="btn btn-primary">Start New Poll</a>
+					</div>
+                                         {%  if current_user.is_authenticated and current_user.role.name == 'admin' %}
+                                           <div class="text-center mb-4">
+						<a href="{{url_for('scholarpoll.new_poll')}}" class="btn btn-primary">Start A Scholarship Poll</a>
+					    </div>
+                                          {% endif %} 
+					{% else %}
+
+					<h2 class="text-center mb-4" style="background-color: antiquewhite;padding: 10px;border-radius: 10px; border: 1px solid #ff9800;">
+						Learn about yourself - <br><span style="color: #ff9800; font-style: italic;">By making the choices below</span>
+					</h2>
+
+					<ol style="text-align: left; margin-bottom: inherit; color:black; font-weight: bold;">
+						<li>How do you respond to change?</li>
+						<li>Does your personality changes depending on social issues?</li>
+					</ol>
+
+					<div class="text-center mb-4">
+						<a href="{{url_for('poll.new_poll')}}" class="btn btn-primary">Start New Poll</a>
+					</div>
+
+
+                                         {%  if current_user.is_authenticated and current_user.role.name == 'admin' %}
+
+                                           <div class="text-center mb-4">
+						<a href="{{url_for('scholarpoll.new_poll')}}" class="btn btn-primary">Start A Scholarship Poll</a>
+					    </div>
+                                          {% endif %} 
+					{% endif %}
+				</div>
+				<nav class="mb-4 poll-nav" style="box-shadow: 1px 1px 10px #d6c9c9; background-color: #faebd769; text-align: center;">
+					<ul class="nav" style="display: flex;justify-content: center;">
+						<li class="nav-item poll-links" style="margin-right: 3px;">
+							{% if my %}
+							<a      style="border: 1px solid black; border-radius: 0.25rem;"
+								href="{{url_for('poll.my_poll', status='live')}}"
+								class="nav-link {{'activ' if request.args.status=='live'}}"
+								>Live</a
+							>
+							{% else %}
+							<a style="border: 1px solid black; border-radius: 0.25rem;"
+								href="{{url_for('poll.index', status='live')}}"
+								class="nav-link {{'activ' if request.args.status=='live'}}"
+								>Live</a>
+							
+
+							{% endif %}
+						</li>
+						<li class="nav-item poll-links" style="margin-right: 3px;">
+							{% if my %}
+							<a      style="border: 1px solid black; border-radius: 0.25rem;"
+								href="{{url_for('poll.my_poll', status='closed')}}"
+								class="nav-link {{'activ' if request.args.status=='closed'}}"
+								>Closed</a
+							>
+							{% else %}
+							<a      style="border: 1px solid black; border-radius: 0.25rem;"
+								href="{{url_for('poll.index', status='closed')}}"
+								class="nav-link {{'activ' if request.args.status=='closed'}}"
+								>Closed</a
+							>
+							{% endif %}
+						</li>
+						<li class="nav-item poll-links" style="margin-right: 3px;">
+						{% if my %}
+							<a      style="border: 1px solid black; border-radius: 0.25rem;"
+
+								href="{{url_for('poll.my_poll', status='draft')}}"
+								class="nav-link {{'activ' if request.args.status=='draft'}}"
+								>Draft</a
+							>
+						{% elif current_user.is_authenticated %}	
+							<a   style="border: 1px solid black; border-radius: 0.25rem;"
+ href="{{url_for('poll.index', status='draft')}}" class="nav-link {{'activ' if request.args.status=='draft'}}">Draft</a>
+						{% endif %}
+						</li>
+
+						<li class="nav-item poll-links">
+						{% if not my%}
+						
+							<a  style="border: 1px solid black; border-radius: 0.25rem;"href="{{url_for('scholarpoll.index', status='scholar')}}" class="nav-link {{'activ' if request.args.status=='scholar'}}">Scholarships</a>
+						{% endif %}
+						</li>
+
+
+					</ul>
+				</nav>
+				{% if request.args.status=='draft' and polls|length > 0 %}
+				<h5 class="text-center text-danger mb-3">Polls should get 10+ likes in 7 days from when it was created to be a live poll</h5>
+				{% endif %}
+				{% if polls|length == 0 and scholarpolls|length == 0 %}
+				<div class="text-center" style="">
+					{% if not my %}
+					    {% if current_user.is_authenticated and current_user.role.name == 'admin' %}	
+					        <a href="{{url_for('poll.new_poll')}}" class="btn btn-primary"
+						    >Create new poll</a>
+					    {% endif %}	
+					{% endif %}
+				</div>
+				{% else %}
+
+
+				<!-- pagination -->	
+				<!--<nav aria-label="Page navigation example">
+  					<ul class="pagination">						
+					</ul>
+				</nav> -->
+
+				<nav class = "page_nav" aria-label="Page navigation example">
+  					<ul class="pagination justify-content-center" page-no="0">
+						<li class="page-item" id = "first"><a class="page-link" href="#"><i class="fa fa-angle-double-left" aria-hidden="true"></i></a></li>	
+						<li class="page-item" id = "prev"><a class="page-link" href="#"><i class="fa fa-angle-left" aria-hidden="true"></i></a></li>
+						<li class="page-item" id = "next"><a class="page-link" href="#"><i class="fa fa-angle-right" aria-hidden="true"></i></a></li>
+						<li class="page-item" id = "last"><a class="page-link" href="#"><i class="fa fa-angle-double-right" aria-hidden="true"></i></a></li>
+						
+					</ul>
+					<p class="page-rank"></p>
+				</nav>
+									
+				<div class="new-polls" style=""></div>
+	 
+				{% for poll in polls %}
+
+				<div class="poll row border rounded mb-4 shadow" style="display: none">
+					<div class="col-lg-4 p-0" style="height: 200px">
+						<a href="{{url_for('poll.display_poll', poll_id=poll.id, poll_title='index')}}">
+						<img src="{{url_for('static', filename='poll_images/' +
+						poll.image)}}" class="img-fluid img-fit-container"
+						alt="{{poll.title}}" /></a>
+					</div>
+					<div
+						class="col-lg-8 d-flex flex-column justify-content-between py-4 poll-content"
+					> <a class="btn btn-primary" href="{{url_for('poll.display_poll', poll_id=poll.id, poll_title='index')}}" >{{poll.title}}</a>
+							
+					
+						<div class="d-flex flex-column flex-md-row align-items-center justify-content-between">
+							<div class="mb-3">
+								{% if request.args.status=='live' %}
+								<span class="font-weight-bold">Ends in {{ends_in(poll.created_at)}} days</span>
+								{% else %}
+								<span class="font-weight-bold">Created on:</span> {{poll.created_at.strftime("%d-%b-%y")}}
+								{% endif %}
+							</div>
+							{% if not poll.is_live %}
+							<div class="mb-3">
+								<button
+									class="text-black border-0 bg-transparent p-0 reaction {{'active' if poll.member_reactions|selectattr('member_id', 'equalto', current_user.id)|selectattr('reaction.name', 'equalto', 'like')|list|length > 0}}"
+									data-reaction="like"
+									data-id="{{poll.id}}"
+								>
+									<i
+										class="border rounded fas fa-thumbs-up p-2 hover-primary"
+									></i>
+								</button>
+								<b
+									>{{poll.member_reactions|selectattr('reaction.name', 'equalto',
+									"like")|list|length}}</b
+								>
+								<button
+									class="text-black border-0 bg-transparent p-0 reaction {{'active' if poll.member_reactions|selectattr('member_id', 'equalto', current_user.id)|selectattr('reaction.name', 'equalto', 'dislike')|list|length > 0}}"
+									data-reaction="dislike"
+									data-id="{{poll.id}}"
+								>
+									<i
+										class="border rounded fas fa-thumbs-down p-2 hover-primary"
+									></i>
+								</button>
+								<b
+									>{{poll.member_reactions|selectattr('reaction.name', 'equalto',
+									"dislike")|list|length}}</b
+								>
+							</div>
+							{% endif %}
+							<div class="mb-3 d-flex flex-row justify-content-end align-items-center" style="width: 100px;">
+								<img
+									{% if poll.author %}
+									src="{{url_for('static', filename='img_avatars/' + (poll.author.avatar_image|avatar_filename|string))}}"
+									alt="{{poll.author.avatar_name}}"
+									{% else %}
+									src="{{url_for('static', filename='img_avatars/avatars-1.png')}}"
+									{% endif %}
+									class="img-fluid rounded-circle pr-2"
+									style="max-height: 40px"
+								/>
+								{% if poll.author %}
+								<a
+									href="{{url_for('profile.display_profile', user_id=poll.author.id)}}"
+									>{{poll.author.avatar_name}}</a
+								>
+								{% else %}
+								<a href="#">Deleted user</a>
+								{% endif %}
+							</div>
+						</div>
+					</div>
+				</div>
+				{% endfor %} {% endif %}
+
+			{% if request.args.status=='scholar' %}<br>
+                               <center>  <a href="{{url_for('home.winners_display',scholarpoll_id=0)}}" class="btn btn-primary">Click to see Past Winner's of schollarships <a>
+                                </center> <br><br>
+			                                
+			{% endif %}
+			{% if scholarpolls|length == 0 and polls|length == 0 %}
+				<div class="text-center">
+					<p style="display:none">There is no schollarship poll yet.</p>
+										
+                                   {% if not my %}
+                                         {% if current_user.is_authenticated and current_user.role.name == 'admin' %}
+                                           <span></span>
+                              
+
+					{% endif %} 
+                                  {% endif %}
+                                
+				</div>
+			{% else %} 
+                                  {% for scholarpoll in scholarpolls %}
+
+				<div class="poll row border rounded mb-4 shadow" style="display: none">
+					<div class="col-lg-4 p-0" style="height: 200px">
+						<a href="{{url_for('scholarpoll.display_poll', scholarpoll_id = scholarpoll.id, scholarpoll_title='index')}}">
+						<img src="{{url_for('static', filename='poll_images/' +
+						scholarpoll.image)}}" class="img-fluid img-fit-container"
+						alt="{{scholarpoll.title}}" /></a>
+					</div>
+					<div
+						class="col-lg-8 d-flex flex-column justify-content-between py-4 poll-content"
+					> <h4 > <a class="btn btn-primary" href="{{url_for('scholarpoll.display_poll', scholarpoll_id=scholarpoll.id, scholarpoll_title='index')}}" >{{scholarpoll.title}}</a
+							>
+						</h4>
+						<div class="d-flex flex-column flex-md-row align-items-center justify-content-between">
+							<div class="mb-3">
+								{% if request.args.status=='scholar' %}
+								<span class="font-weight-bold">Ends in {{ends_in(scholarpoll.created_at)}} days</span>
+								{% else %}
+								<span class="font-weight-bold">Created on:</span> {{scholarpoll.created_at.strftime("%d-%b-%y")}}
+								{% endif %}
+							</div>
+
+
+
+							<div class="mb-3 d-flex flex-row justify-content-end align-items-center" style="width: 100px;">
+								<img
+									{% if scholarpoll.author %}
+									src="{{url_for('static', filename='img_avatars/' + (scholarpoll.author.avatar_image|avatar_filename|string))}}"
+									alt="{{scholarpoll.author.avatar_name}}"
+									{% else %}
+									src="{{url_for('static', filename='img_avatars/avatars-1.png')}}"
+									{% endif %}
+									class="img-fluid rounded-circle pr-2"
+									style="max-height: 40px"
+								/>
+								{% if scholarpoll.author %}
+								<a
+									href="{{url_for('profile.display_profile', user_id=scholarpoll.author.id)}}"
+									>{{scholarpoll.author.avatar_name}}</a
+								>
+								{% else %}
+								<a href="#">Deleted user</a>
+								{% endif %}
+							</div>
+						</div>
+					</div>
+				</div>
+				{% endfor %}
+                          {% endif %}
+
+
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}
+{% block script %}
+{{super()}}
+
+
+<script>
+
+	let p = document.querySelectorAll(".poll");
+	let polls = [...p];
+	let limit = 5;
+	let num = Math.ceil(polls.length/limit);
+
+
+	/*let pagination = document.querySelector('.pagination');
+	pagination.innerHTML = "";
+	// <li class="page-item"><a class="page-link" href="#">1</a></li>
+	for(let i = 1;i<=num;i++) {
+		//let li = `<li class="page-item" page_no="${i}"><a class="page-link">${i}</a></li>`
+		let li = document.createElement('li');
+		li.setAttribute('class', 'page-item');
+		li.setAttribute('page_no', `${i}`);
+		li.addEventListener("click", paging)
+		li.innerHTML = `<a class="page-link">${i}</a>`
+		pagination.appendChild(li);
+	}
+ 	let pages = document.querySelectorAll('page-item');
+	let flag = false;
+	for(let page = 0;page<pages.length;page++){
+		if(pages[page].classList.contains('active')){
+			flag = true;
+			break;
+		}
+	}
+	if(!flag) {
+		$('[page_no=1]').click();
+	}*/
+	
+	document.querySelector(".page_nav").setAttribute('style', '');
+	document.querySelector("#prev").addEventListener("click", paging2);
+	document.querySelector("#next").addEventListener("click", paging2);
+	document.querySelector("#first").addEventListener("click", paging2);
+	document.querySelector("#last").addEventListener("click", paging2);
+	
+	let nav = document.querySelector(".pagination");
+	let pageNo = parseInt(nav.getAttribute("page-no"));
+	if(pageNo == 0){
+		nav.setAttribute('page-no', `${1}`);
+		$("#next").click();
+	}
+
+	$(".poll-links").click(() =>{
+		let nav = document.querySelector(".pagination");
+		console.log("Hello");
+		nav.setAttribute('page-no', `${0}`);
+	});
+
+	function paging2(e) {
+		e.preventDefault();
+		let nav = document.querySelector(".pagination");
+		let pageNo = parseInt(nav.getAttribute("page-no"));
+		let para = document.querySelector(".page-rank");
+		para.innerText = `Showing page ${pageNo} of ${num}`;	
+		let currpage;
+		if(e.currentTarget.id === 'prev') {
+			
+			if(pageNo - 1 >= 1){
+				nav.setAttribute('page-no', `${pageNo-1}`);
+				para.innerText = `Showing page ${pageNo-1} of ${num}`;
+				currpage = pageNo - 1;
+			}else {
+				currpage = pageNo;
+			}
+				
+		}
+
+		else if(e.currentTarget.id === 'next') {			
+			if(pageNo + 1 <= num){
+				nav.setAttribute('page-no', `${pageNo+1}`);
+				para.innerText = `Showing page ${pageNo+1} of ${num}`;
+				currpage = pageNo + 1;
+			}else {
+				currpage = pageNo;
+			}
+				
+		}
+
+		else if(e.currentTarget.id === 'first') {			
+			
+			nav.setAttribute('page-no', `${1}`);
+			para.innerText = `Showing page ${1} of ${num}`;
+			currpage = 1;
+							
+		}
+
+		else if(e.currentTarget.id === 'last') {			
+			
+			nav.setAttribute('page-no', `${num}`);
+			para.innerText = `Showing page ${num} of ${num}`;
+			currpage = num;
+							
+		}
+	
+		
+
+		
+		let si = (currpage-1)*limit;
+		let ei = si + limit;
+		let filteredarr = polls.slice(si, ei);
+		let newpolls = document.createElement("div");
+		newpolls.classList.add("new_poll");
+		for(let i = 0;i<filteredarr.length;i++){
+			filteredarr[i].removeAttribute('style');
+			newpolls.appendChild(filteredarr[i]);
+		}
+		let ele = document.querySelector(".new-polls");
+		ele.innerHTML = "";
+		console.log(newpolls);
+		ele.appendChild(newpolls);
+
+		
+	}
+	
+	function paging(e) {
+		
+                e.currentTarget.classList.add("active");
+
+		let currpage = parseInt(e.currentTarget.getAttribute('page_no'));
+		console.log(currpage);
+		let si = (currpage-1)*limit;
+		let ei = si + limit;
+		let filteredarr = polls.slice(si, ei);
+		let newpolls = document.createElement("div");
+		newpolls.classList.add("new_poll");
+		for(let i = 0;i<filteredarr.length;i++){
+			filteredarr[i].removeAttribute('style');
+			newpolls.appendChild(filteredarr[i]);
+		}
+		let ele = document.querySelector(".new-polls");
+		ele.innerHTML = "";
+		console.log(newpolls);
+		ele.appendChild(newpolls);
+
+	}
+	
+</script>
+
+{% if polls|length + scholarpolls|length <= 5  %}
+<script>
+	document.querySelector(".page_nav").setAttribute('style', 'display: none');
+</script>
+{% endif %}
+
+
+{% if request.args.status=='live' %}
+<script>
+	let choices = document.querySelectorAll(".choice");
+	choices.forEach((choice) => {
+		choice.addEventListener("click", (e) => {
+			choiceContent = choice.getAttribute("data-choice");
+			pollId = choice.getAttribute("data-id")
+			let form = document.createElement("form");
+			form.setAttribute("action", `/polls/${pollId}`);
+			form.setAttribute("method", "POST");
+			let choiceInput = document.createElement("input");
+			choiceInput.setAttribute("type", "text");
+			choiceInput.setAttribute("name", "choice");
+			choiceInput.setAttribute("value", choiceContent);
+			form.appendChild(choiceInput);
+			document.body.appendChild(form);
+			form.submit();
+		});
+	});
+</script>
+{% elif request.args.status=='draft' %}
+<script>
+	let reactionButtons = document.querySelectorAll("button.reaction");
+	reactionButtons.forEach((reactionButton) => {
+		reactionButton.addEventListener("click", (e) => {
+			let reaction = reactionButton.getAttribute("data-reaction");
+			let pollId = reactionButton.getAttribute("data-id");
+			$.ajax({
+				url: `{{url_for("poll.reaction")}}`,
+				method: "POST",
+				contentType: "application/json",
+				dataType: "json", 
+				data: JSON.stringify({
+					reaction: reaction,
+					poll: pollId,
+				}),
+				success: (result) => {
+					if (result) {
+						window.location.reload()
+					}
+				},
+			});
+		});
+	});
+</script>
+{% endif %}
+
+{% endblock %}

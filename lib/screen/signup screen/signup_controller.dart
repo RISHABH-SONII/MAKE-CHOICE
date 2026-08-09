@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:make_choice/networking/rest_api_client.dart';
@@ -39,14 +40,10 @@ class SignUpController extends GetxController {
   }
 
   void signUpApi(BuildContext context) async {
-    //MyUtils.showLoader(timeoutInSeconds: 20);
-
     showLoader.value = true;
     Future.delayed(Duration(seconds: 10), () {
       if (showLoader.value) {
-        // Check if loader is still active after 10 seconds
         showLoader.value = false;
-        // Show a "Try Again" dialog if the request takes too long
         MyUtils.showTryAgainDialog();
       }
     });
@@ -56,8 +53,8 @@ class SignUpController extends GetxController {
       "password": passwordController.text,
       "name": nameController.text,
     };
-    await client.signUpApi(data).then((value) async {
-      // MyUtils.hideLoader();
+    try {
+      final value = await client.signUpApi(data);
       showLoader.value = false;
 
       if (value.status == "success") {
@@ -68,23 +65,31 @@ class SignUpController extends GetxController {
         print("Login ELse +++++ ====>>> ${value.message}");
         MyUtils.showToast(message: "${value.message}");
       }
-    }).onError((error, stackTrace) {
-      // MyUtils.hideLoader();
+    } catch (error, stackTrace) {
       showLoader.value = false;
-
       print("In Catch error ${stackTrace}");
       print("In Catch error ${error}");
-    });
+      if (error is DioException) {
+        final res = error.response;
+        String? message;
+        if (res != null && res.data is Map) {
+          message = res.data["message"];
+        }
+        MyUtils.showToast(message: message ?? "Registration failed");
+      } else {
+        MyUtils.showToast(message: "An unexpected error occurred");
+      }
+    }
   }
 
   Future<void> resendVerificationEmail(String email) async {
       final client = RestApiClient();
-      await client.resendActivationEmail({
-        'email' : email,
-      }).then((value) async {
+      try {
+        final value = await client.resendActivationEmail({
+          'email' : email,
+        });
         resendClicked.value = true;
         if (value.message == "Activation link sent successfully") {
-          //await SecureStorage().writeSecureData("email", emailController.text);
           Get.showSnackbar(GetSnackBar(
             title: 'Success',
             message: "Activation Link Send Succesfully on your Email",
@@ -95,10 +100,18 @@ class SignUpController extends GetxController {
           print("Login ELse +++++ ====>>> ${value.message}");
           MyUtils.showToast(message: "${value.message}");
         }
-      }).onError((error, stackTrace) {
+      } catch (error, stackTrace) {
         print("In Catch error ${stackTrace}");
         print("In Catch error ${error}");
-      });
+        if (error is DioException) {
+          final res = error.response;
+          String? message;
+          if (res != null && res.data is Map) {
+            message = res.data["message"];
+          }
+          MyUtils.showToast(message: message ?? "Resend failed");
+        }
+      }
   }
 
 }

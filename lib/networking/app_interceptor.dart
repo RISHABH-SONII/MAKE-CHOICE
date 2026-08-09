@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide Response;
 import 'package:make_choice/routes/routes.dart';
 import 'package:make_choice/secure_storage.dart';
 import 'package:make_choice/utils/appFonts.dart';
@@ -13,12 +13,22 @@ class AppInterceptors extends Interceptor {
   AppInterceptors(this.dio);
 
   @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    final authHeader = options.headers['Authorization'] ?? options.headers['authorization'];
+    if (authHeader != null && authHeader.toString().isNotEmpty) {
+      options.headers['x-access-token'] = authHeader;
+    }
+    super.onRequest(options, handler);
+  }
+
+  @override
   Future<void> onError(DioException err, ErrorInterceptorHandler handler) async {
     switch (err.type) {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
-        throw DeadlineExceededException(err.requestOptions);
+        handler.reject(DeadlineExceededException(err.requestOptions));
+        return;
       case DioExceptionType.badResponse:
         switch (err.response?.statusCode) {
           case 400:
@@ -28,15 +38,16 @@ class AppInterceptors extends Interceptor {
               message = err.response!.data["message"] ?? '';
               errorMessage = err.response!.data["data"]['Error'] ?? '';
             } catch (e) {
-              message = message;
+              debugPrint("Failed to parse 400 error response: $e");
             }
 
             if (message != null && message.isNotEmpty) {
               MyUtils.showToast(message: "${message}.Please choose new concern");
-              throw DioException(message: message, requestOptions: err.requestOptions, error: errorMessage);
+              handler.reject(DioException(message: message, requestOptions: err.requestOptions, error: errorMessage));
             } else {
-              throw DioException(message: "", error: errorMessage, requestOptions: err.requestOptions);
+              handler.reject(DioException(message: "", error: errorMessage, requestOptions: err.requestOptions));
             }
+            return;
           case 422:
             String? message = "";
             try {
@@ -46,50 +57,45 @@ class AppInterceptors extends Interceptor {
             }
 
             if (message != null && message.isNotEmpty) {
-              throw DioException(message: message, requestOptions: err.requestOptions);
+              handler.reject(DioException(message: message, requestOptions: err.requestOptions));
             } else {
-              throw DioException(message: "", requestOptions: err.requestOptions);
+              handler.reject(DioException(message: "", requestOptions: err.requestOptions));
             }
+            return;
 
           case 401:
             String? message = "";
 
             try {
               message = err.response!.data["message"] ?? '';
-              if (err.response?.statusMessage == "UNAUTHORIZED") {
-                await SecureStorage().deleteSecureData("isLogin");
-                await SecureStorage().deleteSecureData("token");
-                Get.offAllNamed(Routes.login);
-                MyUtils.showToast(message: message ?? "Session Expire. PLease Login Again.");
-              }
             } catch (e) {
-              message = message;
+              debugPrint("Failed to parse 401 error response: $e");
             }
 
-            if (message != null && message.isNotEmpty) {
-              throw DioException(message: message, requestOptions: err.requestOptions);
-            } else {
-              throw DioException(message: message, requestOptions: err.requestOptions);
+            final isLoginRequest = err.requestOptions.path.contains("auth/login");
+            if (!isLoginRequest) {
+              await SecureStorage().deleteSecureData("isLogin");
+              await SecureStorage().deleteSecureData("token");
+              Get.offAllNamed(Routes.login);
+              MyUtils.showToast(message: (message != null && message.isNotEmpty) ? message : "Session Expire. Please Login Again.");
             }
+
+            handler.reject(DioException(
+              message: message,
+              requestOptions: err.requestOptions,
+              response: err.response,
+              type: DioExceptionType.badResponse,
+            ));
+            return;
           case 404:
-            //throw NotFoundException(err.requestOptions);
-            String? message = err.response?.data["error"];
-            if (message != null) {
-              // Show a toast if the conflict error is due to email already existing
-              MyUtils.showToast(message: "Info :" + "${message}");
-            }
-            throw NotFoundException(err.requestOptions);
+            handler.reject(NotFoundException(err.requestOptions, response: err.response));
+            return;
           case 409:
-            String? status = err.response?.data["status"];
-            String? message = err.response?.data["message"];
-            ;
-            if (message != null) {
-              // Show a toast if the conflict error is due to email already existing
-              MyUtils.showToast(message: "Info :" + "${message}");
-            }
-            throw ConflictException(err.requestOptions);
+            handler.reject(ConflictException(err.requestOptions, response: err.response));
+            return;
           case 500:
-            throw InternalServerErrorException(err.requestOptions);
+            handler.reject(InternalServerErrorException(err.requestOptions));
+            return;
         }
         break;
       case DioExceptionType.cancel:
@@ -100,10 +106,11 @@ class AppInterceptors extends Interceptor {
         break;
       case DioExceptionType.connectionError:
         print("Network Error");
-        throw DioException(message: "check internet conection", requestOptions: err.requestOptions);
-        break;
+        handler.reject(DioException(message: "check internet conection", requestOptions: err.requestOptions));
+        return;
       case DioExceptionType.unknown:
-        throw NoInternetConnectionException(err.requestOptions);
+        handler.reject(NoInternetConnectionException(err.requestOptions));
+        return;
     }
 
     return handler.next(err);
@@ -147,18 +154,7 @@ class InternalServerErrorException extends DioException {
 }
 
 class ConflictException extends DioException {
-  ConflictException(RequestOptions r) : super(requestOptions: r) {
-    _showConflictDialog();
-  }
-
-  void _showConflictDialog() {
-    MyUtils.showToast(
-      backgroundColor: Colors.white,
-      textColor: Colors.black,
-      message: "Conflict Exception. PLease try again later.",
-    );
-    Get.offAllNamed(Routes.dashboard);
-  }
+  ConflictException(RequestOptions r, {Response? response}) : super(requestOptions: r, response: response);
 
   @override
   String toString() {
@@ -176,7 +172,7 @@ class UnauthorizedException extends DioException {
 }
 
 class NotFoundException extends DioException {
-  NotFoundException(RequestOptions r) : super(requestOptions: r);
+  NotFoundException(RequestOptions r, {Response? response}) : super(requestOptions: r, response: response);
 
   @override
   String toString() {

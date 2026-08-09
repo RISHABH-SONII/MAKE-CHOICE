@@ -1,0 +1,54 @@
+{% extends 'layout/base-layout.html' %}
+{% block title %}Privacy Policy{% endblock %}
+
+{% block content %}
+<section class="untree_co-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h1 class="mb-4">Privacy Policy</h1>
+                <p>Last updated: {{ (request.date if request and request.date) or '' }}</p>
+
+                <p>We value your privacy. This policy explains what information we collect, how we use it, and your choices.</p>
+
+                <h3>Information We Collect</h3>
+                <ul>
+                    <li>Account information (e.g., name, email)</li>
+                    <li>Content you submit (e.g., posts, feedback)</li>
+                    <li>Usage data and analytics</li>
+                </ul>
+
+                <h3>How We Use Information</h3>
+                <ul>
+                    <li>Provide and improve our services</li>
+                    <li>Communicate with you about updates and features</li>
+                    <li>Maintain safety and prevent misuse</li>
+                </ul>
+
+                <h3>Cookies</h3>
+                <p>We use cookies and similar technologies to operate and improve the site.</p>
+
+                <h3>Data Sharing</h3>
+                <p>We do not sell your personal information. We may share data with service providers to operate the site, subject to appropriate safeguards.</p>
+
+                <h3>Data Retention</h3>
+                <p>We retain information as needed to provide the service and comply with legal obligations.</p>
+
+                <h3>Your Choices</h3>
+                <p>You may access, update, or delete your account information by contacting us.</p>
+
+                <h3>Children's Privacy</h3>
+                <p>Our services are not directed to children under 13. If you believe a child provided us information, contact us to remove it.</p>
+
+                <h3>Changes</h3>
+                <p>We may update this policy periodically. We will post the updated version on this page.</p>
+
+                <h3>Contact</h3>
+                <p>Questions? Email <a href="mailto:admin@makechoice.org">admin@makechoice.org</a>.</p>
+            </div>
+        </div>
+    </div>
+    {% include 'include/footer.html' %}
+{% endblock %}
+
+

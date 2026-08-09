@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <body>
+
+    <div style="background-color: #F4F4F4;
+        border-radius: 6px;
+        padding-left: 8px;
+        padding-bottom: 4px;
+        padding-top: 4px;
+        justify-content: center;
+        margin: 6px;">
+    <div style="padding-bottom: 0px;">
+    <img src="https://uploads-ssl.webflow.com/621b252a92e1097327f87039/621b254b14d082e27bdf8da5_main_logo.png" alt="Make Choice" style="width:200px;height:200px; display: block; margin-left: auto; margin-right: auto; padding-top: 0px; padding-bottom: 0px;">
+    </div>
+      <p style='font-family: Arial, sans-serif; margin-top: 1px;'>
+        Hello,
+      </p>
+      <p style='font-family: Arial, sans-serif; margin-top: 1px;'>
+        There may have been updates for the concerns that you mentioned a few days ago. Please use the link given below to login and view them.
+      </p><br>
+      {% with app = app.test_request_context() %}
+      <div style='display: flex;
+        justify-content: center;
+        margin: auto;'>
+        <a href="{{url_for('auth.login', _external = True)}}" style="background-color: #407BFF;
+        /* Green */
+        border: none;
+        color: white;
+        padding: 15px 32px;
+        text-align: center;
+        text-decoration: none;
+        display: block;
+        font-size: 14px;
+        border-radius: 6px;
+        font-family: Arial, sans-serif;
+        transition-duration: 0.4s;
+        margin-right: 6px;">Login</a>
+      </div>
+      {% endwith %}
+    </div>
+
+  </body>
+
+</html>

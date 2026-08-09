@@ -1,0 +1,168 @@
+{% extends 'profile/layout.html' %} {% block title %}{% if can_edit %}Your Profile {% else %} {{user.avatar_name}}'s
+Profile{% endif %}{% endblock %} {% block main %}
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<section class="untree_co-hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="row mb-4" data-aos="fade-up">
+                    <div class="col-12 text-center">
+                        <h1 style="font-weight: bold;color: cornflowerblue;">
+                            {% if can_edit %} Your Profile {% else %} {{user.name}}'s Profile {% endif %}
+                        </h1>
+                        <div class="w-50 text-center container">
+                            {% include 'include/notification.html' %} {% if user.role.name == "advisor" %}
+                            <p class=" p-2">Advisors can join teams using different account or by surrendering 'Advisor'
+                                position for this account</p>
+                            {% endif %}
+
+                        </div>
+
+                        <p>
+                            {% if canReview %} 
+                            <a href="{{url_for('profile.review' )}}" class="btn btn-primary">Review your  experience</a>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 text-center"
+                style="min-width: 360px; margin: 0 auto;  padding-top: 10px;padding-bottom: 10px;border: 2px solid #9ed4c2;border-radius: 50px;">
+                <figure>
+                    <img data-toggle="modal" data-target="#image_dialog"
+                        src="{{url_for('static', filename='img_avatars/'+ (imgDetails[0]|avatar_filename))}}" width="160" height="160"
+                        id="avatar_thumbnail" class="rounded-circle mb-4" />
+                </figure>
+                <table class="mb-4 mx-auto table table-borderless" style="width: unset">
+                    {% if can_edit %}
+                    <tr>
+                        <th class="text-left">Name</th>
+                        <td class="text-left">{{user.name}}</td>
+                    </tr>
+                    {% endif %}
+                    <tr>
+                        {% if user.role.name != 'advisor' %}
+                        <th class="text-left">Avatar Name</th>
+                        {% else %} {% if can_edit %}
+                        <th class="text-left">Avatar Name</th>
+                        {% else %}
+                        <th class="text-left">Name</th>
+                        {% endif %} {% endif %}
+                        <td class="text-left">{{user.avatar_name}}</td>
+                    </tr>
+                    {% if can_edit %}
+                    <tr>
+                        <th class="text-left">Email</th>
+                        <td class="text-left">{{user.email}}</td>
+                    </tr>
+                    <tr>
+                        <th class="text-left">Date of Birth</th>
+                        <td class="text-left">{{user.date_of_birth}}</td>
+                    </tr>
+                    {% endif %}
+                    <tr>
+                        <th class="text-left">Gender</th>
+                        <td class="text-left">{{user.gender.name}}</td>
+                    </tr>
+
+
+                    {% if comapnyName != "NA" %}
+                    <tr>
+                        <th class="text-left">Team Name</th>
+                        <td class="text-left">{{comapnyName}}</td>
+                    </tr>
+                    {% endif %} {% if user.role.name != 'advisor' or isAdmin%}
+                    <tr>
+                        <th class="text-left">Team Action</th>
+                        <td class="text-left">
+
+                            {% if user.role == customer_role or userisEmployee and current_user.role == admin_role%} {%
+                            if current_user.role == admin_role %}
+                            <a href="{{url_for('admin.role_select', user_id=user.id)}}"
+                                class="btn btn-outline-info">Change
+                                role</a> {% elif prevRequest%}
+                            <a href="{{url_for('profile.withdraw', user_id=user.id)}}" class="btn btn-outline-info"
+                                onclick="confirmation(event, 'Are you sure to withdraw your request ?' , 'You can resend the request anytime in future' )">CANCEL
+                                REQUEST TO JOIN {{companyName}}</a> {% else %}
+                            <a href="{{url_for('admin.join_team', user_id=user.id)}}" class="btn btn-outline-info">Join
+                                a
+                                Team</a> {% endif %} {% else %}
+                            <a href="{{url_for('admin.leave_team', user_id=user.id)}}" class="btn btn-outline-info"
+                                onclick="confirmation(event , 'Are you sure to remove ?' , 'User can join anytime in future' ) ">
+                                {% if current_user.role == admin_role %}
+
+                                Remove from
+                                {% if user.role == company_role %}
+                                Team Admin
+                                {% else %}
+                                Advisory
+                                {% endif %}
+
+
+                                {% elif user.role.name == 'advisor' %}
+                                Leave as Advisor
+
+                                {% else %}
+
+                                {% if isAdmin or isTeamAdmin %}
+
+                                Remove {{user.name}} from team {{comapnyName}}
+
+                                {% else %}
+
+                                Leave Current Team
+                                
+                                {% endif %}
+
+                                {% endif %}
+                            </a> {% endif %}
+
+
+                        </td>
+                    </tr>
+                    {% endif %}
+
+                </table>
+                {% if can_edit %}
+                <a href="{{url_for('profile.edit_profile', user_id=user.id)}}" class="btn btn-primary">Edit</a> {% endif
+                %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<script>
+
+    function confirmation(ev , title , text) {
+
+        var urlToRedirect = ev.currentTarget.getAttribute('href'); //use currentTarget because the click may be on the nested i tag and not a tag causing the href to be empty
+         
+        ev.preventDefault()
+        console.log(urlToRedirect); // verify if this is the right URL
+        swal({
+            title: title,
+            text: text,
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        })
+            .then((willDelete) => {
+                // redirect with javascript here as per your logic after showing the alert using the urlToRedirect value
+                if (willDelete) {
+
+                    swal("Success !", {
+                        icon: "success",
+                    });
+
+                    location.replace(urlToRedirect)
+                }
+
+            });
+    }
+</script>
+
+
+{% endblock %}

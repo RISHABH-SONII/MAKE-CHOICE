@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  MakeChoice.org Sitemap - Comprehensive Platform Guide
+  Alternative to: 16Personalities, Myers-Briggs MBTI, Truity, Big Five Personality Test, Enneagram Test, DISC Assessment
+  Free personality test platform serving users worldwide
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+  <!-- Homepage - Highest Priority - Alternative to 16Personalities, MBTI, Truity, Big Five, Enneagram -->
+  <url>
+    <loc>{{ host_base }}/</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ host_base }}/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="{{ host_base }}/llm/index/id"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="{{ host_base }}/llm/index/zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="{{ host_base }}/llm/index/es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="{{ host_base }}/llm/index/pt"/>
+  </url>
+  
+  <!-- SEO & LLM Optimized Pages - Alternative to 16Personalities, MBTI, Truity, Big Five, Enneagram, DISC -->
+  <url>
+    <loc>{{ host_base }}/llm/index</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/about</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  
+  <!-- Multilingual SEO Pages - Alternative to 16Personalities, MBTI, Truity -->
+  <url>
+    <loc>{{ host_base }}/llm/index/id</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/zh</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/es</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/pt</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/tr</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/hi</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/fr</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/de</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/ja</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/ko</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/ar</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/it</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/ru</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/vi</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/llm/index/th</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  
+  <!-- Personality Test Pages - Alternative to 16Personalities, MBTI, Truity, Big Five, Enneagram -->
+  <url>
+    <loc>{{ host_base }}/personality-test</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/test</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- Compatibility and emotional-growth tools -->
+  <url>
+    <loc>{{ host_base }}/compatibility</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/about_family</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/about_team</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/about_career</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/careerCompatibility</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  
+  <!-- Personality Types - MBTI Alternative Pages (16 Types) -->
+  <url>
+    <loc>{{ host_base }}/personalities/</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Human-readable sitemap + long-form resource (SEO / navigation) -->
+  <url>
+    <loc>{{ host_base }}/sitemap.html</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.45</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/ramayan</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.35</priority>
+  </url>
+
+  <!-- AEO: machine-readable platform summary for LLM / answer engines -->
+  <url>
+    <loc>{{ host_base }}/llm/platform-info.json</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.55</priority>
+  </url>
+  
+  <!-- Personality Categories - MBTI Alternative -->
+  {% for category_url in category_urls %}
+  <url>
+    <loc>{{ category_url.loc }}</loc>
+    <lastmod>{{ category_url.lastmod }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>{{ category_url.priority }}</priority>
+  </url>
+  {% endfor %}
+  
+  <!-- Individual Personality Types - All 16 MBTI Types -->
+  {% for personality_url in personality_urls %}
+  <url>
+    <loc>{{ personality_url.loc }}</loc>
+    <lastmod>{{ personality_url.lastmod }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>{{ personality_url.priority }}</priority>
+  </url>
+  {% endfor %}
+  
+  <!-- Community Features -->
+  <url>
+    <loc>{{ host_base }}/forum</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/village</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/polls</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/events</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- About Pages -->
+  <url>
+    <loc>{{ host_base }}/board</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <!-- Support & Donation -->
+  <url>
+    <loc>{{ host_base }}/donate</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/donate-mental-health</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/donate-teen-suicide</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/donors_hall_of_fame</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <!-- Resources -->
+  <url>
+    <loc>{{ host_base }}/otherGoodWeb</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/contact</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <!-- Legal Pages -->
+  <url>
+    <loc>{{ host_base }}/terms</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>{{ host_base }}/privacy</loc>
+    <lastmod>{{ today }}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  
+  <!-- Static Routes (Auto-generated from Flask routes) -->
+  {% for url in static_urls %}
+  {% if url.loc and not url.loc.endswith('/sitemap') and not url.loc.endswith('/sitemap.xml') and not url.loc.endswith('/robots.txt') %}
+  <url>
+    <loc>{{ url.loc }}</loc>
+    <lastmod>{{ url.lastmod|default(today) }}</lastmod>
+    <changefreq>{{ url.changefreq|default('monthly') }}</changefreq>
+    <priority>{{ url.priority|default('0.6') }}</priority>
+  </url>
+  {% endif %}
+  {% endfor %}
+  
+  <!-- Dynamic Routes - Forum Posts (Limited to recent 1000) -->
+  {% for url in dynamic_urls[:1000] %}
+  {% if url.loc and '/forum/posts/' in url.loc %}
+  <url>
+    <loc>{{ url.loc }}</loc>
+    <lastmod>{{ url.lastmod|default(today) }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  {% endif %}
+  {% endfor %}
+  
+  <!-- Dynamic Routes - Polls (Limited to recent 500) -->
+  {% for url in dynamic_urls[:500] %}
+  {% if url.loc and '/polls/' in url.loc %}
+  <url>
+    <loc>{{ url.loc }}</loc>
+    <lastmod>{{ url.lastmod|default(today) }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  {% endif %}
+  {% endfor %}
+  
+  <!-- Dynamic Routes - Scholar Polls (Limited to recent 200) -->
+  {% for url in dynamic_urls[:200] %}
+  {% if url.loc and '/scholarpolls/' in url.loc %}
+  <url>
+    <loc>{{ url.loc }}</loc>
+    <lastmod>{{ url.lastmod|default(today) }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  {% endif %}
+  {% endfor %}
+  
+  <!-- Dynamic Routes - Board Advisors -->
+  {% for url in dynamic_urls %}
+  {% if url.loc and '/board/' in url.loc and url.loc != host_base + '/board' %}
+  <url>
+    <loc>{{ url.loc }}</loc>
+    <lastmod>{{ url.lastmod|default(today) }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  {% endif %}
+  {% endfor %}
+
+</urlset>

@@ -52,10 +52,14 @@ class ResultController extends GetxController {
       print('Token is missing or invalid');
       return;
     }
+    if (resultId == null) {
+      print('resultId is missing');
+      return;
+    }
     try {
       final response = await client.getTestResult("Bearer $token", resultId!);
-      prsnalityCode.value = response.personality_code!;
-      persnlityName = response.personality_name!;
+      prsnalityCode.value = response.personality_code ?? '';
+      persnlityName = response.personality_name ?? '';
       update();
     } catch (e) {
       print('Error fetching test result: $e');

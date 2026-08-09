@@ -1,0 +1,27 @@
+{% extends 'layout/base-layout.html' %}{% block title %}Your Test Result{%
+endblock %} {% block content %}
+<section class="untree_co-section">
+	<div class="container">
+		<h2 class="text-center">Congratulations!<br />Your result is</h2>
+		<div class="row">
+			<div class="animate-box" data-animate-effect="fadeIn">
+				{% set path = 'img_personalities/' + (cat_code.lower()) + '.svg' %}
+				<img
+					src="{{ url_for('static', filename = path )}}"
+					class="img-fluid text-center"
+				/>
+				<p><strong>Personality:</strong> {{ name }}</p>
+				<p><strong>Category:</strong> {{ category }}</p>
+				<p>
+					Know more about
+					<a
+						href="link_personality_types/{{ category|lower }}/{{ name|lower }}"
+					>
+						{{ name }}
+					</a>
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}

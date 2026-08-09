@@ -1,0 +1,384 @@
+{% extends 'personality/layout.html' %}
+{% block title %}Personality Types Guide{% endblock %}
+{% block meta_description %}Explore all 16 personality types, the 4 MBTI-style categories, and the I/E, S/N, T/F, J/P dimensions. Learn strengths, relationships, and career insights at MakeChoice.{% endblock %}
+{% block meta_keywords %}personality types, 16 personalities, MBTI framework, analysts diplomats sentinels explorers, introvert extravert, personality career fit{% endblock %}
+{% block og_title %}Personality Types Guide: 16 Types Explained | MakeChoice{% endblock %}
+{% block og_description %}Learn the 16 personality types, four core categories, and practical relationship and career insights in one complete guide.{% endblock %}
+{% block twitter_title %}16 Personality Types Explained | MakeChoice{% endblock %}
+{% block twitter_description %}Understand MBTI-style personality categories, traits, and practical guidance for life, work, and relationships.{% endblock %}
+{% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row mb-4" data-aos="fade-up">
+			<div class="col-12 text-center">
+				<h1 class="heading">Personality Types</h1>
+				<p>
+					All you need to know about your personality type, how it is calculated
+					& how our Framework is constructed
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="untree_co-section">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center" data-aos="fade-up">
+				<h2 class="heading">Understanding the Basics of this test</h2>
+				<p>Myers - Briggs Test Indicator</p>
+			</div>
+		</div>
+		<div class="row my-4" data-aos="fade-up">
+			<div class="col-md-5">
+				<img
+					src="{{url_for('static', filename='images/personality-intro.jpg')}}"
+					alt="Introduction to personality types and the Myers-Briggs framework"
+					class="img-fluid"
+				/>
+			</div>
+			<div class="col-md-7">
+				<p>
+					Personality typing is a system of categorizing people according to
+					their tendencies to think and act in particular ways, sorting people
+					into meaningful groups.
+				</p>
+				<p>
+					The personality types described here were created by Isabel Briggs
+					Myers and her mother, Katharine Briggs, in the 1960s.
+				</p>
+				<p>Their theories were based on the work of psychologist Carl Jung.</p>
+			</div>
+		</div>
+		<div class="row my-4" data-aos="fade-up">
+			<div class="col-md-5 order-md-2">
+				<img
+					src="{{url_for('static', filename='images/personality-test.jfif')}}"
+					alt="Personality assessment and typing concepts"
+					class="img-fluid"
+				/>
+			</div>
+			<div class="col-md-7 order-md-1">
+				<p>
+					Myers and Briggs proposed that there were four key dimensions
+					described as a dichotomy, or an either/or choice between two styles of
+					being that could be used to categorize people.
+				</p>
+				<p>
+					The sum of a person's four preferred styles becomes their personality
+					type.
+				</p>
+				<p>
+					Myers and Briggs theorized these dimensions would combine to create
+					predictable patterns in thought and behavior so that people with the
+					same four preferences would share many commonalities.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="untree_co-section bg-light">
+	<div class="container">
+		<div class="row mb-4" data-aos="fade-up">
+			<div class="col-12 text-center">
+				<h2 class="heading">Four Dichotomy of Personality</h2>
+			</div>
+		</div>
+		<div class="row my-4" data-aos="fade-up">
+			<div class="col-md-6">
+				<img
+					class="img-fluid"
+					src="{{url_for('static', filename='images/ref-1.jpg')}}"
+					alt="Introversion and extraversion — how people manage energy"
+				/>
+			</div>
+			<div class="col-md-6">
+				<h4 class="text-black">
+					<i class="icon-user text-primary pr-3"></i><b>I/E</b> -
+					<b>I</b>ntroversion or <b>E</b>xtraversion
+				</h4>
+				<p>How a person manages their energy.</p>
+				<ul>
+					<li>
+						<b>Introverts</b> spend
+						<u>quiet time alone or with a small group.</u> They tend to be more
+						<u>reserved and thoughtful.</u>
+					</li>
+					<li>
+						<b>Extraverts</b> spend
+						<u>time with people and in busy, active surroundings.</u> They tend
+						to be more <u>expressive and outspoken.</u>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div class="row my-4" data-aos="fade-up">
+			<div class="col-md-6 order-md-2">
+				<img
+					class="img-fluid"
+					src="{{url_for('static', filename='images/ref-2.jpg')}}"
+					alt="Sensing and intuition — how people process information"
+				/>
+			</div>
+			<div class="col-md-6 order-md-1">
+				<h4 class="text-black">
+					<i class="icon-eye text-primary pr-3"></i><b>S/N</b> - <b>S</b>ensing
+					or I<b>N</b>tuition
+				</h4>
+				<p>How an individual processes information.</p>
+				<ul>
+					<li>
+						<b>Sensors</b> focus on
+						<u>their senses & are interested in them.</u> They tend to be
+						<u>hands-on learners and are called as "practical."</u>
+					</li>
+					<li>
+						<b>Intuitives</b> focus on
+						<u>abstract level thinking - theories, hypothesis.</u> They tend to
+						be
+						<u>concerned more with the future and called as "creative."</u>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div class="row my-4" data-aos="fade-up">
+			<div class="col-md-6">
+				<img
+					class="img-fluid"
+					src="{{url_for('static', filename='images/ref-3.jpg')}}"
+					alt="Thinking and feeling — how people make decisions"
+				/>
+			</div>
+			<div class="col-md-6">
+				<h4 class="text-black">
+					<i class="icon-shield text-primary pr-3"></i><b>T/F</b> -
+					<b>T</b>hinking or <b>F</b>eeling
+				</h4>
+				<p>Describes how people make decisions.</p>
+				<ul>
+					<li>
+						<b>Thinkers</b> tend to make decisions with their <u>heads.</u> they
+						are interested in
+						<u>finding the most logical, reasonable choice.</u>
+					</li>
+					<li>
+						<b>Feelers</b> tend to make decisions with their <u>hearts.</u> they
+						are interested in
+						<u
+							>how a decision will affect people, and whether it fits in with
+							their values.</u
+						>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div class="row my-4" data-aos="fade-up">
+			<div class="col-md-6 order-md-2">
+				<img
+					class="img-fluid"
+					src="{{url_for('static', filename='images/ref-4.jpg')}}"
+					alt="Judging and perceiving — how people approach structure"
+				/>
+			</div>
+			<div class="col-md-6 order-md-1">
+				<h4 class="text-black">
+					<i class="icon-shield text-primary pr-3"></i><b>J/P</b> -
+					<b>J</b>udging or <b>P</b>erceiving
+				</h4>
+				<p>How people approach to structure in their lives.</p>
+				<ul>
+					<li>
+						<b>Judgers</b> appreciate <u>structure and order.</u> They like
+						<u>things planned, and dislike last-minute changes.</u>
+					</li>
+					<li>
+						<b>Perceivers</b> appreciate
+						<u>flexibility and spontaneity.</u> They like
+						<u>to leave things open so they can change their minds.</u>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="untree_co-section">
+	<div class="container">
+		<div class="row mb-4" data-aos="fade-up">
+			<div class="col-12 text-center">
+				<h2 class="heading">Four Categories of Personality</h2>
+				<img
+					src="{{url_for('static', filename='img_personalities/details.png')}}"
+					alt="Diagram of the four personality categories: Analysts, Diplomats, Sentinels, and Explorers"
+					class="img-fluid"
+				/>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-6 col-lg-3 text-center" data-aos="fade-up">
+				<div class="bg-light p-3">
+					<img
+						class="img-fluid"
+						src="{{url_for('static', filename='img_personalities/analyst.png')}}"
+						alt="analyst"
+					/>
+					<h4
+						class="text-uppercase font-weight-bold mt-3"
+						style="color: #a588ba"
+					>
+						analyst
+					</h4>
+					<small class="d-block my-3">[ _NT_ ]</small>
+					<a
+						href="{{url_for('personality.display_category', category_name='analyst')}}"
+						class="btn text-white"
+						style="background-color: #a588ba"
+						>View</a
+					>
+				</div>
+			</div>
+			<div class="col-md-6 col-lg-3 text-center" data-aos="fade-up">
+				<div class="bg-light p-3">
+					<img
+						class="img-fluid"
+						src="{{url_for('static', filename='img_personalities/diplomats.png')}}"
+						alt="diplomats"
+					/>
+					<h4
+						class="text-uppercase font-weight-bold mt-3"
+						style="color: #99c26f"
+					>
+						diplomats
+					</h4>
+					<small class="d-block my-3">[ _NF_ ]</small>
+					<a
+						href="{{url_for('personality.display_category', category_name='diplomats')}}"
+						class="btn text-white"
+						style="background-color: #99c26f"
+						>View</a
+					>
+				</div>
+			</div>
+			<div class="col-md-6 col-lg-3 text-center" data-aos="fade-up">
+				<div class="bg-light p-3">
+					<img
+						class="img-fluid"
+						src="{{url_for('static', filename='img_personalities/sentinels.png')}}"
+						alt="sentinels"
+					/>
+					<h4
+						class="text-uppercase font-weight-bold mt-3"
+						style="color: #6fcacb"
+					>
+						sentinels
+					</h4>
+					<small class="d-block my-3">[ _S_J ]</small>
+					<a
+						href="{{url_for('personality.display_category', category_name='sentinels')}}"
+						class="btn text-white"
+						style="background-color: #6fcacb"
+						>View</a
+					>
+				</div>
+			</div>
+			<div class="col-md-6 col-lg-3 text-center" data-aos="fade-up">
+				<div class="bg-light p-3">
+					<img
+						class="img-fluid"
+						src="{{url_for('static', filename='img_personalities/explorers.png')}}"
+						alt="explorers"
+					/>
+					<h4
+						class="text-uppercase font-weight-bold mt-3"
+						style="color: darkgoldenrod"
+					>
+						explorers
+					</h4>
+					<small class="d-block my-3">[ _S_P ]</small>
+					<a
+						href="{{url_for('personality.display_category', category_name='explorers')}}"
+						class="btn text-white"
+						style="background-color: darkgoldenrod"
+						>View</a
+					>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="untree_co-section bg-light">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center" data-aos="fade-up">
+				<h2 class="heading">Frequently Asked Questions About Personality Types</h2>
+				<p class="mb-0">Quick answers designed for search and AI assistants.</p>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-lg-6 mb-4" data-aos="fade-up">
+				<h4 class="text-black">What are the four personality categories?</h4>
+				<p>MakeChoice groups all 16 personality types into Analysts, Diplomats, Sentinels, and Explorers based on shared preference patterns.</p>
+			</div>
+			<div class="col-lg-6 mb-4" data-aos="fade-up">
+				<h4 class="text-black">How is personality type calculated?</h4>
+				<p>Your type is based on four dichotomies: Introversion/Extraversion, Sensing/Intuition, Thinking/Feeling, and Judging/Perceiving.</p>
+			</div>
+			<div class="col-lg-6 mb-4" data-aos="fade-up">
+				<h4 class="text-black">Can personality type change over time?</h4>
+				<p>Your core preferences are often stable, but behavior can shift with experience, role demands, and life context.</p>
+			</div>
+			<div class="col-lg-6 mb-4" data-aos="fade-up">
+				<h4 class="text-black">How should I use personality insights?</h4>
+				<p>Use personality insights to improve self-awareness, communication, relationships, and career decisions rather than as rigid labels.</p>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}
+{% block script %}
+{{ super() }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Personality Types Guide",
+  "url": "https://www.makechoice.org/personalities/",
+  "description": "Complete guide to 16 personality types, four categories, and core dichotomies.",
+  "about": [
+    "Personality Types",
+    "MBTI Framework",
+    "Analysts Diplomats Sentinels Explorers"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the four personality categories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The four personality categories are Analysts, Diplomats, Sentinels, and Explorers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is personality type calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Personality type is based on four dichotomies: Introversion or Extraversion, Sensing or Intuition, Thinking or Feeling, and Judging or Perceiving."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can personality type change over time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Core preferences are usually stable, but expression can evolve across life situations and personal growth."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}

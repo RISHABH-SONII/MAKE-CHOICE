@@ -1,0 +1,675 @@
+{% extends 'ist/layout.html' %} {% block title %}Your Issue Treatment
+Dashboard{% endblock %} {% block main %}
+<style>
+a:hover{
+	text-decoration: none;
+}
+
+.ist-dashboard {
+	padding-top: 3.25rem;
+	padding-bottom: 1.25rem;
+}
+
+.ist-title {
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-weight: 700;
+	color: #1e2a4a;
+}
+
+.ist-subtitle {
+	color: #5d6985;
+	font-size: 0.95rem;
+}
+
+.ist-cta {
+	border-radius: 10px;
+	padding: 0.7rem 1.2rem;
+	font-weight: 600;
+	background: linear-gradient(90deg, #4f7cff 0%, #3b66e8 100%);
+	border-color: #3b66e8;
+	box-shadow: 0 8px 18px rgba(59, 102, 232, 0.28);
+	transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.ist-cta:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 12px 24px rgba(59, 102, 232, 0.35);
+}
+
+.ist-summary {
+	display: flex;
+	gap: 0.75rem;
+	justify-content: center;
+	flex-wrap: wrap;
+	margin-bottom: 1rem;
+}
+
+.ist-chip {
+	background: #f4f8ff;
+	border: 1px solid #dce7ff;
+	border-radius: 999px;
+	padding: 0.35rem 0.8rem;
+	font-size: 0.85rem;
+	color: #3f4c6a;
+}
+
+.issues-shell {
+	background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+	padding: 1.1rem;
+	border-radius: 14px;
+	border: 1px solid #dbe6f8;
+	box-shadow: 0 12px 28px rgba(33, 60, 120, 0.09);
+}
+
+.issues-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+	margin-bottom: 0.8rem;
+}
+
+.issues-search-wrap {
+	position: relative;
+	flex: 1 1 280px;
+	max-width: 420px;
+}
+
+.issues-search-wrap i {
+	position: absolute;
+	left: 0.7rem;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #7b89a8;
+	font-size: 0.86rem;
+}
+
+.issues-search {
+	width: 100%;
+	border: 1px solid #ccd9f0;
+	border-radius: 9px;
+	padding: 0.55rem 0.7rem 0.55rem 2rem;
+	background: #ffffff;
+	color: #24314f;
+}
+
+.issues-search:focus {
+	outline: 2px solid #8aafff;
+	outline-offset: 1px;
+}
+
+.issues-count {
+	font-size: 0.84rem;
+	color: #536280;
+	font-weight: 600;
+}
+
+.issues-table {
+	border-collapse: separate;
+	border-spacing: 0 8px;
+	margin-bottom: 0;
+}
+
+.issues-table thead th {
+	border: none;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #65759a;
+	padding: 0.45rem 0.6rem;
+}
+
+.issues-table tbody tr {
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.issues-table tbody tr:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 8px 18px rgba(42, 77, 150, 0.14);
+}
+
+.issues-table td {
+	border: 1px solid #e5ecfa;
+	border-left: none;
+	border-right: none;
+	padding: 0.8rem 0.7rem;
+	vertical-align: middle;
+}
+
+.issues-table td:first-child {
+	border-left: 1px solid #e5ecfa;
+	border-radius: 10px 0 0 10px;
+}
+
+.issues-table td:last-child {
+	border-right: 1px solid #e5ecfa;
+	border-radius: 0 10px 10px 0;
+}
+
+.issue-link {
+	font-weight: 600;
+	color: #1f2f53;
+}
+
+.issue-link:hover {
+	color: #365fae;
+}
+
+.status-cell {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.8rem;
+}
+
+.status-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	font-size: 0.78rem;
+	font-weight: 600;
+	padding: 0.25rem 0.55rem;
+	border-radius: 999px;
+}
+
+.status-badge--solved {
+	color: #0d6b5a;
+	background: #e8faf5;
+	border: 1px solid #bfeee1;
+}
+
+.status-badge--open {
+	color: #7e5a12;
+	background: #fff7e7;
+	border: 1px solid #f5e2b9;
+}
+
+.no-issues {
+	padding: 1.1rem;
+	text-align: center;
+	color: #5d6f90;
+	border: 1px dashed #ccdaf5;
+	border-radius: 10px;
+	background: #f7fbff;
+}
+
+/* Prevent top overlap with nav and improve mobile stacking */
+@media (max-width: 991.98px) {
+	.ist-dashboard {
+		padding-top: 4.5rem;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.ist-dashboard {
+		padding-top: 5rem;
+	}
+	.issues-toolbar {
+		align-items: flex-start;
+	}
+	.issues-search-wrap {
+		max-width: none;
+		flex: 1 1 100%;
+	}
+	.issues-count {
+		width: 100%;
+		text-align: left;
+	}
+	.status-cell {
+		flex-wrap: wrap;
+	}
+}
+</style>
+
+<style>
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* "New concern" choice modal: one card = one target; icon + text together */
+.issue-option-card {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.9rem;
+	width: 100%;
+	margin-bottom: 0.75rem;
+	padding: 0.95rem 1rem;
+	text-align: left;
+	text-decoration: none;
+	color: #1a1a1a;
+	background: #fff;
+	border: 1px solid #e0d8d0;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+	position: relative;
+}
+.issue-option-card:last-of-type {
+	margin-bottom: 0;
+}
+.issue-option-card:hover,
+.issue-option-card:focus {
+	text-decoration: none;
+	color: #0d0d0d;
+	border-color: #b8987a;
+	box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+	background: #fffcf8;
+}
+.issue-option-card-primary {
+	border: 2px solid #7fa9ff;
+	background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 100%);
+	box-shadow: 0 8px 20px rgba(66, 102, 196, 0.14);
+}
+.issue-option-card-primary::after {
+	content: "Recommended";
+	position: absolute;
+	top: -11px;
+	right: 14px;
+	padding: 0.1rem 0.55rem;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	background: #4f7cff;
+	color: #fff;
+	border-radius: 999px;
+}
+.issue-option-step {
+	flex: 0 0 1.8rem;
+	width: 1.8rem;
+	height: 1.8rem;
+	margin-top: 0.35rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: #3657a5;
+	background: #eaf1ff;
+	border: 1px solid #c9d9ff;
+	border-radius: 999px;
+}
+.issue-option-card:focus {
+	outline: 2px solid #c4a27a;
+	outline-offset: 2px;
+}
+.issue-option-icon {
+	flex: 0 0 2.5rem;
+	width: 2.5rem;
+	height: 2.5rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.2rem;
+	border-radius: 8px;
+}
+.issue-option-icon--you {
+	color: #1a5a8a;
+	background: #e8f2fa;
+}
+.issue-option-icon--all {
+	color: #2d6a4f;
+	background: #e6f2ec;
+}
+.issue-option-icon--diagnose {
+	color: #8a5a1a;
+	background: #faf3e6;
+}
+.issue-option-text .issue-option-title {
+	font-weight: 600;
+	font-size: 1.05rem;
+	margin-bottom: 0.2rem;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.issue-option-text .issue-option-hint {
+	font-size: 0.88rem;
+	color: #5c5550;
+	line-height: 1.4;
+	margin: 0;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+#issue-options .modal-content {
+	border: none;
+	border-radius: 12px;
+	overflow: hidden;
+}
+#issue-options .modal-header {
+	background: linear-gradient(180deg, #f7f9ff 0%, #ffffff 100%);
+	border-bottom: 1px solid #dfe8fb;
+	padding: 0.95rem 1.2rem 0.8rem;
+	position: relative;
+	justify-content: center;
+}
+#issue-options .modal-header .close {
+	padding: 0.5rem;
+	position: absolute;
+	right: 0.7rem;
+	top: 0.55rem;
+}
+#issue-options .modal-title-wrap {
+	text-align: center;
+}
+#issue-options .modal-title {
+	font-weight: 700;
+	color: #1f2f53;
+}
+#issue-options .modal-subtitle {
+	font-size: 0.9rem;
+	color: #5e6f92;
+	margin: 0.15rem 0 0;
+}
+#issue-options .modal-body {
+	padding-top: 0.85rem !important;
+}
+</style>
+<section class="untree_co-hero ist-dashboard">
+	<div class="container">
+		<div class="row mb-4 justify-content-center">
+			<div class="col-lg-10 text-center mb-4">
+				<h1 class="ist-title mb-1">Your concerns</h1>
+				<p class="ist-subtitle mb-3">Track your current concerns and update progress anytime.</p>
+				<div class="ist-summary">
+					<span class="ist-chip">Total: {{ current_user.issues|length }}</span>
+					<span class="ist-chip">Solved: {{ current_user.issues|selectattr('is_solved')|list|length }}</span>
+					<span class="ist-chip">Open: {{ current_user.issues|rejectattr('is_solved')|list|length }}</span>
+				</div>
+			</div>
+			<div class="col-12 text-center mb-3">
+				<button
+					data-toggle="modal"
+					data-target="#issue-options"
+					class="btn btn-primary ist-cta"
+				>
+					<i class="fas fa-plus-circle mr-1" aria-hidden="true"></i>
+					Have a new concern?
+				</button>
+			</div>
+			<div class="col-lg-10">
+				<div class="issues-shell">
+					<div class="issues-toolbar">
+						<div class="issues-search-wrap">
+							<i class="fas fa-search" aria-hidden="true"></i>
+							<input
+								id="issues-search"
+								type="text"
+								class="issues-search"
+								placeholder="Search your concerns"
+								aria-label="Search concerns"
+							>
+						</div>
+						<div class="issues-count" id="issues-count"></div>
+					</div>
+				<div class="table-responsive">
+					<table class="table issues-table">
+						<thead>
+							<tr>
+								<th>Issue</th>
+								<th>Status</th>
+							</tr>
+						</thead>
+						<tbody id="issues-table-body">
+								
+							{% for issue in current_user.issues %}
+							<tr class="issue-row" data-issue-name="{{ issue.issue.name|lower }}">
+								<td>
+									<a
+										class="issue-link"
+										id="link-{{issue.issue_id}}"
+										href="{{url_for('ist.display_issue_treatment', issue_id=issue.issue_id)}}"
+										>{{issue.issue.name}}</a
+									>
+								</td>
+								
+								{% if issue.is_solved %}
+								<td class="status-cell">
+									<span class="status-badge status-badge--solved">
+										<i class="fas fa-check-circle" aria-hidden="true"></i> Solved
+									</span>
+									<div>
+										<label class="switch">
+  										<input id="check-{{issue.issue_id}}" type="checkbox">
+  										<span class="slider round"></span>
+										</label>
+									</div>
+								</td>
+								{% else %}
+								<td class="status-cell">
+									<span class="status-badge status-badge--open">
+										<i class="fas fa-exclamation-circle" aria-hidden="true"></i> Open
+									</span>
+									<div>
+										<label class="switch">
+  										<input id="check-{{issue.issue_id}}" type="checkbox">
+  										<span class="slider round"></span>
+										</label>
+									</div>	
+								</td>
+								{% endif %}
+<script>
+
+if("{{ issue.is_solved }}" === "True"){
+	let input = document.querySelector("#check-{{issue.issue_id}}");
+	input.setAttribute("checked", true);
+}
+
+if("{{ issue.is_solved }}" === "False"){
+	let input = document.querySelector("#check-{{issue.issue_id}}");
+	input.setAttribute("checked", true);
+	input.removeAttribute("checked", true);
+}
+
+document.querySelector("#check-{{issue.issue_id}}").addEventListener("click", function(){
+	if("{{ issue.is_solved }}" === "True"){
+		let input = document.querySelector("#check-{{issue.issue_id}}");
+		input.setAttribute("checked", false);
+		$("body").append(
+			`<form action='{{url_for('ist.unsolve_issue', issue_id=issue.issue_id)}}' method='POST'></form>`
+		);
+		$("form").submit();
+				
+	}else if("{{ issue.is_solved }}" === "False") {
+		let input = document.querySelector("#check-{{issue.issue_id}}");
+		input.removeAttribute("checked", true);
+		let open_dialog = 1;
+		location.href="{{url_for('ist.display_issue_treatment', issue_id=issue.issue_id, open_dialog='open_dialog1')}}".replace("open_dialog1", open_dialog);
+		input.removeAttribute("checked", true);
+	}
+});
+
+</script>									
+							</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+					{% if not current_user.issues %}
+					<div class="no-issues">
+						You do not have concerns yet. Click "Have a new concern?" to get started.
+					</div>
+					{% endif %}
+				</div>
+			</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- Modal: how to add a new concern -->
+<div
+	class="modal fade"
+	id="issue-options"
+	tabindex="-1"
+	role="dialog"
+	aria-labelledby="issue-options-title"
+	aria-hidden="true"
+>
+	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header align-items-center">
+				<div class="modal-title-wrap">
+					<h2 class="modal-title h5 mb-0" id="issue-options-title">
+						Choose how you want to start
+					</h2>
+					<p class="modal-subtitle">Start with the option that feels closest to your situation.</p>
+				</div>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div class="modal-body pb-4">
+				<div class="px-1">
+					<a
+						href="{{url_for('ist.add_issue', cat='me2')}}"
+						class="issue-option-card issue-option-card-primary"
+						id="similar_concerns"
+					>
+						<span class="issue-option-step" aria-hidden="true">1</span>
+						<span class="issue-option-icon issue-option-icon--you" aria-hidden="true">
+							<i class="fas fa-user-friends"></i>
+						</span>
+						<span class="issue-option-text">
+							<span class="issue-option-title">Concerns people similar to you have</span>
+							<p class="issue-option-hint">
+								Tailored to your profile—see what tends to come up for people in a similar situation.
+							</p>
+						</span>
+					</a>
+					<a href="{{url_for('ist.add_issue', cat='all2')}}" class="issue-option-card">
+						<span class="issue-option-step" aria-hidden="true">2</span>
+						<span class="issue-option-icon issue-option-icon--all" aria-hidden="true">
+							<i class="fas fa-globe"></i>
+						</span>
+						<span class="issue-option-text">
+							<span class="issue-option-title">General concerns</span>
+							<p class="issue-option-hint">
+								Browse common concerns many people share—no personalization required.
+							</p>
+						</span>
+					</a>
+					<a href="{{url_for('ist.guess_issue')}}" class="issue-option-card">
+						<span class="issue-option-step" aria-hidden="true">3</span>
+						<span class="issue-option-icon issue-option-icon--diagnose" aria-hidden="true">
+							<i class="fas fa-clipboard-list"></i>
+						</span>
+						<span class="issue-option-text">
+							<span class="issue-option-title">Help me narrow it down</span>
+							<p class="issue-option-hint">
+								Answer a few short questions so we can suggest a good match.
+							</p>
+						</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+/*function toggle(e) {
+	let issue = e.getAttribute('iss');
+	console.log(issue);
+	$("body").append(
+		`<form action='{{url_for('ist.unsolve_issue', issue_id=issue)}}' method='POST'></form>`
+	);
+	$("form").submit();	
+
+}*/
+</script>
+{% endblock %} {% block script %} {% if request.args.get('has_issue') %}
+<script>
+	document.querySelector('button[data-toggle="modal"]').click();
+
+	function show_text(){
+		let similar_concerns = document.getElementById("similar_concerns");
+		if (similar_concerns) similar_concerns.classList.remove("d-none");
+	}
+</script>
+{% endif %} 
+<script>
+	(function () {
+		var search = document.getElementById("issues-search");
+		var rows = Array.prototype.slice.call(document.querySelectorAll(".issue-row"));
+		var count = document.getElementById("issues-count");
+
+		function updateCount(visible) {
+			if (count) {
+				count.textContent = visible + " of " + rows.length + " shown";
+			}
+		}
+
+		function applyFilter() {
+			var query = (search && search.value ? search.value : "").trim().toLowerCase();
+			var visible = 0;
+
+			rows.forEach(function (row) {
+				var name = row.getAttribute("data-issue-name") || "";
+				var match = !query || name.indexOf(query) !== -1;
+				row.style.display = match ? "" : "none";
+				if (match) visible += 1;
+			});
+
+			updateCount(visible);
+		}
+
+		if (search) {
+			search.addEventListener("input", applyFilter);
+		}
+		updateCount(rows.length);
+	})();
+</script>
+{% endblock %}

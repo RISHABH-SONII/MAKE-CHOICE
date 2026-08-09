@@ -1,0 +1,123 @@
+{% extends 'ist/layout.html' %} {% block title %}Find your issue{% endblock %}
+{% block style %} {{super()}}
+<style>
+	.symptom {
+		cursor: pointer;
+		height: 100%;
+		min-height: 150px;
+		font-size: 1.5rem;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		padding: 0.75rem;
+		transition: 0.3 ease-in-out;
+	}
+
+	.symptom:hover {
+		opacity: 0.6 !important;
+	}
+</style>
+{% endblock %} {% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 mb-5 text-center">
+				<h1 class="heading mb-4">Choose your symptom</h1>
+				<p class="text-success font-weight-bold">We will diagnose your issue based on the symptoms you choose. Keep choosing symptom until you get the result.</p>
+				<div class="progress">
+					<div class="progress-bar" role="progressbar" id="progress"></div>
+				</div>
+			</div>
+			<div class="col-12">
+				<div class="row" id="symptoms-container"></div>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %} {% block script %} {{super()}}
+<!-- Replace the select box by the blocks of symptoms -->
+<script>
+	let issues = {{issues|safe}}
+	let symptoms = getSymptoms(issues);
+	var usedSymptoms = [];
+	let currentIndex = 0;
+	let step = 8;
+	// Generate the first screen
+	document.addEventListener("DOMContentLoaded", (e) => {
+		generateScreen();
+	});
+
+	// Add event listener on choosing symptom
+	function generateScreen() {
+		$("#symptoms-container").empty();
+		if (issues.length == 1) {
+			$("body").append(
+				`<form action='{{url_for('ist.add_issue')}}' method='POST'><input name='issue' value='${issues[0].id}' /></form>`
+			);
+			$("form").submit();
+		} else if (currentIndex >= symptoms.length) {
+			currentIndex = 0;
+		} else {
+			symptoms.slice(currentIndex, currentIndex + step).forEach((symptom) => {
+				$("#symptoms-container").append(
+					`<div class='col-md-4 col-6 mb-4'><div class='text-center symptom bg-primary text-white rounded' data-aos='zoom-in' data-id='${symptom.id}'><p>${symptom.name}</p></div></div>`
+				);
+			});
+			$("#symptoms-container").append(
+				`<div class='col-md-4 col-6 mb-4'><div class='text-center symptom bg-danger text-white rounded' data-aos='zoom-in'><p>Other Symptom</p></div></div>`
+			);
+			currentIndex += step;
+
+			document.querySelectorAll(".symptom").forEach((symptom) => {
+				symptom.addEventListener("click", (e) => {
+					// If the user select a symptom then generate new data, else just generate new screen
+					if (symptom.getAttribute("data-id")) {
+						let symptomId = symptom.getAttribute("data-id");
+						usedSymptoms.push(symptomId);
+						issues = getRemainIssues(symptomId);
+						symptoms = getSymptoms(issues);
+						currentIndex = 0;
+						let progressBar = document.querySelector('#progress')
+						let percent = (1 / issues.length * 100).toFixed(2)
+						progressBar.style.width = `${percent}%`
+						progressBar.innerHTML = `${percent}%`
+					}
+					generateScreen();
+				});
+			});
+		}
+	}
+	function getRemainIssues(symptomId) {
+		return issues.filter(
+			(issue) =>
+				issue.symptoms.filter((symptom) => symptom.id == symptomId).length > 0
+		);
+	}
+	function getSymptoms(issues) {
+		let symptoms = [];
+		issues.forEach((issue) => {
+			symptoms = symptoms.concat(issue.symptoms);
+		});
+		return shuffleArray(
+			symptoms.filter(
+				(symptom, index, self) =>
+					index === self.findIndex((s) => s.id === symptom.id) &&
+					(!usedSymptoms ||
+						usedSymptoms.findIndex((s) => s == symptom.id) == -1)
+			)
+		);
+	}
+	function shuffleArray(array) {
+		for (var i = array.length - 1; i > 0; i--) {
+			// Generate random number
+			var j = Math.floor(Math.random() * (i + 1));
+
+			var temp = array[i];
+			array[i] = array[j];
+			array[j] = temp;
+		}
+
+		return array;
+	}
+</script>
+{% endblock %}

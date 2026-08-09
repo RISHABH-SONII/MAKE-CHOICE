@@ -1,0 +1,35 @@
+{% extends 'company/layout.html' %} {% block title %}{{company.name}}{% endblock
+%} {% block main %}
+<section class="untree_co-hero">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-12 text-center">
+				<h1 class="heading">{{company.name|capitalize}}'s Profile</h1>
+			</div>
+			<div class="col-md-8 offset-md-2 text-center">
+				<table class="mb-4 mx-auto table table-borderless" style="width: unset">
+					<tr>
+						<th class="text-right">Name</th>
+						<td class="text-left">{{company.name}}</td>
+					</tr>
+					<tr>
+						<th class="text-right">Logo</th>
+						<td class="text-left"><img src="{{url_for('static', filename='img_company_logos/' + company.logo|string)}}" onerror="this.src = `{{url_for('static', filename='img_company_logos/company.png')}}`" alt="{{company.name}}" class="img-fluid" style="max-height: 70px; max-width: 200px;"></td>
+					</tr>
+					<tr>
+						<th class="text-right">Description</th>
+						<td class="text-left">{{company.description}}</td>
+					</tr>
+				</table>
+				{% if can_edit %}
+				<a
+					href="{{url_for('company.edit', company_id=company.id)}}"
+					class="btn btn-primary"
+					>Edit</a
+				>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}
